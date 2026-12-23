@@ -38,6 +38,9 @@ const MAX_FILE_BYTES: u64 = 10 * 1024 * 1024;
 
 const CACHE_VERSION: u8 = 1;
 
+/// What the keys of cached remote URLs start with.
+const REMOTE_URL_KEY: &str = "remote get-url -- ";
+
 pub struct Git<'a> {
     system: &'a dyn System,
     cwd: Option<&'a str>,
@@ -526,7 +529,8 @@ fn cache_path(cache_dir: &Path, git_dir: &Path, cwd: &str) -> PathBuf {
 }
 
 /// The entries cached for `cwd`, or `None` when the file is missing, malformed
-/// or for another directory.
+/// or for another directory. Without users in URLs, so that writing the
+/// entries back removes them from the file.
 fn read_entries(path: &Path, cwd: &str) -> Option<BTreeMap<String, CacheEntry>> {
     let mut cache = json::parse(&String::from_utf8_lossy(&fs::read(path).ok()?)).ok()?;
     if cache["version"].as_f64() != Some(f64::from(CACHE_VERSION)) || cache["cwd"] != cwd {
@@ -538,7 +542,13 @@ fn read_entries(path: &Path, cwd: &str) -> Option<BTreeMap<String, CacheEntry>> 
     Some(
         entries
             .into_iter()
-            .filter_map(|(command, entry)| Some((command, serde_json::from_value(entry).ok()?)))
+            .filter_map(|(command, entry)| {
+                let mut entry: CacheEntry = serde_json::from_value(entry).ok()?;
+                if command.starts_with(REMOTE_URL_KEY) {
+                    entry.output = entry.output.as_deref().map(without_user);
+                }
+                Some((command, entry))
+            })
             .collect(),
     )
 }
@@ -1093,6 +1103,24 @@ mod tests {
             }
             assert_eq!(system.calls().len(), 1);
         }
+    }
+
+    #[test]
+    fn drops_the_user_that_the_original_cached() {
+        let root = create_repository();
+        let url = Some("https://host/o/r.git");
+        let system = FakeSystem::new([url, Some("main")]);
+        let git = || Git::new(&system, Some(root.str()), 5.0);
+        git().remote_url("origin");
+        let path = &cache_files(&system)[0];
+        let content = fs::read_to_string(path).unwrap();
+        fs::write(path, content.replace("host/", "me:secret@host/")).unwrap();
+        assert!(fs::read_to_string(path).unwrap().contains("secret"));
+
+        assert_eq!(git().remote_url("origin").as_deref(), url);
+        git().run(COMMAND);
+        assert!(!fs::read_to_string(path).unwrap().contains("secret"));
+        assert_eq!(system.calls().len(), 2);
     }
 
     const HARDENED: &str =
