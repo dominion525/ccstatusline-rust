@@ -671,6 +671,13 @@ root_names = ['root dir #1%', 'root back\\slash', 'root とても長い名前�
 links = %w[vscode cursor zed vim].map { |ide| { linkToIDE: ide } } << { linkToCursor: 'true' }
 add_git.('git-root-dir', %w[git-root-dir], [*root_names, *work_trees], [{}, { rawValue: true, character: 'x' }, { metadata: { hide: 'no-git' } }, *links.map { { metadata: _1 } }, *[1, 3, 4, 8, 9.5, 0, -1].map { { maxWidth: _1 } }, { maxWidth: 8, metadata: links.first }], defaultSeparator: '|')
 
+remote_urls = File.readlines(File.join(File.dirname(REPOSITORIES), 'remote-urls.txt')).size
+remote_widgets = %w[owner repo owner-repo].flat_map { ["git-origin-#{_1}", "git-upstream-#{_1}"] } << 'git-is-fork'
+link = { linkToRepo: 'true' }
+remotes = %w[both renamed same inverted not-inverted tracked nested unreadable].map { "remotes-#{_1}" }
+add_git.('git remotes', remote_widgets, [*remotes, *work_trees], [{}, { rawValue: true, character: 'x' }, { character: '' }, { metadata: link }, { metadata: { ownerOnlyWhenFork: 'true' } }, { metadata: { hide: 'no-remote' } }, { metadata: { hide: 'no-upstream,not-fork' } }], defaultSeparator: '|')
+add_git.('git remote', %w[git-origin-owner git-origin-repo], (1..remote_urls).map { "remote-url-#{_1}" }, [{}, { metadata: link }], defaultSeparator: '|')
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

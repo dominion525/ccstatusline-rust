@@ -6,6 +6,7 @@ mod git_branch;
 mod git_changes;
 mod git_conflicts;
 mod git_history;
+mod git_remote;
 mod git_root_dir;
 mod git_status;
 mod git_worktree;
@@ -50,6 +51,10 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-conflicts" => Some(&git_conflicts::GitConflicts),
         "git-deletions" => Some(&git_changes::GitChanges::Deletions),
         "git-insertions" => Some(&git_changes::GitChanges::Insertions),
+        "git-is-fork" => Some(&git_remote::GitIsFork),
+        "git-origin-owner" => Some(&git_remote::ORIGIN_OWNER),
+        "git-origin-owner-repo" => Some(&git_remote::ORIGIN_OWNER_REPO),
+        "git-origin-repo" => Some(&git_remote::ORIGIN_REPO),
         "git-root-dir" => Some(&git_root_dir::GitRootDir),
         "git-sha" => Some(&git_history::GitSha),
         "git-staged" => Some(&git_status::STAGED),
@@ -59,6 +64,9 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-unstaged-files" => Some(&git_status::UNSTAGED_FILES),
         "git-untracked" => Some(&git_status::UNTRACKED),
         "git-untracked-files" => Some(&git_status::UNTRACKED_FILES),
+        "git-upstream-owner" => Some(&git_remote::UPSTREAM_OWNER),
+        "git-upstream-owner-repo" => Some(&git_remote::UPSTREAM_OWNER_REPO),
+        "git-upstream-repo" => Some(&git_remote::UPSTREAM_REPO),
         "git-worktree" => Some(&git_worktree::GitWorktree),
         "input-speed" => Some(&speed::INPUT),
         "model" => Some(&model::Model),
@@ -84,13 +92,6 @@ const UNPORTED: &[&str] = &[
     "output-style",
     "git-review",
     "git-ci-status",
-    "git-origin-owner",
-    "git-origin-repo",
-    "git-origin-owner-repo",
-    "git-upstream-owner",
-    "git-upstream-repo",
-    "git-upstream-owner-repo",
-    "git-is-fork",
     "jj-bookmarks",
     "jj-workspace",
     "jj-root-dir",
@@ -247,6 +248,10 @@ mod tests {
             "git-conflicts",
             "git-deletions",
             "git-insertions",
+            "git-is-fork",
+            "git-origin-owner",
+            "git-origin-owner-repo",
+            "git-origin-repo",
             "git-root-dir",
             "git-sha",
             "git-staged",
@@ -256,6 +261,9 @@ mod tests {
             "git-unstaged-files",
             "git-untracked",
             "git-untracked-files",
+            "git-upstream-owner",
+            "git-upstream-owner-repo",
+            "git-upstream-repo",
             "git-worktree",
             "input-speed",
             "model",

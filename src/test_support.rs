@@ -76,13 +76,15 @@ pub struct FakeSystem {
 
 impl FakeSystem {
     /// `None` stands for a command that fails.
-    pub fn new<const N: usize>(outputs: [Option<&str>; N]) -> Self {
-        Self::with_results(outputs.map(|output| output.ok_or(RunError::Failed)))
+    pub fn new<'a>(outputs: impl IntoIterator<Item = Option<&'a str>>) -> Self {
+        let results = outputs.into_iter();
+        Self::with_results(results.map(|output| output.ok_or(RunError::Failed)))
     }
 
-    pub fn with_results<const N: usize>(results: [Result<&str, RunError>; N]) -> Self {
+    pub fn with_results<'a>(results: impl IntoIterator<Item = Result<&'a str, RunError>>) -> Self {
+        let results = results.into_iter();
         FakeSystem {
-            results: RefCell::new(results.map(|result| result.map(str::to_owned)).into()),
+            results: RefCell::new(results.map(|result| result.map(str::to_owned)).collect()),
             calls: RefCell::default(),
             responses: RefCell::default(),
             requests: RefCell::default(),

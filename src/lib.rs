@@ -6,6 +6,7 @@ pub mod context;
 mod context_window;
 pub mod credentials;
 pub mod git;
+mod git_remote;
 mod gradient;
 pub mod http;
 mod hyperlink;

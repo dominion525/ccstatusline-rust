@@ -190,14 +190,24 @@ impl<'a> Git<'a> {
         paths.iter().filter(|path| !path.is_empty()).count()
     }
 
+    /// The URL of the remote with that name.
+    pub fn remote_url(&self, name: &str) -> Option<String> {
+        // A name can have spaces, so it isn't split off the command
+        let args = ["remote", "get-url", "--", name];
+        self.cached(&args.join(" "), || self.execute_text(&args))
+    }
+
     /// The output of a space-separated git command, without trailing
     /// whitespace. `None` when it fails or prints nothing.
     pub fn run(&self, command: &str) -> Option<String> {
         self.cached(command, || {
-            let args: Vec<&str> = command.split_ascii_whitespace().collect();
-            let output = self.execute(&args)?;
-            Some(js::trim_end(&String::from_utf8_lossy(&output)).to_owned())
+            self.execute_text(&command.split_ascii_whitespace().collect::<Vec<_>>())
         })
+    }
+
+    fn execute_text(&self, args: &[&str]) -> Option<String> {
+        let output = self.execute(args)?;
+        Some(js::trim_end(&String::from_utf8_lossy(&output)).to_owned())
     }
 
     /// What is cached under the key, or else what `run` returns. An empty output
@@ -947,7 +957,7 @@ mod tests {
             .iter()
             .flat_map(|path| [1, 2, 3].map(|stage| format!("100644 x {stage}\t{path}\0")))
             .collect();
-        let system = FakeSystem::new([Some(&output)]);
+        let system = FakeSystem::new([Some(output.as_str())]);
         for _ in 0..2 {
             let git = Git::new(&system, Some(root.str()), 5.0);
             assert_eq!(git.conflict_count(), paths.len());

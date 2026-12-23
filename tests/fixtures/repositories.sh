@@ -1,6 +1,7 @@
 # Builds the directories that the git cases of parity.json run in, under $1.
 # Names and dates are fixed so that commit ids are too.
 set -e
+urls=$(cd "$(dirname "$0")" && pwd)/remote-urls.txt
 cd "$1"
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_AUTHOR_DATE='2025-01-01T00:00:00Z'
 export GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com GIT_COMMITTER_DATE='2025-01-01T00:00:00Z'
@@ -132,3 +133,44 @@ git -C tracking-gone branch -q -D base
 for name in 'root dir #1%' 'root back\slash' 'root とても長い名前🎉'; do
     repository "$name" main
 done
+
+# A repository for each URL that its origin can have
+number=0
+while IFS= read -r url; do
+    number=$((number + 1))
+    cp -R unborn "remote-url-$number"
+    git -C "remote-url-$number" remote add origin "$url"
+done < "$urls"
+
+# remotes <name> <remote> <repository>...
+remotes() {
+    directory="remotes-$1"
+    repository "$directory" main
+    shift
+    while [ $# -gt 0 ]; do
+        # Not by `git remote add`, which takes no name inside another
+        git -C "$directory" config "remote.$1.url" "https://github.com/$2.git"
+        git -C "$directory" config "remote.$1.fetch" "+refs/heads/*:refs/remotes/$1/*"
+        shift 2
+    done
+}
+# tracks <directory> <remote>
+tracks() {
+    git -C "$1" update-ref "refs/remotes/$2/main" HEAD
+    git -C "$1" config branch.main.remote "$2"
+    git -C "$1" config branch.main.merge refs/heads/main
+}
+remotes both origin me/repo upstream them/repo fork me/repo
+remotes renamed origin me/repo upstream me/original
+remotes same origin me/repo upstream me/repo fork them/repo
+remotes inverted origin them/repo fork me/repo
+remotes not-inverted origin me/repo fork me/repo
+remotes tracked origin me/repo other them/repo
+tracks remotes-tracked other
+# A tag that makes the name of the tracked branch ambiguous
+git -C remotes-tracked tag other/main
+remotes nested origin me/repo team x/y team/up them/repo
+tracks remotes-nested team/up
+# The remote named upstream leads to no repository, so the tracked one counts
+remotes unreadable origin me/repo upstream nothing
+tracks remotes-unreadable origin

@@ -1,0 +1,53 @@
+https://github.com/owner/repo.git
+HTTPS://User:pw@GitHub.COM:443/Owner/Repo.git
+http://git.example.lan:3000/team/app.git
+ssh://git@git.example.com:2222/team/repo.git
+ssh://git@GitHub.com/~me/repo
+git://github.com/owner/repo
+https://例え.jp/所有者/リポ
+ssh://例え.jp/所有者/リポ
+https://faß.de/a/b
+https://github.com/a/../b/./c/%2e%2e/d
+https://github.com\owner\repo
+ssh://host/a\b/c d
+https:github.com/owner/repo
+https:///github.com/owner/repo
+https://0x7f.1/a/b
+https://[::1]:8080/a/b
+ssh://[::1]:22/a/b
+https://ho st/a/b
+https://ho%41st/a/b
+https://host:99999/a/b
+https://host:/a/b
+https://host/a/b?x=1#y
+https://host/a"b<c>`{d}^|'/e
+ssh://host/a"b<c>`{d}^|'/e
+https:///a/b
+ssh:///a/b
+https://a_b.com/o/r
+https://host/%zz/日本 語
+https://1.2.3.256/a/b
+https://user@/a/b
+ssh:/a/b/c
+https://host/a	b/c
+git@github.com:owner/repo.git
+git@github.com:owner/repo/
+git@github.com:owner/repo.git/
+git@gitlab.com:group/sub group/project.git
+github.com:owner/repo
+a:b@c/d
+a@:b/c
+git@host:repo
+git@host:owner/.git
+git@host:/srv/git/repo.git
+/srv/git/repo.git
+../repo
+C:\work\repo
+ftp://github.com/owner/repo.git
+file:///srv/git/repo.git
+https://github.com//owner//repo.git//
+https://github.com/owner/.git
+https://github.com/owner/repo.git.git
+https://github.com/owner
+  https://github.com/owner/repo.git
+HTTP://github.com:80/owner/repo
