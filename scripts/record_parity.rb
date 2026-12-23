@@ -720,6 +720,15 @@ add_usage 'session in the block of its transcripts', both_session.first(3), file
   input = { **five_hours.(resets_at), transcript_path: '{home}/transcript.jsonl' }
   add_usage "session idle, with #{name}", both_session.first(3) + swap.first(1), input:, transcript: idle, files: { **LOGIN, **cached(60, sessionUsage: percent, sessionResetAt: answered_at) }
 end
+# Without a widget that shows the percent
+{ 'the timer at the limit' => [[until_reset.(hide: 'under-limit')]], 'the timers' => [[until_reset.(hide: 'under-limit')], [{ type: 'block-timer' }]], 'the timer always shown' => [[until_reset.()]] }.each do |name, lines|
+  { 'at the limit' => { **LOGIN, **cached(60, sessionUsage: 100, sessionResetAt: '{iso+10830}') }, 'under the limit' => { **LOGIN, **cached(60, sessionUsage: 9, sessionResetAt: '{iso+10830}') },
+    'from before the session' => { **LOGIN, **locked, **cached(7200, sessionUsage: 100, sessionResetAt: '{iso+10830}') }, 'out of reach' => LOGIN }.each do |cache_name, files|
+    [97, 100, nil].each do |percent|
+      add_usage "session idle, with only #{name}, #{percent.inspect} reported and the API #{cache_name}", lines, input: { **five_hours.('{now-60}', percent), transcript_path: '{home}/transcript.jsonl' }, transcript: idle, files:
+    end
+  end
+end
 
 # The session's cost and duration, and its worktree
 clock = ->(**options) { { type: 'session-clock', **options } }

@@ -273,12 +273,17 @@ pub fn load(
     let now_ms = system.now_ms();
     let reported = reported_limits(status)?;
     let needs: Vec<_> = items().flat_map(|item| needs(item, &reported)).collect();
+    let follows_session_limit = items().any(follows_session_limit);
+    let is_needed = |field| {
+        needs.iter().any(|need| need.field == field)
+            || follows_session_limit && field == Field::Percent(Window::Session)
+    };
     // The percents the status supplies, which are out of date once it is idle
     let supplied: Vec<_> = Window::ALL
         .into_iter()
         .filter(|&window| reported.get(window).used_percent.is_some())
         .map(Field::Percent)
-        .filter(|&field| needs.iter().any(|need| need.field == field))
+        .filter(|&field| is_needed(field))
         .collect();
     let idle_since_ms = if supplied.is_empty() {
         None
@@ -301,7 +306,6 @@ pub fn load(
     if idle_since_ms.is_some() {
         fields.extend(supplied);
     }
-    let follows_session_limit = items().any(follows_session_limit);
     let shows_forecast =
         items().any(|item| matches!(item.kind.as_str(), "block-forecast" | "block-limit-timer"));
     if follows_session_limit {

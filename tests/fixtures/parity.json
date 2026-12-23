@@ -56893,6 +56893,1449 @@
       "locks": []
     },
     {
+      "name": "session idle, with only the timer at the limit, 97 reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 3hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer at the limit, 100 reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 3hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer at the limit, nil reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer at the limit, 97 reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer at the limit, 100 reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer at the limit, nil reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer at the limit, 97 reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer at the limit, 100 reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer at the limit, nil reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer at the limit, 97 reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer at the limit, 100 reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer at the limit, nil reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timers, 97 reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 3hr\u001b[39m\n\u001b[0m\u001b[38;5;178mBlock: 1hr 59m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timers, 100 reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 3hr\u001b[39m\n\u001b[0m\u001b[38;5;178mBlock: 1hr 59m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timers, nil reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timers, 97 reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;178mBlock: 1hr 59m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timers, 100 reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;178mBlock: 1hr 59m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timers, nil reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timers, 97 reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timers, 100 reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timers, nil reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timers, 97 reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timers, 100 reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timers, nil reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {
+                "hide": "under-limit"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-timer"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;178mBlock: 5hr\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer always shown, 97 reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, 100 reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, nil reported and the API at the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, 97 reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, 100 reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, nil reported and the API under the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":9,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, 97 reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer always shown, 100 reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer always shown, nil reported and the API from before the session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+10830}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 7200
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "session idle, with only the timer always shown, 97 reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":97,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, 100 reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session idle, with only the timer always shown, nil reported and the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "reset-timer",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now-60}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mReset: 0m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "session-clock of 0",
       "settings": {
         "version": 4,
