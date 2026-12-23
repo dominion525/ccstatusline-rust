@@ -645,6 +645,17 @@ add_wide.('gradient background override', [[model, sep, version]], overrideBackg
 add_wide.('gradient inherited by separators', [[model(color: specs[0]), sep, version]], inheritSeparatorColors: true)
 names.each { |name| add_wide.("gradient over #{name.inspect}", [[model(color: specs[0])], [model, sep, version]], input: { model: name, version: '1.2' }, colorLevel: 3); add_wide.("gradient line over #{name.inspect}", [[model, sep, version]], input: { model: name, version: '1.2' }, overrideForegroundColor: specs[0]) }
 
+# The state of the work tree
+add_git = lambda do |name, types, directories, options, **settings|
+  directories.each { |directory| add "#{name} in #{directory}", types.map { |type| options.map { |o| { type:, **o } } }, input: { cwd: "{root}/#{directory}" }, **settings }
+end
+work_trees = %w[changes changes/sub conflict filter-upper filter-a=b main worktree unborn detached outside missing main/malformed main/.git planted/repo.git/refs]
+status_widgets = %w[git-status git-staged git-unstaged git-untracked git-clean-status git-staged-files git-unstaged-files git-untracked-files]
+add_git.('git status', status_widgets, work_trees, [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }], defaultSeparator: '|')
+symbols = { symbolConflicts: 'C', symbolStaged: 'S', symbolUnstaged: '', symbolUntracked: 'T', symbolClean: 'ok', symbolDirty: 'no', label: 'L ' }
+add_git.('git status with symbols', status_widgets, %w[changes conflict detached outside], [{ character: '★', metadata: symbols }, { character: '' }, { character: '★', metadata: symbols, rawValue: true }], defaultSeparator: '|')
+add_git.('git status without caching', status_widgets, %w[changes], [{}], gitCacheTtlSeconds: 0)
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

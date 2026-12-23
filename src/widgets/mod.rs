@@ -3,6 +3,7 @@
 mod block_timer;
 mod context_usage;
 mod git_branch;
+mod git_status;
 mod git_worktree;
 mod model;
 mod session_clock;
@@ -38,6 +39,14 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-percentage" => Some(&context_usage::ContextPercentage),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-branch" => Some(&git_branch::GitBranch),
+        "git-clean-status" => Some(&git_status::GitCleanStatus),
+        "git-staged" => Some(&git_status::STAGED),
+        "git-staged-files" => Some(&git_status::STAGED_FILES),
+        "git-status" => Some(&git_status::GitStatus),
+        "git-unstaged" => Some(&git_status::UNSTAGED),
+        "git-unstaged-files" => Some(&git_status::UNSTAGED_FILES),
+        "git-untracked" => Some(&git_status::UNTRACKED),
+        "git-untracked-files" => Some(&git_status::UNTRACKED_FILES),
         "git-worktree" => Some(&git_worktree::GitWorktree),
         "input-speed" => Some(&speed::INPUT),
         "model" => Some(&model::Model),
@@ -64,17 +73,9 @@ const UNPORTED: &[&str] = &[
     "git-changes",
     "git-insertions",
     "git-deletions",
-    "git-staged-files",
-    "git-unstaged-files",
-    "git-untracked-files",
-    "git-clean-status",
     "git-root-dir",
     "git-review",
     "git-ci-status",
-    "git-status",
-    "git-staged",
-    "git-unstaged",
-    "git-untracked",
     "git-ahead-behind",
     "git-conflicts",
     "git-sha",
@@ -167,6 +168,24 @@ fn symbol_prefix(item: &WidgetItem, symbol: &str) -> String {
     match item.character.as_deref().unwrap_or(symbol) {
         "" => String::new(),
         symbol => format!("{symbol} "),
+    }
+}
+
+/// One of several symbols of a widget: the item's override or the widget's own.
+fn slot_symbol<'a>(item: &'a WidgetItem, slot: &str, symbol: &'a str) -> &'a str {
+    item.metadata.get(slot).map_or(symbol, String::as_str)
+}
+
+/// Renders inside a git work tree; outside, says so unless the item hides that.
+fn render_in_work_tree(
+    item: &WidgetItem,
+    context: &Context,
+    render: impl FnOnce() -> Option<String>,
+) -> Option<String> {
+    if context.git.is_inside_work_tree() {
+        render()
+    } else {
+        (!is_hidden(item, "no-git")).then(|| "(no git)".to_owned())
     }
 }
 

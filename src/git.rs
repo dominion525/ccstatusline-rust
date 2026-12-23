@@ -62,6 +62,45 @@ struct CacheEntry {
     index_mtime_ms: Option<f64>,
 }
 
+/// How many files have each kind of change. One can have several.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct FileStatus {
+    pub staged: usize,
+    pub unstaged: usize,
+    pub untracked: usize,
+    pub has_conflicts: bool,
+}
+
+impl FileStatus {
+    /// Reads what `git status --porcelain -z` prints: `XY <path>\0` for each file,
+    /// and the old path after a renamed or copied one.
+    fn parse(output: &str) -> Self {
+        let mut status = FileStatus::default();
+        let mut entries = output.split('\0');
+        while let Some(entry) = entries.next() {
+            let &[index, work_tree, ..] = entry.as_bytes() else {
+                continue;
+            };
+            let is_change = |code| b"MADRCTU".contains(&code);
+            status.staged += usize::from(is_change(index));
+            status.unstaged += usize::from(is_change(work_tree));
+            status.untracked += usize::from((index, work_tree) == (b'?', b'?'));
+            status.has_conflicts |= matches!(
+                &[index, work_tree],
+                b"DD" | b"AU" | b"UD" | b"UA" | b"DU" | b"AA" | b"UU"
+            );
+            if [index, work_tree].iter().any(|code| b"RC".contains(code)) {
+                entries.next();
+            }
+        }
+        status
+    }
+
+    pub fn is_clean(&self) -> bool {
+        *self == FileStatus::default()
+    }
+}
+
 impl<'a> Git<'a> {
     pub fn new(system: &'a dyn System, cwd: Option<&'a str>, cache_ttl_seconds: f64) -> Self {
         Git {
@@ -75,6 +114,12 @@ impl<'a> Git<'a> {
 
     pub fn is_inside_work_tree(&self) -> bool {
         self.run("rev-parse --is-inside-work-tree").as_deref() == Some("true")
+    }
+
+    /// Without changes when git fails.
+    pub fn file_status(&self) -> FileStatus {
+        let output = self.run("status --porcelain -z");
+        FileStatus::parse(&output.unwrap_or_default())
     }
 
     pub fn short_sha(&self) -> Option<String> {
@@ -392,8 +437,7 @@ fn read_git_file(path: &Path, directory: &Path) -> Option<PathBuf> {
 }
 
 /// Ported from src/utils/__tests__/git.test.ts and git-hardening-exec.test.ts. The
-/// tests for reading status and diff belong to widgets this port doesn't have yet,
-/// and those for finding git.exe to Windows.
+/// tests for reading diff belong to widgets this port doesn't have yet, and those for finding git.exe to Windows.
 #[cfg(test)]
 mod tests {
     use std::time::Duration;
@@ -753,6 +797,42 @@ mod tests {
             cache_path(Path::new("/c"), Path::new("/r/.git"), "/r/src"),
             Path::new("/c/git-cache/git-bd4a50b620c6a04f.json")
         );
+    }
+
+    #[test]
+    fn counts_the_kinds_of_change() {
+        for (output, staged, unstaged, untracked, has_conflicts) in [
+            ("", 0, 0, 0, false),
+            ("M  a", 1, 0, 0, false),
+            (" M a", 0, 1, 0, false),
+            ("MM a", 1, 1, 0, false),
+            (" D a", 0, 1, 0, false),
+            ("D  a", 1, 0, 0, false),
+            ("T  a", 1, 0, 0, false),
+            ("?? a", 0, 0, 1, false),
+            ("UU a", 1, 1, 0, true),
+            ("AU a", 1, 1, 0, true),
+            ("DU a", 1, 1, 0, true),
+            ("AA a", 1, 1, 0, true),
+            ("UA a", 1, 1, 0, true),
+            ("UD a", 1, 1, 0, true),
+            ("DD a", 1, 1, 0, true),
+            ("AD a", 1, 1, 0, false),
+            // The old path isn't an entry
+            ("R  new\0DUCK\0?? a\0", 1, 0, 1, false),
+            ("C  new\0MOUSE\0 M a", 1, 1, 0, false),
+            (" R new\0ANT\0?? a\0", 0, 1, 1, false),
+            (" C new\0MOUSE\0", 0, 1, 0, false),
+            ("M  a\0A  b\0 M c\0?? d\0?? e\0", 2, 1, 2, false),
+        ] {
+            let expected = FileStatus {
+                staged,
+                unstaged,
+                untracked,
+                has_conflicts,
+            };
+            assert_eq!(FileStatus::parse(output), expected, "{output:?}");
+        }
     }
 
     const HARDENED: &str = "git -c core.fsmonitor= -c safe.bareRepository=explicit";

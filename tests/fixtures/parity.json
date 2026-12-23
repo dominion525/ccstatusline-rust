@@ -63782,6 +63782,4291 @@
       "locks": []
     },
     {
+      "name": "git status in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m+*?\u001b[39m | \u001b[38;5;178m+*?\u001b[39m | \u001b[38;5;178m+*?\u001b[39m | \u001b[38;5;178m+*?\u001b[39m\n\u001b[0m\u001b[38;5;70m+\u001b[39m | \u001b[38;5;70mtrue\u001b[39m | \u001b[38;5;70m+\u001b[39m | \u001b[38;5;70m+\u001b[39m\n\u001b[0m\u001b[38;5;178m*\u001b[39m | \u001b[38;5;178mtrue\u001b[39m | \u001b[38;5;178m*\u001b[39m | \u001b[38;5;178m*\u001b[39m\n\u001b[0m\u001b[38;5;160m?\u001b[39m | \u001b[38;5;160mtrue\u001b[39m | \u001b[38;5;160m?\u001b[39m | \u001b[38;5;160m?\u001b[39m\n\u001b[0m\u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70mdirty\u001b[39m | \u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70m✗\u001b[39m\n\u001b[0m\u001b[38;5;70mS:5\u001b[39m | \u001b[38;5;70m5\u001b[39m | \u001b[38;5;70mS:5\u001b[39m | \u001b[38;5;70mS:5\u001b[39m\n\u001b[0m\u001b[38;5;178mM:4\u001b[39m | \u001b[38;5;178m4\u001b[39m | \u001b[38;5;178mM:4\u001b[39m | \u001b[38;5;178mM:4\u001b[39m\n\u001b[0m\u001b[38;5;160m?:3\u001b[39m | \u001b[38;5;160m3\u001b[39m | \u001b[38;5;160m?:3\u001b[39m | \u001b[38;5;160m?:3\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in changes/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes/sub\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m+*?\u001b[39m | \u001b[38;5;178m+*?\u001b[39m | \u001b[38;5;178m+*?\u001b[39m | \u001b[38;5;178m+*?\u001b[39m\n\u001b[0m\u001b[38;5;70m+\u001b[39m | \u001b[38;5;70mtrue\u001b[39m | \u001b[38;5;70m+\u001b[39m | \u001b[38;5;70m+\u001b[39m\n\u001b[0m\u001b[38;5;178m*\u001b[39m | \u001b[38;5;178mtrue\u001b[39m | \u001b[38;5;178m*\u001b[39m | \u001b[38;5;178m*\u001b[39m\n\u001b[0m\u001b[38;5;160m?\u001b[39m | \u001b[38;5;160mtrue\u001b[39m | \u001b[38;5;160m?\u001b[39m | \u001b[38;5;160m?\u001b[39m\n\u001b[0m\u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70mdirty\u001b[39m | \u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70m✗\u001b[39m\n\u001b[0m\u001b[38;5;70mS:5\u001b[39m | \u001b[38;5;70m5\u001b[39m | \u001b[38;5;70mS:5\u001b[39m | \u001b[38;5;70mS:5\u001b[39m\n\u001b[0m\u001b[38;5;178mM:4\u001b[39m | \u001b[38;5;178m4\u001b[39m | \u001b[38;5;178mM:4\u001b[39m | \u001b[38;5;178mM:4\u001b[39m\n\u001b[0m\u001b[38;5;160m?:3\u001b[39m | \u001b[38;5;160m3\u001b[39m | \u001b[38;5;160m?:3\u001b[39m | \u001b[38;5;160m?:3\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m!+*\u001b[39m | \u001b[38;5;178m!+*\u001b[39m | \u001b[38;5;178m!+*\u001b[39m | \u001b[38;5;178m!+*\u001b[39m\n\u001b[0m\u001b[38;5;70m+\u001b[39m | \u001b[38;5;70mtrue\u001b[39m | \u001b[38;5;70m+\u001b[39m | \u001b[38;5;70m+\u001b[39m\n\u001b[0m\u001b[38;5;178m*\u001b[39m | \u001b[38;5;178mtrue\u001b[39m | \u001b[38;5;178m*\u001b[39m | \u001b[38;5;178m*\u001b[39m\n\u001b[0m\u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70mdirty\u001b[39m | \u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70m✗\u001b[39m\n\u001b[0m\u001b[38;5;70mS:3\u001b[39m | \u001b[38;5;70m3\u001b[39m | \u001b[38;5;70mS:3\u001b[39m | \u001b[38;5;70mS:3\u001b[39m\n\u001b[0m\u001b[38;5;178mM:3\u001b[39m | \u001b[38;5;178m3\u001b[39m | \u001b[38;5;178mM:3\u001b[39m | \u001b[38;5;178mM:3\u001b[39m\n\u001b[0m\u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in filter-upper",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-upper\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70mclean\u001b[39m | \u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70m✓\u001b[39m\n\u001b[0m\u001b[38;5;70mS:0\u001b[39m | \u001b[38;5;70m0\u001b[39m | \u001b[38;5;70mS:0\u001b[39m\n\u001b[0m\u001b[38;5;178mM:0\u001b[39m | \u001b[38;5;178m0\u001b[39m | \u001b[38;5;178mM:0\u001b[39m\n\u001b[0m\u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in filter-a=b",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-a=b\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70mclean\u001b[39m | \u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70m✓\u001b[39m\n\u001b[0m\u001b[38;5;70mS:0\u001b[39m | \u001b[38;5;70m0\u001b[39m | \u001b[38;5;70mS:0\u001b[39m\n\u001b[0m\u001b[38;5;178mM:0\u001b[39m | \u001b[38;5;178m0\u001b[39m | \u001b[38;5;178mM:0\u001b[39m\n\u001b[0m\u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70mclean\u001b[39m | \u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70m✓\u001b[39m\n\u001b[0m\u001b[38;5;70mS:0\u001b[39m | \u001b[38;5;70m0\u001b[39m | \u001b[38;5;70mS:0\u001b[39m\n\u001b[0m\u001b[38;5;178mM:0\u001b[39m | \u001b[38;5;178m0\u001b[39m | \u001b[38;5;178mM:0\u001b[39m\n\u001b[0m\u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70mclean\u001b[39m | \u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70m✓\u001b[39m\n\u001b[0m\u001b[38;5;70mS:0\u001b[39m | \u001b[38;5;70m0\u001b[39m | \u001b[38;5;70mS:0\u001b[39m\n\u001b[0m\u001b[38;5;178mM:0\u001b[39m | \u001b[38;5;178m0\u001b[39m | \u001b[38;5;178mM:0\u001b[39m\n\u001b[0m\u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in unborn",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/unborn\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70mclean\u001b[39m | \u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70m✓\u001b[39m\n\u001b[0m\u001b[38;5;70mS:0\u001b[39m | \u001b[38;5;70m0\u001b[39m | \u001b[38;5;70mS:0\u001b[39m\n\u001b[0m\u001b[38;5;178mM:0\u001b[39m | \u001b[38;5;178m0\u001b[39m | \u001b[38;5;178mM:0\u001b[39m\n\u001b[0m\u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70mclean\u001b[39m | \u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70m✓\u001b[39m\n\u001b[0m\u001b[38;5;70mS:0\u001b[39m | \u001b[38;5;70m0\u001b[39m | \u001b[38;5;70mS:0\u001b[39m\n\u001b[0m\u001b[38;5;178mM:0\u001b[39m | \u001b[38;5;178m0\u001b[39m | \u001b[38;5;178mM:0\u001b[39m\n\u001b[0m\u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/missing\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in main/malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/malformed\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in main/.git",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/.git\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status in planted/repo.git/refs",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-clean-status",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-staged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-unstaged-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-untracked-files",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/planted/repo.git/refs\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status with symbols in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mST\u001b[39m | \u001b[38;5;178m+*?\u001b[39m | \u001b[38;5;178mST\u001b[39m\n\u001b[0m\u001b[38;5;70m★\u001b[39m | \u001b[38;5;70mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178m★\u001b[39m | \u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;160m★\u001b[39m | \u001b[38;5;160mtrue\u001b[39m\n\u001b[0m\u001b[38;5;70mno\u001b[39m | \u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70mdirty\u001b[39m\n\u001b[0m\u001b[38;5;70mL 5\u001b[39m | \u001b[38;5;70mS:5\u001b[39m | \u001b[38;5;70m5\u001b[39m\n\u001b[0m\u001b[38;5;178mL 4\u001b[39m | \u001b[38;5;178mM:4\u001b[39m | \u001b[38;5;178m4\u001b[39m\n\u001b[0m\u001b[38;5;160mL 3\u001b[39m | \u001b[38;5;160m?:3\u001b[39m | \u001b[38;5;160m3\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status with symbols in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mCS\u001b[39m | \u001b[38;5;178m!+*\u001b[39m | \u001b[38;5;178mCS\u001b[39m\n\u001b[0m\u001b[38;5;70m★\u001b[39m | \u001b[38;5;70mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178m★\u001b[39m | \u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;70mno\u001b[39m | \u001b[38;5;70m✗\u001b[39m | \u001b[38;5;70mdirty\u001b[39m\n\u001b[0m\u001b[38;5;70mL 3\u001b[39m | \u001b[38;5;70mS:3\u001b[39m | \u001b[38;5;70m3\u001b[39m\n\u001b[0m\u001b[38;5;178mL 3\u001b[39m | \u001b[38;5;178mM:3\u001b[39m | \u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;160mL 0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status with symbols in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mok\u001b[39m | \u001b[38;5;70m✓\u001b[39m | \u001b[38;5;70mclean\u001b[39m\n\u001b[0m\u001b[38;5;70mL 0\u001b[39m | \u001b[38;5;70mS:0\u001b[39m | \u001b[38;5;70m0\u001b[39m\n\u001b[0m\u001b[38;5;178mL 0\u001b[39m | \u001b[38;5;178mM:0\u001b[39m | \u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;160mL 0\u001b[39m | \u001b[38;5;160m?:0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status with symbols in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-clean-status",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-clean-status",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-staged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-staged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-unstaged-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-unstaged-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              }
+            },
+            {
+              "id": "1",
+              "type": "git-untracked-files",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "git-untracked-files",
+              "character": "★",
+              "metadata": {
+                "symbolConflicts": "C",
+                "symbolStaged": "S",
+                "symbolUnstaged": "",
+                "symbolUntracked": "T",
+                "symbolClean": "ok",
+                "symbolDirty": "no",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git status without caching in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-clean-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-staged-files"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-unstaged-files"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-untracked-files"
+            }
+          ]
+        ],
+        "gitCacheTtlSeconds": 0
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m+*?\u001b[39m\n\u001b[0m\u001b[38;5;70m+\u001b[39m\n\u001b[0m\u001b[38;5;178m*\u001b[39m\n\u001b[0m\u001b[38;5;160m?\u001b[39m\n\u001b[0m\u001b[38;5;70m✗\u001b[39m\n\u001b[0m\u001b[38;5;70mS:5\u001b[39m\n\u001b[0m\u001b[38;5;178mM:4\u001b[39m\n\u001b[0m\u001b[38;5;160m?:3\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "weekly-usage in a profile without a login",
       "settings": {
         "version": 4,

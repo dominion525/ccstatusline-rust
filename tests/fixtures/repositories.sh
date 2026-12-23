@@ -39,3 +39,64 @@ printf '#!/bin/sh\necho /workspace\n' > bin/jj
 chmod +x bin/jj
 repository colocated main
 git -C colocated checkout -q --detach
+
+# Every kind of change
+repository changes main
+cd changes
+mkdir sub
+for name in modified both deleted removed renamed typed; do
+    printf '%s\n' "$name" 2 3 4 5 6 7 8 > "$name"
+done
+echo a > sub/inner
+git add .
+git commit -q -m files
+echo more >> modified
+git add modified
+echo staged >> both
+git add both
+echo unstaged >> both
+rm deleted
+git rm -q removed
+git mv renamed "DU 日本語 name"
+ln -sf both typed
+echo b >> sub/inner
+printf '1\n2\n' > added
+git add added
+touch 'UU untracked' untracked
+mkdir directory
+touch directory/1 directory/2
+cd ..
+
+# A merge with conflicts of several kinds
+repository conflict main
+cd conflict
+echo base > both
+echo base > "deleted 日本語"
+git add .
+git commit -q -m base
+git checkout -q -b theirs
+echo theirs > both
+echo theirs > "deleted 日本語"
+echo theirs > new
+git add .
+git commit -q -m theirs
+git checkout -q main
+echo ours > both
+git rm -q "deleted 日本語"
+echo ours > new
+git add .
+git commit -q -m ours
+git merge -q theirs > /dev/null 2>&1 || true
+cd ..
+
+# Filters of the repository itself, which would make its file look changed. The
+# name of the second one can't be turned off.
+for name in upper a=b; do
+    repository "filter-$name" main
+    echo hi > "filter-$name/file"
+    echo "file filter=$name" > "filter-$name/.gitattributes"
+    git -C "filter-$name" add .
+    git -C "filter-$name" commit -q -m files
+    git -C "filter-$name" config "filter.$name.clean" 'tr a-z A-Z'
+    touch -t 203001010000 "filter-$name/file"
+done
