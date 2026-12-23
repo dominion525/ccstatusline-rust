@@ -558,6 +558,25 @@ add_usage 'block without a recent request', [[block.()]], files: { '.claude/proj
   add_usage "block beside weekly, idle, with #{name}", [[block.(), sep, weekly]], input:, transcript: idle, files: { **LOGIN, **cached(60, **reset, sessionUsage: percent, sessionResetAt: answered_at) }
 end
 
+# The time until the week's limits at the current pace
+until_limit = ->(**metadata) { { type: 'weekly-limit-timer', metadata: } }
+until_fable = ->(**metadata) { { type: 'fable-weekly-limit-timer', metadata: } }
+limit_lines = [until_limit, until_fable].flat_map { |w| [[w.(), sep, version], [w.(compact: on)], [w.(label: 'L ')], [w.().merge(rawValue: true)]] }
+two_days = '{now+172750}'
+[72, 50, 0, -1, 99.99999, 100, 120, '72', nil].each { |percent| add_usage "limit timer at #{percent.inspect}", limit_lines.first(4), input: limit(percent, two_days) }
+[nil, 0, '{now-60}', '{now+60}', '{now+518340}', '{now+518500}', '{now+999999}'].each { |at| add_usage "limit timer resetting at #{at.inspect}", limit_lines.first(4), input: limit(95, at) }
+two_days = '{iso+172750}'
+add_usage 'limit timers from a cache', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72, fableResetAt: '{iso+86350}') }
+add_usage 'limit timers from a cache without a reset for Fable', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72) }
+add_usage 'limit timers from a cache with no date', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72, fableResetAt: 'never') }
+add_usage 'limit timers from a cache without Fable', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days) }
+add_usage 'limit timer for Fable with a status', limit_lines, input: limit(80, '{now+172750}'), files: { **LOGIN, **cached(fableUsage: 72) }
+add_usage 'limit timers without a login', limit_lines
+add_usage 'limit timers with the API out of reach', limit_lines, files: LOGIN
+add_usage 'limit timer beside weekly without a login', [[until_limit.(), sep, weekly]]
+add_usage 'limit timers locked, with an ended window', limit_lines, files: { **LOGIN, **locked, **cached(9999, weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72, fableResetAt: '{iso-60}') }
+add_usage 'limit timer idle, with a cache that has more', [[until_limit.()]], input: { **limit(72, '{now+172750}'), transcript_path: '{home}/transcript.jsonl' }, transcript: idle, files: { **LOGIN, **cached(60, weeklyUsage: 80, weeklyResetAt: two_days) }
+
 # The usage of the session's block and the time until its reset
 used = ->(display = nil, **metadata) { { type: 'session-usage', metadata: { display:, **metadata }.compact } }
 until_reset = ->(display = nil, **metadata) { { type: 'reset-timer', metadata: { display:, **metadata }.compact } }

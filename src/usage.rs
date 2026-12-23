@@ -176,6 +176,17 @@ fn needs(item: &WidgetItem, reported: &Limits) -> Vec<Need> {
         return needs;
     }
     match item.kind.as_str() {
+        "weekly-limit-timer" => vec![
+            need(Field::Percent(Window::Weekly), false),
+            need(Field::Reset(Window::Weekly), false),
+        ],
+        "fable-weekly-limit-timer" => {
+            let mut needs = vec![need(Field::Percent(Window::Fable), false)];
+            if reported.resets_at_ms(Window::Fable).is_none() {
+                needs.push(need(Field::Reset(Window::Fable), false));
+            }
+            needs
+        }
         "weekly-reset-timer" => vec![need(Field::Reset(Window::Weekly), false)],
         "block-timer" | "reset-timer" => vec![need(Field::Reset(Window::Session), false)],
         _ => Vec::new(),
@@ -186,7 +197,11 @@ fn is_usage_widget(item: &WidgetItem) -> bool {
     percent_window(&item.kind).is_some()
         || matches!(
             item.kind.as_str(),
-            "weekly-reset-timer" | "block-timer" | "reset-timer"
+            "weekly-reset-timer"
+                | "block-timer"
+                | "reset-timer"
+                | "weekly-limit-timer"
+                | "fable-weekly-limit-timer"
         )
 }
 

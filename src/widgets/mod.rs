@@ -10,6 +10,7 @@ mod git_remote;
 mod git_root_dir;
 mod git_status;
 mod git_worktree;
+mod limit_timer;
 mod model;
 mod reset_timer;
 mod session_clock;
@@ -43,6 +44,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
+        "fable-weekly-limit-timer" => Some(&limit_timer::FABLE_WEEKLY),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-ahead-behind" => Some(&git_history::GitAheadBehind),
         "git-branch" => Some(&git_branch::GitBranch),
@@ -81,6 +83,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "tokens-total" => Some(&token_count::TOTAL),
         "total-speed" => Some(&speed::TOTAL),
         "version" => Some(&version::Version),
+        "weekly-limit-timer" => Some(&limit_timer::WEEKLY),
         "weekly-opus-usage" => Some(&usage_percent::WEEKLY_OPUS),
         "weekly-reset-timer" => Some(&reset_timer::WEEKLY),
         "weekly-sonnet-usage" => Some(&usage_percent::WEEKLY_SONNET),
@@ -124,14 +127,12 @@ const UNPORTED: &[&str] = &[
     "free-memory",
     "block-forecast",
     "block-limit-timer",
-    "weekly-limit-timer",
     "extra-usage-utilization",
     "extra-usage-remaining",
     "extra-usage-used",
     "extra-usage-limit",
     "extra-usage-daily-budget",
     "extra-usage-today",
-    "fable-weekly-limit-timer",
     "spend-limit-usage",
     "spend-limit-amount",
     "skills",
@@ -271,6 +272,7 @@ mod tests {
             "context-bar",
             "context-length",
             "context-percentage",
+            "fable-weekly-limit-timer",
             "fable-weekly-usage",
             "git-ahead-behind",
             "git-branch",
@@ -309,6 +311,7 @@ mod tests {
             "tokens-total",
             "total-speed",
             "version",
+            "weekly-limit-timer",
             "weekly-opus-usage",
             "weekly-reset-timer",
             "weekly-sonnet-usage",
