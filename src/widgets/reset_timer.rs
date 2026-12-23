@@ -1,12 +1,32 @@
+use super::usage_percent::is_at_session_limit;
+use super::usage_time::Progress;
 use super::{Widget, is_flag_enabled, is_hidden, raw_or_labeled, usage_bar, usage_time};
 use crate::context::Context;
 use crate::number_format::NumberFormat;
 use crate::settings::WidgetItem;
-use crate::usage::WEEK_MS;
+use crate::usage::Window;
 
-pub struct WeeklyResetTimer;
+/// The time until a usage limit's window ends.
+pub struct ResetTimer {
+    label: &'static str,
+    /// The label of a bar.
+    bar_label: &'static str,
+    window: Window,
+}
 
-impl Widget for WeeklyResetTimer {
+pub static SESSION: ResetTimer = ResetTimer {
+    label: "Reset: ",
+    bar_label: "Reset ",
+    window: Window::Session,
+};
+
+pub static WEEKLY: ResetTimer = ResetTimer {
+    label: "Weekly Reset: ",
+    bar_label: "Weekly Reset ",
+    window: Window::Weekly,
+};
+
+impl Widget for ResetTimer {
     fn default_color(&self) -> &'static str {
         "brightBlue"
     }
@@ -18,21 +38,31 @@ impl Widget for WeeklyResetTimer {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let label = if usage_bar::is_shown(item) {
-            "Weekly Reset "
+            self.bar_label
         } else {
-            "Weekly Reset: "
+            self.label
         };
+        let is_session = self.window == Window::Session;
+        if is_session && is_hidden(item, "under-limit") && !is_at_session_limit(context) {
+            return None;
+        }
         let usage = context.usage?;
-        let now_ms = context.system.now_ms();
-        let resets_at_ms = usage.limits.weekly.resets_at_ms.unwrap_or(f64::NAN);
-        let Some(elapsed_percent) = usage.limits.weekly.elapsed_percent_of_week(now_ms) else {
+        let Some(progress) = Progress::of(self.window, context) else {
             return match usage.error {
                 _ if is_hidden(item, "no-data") => None,
                 Some(error) => Some(error.message().to_owned()),
                 None => Some(raw_or_labeled(item, label, "[Loading]")),
             };
         };
+        let remaining_ms = progress.remaining_ms();
+        // Without a limit's, the session ends with its transcripts' block. One
+        // that is no date can't be shown as one.
+        let resets_at_ms = usage
+            .limits
+            .resets_at_ms(self.window)
+            .unwrap_or_else(|| context.system.now_ms() + remaining_ms);
         let value = if usage_bar::is_shown(item) {
+            let elapsed_percent = progress.elapsed_percent();
             let percent = if is_flag_enabled(item, "invert") {
                 100.0 - elapsed_percent
             } else {
@@ -40,11 +70,11 @@ impl Widget for WeeklyResetTimer {
             };
             let format = NumberFormat::for_percents(item, context.settings);
             usage_bar::render(item, percent, format, None)
-        } else if is_flag_enabled(item, "absolute") {
-            usage_time::format_date(item, resets_at_ms)
+        } else if is_flag_enabled(item, "absolute") && !resets_at_ms.is_nan() {
+            usage_time::format_date(item, resets_at_ms, !is_session)
         } else {
             usage_time::format_duration(
-                (resets_at_ms - now_ms).clamp(0.0, WEEK_MS),
+                remaining_ms,
                 is_flag_enabled(item, "compact"),
                 !is_flag_enabled(item, "hours"),
             )
@@ -53,7 +83,8 @@ impl Widget for WeeklyResetTimer {
     }
 }
 
-/// Ported from src/widgets/__tests__/WeeklyResetTimer.test.ts, except the TUI,
+/// Ported from src/widgets/__tests__/WeeklyResetTimer.test.ts and
+/// BlockResetTimer.test.ts, except the TUI,
 /// time zones and locales.
 #[cfg(test)]
 mod tests {
@@ -64,7 +95,7 @@ mod tests {
     fn render(options: &str, status: &str) -> Option<String> {
         let item = format!(r#"{{"type":"weekly-reset-timer"{options}}}"#);
         let item = serde_json::from_str(&item).unwrap();
-        render_widget(&WeeklyResetTimer, &item, status, &FakeSystem::new([]))
+        render_widget(&WEEKLY, &item, status, &FakeSystem::new([]))
     }
 
     /// Renders 36 and a half hours before the reset.
@@ -118,6 +149,33 @@ mod tests {
     }
 
     #[test]
+    fn renders_the_time_left_of_the_session() {
+        for (options, expected) in [
+            ("", "Reset: 3hr 45m"),
+            (r#","rawValue":true"#, "3hr 45m"),
+            (r#","metadata":{"compact":"true"}"#, "Reset: 3h45m"),
+            // It never names the weekday
+            (
+                r#","metadata":{"absolute":"true","weekday":"true"}"#,
+                "Reset: 1970-01-01 03:45 UTC",
+            ),
+            (
+                r#","metadata":{"display":"slider","invert":"true"}"#,
+                "Reset ▓▓▓▓▓▓▓▓░░ 75.0%",
+            ),
+        ] {
+            let system = FakeSystem::new([]);
+            let resets_at = system.now_ms() / 1000.0 + 13_500.0;
+            let status =
+                format!(r#"{{"rate_limits":{{"five_hour":{{"resets_at":{resets_at}}}}}}}"#);
+            let item = format!(r#"{{"type":"reset-timer"{options}}}"#);
+            let item = serde_json::from_str(&item).unwrap();
+            let rendered = render_widget(&SESSION, &item, &status, &system);
+            assert_eq!(rendered.as_deref(), Some(expected));
+        }
+    }
+
+    #[test]
     fn reports_date_options_only_where_they_apply() {
         for (metadata, expected) in [
             (r#"{"timezone":"local"}"#, None),
@@ -134,7 +192,7 @@ mod tests {
         ] {
             let item = format!(r#"{{"type":"weekly-reset-timer","metadata":{metadata}}}"#);
             let item = serde_json::from_str(&item).unwrap();
-            assert_eq!(WeeklyResetTimer.unsupported_option(&item), expected);
+            assert_eq!(WEEKLY.unsupported_option(&item), expected);
         }
     }
 }

@@ -11,6 +11,7 @@ mod git_root_dir;
 mod git_status;
 mod git_worktree;
 mod model;
+mod reset_timer;
 mod session_clock;
 mod session_cost;
 pub mod speed;
@@ -19,7 +20,6 @@ mod usage_bar;
 mod usage_percent;
 mod usage_time;
 mod version;
-mod weekly_reset_timer;
 mod worktree_name;
 
 use crate::context::Context;
@@ -71,8 +71,10 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "input-speed" => Some(&speed::INPUT),
         "model" => Some(&model::Model),
         "output-speed" => Some(&speed::OUTPUT),
+        "reset-timer" => Some(&reset_timer::SESSION),
         "session-clock" => Some(&session_clock::SessionClock),
         "session-cost" => Some(&session_cost::SessionCost),
+        "session-usage" => Some(&usage_percent::SESSION),
         "tokens-cached" => Some(&token_count::CACHED),
         "tokens-input" => Some(&token_count::INPUT),
         "tokens-output" => Some(&token_count::OUTPUT),
@@ -80,7 +82,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "total-speed" => Some(&speed::TOTAL),
         "version" => Some(&version::Version),
         "weekly-opus-usage" => Some(&usage_percent::WEEKLY_OPUS),
-        "weekly-reset-timer" => Some(&weekly_reset_timer::WeeklyResetTimer),
+        "weekly-reset-timer" => Some(&reset_timer::WEEKLY),
         "weekly-sonnet-usage" => Some(&usage_percent::WEEKLY_SONNET),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
         "worktree-name" => Some(&worktree_name::WorktreeName),
@@ -120,7 +122,6 @@ const UNPORTED: &[&str] = &[
     "sandbox-status",
     "session-name",
     "free-memory",
-    "session-usage",
     "block-forecast",
     "block-limit-timer",
     "weekly-limit-timer",
@@ -133,7 +134,6 @@ const UNPORTED: &[&str] = &[
     "fable-weekly-limit-timer",
     "spend-limit-usage",
     "spend-limit-amount",
-    "reset-timer",
     "skills",
     "thinking-effort",
     "vim-mode",
@@ -213,7 +213,7 @@ fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
 }
 
 /// Whether the item's comma-separated `hide` list has the state.
-fn is_hidden(item: &WidgetItem, state: &str) -> bool {
+pub fn is_hidden(item: &WidgetItem, state: &str) -> bool {
     item.metadata
         .get("hide")
         .is_some_and(|states| states.split(',').any(|key| js::trim(key) == state))
@@ -299,8 +299,10 @@ mod tests {
             "input-speed",
             "model",
             "output-speed",
+            "reset-timer",
             "session-clock",
             "session-cost",
+            "session-usage",
             "tokens-cached",
             "tokens-input",
             "tokens-output",

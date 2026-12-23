@@ -1,8 +1,47 @@
-//! Times until and of a usage limit's reset, as text.
+//! How far a usage limit's window has run, and times as text.
 
 use super::is_flag_enabled;
+use crate::blocks;
+use crate::context::Context;
 use crate::js;
 use crate::settings::WidgetItem;
+use crate::usage::{SESSION_MS, WEEK_MS, Window};
+
+/// How far a window has run.
+pub struct Progress {
+    pub elapsed_ms: f64,
+    duration_ms: f64,
+}
+
+impl Progress {
+    /// Unless it is unknown when the window ends. For the session's, the
+    /// transcripts tell when no limit does.
+    pub fn of(window: Window, context: &Context) -> Option<Self> {
+        let duration_ms = match window {
+            Window::Session => SESSION_MS,
+            _ => WEEK_MS,
+        };
+        let resets_at_ms = context.usage?.limits.resets_at_ms(window);
+        let start_ms = match resets_at_ms.filter(|ms| !ms.is_nan()) {
+            Some(ms) => ms - duration_ms,
+            None if window == Window::Session => blocks::current_start_ms(context.system)?,
+            None => return None,
+        };
+        let elapsed_ms = (context.system.now_ms() - start_ms).clamp(0.0, duration_ms);
+        Some(Progress {
+            elapsed_ms,
+            duration_ms,
+        })
+    }
+
+    pub fn remaining_ms(&self) -> f64 {
+        self.duration_ms - self.elapsed_ms
+    }
+
+    pub fn elapsed_percent(&self) -> f64 {
+        self.elapsed_ms / self.duration_ms * 100.0
+    }
+}
 
 /// A duration such as `2d 12hr 5m`, or `2d12h5m` when compact.
 pub fn format_duration(ms: f64, is_compact: bool, has_days: bool) -> String {
@@ -41,7 +80,7 @@ pub fn unsupported_date_option(item: &WidgetItem) -> Option<&'static str> {
 }
 
 /// The date and time in UTC, in the form the item's flags ask for.
-pub fn format_date(item: &WidgetItem, ms: f64) -> String {
+pub fn format_date(item: &WidgetItem, ms: f64, can_name_weekday: bool) -> String {
     const WEEKDAYS: [&str; 7] = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
     let minutes = (ms / 60_000.0).floor() as i64;
     let days = minutes.div_euclid(24 * 60);
@@ -54,7 +93,7 @@ pub fn format_date(item: &WidgetItem, ms: f64) -> String {
     } else {
         format!("{hour:02}:{minute:02}")
     };
-    let date = if is_flag_enabled(item, "weekday") {
+    let date = if can_name_weekday && is_flag_enabled(item, "weekday") {
         // The epoch was a Thursday
         WEEKDAYS[days.rem_euclid(7) as usize].to_owned()
     } else {
@@ -71,6 +110,30 @@ pub fn format_date(item: &WidgetItem, ms: f64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn measures_how_far_a_window_has_run() {
+        use crate::system::System;
+        use crate::test_support::{FakeSystem, render_widget};
+
+        const WEEK_SECONDS: f64 = WEEK_MS / 1000.0;
+        for (resets_in, expected) in [
+            (WEEK_SECONDS / 4.0, "25.0%"),
+            (-1.0, "0.0%"),
+            (WEEK_SECONDS * 2.0, "100.0%"),
+        ] {
+            let system = FakeSystem::new([]);
+            let resets_at = system.now_ms() / 1000.0 + resets_in;
+            let status = format!(
+                r#"{{"rate_limits":{{"seven_day":{{"used_percentage":1,"resets_at":{resets_at}}}}}}}"#
+            );
+            let item = r#"{"type":"weekly-reset-timer","rawValue":true,"metadata":{"display":"slider","invert":"true"}}"#;
+            let item = serde_json::from_str(item).unwrap();
+            let widget = crate::widgets::get("weekly-reset-timer").unwrap();
+            let bar = render_widget(widget, &item, &status, &system).unwrap();
+            assert!(bar.ends_with(&format!(" {expected}")), "{bar}");
+        }
+    }
 
     #[test]
     fn formats_durations() {
@@ -112,7 +175,7 @@ mod tests {
                 ..Default::default()
             };
             let ms = js::parse_date(date).unwrap();
-            assert_eq!(format_date(&item, ms), expected);
+            assert_eq!(format_date(&item, ms, true), expected);
         }
     }
 }

@@ -558,6 +558,38 @@ add_usage 'block without a recent request', [[block.()]], files: { '.claude/proj
   add_usage "block beside weekly, idle, with #{name}", [[block.(), sep, weekly]], input:, transcript: idle, files: { **LOGIN, **cached(60, **reset, sessionUsage: percent, sessionResetAt: answered_at) }
 end
 
+# The usage of the session's block and the time until its reset
+used = ->(display = nil, **metadata) { { type: 'session-usage', metadata: { display:, **metadata }.compact } }
+until_reset = ->(display = nil, **metadata) { { type: 'reset-timer', metadata: { display:, **metadata }.compact } }
+session_displays = displays.flat_map { |d| [used, until_reset].flat_map { |w| [[w.(d)], [w.(d, invert: on, cursor: on)]] } }
+session_texts = [used, until_reset].flat_map { |w| [[w.(label: 'S ')], [w.().merge(rawValue: true)], [w.('slider').merge(numberFormat: { style: 'whole' })], [w.(hide: 'no-data'), sep, version]] } + [[until_reset.(compact: on)], [until_reset.(hours: on)]]
+session_dates = flags.map { |m| [until_reset.(absolute: on, **m)] }
+both_session = [[used.(), sep, until_reset.()], [used.('slider', cursor: on)], [until_reset.('line')], [until_reset.(absolute: on)]]
+swap = [[used.(hide: 'at-limit'), sep, until_reset.(hide: 'under-limit'), sep, version], [until_reset.(hide: 'no-data,under-limit')], [used.(hide: 'no-data,at-limit')], [used.(), sep, until_reset.()]]
+['{now+4530}', '{now+17970}', '{now-60}', '{now+99999}', 0].each { |at| add_usage "session displays resetting at #{at}", session_displays + session_texts, input: five_hours.(at, 23.45) }
+[1_793_455_200, 1_793_448_300, 951_868_800, -3600].each { |at| add_usage "session dates at #{at}", session_dates, input: five_hours.(at) }
+[nil, 1e20, 'x'].each { |at| add_usage "session resetting at #{at.inspect}", [[used.(), sep, version]], input: five_hours.(at) }
+[0, -5, 60, 99.7, 100, 100.4, 120, '100', nil].each { |percent| add_usage "session swap at #{percent.inspect}", swap, input: five_hours.('{now+4530}', percent) }
+# With a login, whether the limit is reached is up to the API's percent
+[['the limit reached', 60, 100, '{iso+4530}'], ['the limit reached earlier', 9999, 100, '{iso+4530}'], ['the limit of a block that ended', 60, 100, '{iso-60}'], ['the limit reached without a reset', 60, 100, nil],
+ ['the limit reached and no date', 60, 100, 'never'], ['the limit not reached', 60, 2, '{iso+4530}'], ['no percent of the session', 60, nil, nil]].each do |name, age, percent, at|
+  files = { **LOGIN, **locked, **cached(age, sessionUsage: percent, sessionResetAt: at) }
+  add_usage("session swap with a cache of #{name}", swap.first(3), input: five_hours.('{now+4530}', 97), files:)
+  add_usage("session swap at the limit with a cache of #{name}", swap.first(3), input: five_hours.('{now+4530}', 100), files:)
+  add_usage "session with only a cache of #{name}", both_session.first(3) + swap.first(1), files: { **files, **block_cache.(startTime: '{iso-5430}') }
+end
+add_usage 'session swap beside a model the cache lacks', [[*swap[0], sep, one.('sonnet')]], input: five_hours.('{now+4530}', 97), files: { **LOGIN, **locked, **cached(60, sessionUsage: 100, sessionResetAt: '{iso+4530}') }
+add_usage 'session without a login', both_session + swap
+add_usage 'session swap with the API out of reach', swap, input: five_hours.('{now+4530}', 100), files: LOGIN
+add_usage 'session alone with the API out of reach', both_session, files: LOGIN
+add_usage 'timer of the session alone without a login', [[until_reset.()], [until_reset.('slider')], [until_reset.(hide: 'no-data')]]
+add_usage 'session from a cache with no date', both_session, files: { **LOGIN, **cached(sessionUsage: 5, sessionResetAt: 'never'), **block_cache.(startTime: '{iso-5430}') }
+add_usage 'session in the block of its transcripts', both_session.first(3), files: { **LOGIN, **cached(sessionUsage: 5), **block_cache.(startTime: '{iso-5430}') }
+[['the same block', '{now+3630}', '{iso+3630}', 9], ['the next block', '{now-60}', '{iso+4530}', 1], ['less', '{now+3630}', '{iso+3600}', 1]].each do |name, resets_at, answered_at, percent|
+  input = { **five_hours.(resets_at), transcript_path: '{home}/transcript.jsonl' }
+  add_usage "session idle, with #{name}", both_session.first(3) + swap.first(1), input:, transcript: idle, files: { **LOGIN, **cached(60, sessionUsage: percent, sessionResetAt: answered_at) }
+end
+
 # The session's cost and duration, and its worktree
 clock = ->(**options) { { type: 'session-clock', **options } }
 cost = ->(**options) { { type: 'session-cost', **options } }

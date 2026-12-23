@@ -31,6 +31,8 @@ pub struct Answer {
     pub error: Option<UsageError>,
     /// When the API sent the limits, in milliseconds since the Unix epoch.
     pub fetched_at_ms: Option<f64>,
+    /// Whether it is so old that a refresh must have failed.
+    pub has_outlived_refresh: bool,
 }
 
 /// The cached answer or a new one, or why there is none.
@@ -58,20 +60,23 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
             },
         },
     };
-    // Another render may have written one meanwhile
+    // Another render may have written one meanwhile. One that is refreshing it
+    // holds the lock for a while.
     let cached = files.read_answer(credentials.as_ref());
-    Ok(
-        match cached.map(|cached| cached.without_ended_windows(now)) {
-            Some(stale) if settles_all(&stale.limits, needs) => stale.answer(None),
-            Some(stale) if needs.iter().any(|&field| settles(&stale.limits, field)) => {
-                stale.answer(Some(error))
-            }
-            _ => Answer {
-                error: Some(error),
-                ..Answer::default()
-            },
+    let mut answer = match cached.map(|cached| cached.without_ended_windows(now)) {
+        Some(stale) if settles_all(&stale.limits, needs) => stale.answer(None),
+        Some(stale) if needs.iter().any(|&field| settles(&stale.limits, field)) => {
+            stale.answer(Some(error))
+        }
+        _ => Answer {
+            error: Some(error),
+            ..Answer::default()
         },
-    )
+    };
+    answer.has_outlived_refresh = answer
+        .fetched_at_ms
+        .is_some_and(|ms| (now - (ms / 1000.0).floor()).abs() >= MAX_AGE + BACKOFF);
+    Ok(answer)
 }
 
 /// Whether the limits say all the API has to say about the field.
@@ -226,6 +231,7 @@ impl Files {
             limits,
             error: None,
             fetched_at_ms: Some(system.now_ms()),
+            has_outlived_refresh: false,
         })
     }
 
@@ -260,6 +266,7 @@ impl CachedAnswer {
             limits: self.limits,
             error,
             fetched_at_ms: Some(self.fetched_at_ms),
+            has_outlived_refresh: false,
         }
     }
 
