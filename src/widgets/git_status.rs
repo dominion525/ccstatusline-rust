@@ -1,6 +1,6 @@
 //! The widgets that show what `git status` reports.
 
-use super::{Widget, is_hidden, raw_or_labeled, render_in_work_tree, slot_symbol};
+use super::{Widget, git_error, is_hidden, raw_or_labeled, render_in_work_tree, slot_symbol};
 use crate::context::Context;
 use crate::git::FileStatus;
 use crate::settings::WidgetItem;
@@ -15,7 +15,9 @@ impl Widget for GitStatus {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         render_in_work_tree(item, context, || {
-            let status = context.git.file_status();
+            let Some(status) = context.git.file_status() else {
+                return git_error();
+            };
             let symbols: String = [
                 (status.has_conflicts, "symbolConflicts", "!"),
                 (status.staged > 0, "symbolStaged", "+"),
@@ -40,7 +42,10 @@ impl Widget for GitCleanStatus {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         render_in_work_tree(item, context, || {
-            let text = match (context.git.file_status().is_clean(), item.raw_value) {
+            let Some(status) = context.git.file_status() else {
+                return git_error();
+            };
+            let text = match (status.is_clean(), item.raw_value) {
                 (true, true) => "clean",
                 (true, false) => slot_symbol(item, "symbolClean", "✓"),
                 (false, true) => "dirty",
@@ -83,12 +88,15 @@ impl Widget for ChangeFlag {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         render_in_work_tree(item, context, || {
+            let Some(status) = context.git.file_status() else {
+                return git_error();
+            };
             let text = if item.raw_value {
                 "true"
             } else {
                 item.character.as_deref().unwrap_or(self.symbol)
             };
-            ((self.count)(&context.git.file_status()) > 0).then(|| text.to_owned())
+            ((self.count)(&status) > 0).then(|| text.to_owned())
         })
     }
 }
@@ -125,7 +133,10 @@ impl Widget for FileCount {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         render_in_work_tree(item, context, || {
-            let count = (self.count)(&context.git.file_status());
+            let Some(status) = context.git.file_status() else {
+                return git_error();
+            };
+            let count = (self.count)(&status);
             let is_shown = count > 0 || !is_hidden(item, "zero");
             is_shown.then(|| raw_or_labeled(item, self.label, &count.to_string()))
         })

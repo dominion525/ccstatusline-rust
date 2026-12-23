@@ -1,4 +1,4 @@
-use super::{Widget, is_hidden, render_in_work_tree, slot_symbol};
+use super::{Widget, git_error, is_hidden, render_in_work_tree, slot_symbol};
 use crate::context::Context;
 use crate::settings::WidgetItem;
 
@@ -12,7 +12,9 @@ impl Widget for GitConflicts {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         render_in_work_tree(item, context, || {
-            let count = context.git.conflict_count();
+            let Some(count) = context.git.conflict_count() else {
+                return git_error();
+            };
             if count == 0 && is_hidden(item, "zero") {
                 return None;
             }

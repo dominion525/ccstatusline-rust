@@ -157,21 +157,21 @@ impl<'a> Git<'a> {
         self.run("rev-parse --is-inside-work-tree").as_deref() == Some("true")
     }
 
-    /// Without changes when git fails.
-    pub fn file_status(&self) -> FileStatus {
-        let output = self.run("status --porcelain -z");
-        FileStatus::parse(&output.unwrap_or_default())
+    /// `None` when git fails.
+    pub fn file_status(&self) -> Option<FileStatus> {
+        Some(FileStatus::parse(
+            &self.run_checked("status --porcelain -z")?,
+        ))
     }
 
-    /// The staged and unstaged changes together. None where git fails.
-    pub fn line_changes(&self) -> LineChanges {
-        let read = |command| LineChanges::parse(&self.run(command).unwrap_or_default());
-        let unstaged = read("diff --shortstat");
-        let staged = read("diff --cached --shortstat");
-        LineChanges {
+    /// The staged and unstaged changes together. `None` when git fails.
+    pub fn line_changes(&self) -> Option<LineChanges> {
+        let unstaged = LineChanges::parse(&self.run_checked("diff --shortstat")?);
+        let staged = LineChanges::parse(&self.run_checked("diff --cached --shortstat")?);
+        Some(LineChanges {
             insertions: unstaged.insertions + staged.insertions,
             deletions: unstaged.deletions + staged.deletions,
-        }
+        })
     }
 
     /// How many commits HEAD has that its upstream doesn't, and the other way
@@ -186,27 +186,26 @@ impl<'a> Git<'a> {
         self.run("rev-parse --short HEAD")
     }
 
-    /// How many files have conflicts. None when git fails.
-    pub fn conflict_count(&self) -> usize {
+    /// How many files have conflicts. `None` when git fails.
+    pub fn conflict_count(&self) -> Option<usize> {
         // One entry for each version of a file, `<mode> <object> <stage>\t<path>`.
         // Paths may not be UTF-8, so the original keeps each byte as the character
         // with its number, under a name of its own in the cache.
         let command = ["ls-files", "--unmerged", "-z"];
         let key = format!("latin1\0{}", command.join("\0"));
-        let output = self.cached(&key, || {
+        let output = self.cached_checked(&key, || {
             Some(
                 self.execute(&command)?
                     .into_iter()
                     .map(char::from)
                     .collect(),
             )
-        });
-        let output = output.unwrap_or_default();
+        })?;
         let paths = output
             .split('\0')
             .filter_map(|entry| entry.split_once('\t'));
         let paths: HashSet<&str> = paths.map(|(_, path)| path).collect();
-        paths.iter().filter(|path| !path.is_empty()).count()
+        Some(paths.iter().filter(|path| !path.is_empty()).count())
     }
 
     /// The URL of the remote with that name, without its user,
@@ -222,9 +221,16 @@ impl<'a> Git<'a> {
     /// The output of a space-separated git command, without trailing
     /// whitespace. `None` when it fails or prints nothing.
     pub fn run(&self, command: &str) -> Option<String> {
-        self.cached(command, || {
-            self.execute_text(&command.split_ascii_whitespace().collect::<Vec<_>>())
-        })
+        self.cached(command, || self.execute_line(command))
+    }
+
+    /// Like `run`, but `None` only when git fails.
+    fn run_checked(&self, command: &str) -> Option<String> {
+        self.cached_checked(command, || self.execute_line(command))
+    }
+
+    fn execute_line(&self, command: &str) -> Option<String> {
+        self.execute_text(&command.split_ascii_whitespace().collect::<Vec<_>>())
     }
 
     fn execute_text(&self, args: &[&str]) -> Option<String> {
@@ -236,41 +242,76 @@ impl<'a> Git<'a> {
     /// counts as none.
     fn cached(&self, key: &str, run: impl FnOnce() -> Option<String>) -> Option<String> {
         let repository = self.repository();
-        if repository.is_none()
+        if self.is_outside(repository.as_ref()) {
+            return None;
+        }
+        if let Some(output) = self.find(key, repository.as_ref()) {
+            return output;
+        }
+        let output = run().filter(|output| !output.is_empty());
+        self.store(key, output.clone(), repository.as_ref());
+        output
+    }
+
+    /// Like `cached`, but tells an empty output from a failure. The original caches
+    /// both the same way, so a failure goes under a name of its own.
+    fn cached_checked(&self, key: &str, run: impl FnOnce() -> Option<String>) -> Option<String> {
+        let repository = self.repository();
+        if self.is_outside(repository.as_ref()) {
+            return None;
+        }
+        if let Some(output) = self.find(key, repository.as_ref()) {
+            return Some(output.unwrap_or_default());
+        }
+        let failure = format!("failed\0{key}");
+        if self.find(&failure, repository.as_ref()).is_some() {
+            return None;
+        }
+        let output = run();
+        match &output {
+            Some(text) => {
+                let text = Some(text.clone()).filter(|text| !text.is_empty());
+                self.store(key, text, repository.as_ref());
+            }
+            None => self.store(&failure, None, repository.as_ref()),
+        }
+        output
+    }
+
+    fn is_outside(&self, repository: Option<&Repository>) -> bool {
+        repository.is_none()
             && self
                 .cwd
                 .is_some_and(|cwd| self.is_definitely_outside_repository(cwd))
-        {
-            return None;
-        }
+    }
 
+    /// The output cached under the key, if there is an entry that is still good.
+    fn find(&self, key: &str, repository: Option<&Repository>) -> Option<Option<String>> {
         let now = self.system.now_ms();
         if let Some(entry) = self.memory.borrow().get(key)
-            && self.is_fresh(entry, repository.as_ref(), now)
+            && self.is_fresh(entry, repository, now)
         {
-            return entry.output.clone();
+            return Some(entry.output.clone());
         }
-        if let Some(entry) = self.read_cached(repository.as_ref(), key, now) {
-            let output = entry.output.clone();
-            self.memory.borrow_mut().insert(key.to_owned(), entry);
-            return output;
-        }
+        let entry = self.read_cached(repository, key, now)?;
+        let output = entry.output.clone();
+        self.memory.borrow_mut().insert(key.to_owned(), entry);
+        Some(output)
+    }
 
-        let output = run().filter(|output| !output.is_empty());
-
-        // Stamped after the run, so a command slower than the TTL is still
-        // reused for the full TTL
+    /// Called after the run, so a command slower than the TTL is still reused for
+    /// the full TTL. The repository is from before it.
+    fn store(&self, key: &str, output: Option<String>, repository: Option<&Repository>) {
         let entry = CacheEntry {
-            output: output.clone(),
+            output,
             created_at: self.system.now_ms(),
-            head_mtime_ms: repository.as_ref().and_then(|r| r.head_mtime_ms),
-            index_mtime_ms: repository.as_ref().and_then(|r| r.index_mtime_ms),
+            head_mtime_ms: repository.and_then(|r| r.head_mtime_ms),
+            index_mtime_ms: repository.and_then(|r| r.index_mtime_ms),
         };
-        if let (Some(repository), Some(cwd)) = (&repository, self.cwd) {
+        if let (Some(repository), Some(cwd)) = (repository, self.cwd) {
             write_cached(&repository.cache_path, cwd, key, entry.clone());
         }
         self.memory.borrow_mut().insert(key.to_owned(), entry);
-        output
     }
 
     /// Runs git so that it doesn't start programs the repository's config names.
@@ -979,14 +1020,37 @@ mod tests {
     }
 
     #[test]
-    fn adds_changed_lines_and_counts_none_where_git_fails() {
-        let system = FakeSystem::new([Some(" 1 file changed, 2 insertions(+)"), None]);
+    fn adds_changed_lines() {
+        let added = Some(" 1 file changed, 2 insertions(+)");
         let expected = LineChanges {
-            insertions: 2,
+            insertions: 4,
             deletions: 0,
         };
-        assert_eq!(Git::new(&system, None, 5.0).line_changes(), expected);
-        assert_eq!(system.calls().len(), 2);
+        for (staged, expected) in [(added, Some(expected)), (None, None)] {
+            let system = FakeSystem::new([added, staged]);
+            assert_eq!(Git::new(&system, None, 5.0).line_changes(), expected);
+        }
+    }
+
+    #[test]
+    fn tells_a_failure_from_no_changes_in_the_cache_too() {
+        for (output, expected) in [(Some(""), Some(FileStatus::default())), (None, None)] {
+            let root = create_repository();
+            let system = FakeSystem::new([output]);
+            for _ in 0..2 {
+                let git = Git::new(&system, Some(root.str()), 5.0);
+                assert_eq!(git.file_status(), expected);
+                assert_eq!(git.file_status(), expected);
+            }
+            assert_eq!(system.calls().len(), 1);
+
+            // The original must not take a failure for its own entry
+            let content = fs::read(&cache_files(&system)[0]).unwrap();
+            let cache: Value = serde_json::from_slice(&content).unwrap();
+            let entries = cache["entries"].as_object().unwrap();
+            let key = "status --porcelain -z";
+            assert_eq!(entries.contains_key(key), expected.is_some());
+        }
     }
 
     #[test]
@@ -1000,15 +1064,15 @@ mod tests {
         let system = FakeSystem::new([Some(output.as_str())]);
         for _ in 0..2 {
             let git = Git::new(&system, Some(root.str()), 5.0);
-            assert_eq!(git.conflict_count(), paths.len());
+            assert_eq!(git.conflict_count(), Some(paths.len()));
         }
         assert_eq!(
             system.commands(),
             [format!("{HARDENED} ls-files --unmerged -z")]
         );
-        for output in [Some(""), None] {
+        for (output, expected) in [(Some(""), Some(0)), (None, None)] {
             let system = FakeSystem::new([output]);
-            assert_eq!(Git::new(&system, None, 5.0).conflict_count(), 0);
+            assert_eq!(Git::new(&system, None, 5.0).conflict_count(), expected);
         }
     }
 

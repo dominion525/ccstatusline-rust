@@ -195,6 +195,11 @@ fn render_in_work_tree(
     }
 }
 
+/// Shown when git fails to say what changed, which must not pass for no changes.
+fn git_error() -> Option<String> {
+    Some("(git error)".to_owned())
+}
+
 /// The text cut to the item's width limit, if it has one.
 fn apply_max_width(item: &WidgetItem, text: &str) -> String {
     match item.max_width {
@@ -229,6 +234,32 @@ mod tests {
                 .into_iter()
                 .collect(),
             ..Default::default()
+        }
+    }
+
+    #[test]
+    fn says_so_when_git_cannot_tell_what_changed() {
+        use crate::test_support::{FakeSystem, render_widget};
+
+        for kind in [
+            "git-changes",
+            "git-clean-status",
+            "git-conflicts",
+            "git-deletions",
+            "git-insertions",
+            "git-staged",
+            "git-staged-files",
+            "git-status",
+            "git-unstaged",
+            "git-unstaged-files",
+            "git-untracked",
+            "git-untracked-files",
+        ] {
+            let mut item = item(true, None);
+            item.metadata.insert("hide".into(), "zero".into());
+            let system = FakeSystem::new([Some("true\n"), None]);
+            let shown = render_widget(get(kind).unwrap(), &item, "{}", &system);
+            assert_eq!(shown.as_deref(), Some("(git error)"), "{kind}");
         }
     }
 

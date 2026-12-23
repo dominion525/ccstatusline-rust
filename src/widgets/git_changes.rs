@@ -1,6 +1,6 @@
 //! The widgets that show how many lines changed, staged or not.
 
-use super::{Widget, is_hidden, render_in_work_tree, slot_symbol};
+use super::{Widget, git_error, is_hidden, render_in_work_tree, slot_symbol};
 use crate::context::Context;
 use crate::git::LineChanges;
 use crate::settings::WidgetItem;
@@ -22,10 +22,13 @@ impl Widget for GitChanges {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         render_in_work_tree(item, context, || {
-            let LineChanges {
+            let Some(LineChanges {
                 insertions,
                 deletions,
-            } = context.git.line_changes();
+            }) = context.git.line_changes()
+            else {
+                return git_error();
+            };
             let inserted = slot_symbol(item, "symbolInsertions", "+");
             let deleted = slot_symbol(item, "symbolDeletions", "-");
             let (total, text) = match self {

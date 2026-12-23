@@ -651,13 +651,15 @@ add_git = lambda do |name, types, directories, options, **settings|
 end
 work_trees = %w[changes changes/sub conflict filter-upper filter-a=b main worktree unborn detached outside missing main/malformed main/.git planted/repo.git/refs]
 status_widgets = %w[git-status git-staged git-unstaged git-untracked git-clean-status git-staged-files git-unstaged-files git-untracked-files]
-add_git.('git status', status_widgets, work_trees, [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }], defaultSeparator: '|')
+# Git isn't run in filter-a=b. The original shows no changes there, and the port an error.
+runnable = work_trees - ['filter-a=b']
+add_git.('git status', status_widgets, runnable, [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }], defaultSeparator: '|')
 symbols = { symbolConflicts: 'C', symbolStaged: 'S', symbolUnstaged: '', symbolUntracked: 'T', symbolClean: 'ok', symbolDirty: 'no', label: 'L ' }
 add_git.('git status with symbols', status_widgets, %w[changes conflict detached outside], [{ character: '★', metadata: symbols }, { character: '' }, { character: '★', metadata: symbols, rawValue: true }], defaultSeparator: '|')
 add_git.('git status without caching', status_widgets, %w[changes], [{}], gitCacheTtlSeconds: 0)
 
 line_widgets = %w[git-changes git-insertions git-deletions]
-add_git.('git diff', line_widgets, work_trees, [{}, { rawValue: true, character: 'x' }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }, { metadata: { symbolInsertions: '▲', symbolDeletions: '' } }], defaultSeparator: '|')
+add_git.('git diff', line_widgets, runnable, [{}, { rawValue: true, character: 'x' }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }, { metadata: { symbolInsertions: '▲', symbolDeletions: '' } }], defaultSeparator: '|')
 add_git.('git diff beside git status', [*line_widgets, 'git-status', 'git-branch'], %w[changes conflict], [{}])
 
 clean = { zeroDisplay: 'clean' }
