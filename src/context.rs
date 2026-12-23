@@ -1,26 +1,43 @@
 //! What a widget can draw on.
 
+use std::cell::OnceCell;
+use std::path::Path;
+
 use crate::git::Git;
 use crate::settings::Settings;
 use crate::status::StatusJson;
 use crate::system::System;
+use crate::transcript::{self, TokenTotals};
 
 pub struct Context<'a> {
     pub status: &'a StatusJson,
+    pub settings: &'a Settings,
     pub system: &'a dyn System,
     /// The directory the session is in, if the status names one.
     pub cwd: Option<&'a str>,
     pub git: Git<'a>,
+    token_totals: OnceCell<Option<TokenTotals>>,
 }
 
 impl<'a> Context<'a> {
-    pub fn new(status: &'a StatusJson, settings: &Settings, system: &'a dyn System) -> Self {
+    pub fn new(status: &'a StatusJson, settings: &'a Settings, system: &'a dyn System) -> Self {
         let cwd = status.working_directory();
         Context {
             status,
+            settings,
             system,
             cwd,
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
+            token_totals: OnceCell::new(),
         }
+    }
+
+    /// The totals of the session's transcript, if the status names one. Read
+    /// on first use, as a long session's transcript takes a while.
+    pub fn token_totals(&self) -> Option<TokenTotals> {
+        *self.token_totals.get_or_init(|| {
+            let path = self.status.transcript_path.as_deref()?;
+            (!path.is_empty()).then(|| transcript::read_token_totals(Path::new(path)))
+        })
     }
 }

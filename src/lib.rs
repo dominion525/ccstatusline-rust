@@ -6,6 +6,7 @@ pub mod git;
 pub mod jj;
 pub mod js;
 pub mod json;
+pub mod number_format;
 pub mod renderer;
 pub mod settings;
 pub mod status;
@@ -13,6 +14,7 @@ pub mod system;
 pub mod terminal;
 #[cfg(test)]
 mod test_support;
+pub mod transcript;
 pub mod widgets;
 
 use std::fmt;

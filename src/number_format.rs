@@ -1,0 +1,175 @@
+//! How numeric widgets show their numbers.
+
+use serde::{Deserialize, Deserializer, de::Error as _};
+
+use crate::js;
+use crate::settings::{Settings, WidgetItem};
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum NumberStyle {
+    /// A fixed number of decimals
+    #[default]
+    Precise,
+    /// Without trailing zeros
+    Compact,
+    /// Without decimals
+    Whole,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+pub struct NumberFormat {
+    #[serde(default)]
+    pub style: NumberStyle,
+    /// The widget's own default when `None`.
+    #[serde(default, deserialize_with = "decimals")]
+    pub decimals: Option<usize>,
+}
+
+/// An integer from 0 to 6, which JSON may also spell `2.0`.
+fn decimals<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<usize>, D::Error> {
+    let value = f64::deserialize(deserializer)?;
+    if value.fract() != 0.0 || !(0.0..=6.0).contains(&value) {
+        return Err(D::Error::custom("decimals must be an integer from 0 to 6"));
+    }
+    Ok(Some(value as usize))
+}
+
+/// Formats that apply to every widget showing a kind of number.
+#[derive(Debug, Default, Deserialize)]
+pub struct GlobalNumberFormat {
+    pub token: Option<NumberFormat>,
+}
+
+impl NumberFormat {
+    /// The format for a token count: the global one, else the item's.
+    pub fn for_tokens(item: &WidgetItem, settings: &Settings) -> Self {
+        settings
+            .number_format
+            .token
+            .or(item.number_format)
+            .unwrap_or_default()
+    }
+
+    fn effective_decimals(self, baseline: usize) -> usize {
+        match self.style {
+            NumberStyle::Whole => 0,
+            _ => self.decimals.unwrap_or(baseline),
+        }
+    }
+
+    fn render(self, value: f64, baseline_decimals: usize) -> String {
+        let fixed = js::to_fixed(value, self.effective_decimals(baseline_decimals));
+        if self.style == NumberStyle::Compact && fixed.contains('.') {
+            return fixed.trim_end_matches('0').trim_end_matches('.').to_owned();
+        }
+        fixed
+    }
+}
+
+/// A count such as `950`, `1.5k` or `2.0M`.
+pub fn format_tokens(count: f64, format: NumberFormat) -> String {
+    // What would round up to 1000k is shown in millions
+    let k_decimals = format.effective_decimals(1);
+    if count >= 1_000_000.0 - 500.0 / 10f64.powi(k_decimals as i32) {
+        format!("{}M", format.render(count / 1_000_000.0, 1))
+    } else if count >= 1000.0 {
+        format!("{}k", format.render(count / 1000.0, 1))
+    } else {
+        js::number_to_string(count)
+    }
+}
+
+/// Ported from src/utils/__tests__/number-format.test.ts, without the cases for
+/// the TUI and for kinds of number no ported widget shows.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn format(json: &str) -> NumberFormat {
+        serde_json::from_str(json).unwrap()
+    }
+
+    #[test]
+    fn renders_a_magnitude() {
+        for (value, json, baseline, expected) in [
+            (1.0, "{}", 1, "1.0"),
+            (1.0, r#"{"style":"precise"}"#, 1, "1.0"),
+            (1.0, r#"{"style":"compact"}"#, 1, "1"),
+            (1.1, r#"{"style":"compact"}"#, 1, "1.1"),
+            (512.0, r#"{"style":"compact"}"#, 1, "512"),
+            (100.0, r#"{"style":"compact","decimals":0}"#, 1, "100"),
+            (1.0, r#"{"decimals":2}"#, 1, "1.00"),
+            (1.149, r#"{"style":"whole"}"#, 1, "1"),
+            (12.0, "{}", 0, "12"),
+            (12.0, r#"{"decimals":1}"#, 0, "12.0"),
+        ] {
+            assert_eq!(format(json).render(value, baseline), expected, "{json}");
+        }
+    }
+
+    #[test]
+    fn prefers_the_global_format() {
+        let resolve = |global: &str, item: &str| {
+            let settings = format!(
+                r#"{{"version":4,"lines":[[{{"type":"tokens-input"{item}}}]],"numberFormat":{global}}}"#
+            );
+            let settings = Settings::parse(&settings).unwrap();
+            NumberFormat::for_tokens(&settings.lines[0][0], &settings).style
+        };
+        let compact = r#","numberFormat":{"style":"compact"}"#;
+        assert_eq!(resolve("{}", ""), NumberStyle::Precise);
+        assert_eq!(resolve("{}", compact), NumberStyle::Compact);
+        assert_eq!(
+            resolve(r#"{"token":{"style":"whole"}}"#, compact),
+            NumberStyle::Whole
+        );
+        assert_eq!(
+            resolve(r#"{"cost":{"style":"whole"}}"#, compact),
+            NumberStyle::Compact
+        );
+    }
+
+    #[test]
+    fn formats_tokens() {
+        for (count, json, expected) in [
+            (0.0, "{}", "0"),
+            (999.0, "{}", "999"),
+            (1000.0, "{}", "1.0k"),
+            (1250.0, "{}", "1.3k"),
+            (512_000.0, "{}", "512.0k"),
+            (999_949.0, "{}", "999.9k"),
+            (999_950.0, "{}", "1.0M"),
+            (1_000_000.0, "{}", "1.0M"),
+            (1_000_000.0, r#"{"style":"compact"}"#, "1M"),
+            (1_147_000.0, r#"{"style":"compact"}"#, "1.1M"),
+            (512_000.0, r#"{"style":"compact"}"#, "512k"),
+            (2500.0, r#"{"style":"whole"}"#, "3k"),
+            (999_499.0, r#"{"style":"whole"}"#, "999k"),
+            (999_600.0, r#"{"style":"whole"}"#, "1M"),
+            (1_000_000.0, r#"{"decimals":2}"#, "1.00M"),
+        ] {
+            assert_eq!(
+                format_tokens(count, format(json)),
+                expected,
+                "{count} {json}"
+            );
+        }
+    }
+
+    #[test]
+    fn accepts_whole_decimals_up_to_six() {
+        assert_eq!(format(r#"{"decimals":2.0}"#).decimals, Some(2));
+        for json in [
+            r#"{"decimals":7}"#,
+            r#"{"decimals":-1}"#,
+            r#"{"decimals":1.5}"#,
+            r#"{"style":"x"}"#,
+        ] {
+            assert!(
+                serde_json::from_str::<NumberFormat>(json).is_err(),
+                "{json}"
+            );
+        }
+    }
+}

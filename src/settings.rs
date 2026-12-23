@@ -8,6 +8,7 @@ use serde_json::Value;
 use crate::Error;
 use crate::color::ColorLevel;
 use crate::json;
+use crate::number_format::{GlobalNumberFormat, NumberFormat};
 use crate::widgets;
 
 const CURRENT_VERSION: f64 = 4.0;
@@ -33,6 +34,8 @@ pub struct Settings {
     pub minimalist_mode: bool,
     #[serde(default = "default_git_cache_ttl_seconds")]
     pub git_cache_ttl_seconds: f64,
+    #[serde(default)]
+    pub number_format: GlobalNumberFormat,
     #[serde(default)]
     powerline: Powerline,
     updatemessage: Option<Value>,
@@ -72,6 +75,7 @@ pub struct WidgetItem {
     pub raw_value: bool,
     pub merge: Option<Value>,
     pub max_width: Option<f64>,
+    pub number_format: Option<NumberFormat>,
     #[serde(default)]
     pub metadata: HashMap<String, String>,
 }

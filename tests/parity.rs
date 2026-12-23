@@ -20,6 +20,7 @@ struct Case {
     settings: Value,
     input: String,
     jj: bool,
+    transcript: Option<String>,
     stdout: String,
     success: bool,
 }
@@ -78,6 +79,9 @@ fn isolated(command: &mut Command) -> &mut Command {
 fn run(case: &Case, root: &Path, home: &Path) -> (String, bool) {
     let config = home.join("settings.json");
     fs::write(&config, case.settings.to_string()).unwrap();
+    if let Some(transcript) = &case.transcript {
+        fs::write(root.join("transcript.jsonl"), transcript).unwrap();
+    }
     let mut path = std::env::var("PATH").unwrap();
     if case.jj {
         path = format!("{}:{path}", root.join("bin").display());
