@@ -3,6 +3,7 @@
 use std::path::Path;
 
 use crate::Error;
+use crate::daily_spend;
 use crate::number_format::Currency;
 use crate::session_forecast::{self, Forecast};
 use crate::settings::{Settings, WidgetItem};
@@ -31,6 +32,8 @@ pub struct Usage {
     pub api_session_percent: Option<f64>,
     /// Where the session's usage is heading, if a widget shows it.
     pub forecast: Option<Forecast>,
+    /// The extra usage since the day began, if a widget shows it and it is known.
+    pub spent_today_cents: Option<f64>,
     /// Why something needed is missing.
     pub error: Option<UsageError>,
 }
@@ -219,7 +222,7 @@ fn needs(item: &WidgetItem, reported: &Limits) -> Vec<Need> {
             need(Field::ExtraEnabled, true),
             need(Field::ExtraUtilization, true),
         ],
-        "extra-usage-used" => vec![
+        "extra-usage-used" | "extra-usage-today" => vec![
             need(Field::ExtraEnabled, true),
             need(Field::ExtraUsed, true),
         ],
@@ -349,8 +352,15 @@ pub fn load(
             .used_percent
             .filter(|_| follows_session_limit && is_usable),
         forecast: None,
+        spent_today_cents: None,
         error: answer.error.filter(|_| is_error_shown),
     };
+    if items().any(|item| item.kind == "extra-usage-today")
+        && let Some(used_cents) = limits.extra.used_cents
+        && let (Some(login), Some(fetched_at_ms)) = (&answer.login, answer.fetched_at_ms)
+    {
+        usage.spent_today_cents = daily_spend::observe(system, login, used_cents, fetched_at_ms);
+    }
     if shows_forecast {
         let is_percent_answered =
             reported.session.used_percent.is_none() || is_newer(Window::Session);
@@ -386,7 +396,7 @@ fn forecast(
     };
     let forecast = session_forecast::record_and_forecast(
         system,
-        login.as_deref(),
+        login.map(|login| login.hash).as_deref(),
         percent,
         resets_at_ms,
         seen_at_ms,

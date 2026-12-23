@@ -120,6 +120,9 @@ fn at_run_time(text: &str, root: &Path, home: &Path) -> String {
     let text = fill(&text, "{sha8:", "}", |text| sha256_hex(text, 4));
     let time = |offset: &str| now + offset.parse::<i64>().unwrap();
     let text = fill(&text, "\"{now", "}\"", |offset| time(offset).to_string());
+    let text = fill(&text, "{day", "}", |offset| {
+        iso_8601(time(offset))[..10].to_owned()
+    });
     fill(&text, "{iso", "}", |offset| iso_8601(time(offset)))
 }
 

@@ -4,11 +4,11 @@
 use std::cell::LazyCell;
 use std::collections::BTreeMap;
 use std::fs;
-use std::io;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use serde_json::{Value, json};
 
+use crate::cache_file;
 use crate::credentials;
 use crate::json;
 use crate::node;
@@ -28,9 +28,7 @@ const FUTURE_TOLERANCE_MS: f64 = MINUTE_MS;
 const SAME_WINDOW_MS: f64 = MINUTE_MS;
 /// How often to note that a percent is still the same.
 const REWRITE_MS: f64 = MINUTE_MS;
-/// A temporary file this old was left behind.
-const ORPHAN_AGE_MS: f64 = MINUTE_MS;
-/// So was a lock this old, as one is held for moments.
+/// A lock this old was left behind, as one is held for moments.
 const STALE_LOCK_MS: f64 = 10.0 * 1000.0;
 
 const VERSION: u64 = 1;
@@ -177,11 +175,9 @@ impl History {
         // Another render may have written it meanwhile
         let (profiles, readings, has_changed) = add();
         if has_changed {
-            // Failing to only costs a reading
-            let _ = self.write(&profiles);
-            self.remove_orphans();
+            self.write(&profiles);
         }
-        let _ = fs::remove_file(self.with_suffix(".lock"));
+        let _ = fs::remove_file(self.lock_path());
         readings
     }
 
@@ -271,24 +267,18 @@ impl History {
         parse().unwrap_or_default()
     }
 
-    fn write(&self, profiles: &Profiles) -> io::Result<()> {
+    fn write(&self, profiles: &Profiles) {
         let profiles: BTreeMap<_, Vec<_>> = profiles
             .iter()
             .map(|(profile, windows)| (profile, windows.iter().map(window_to_json).collect()))
             .collect();
         let history = json!({ "version": VERSION, "profiles": profiles });
-        let temporary = self.with_suffix(&format!(".{}.tmp", std::process::id()));
-        let written = fs::write(&temporary, history.to_string())
-            .and_then(|()| fs::rename(&temporary, &self.path));
-        if written.is_err() {
-            let _ = fs::remove_file(&temporary);
-        }
-        written
+        cache_file::replace(&self.path, &history.to_string(), self.now_ms);
     }
 
     /// Unless another render holds the lock.
     fn lock(&self) -> bool {
-        let path = self.with_suffix(".lock");
+        let path = self.lock_path();
         let create = || fs::File::create_new(&path).is_ok();
         if let Some(directory) = self.path.parent() {
             let _ = fs::create_dir_all(directory);
@@ -301,29 +291,8 @@ impl History {
         is_stale && fs::remove_file(&path).is_ok() && create()
     }
 
-    /// Removes the temporary files of renders that ended before they could.
-    fn remove_orphans(&self) {
-        let entries = self.path.parent().map(fs::read_dir);
-        for entry in entries.into_iter().flatten().flatten().flatten() {
-            let name = entry.file_name();
-            let process = (name.to_str())
-                .and_then(|name| name.strip_prefix(self.path.file_name()?.to_str()?))
-                .and_then(|name| name.strip_prefix('.')?.strip_suffix(".tmp"));
-            let is_temporary = process
-                .is_some_and(|id| !id.is_empty() && id.bytes().all(|byte| byte.is_ascii_digit()));
-            let path = entry.path();
-            if is_temporary
-                && node::mtime_ms(&path).is_some_and(|ms| self.now_ms - ms >= ORPHAN_AGE_MS)
-            {
-                let _ = fs::remove_file(path);
-            }
-        }
-    }
-
-    fn with_suffix(&self, suffix: &str) -> PathBuf {
-        let mut path = self.path.as_os_str().to_owned();
-        path.push(suffix);
-        Path::new(&path).to_owned()
+    fn lock_path(&self) -> PathBuf {
+        cache_file::with_suffix(&self.path, ".lock")
     }
 }
 
@@ -349,18 +318,9 @@ fn window_to_json(window: &Window) -> Value {
     let readings: Vec<_> = window
         .readings
         .iter()
-        .map(|reading| [reading.first_ms, reading.last_ms, reading.percent].map(number))
+        .map(|reading| [reading.first_ms, reading.last_ms, reading.percent].map(json::number))
         .collect();
-    json!({ "resetAt": number(window.resets_at_ms), "readings": readings })
-}
-
-/// Written as JavaScript would, without the `.0` of a whole number.
-fn number(value: f64) -> Value {
-    if value.fract() == 0.0 {
-        Value::from(value as i64)
-    } else {
-        Value::from(value)
-    }
+    json!({ "resetAt": json::number(window.resets_at_ms), "readings": readings })
 }
 
 /// Ported from src/utils/__tests__/session-forecast.test.ts,
@@ -519,7 +479,7 @@ mod tests {
             };
             let fixture = Self::new("");
             let profiles = Profiles::from([("/p".to_owned(), vec![window])]);
-            fixture.history.write(&profiles).unwrap();
+            fixture.history.write(&profiles);
             fixture
         }
 
@@ -695,28 +655,6 @@ mod tests {
             };
             assert_eq!(fixture.files(), [expected]);
         }
-    }
-
-    #[test]
-    fn removes_what_other_renders_left() {
-        let fixture = Fixture::new("");
-        let old = NOW - 2.0 * MINUTE_MS;
-        fixture.leave("history.json.4242.tmp", old);
-        fixture.leave("history.json.4343.tmp", NOW - 30_000.0);
-        fixture.leave("history.json.bak.tmp", old);
-        fixture.leave("history.json.tmp", old);
-        fixture.leave("daily.json.4444.tmp", old);
-        fixture.record(42.0, None);
-        assert_eq!(
-            fixture.files(),
-            [
-                "daily.json.4444.tmp",
-                "history.json",
-                "history.json.4343.tmp",
-                "history.json.bak.tmp",
-                "history.json.tmp"
-            ]
-        );
     }
 
     #[test]

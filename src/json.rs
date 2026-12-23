@@ -20,6 +20,15 @@ pub fn parse(text: &str) -> serde_json::Result<Value> {
     })
 }
 
+/// A number as JavaScript writes it, without the `.0` of a whole one.
+pub fn number(value: f64) -> Value {
+    if value.fract() == 0.0 && value.abs() < 1e15 {
+        Value::from(value as i64)
+    } else {
+        Value::from(value)
+    }
+}
+
 /// A struct from an object only. Serde alone would also read it from an array.
 pub fn object<'de, D, T>(deserializer: D) -> Result<T, D::Error>
 where

@@ -3,13 +3,15 @@ use crate::context::Context;
 use crate::js;
 use crate::number_format::{NumberFormat, format_currency};
 use crate::settings::WidgetItem;
-use crate::usage::ExtraUsage;
+use crate::usage::{ExtraUsage, Usage};
 
 const DAY_MS: f64 = 24.0 * 60.0 * 60.0 * 1000.0;
 
 /// The spending beyond the plan's limits this month.
 pub enum ExtraUsageWidget {
     Used,
+    /// What was spent since the day began.
+    Today,
     Remaining,
     Limit,
     /// The used share of the limit.
@@ -26,6 +28,7 @@ impl Widget for ExtraUsageWidget {
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let label = match self {
             ExtraUsageWidget::Used => "Overage Used: ",
+            ExtraUsageWidget::Today => "Overage Today: ",
             ExtraUsageWidget::Remaining => "Overage Left: ",
             ExtraUsageWidget::Limit => "Overage Limit: ",
             ExtraUsageWidget::Utilization => "Overage: ",
@@ -36,7 +39,11 @@ impl Widget for ExtraUsageWidget {
         let value = match extra.is_enabled {
             Some(false) if is_hidden(item, "disabled") => return None,
             Some(false) => Some("n/a".to_owned()),
-            Some(true) => self.value(item, context, &extra),
+            // Not known yet, which is no error
+            Some(true) if matches!(self, ExtraUsageWidget::Today) && extra.used_cents.is_some() => {
+                Some(self.value(item, context, &usage)?)
+            }
+            Some(true) => self.value(item, context, &usage),
             None => None,
         };
         if let Some(value) = value {
@@ -48,9 +55,11 @@ impl Widget for ExtraUsageWidget {
 }
 
 impl ExtraUsageWidget {
-    fn value(&self, item: &WidgetItem, context: &Context, extra: &ExtraUsage) -> Option<String> {
+    fn value(&self, item: &WidgetItem, context: &Context, usage: &Usage) -> Option<String> {
+        let extra = &usage.limits.extra;
         let dollars = match self {
             ExtraUsageWidget::Used => extra.used_cents? / 100.0,
+            ExtraUsageWidget::Today => usage.spent_today_cents? / 100.0,
             ExtraUsageWidget::Remaining => {
                 (extra.limit_cents? / 100.0 - extra.used_cents? / 100.0).max(0.0)
             }

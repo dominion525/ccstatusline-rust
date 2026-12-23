@@ -6,7 +6,7 @@
 #
 # In an input or a transcript, "{now+60}" with its quotes stands for the time a
 # minute from now in seconds since the Unix epoch, and {iso-60} for the time a
-# minute ago in ISO 8601.
+# minute ago in ISO 8601. {day-60} is the date of that, in UTC.
 #
 # files: are written to the case's home directory, {home}, with an age in
 # seconds. {sha16:text} and {sha8:text} stand for the start of the text's
@@ -51,6 +51,7 @@ def at_run_time(text, root, home)
   text.gsub('{root}', root).gsub('{home}', home)
       .gsub(/\{sha(8|16):([^}]*)\}/) { Digest::SHA256.hexdigest($2)[0, $1.to_i] }
       .gsub(/"\{now([+-]\d+)\}"/) { (now.to_i + $1.to_i).to_s }
+      .gsub(/\{day([+-]\d+)\}/) { (now + $1.to_i).utc.strftime('%F') }
       .gsub(/\{iso([+-]\d+)\}/) { (now + $1.to_i).utc.iso8601(3) }
 end
 
@@ -607,6 +608,35 @@ add_usage 'extra usage with a status', [*all_extra.first(4), [weekly]], input: l
 add_usage 'extra usage without a login', all_extra
 add_usage 'extra usage with the API out of reach', all_extra, files: LOGIN
 
+# What was spent today. What earlier renders saw is dated today, as the first of
+# a month doesn't go by the day before.
+# Times in these files are in milliseconds.
+ms = ->(offset) { %("{now#{format('%+d', offset)}}"000) }
+spend_record = lambda do |baseline, used, seen_at = -60, day = '{day+0}'|
+  %({"day":"#{day}","baselineUsed":#{baseline},"lastSeenDay":"#{day}","lastSeenUsed":#{used},"lastSeenAt":#{ms.(seen_at)}})
+end
+daily = ->(version: 1, **records) { { '.cache/ccstatusline/daily.json' => file(%({"version":#{version},"spend":{#{records.map { |key, record| "\"#{key}\":#{record}" }.join(',')}}})) } }
+own = :'{sha16:refresh}'
+account = { '.cache/ccstatusline/usage-account.json' => file([{ tokenHash: '{sha16:refresh}', accountKey: 'account:a' }, { tokenHash: 'before', accountKey: 'account:a' }, { tokenHash: 'other', accountKey: 'account:b' }]) }
+today_lines = [[extra.('today'), sep, extra.('used'), sep, version], [extra.('today', label: 'T ')], *costs_of.(['today']), [extra.('today', hide: 'disabled,no-data')]]
+add_usage 'today', today_lines, files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5990, 10_000)) }
+add_usage 'today by login', today_lines, files: { **extra_cache.(0, **on_extra), **daily.(own => spend_record.(5990, 10_000)) }
+add_usage 'today with a refund', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(12_000, 13_000)) }
+add_usage 'today in yen', today_lines.first(1), files: { **extra_cache.(0, **on_extra, Currency: 'JPY'), **account, **daily.('account:a': spend_record.(5990, 10_000)) }
+add_usage 'today with the records of logins', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5000, 6000, -90), before: spend_record.(3000, 4000, -120), own => spend_record.(8000, 9000), other: spend_record.(1, 2)) }
+add_usage 'today with a record from a wrong clock', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5000, 6000), before: spend_record.(3000, 4000, 3600)) }
+add_usage 'today with a newer record', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5000, 11_000, 30)) }
+add_usage 'today said later than now', today_lines, files: { **extra_cache.(-120, **on_extra), **account }
+add_usage 'today from an old cache', today_lines, files: { **extra_cache.(200_000, **on_extra), **locked, **account }
+[0, 60].each { |age| add_usage "today with a lock of #{age} seconds", today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5990, 10_000)), '.cache/ccstatusline/daily.json.lock' => file('', age) } }
+add_usage 'today with the account held off', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **daily.(own => spend_record.(5990, 10_000)), '.cache/ccstatusline/account-email-{sha16:refresh}.lock' => file('{"blockedUntil":"{now+20}","tokenHash":"{sha16:refresh}","kept":1}') }
+add_usage 'today with the account asked for', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **daily.(own => spend_record.(5990, 10_000)), '.cache/ccstatusline/account-email-{sha16:refresh}.inflight' => file('{"owner":"x","expiresAt":"{now+20}"}') }
+{ 'off' => { Enabled: false }, 'without details' => { Enabled: true }, 'with only an amount' => { Used: 5 }, 'without anything' => {} }.each do |name, values|
+  add_usage "today #{name}", today_lines, files: { **extra_cache.(0, **values), **locked, **account, **daily.('account:a': spend_record.(1, 2)) }
+end
+add_usage 'today without a login', today_lines
+add_usage 'today with the API out of reach', today_lines, files: LOGIN
+
 # The spend limit, which only the status has
 spent = ->(display = nil, **metadata) { { type: 'spend-limit-usage', metadata: { display:, **metadata }.compact } }
 spending = ->(**metadata) { { type: 'spend-limit-amount', metadata: } }
@@ -629,8 +659,6 @@ add_usage 'no spend limit beside extra usage without a login', [[spent.(), sep, 
 heading = ->(**metadata) { { type: 'block-forecast', metadata: } }
 until_session = ->(**metadata) { { type: 'block-limit-timer', metadata: } }
 forecast_lines = [[heading.(), sep, until_session.(), sep, version], [heading.(invert: on)], [heading.(label: 'H ')], [heading.().merge(rawValue: true)], [heading.().merge(numberFormat: { style: 'whole' })], [until_session.(compact: on)], [until_session.(label: 'L ')], [until_session.().merge(rawValue: true)]]
-# Times in a history are in milliseconds
-ms = ->(offset) { %("{now#{format('%+d', offset)}}"000) }
 login_key = '{home}/.claude#{sha16:refresh}'
 history = lambda do |readings, reset: 6180, key: login_key, version: 1|
   readings = readings.map { |first, last, percent| "[#{ms.(first)},#{ms.(last)},#{percent}]" }.join(',')

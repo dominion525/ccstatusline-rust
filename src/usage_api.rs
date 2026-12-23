@@ -10,7 +10,9 @@ use crate::json;
 use crate::system::System;
 
 const HOST: &str = "api.anthropic.com";
-const URL: &str = "https://api.anthropic.com/api/oauth/usage";
+pub const USAGE_URL: &str = "https://api.anthropic.com/api/oauth/usage";
+/// Says whose login it is.
+pub const PROFILE_URL: &str = "https://api.anthropic.com/api/oauth/profile";
 const TIMEOUT: Duration = Duration::from_secs(5);
 
 /// How long to wait when told to slow down but not for how long, in seconds.
@@ -24,10 +26,10 @@ pub enum Reply {
     Failed,
 }
 
-pub fn ask(system: &dyn System, access_token: &str) -> Reply {
+pub fn ask(system: &dyn System, url: &str, access_token: &str) -> Reply {
     let proxy = proxy_url(system);
     let response = system.http_get(&Request {
-        url: URL,
+        url,
         headers: &[
             ("Authorization", &format!("Bearer {access_token}")),
             ("anthropic-beta", "oauth-2025-04-20"),
@@ -283,7 +285,7 @@ mod tests {
         let mut system = FakeSystem::new([]);
         system.set_env("HTTPS_PROXY", " proxy.local:8080 ");
         system.reply(200, None, "{}");
-        assert_eq!(ask(&system, "token"), Reply::Body("{}".into()));
+        assert_eq!(ask(&system, USAGE_URL, "token"), Reply::Body("{}".into()));
         assert_eq!(
             *system.requests(),
             ["https://api.anthropic.com/api/oauth/usage \
@@ -297,11 +299,11 @@ mod tests {
         for (status, body) in [(200, ""), (204, ""), (302, "{}"), (401, "{}"), (500, "{}")] {
             let system = FakeSystem::new([]);
             system.reply(status, None, body);
-            assert_eq!(ask(&system, "token"), Reply::Failed, "{status}");
+            assert_eq!(ask(&system, USAGE_URL, "token"), Reply::Failed, "{status}");
         }
         let system = FakeSystem::new([]);
         system.fail_request();
-        assert_eq!(ask(&system, "token"), Reply::Failed);
+        assert_eq!(ask(&system, USAGE_URL, "token"), Reply::Failed);
     }
 
     #[test]
@@ -325,7 +327,7 @@ mod tests {
             system.set_now(NOW_MS);
             system.reply(429, value, "");
             assert_eq!(
-                ask(&system, "token"),
+                ask(&system, USAGE_URL, "token"),
                 Reply::RateLimited(expected),
                 "{value:?}"
             );

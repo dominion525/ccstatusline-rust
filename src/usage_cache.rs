@@ -21,9 +21,9 @@ use crate::usage_api::{self, Reply};
 /// How long an answer is used without asking again.
 const MAX_AGE: f64 = 180.0;
 /// How long a failure holds off the next attempt.
-const BACKOFF: f64 = 30.0;
+pub const BACKOFF: f64 = 30.0;
 /// A lock further ahead was written by a wrong clock.
-const MAX_LOCK_HORIZON: f64 = 24.0 * 60.0 * 60.0;
+pub const MAX_LOCK_HORIZON: f64 = 24.0 * 60.0 * 60.0;
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Answer {
@@ -34,17 +34,33 @@ pub struct Answer {
     pub fetched_at_ms: Option<f64>,
     /// Whether it is so old that a refresh must have failed.
     pub has_outlived_refresh: bool,
-    /// Tells logins apart, if there is one.
-    pub login: Option<String>,
+    pub login: Option<Login>,
 }
 
-/// Tells the current login from others, and stays the same while it lasts.
-pub fn login(system: &dyn System) -> Result<Option<String>, Error> {
+/// The login that the usage is of.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Login {
+    /// Tells it from others. Claude Code's refreshes of the access token alone
+    /// don't change it.
+    pub hash: String,
+    pub access_token: String,
+}
+
+impl Login {
+    fn new(credentials: &Credentials) -> Self {
+        Login {
+            hash: login_hash(credentials),
+            access_token: credentials.access_token.clone(),
+        }
+    }
+}
+
+pub fn login(system: &dyn System) -> Result<Option<Login>, Error> {
     let now = (system.now_ms() / 1000.0).floor();
     let store = Store::locate(system)?;
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
     let credentials = find_credentials(system, &store, &files, now);
-    Ok(credentials.as_ref().map(login_hash))
+    Ok(credentials.as_ref().map(Login::new))
 }
 
 fn login_hash(credentials: &Credentials) -> String {
@@ -60,7 +76,7 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
     let credentials = find_credentials(system, &store, &files, now);
     Ok(Answer {
-        login: credentials.as_ref().map(login_hash),
+        login: credentials.as_ref().map(Login::new),
         ..find_answer(system, &files, credentials.as_ref(), needs, now)
     })
 }
@@ -236,7 +252,7 @@ impl Files {
     ) -> Result<Answer, UsageError> {
         // Holds off other renders meanwhile, and after a failure
         let own_lock = self.write_lock(now + BACKOFF, "timeout");
-        let body = match usage_api::ask(system, &credentials.access_token) {
+        let body = match usage_api::ask(system, usage_api::USAGE_URL, &credentials.access_token) {
             Reply::Body(body) => body,
             Reply::RateLimited(seconds) => {
                 self.write_lock(now + seconds, "rate-limited");
@@ -537,7 +553,10 @@ mod tests {
         let is_logged_in = error != UsageError::NoCredentials;
         Ok(Answer {
             error: Some(error),
-            login: is_logged_in.then(|| node::sha256_hex("refresh", 16)),
+            login: is_logged_in.then(|| Login {
+                hash: node::sha256_hex("refresh", 16),
+                access_token: "access".to_owned(),
+            }),
             ..Answer::default()
         })
     }
