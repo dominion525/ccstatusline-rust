@@ -309,6 +309,34 @@ add_cached "locked, with another login's cache", files: { **LOGIN, **locked, **c
 add_cached 'locked, with an ended window', files: { **LOGIN, **locked, **cached(9999, weeklyResetAt: '{iso-60}') }
 add_cached 'locked, with only a reset time', files: { **LOGIN, **locked, **cached(9999, weeklyUsage: nil, weeklyResetAt: '{iso+217728}') }
 
+# The Fable limit, which only the API knows, and the time until the reset
+fable = ->(display = nil, **metadata) { { type: 'fable-weekly-usage', metadata: { display:, **metadata }.compact } }
+timer = ->(display = nil, **metadata) { { type: 'weekly-reset-timer', metadata: { display:, **metadata }.compact } }
+def add_usage(name, lines, input: { version: '1' }, **options) = add(name, lines, input:, **options)
+on = 'true'
+both = [[fable.(), sep, timer.()], [fable.('slider', cursor: on)], [timer.('line')], [fable.(hide: 'no-data'), sep, timer.(hide: 'no-data')]]
+reset = { weeklyResetAt: '{iso+217728}' }
+add_usage 'fable and timer from a cache', both, files: { **LOGIN, **cached(**reset, fableUsage: 7, fableResetAt: '{iso+302448}') }
+add_usage 'fable and timer from a cache without its reset', both, files: { **LOGIN, **cached(**reset, fableUsage: 0) }
+add_usage 'fable and timer from a cache without Fable', both, files: { **LOGIN, **cached(**reset) }
+add_usage 'fable and timer from a cache of the session', both, files: { **LOGIN, **cached(weeklyUsage: nil, sessionUsage: 1) }
+add_usage 'fable and timer with a status', both, input: limit(5), files: { **LOGIN, **cached(fableUsage: 7) }
+add_usage 'fable and timer without a login', both
+add_usage 'fable and timer with a status and no login', both, input: limit(5)
+add_usage 'fable and timer with the API out of reach', both, files: LOGIN
+add_usage 'fable and timer locked, with an ended Fable window', both, files: { **LOGIN, **locked, **cached(9999, **reset, fableUsage: 7, fableResetAt: '{iso-60}') }
+add_usage 'fable and timer locked, with an ended week', both, files: { **LOGIN, **locked, **cached(9999, weeklyResetAt: '{iso-60}', fableUsage: 7, fableResetAt: '{iso+302448}') }
+add_usage 'fable displays', displays.flat_map { |d| [[fable.(d)], [fable.(d, invert: on, cursor: on)]] }, files: { **LOGIN, **cached(**reset, fableUsage: 42.06) }
+add_usage 'timer displays', displays.flat_map { |d| [[timer.(d)], [timer.(d, invert: on, cursor: on)]] }, input: limit(5)
+add_usage 'timer alone without a login', [[timer.()], [timer.('slider')], [timer.(hide: 'no-data')]]
+add_usage 'timer alone with the API out of reach', [[timer.(), sep, version]], files: LOGIN
+add_usage 'timer beside weekly without a login', [[timer.(), sep, weekly]]
+texts = [{}, { compact: on }, { hours: on }, { compact: on, hours: on }, { label: 'R ' }].map { |m| [timer.(**m)] } + [[timer.().merge(rawValue: true)]]
+['{now+217728}', '{now+90}', '{now+3630}', '{now-60}', '{now+9999999}', 0].each { |at| add_usage "timer text at #{at}", texts, input: limit(5, at) }
+flags = [{}, { compact: on }, { hour12: on }, { weekday: on }, { compact: on, hour12: on }, { compact: on, weekday: on }, { hour12: on, weekday: on }, { compact: on, hour12: on, weekday: on }, { timezone: 'UTC' }]
+dates = flags.map { |m| [timer.(absolute: on, **m)] }
+[1_709_251_140, 1_793_455_200, 1_793_448_300, 1_893_456_000, 951_868_800, -3600, -62_198_755_200].each { |at| add_usage "timer date at #{at}", dates, input: limit(5, at) }
+
 # The status's percent, with a reset time only the API knows
 add_cached 'taking only the reset time from a cache', input: limit(50, nil), files: { **LOGIN, **cached(weeklyResetAt: '{iso+217728}') }
 add_cached 'taking no reset time without a login', input: limit(50, nil)

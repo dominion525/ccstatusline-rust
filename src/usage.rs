@@ -7,9 +7,9 @@ use crate::settings::{Settings, WidgetItem};
 use crate::status::StatusJson;
 use crate::system::System;
 use crate::transcript;
-use crate::usage_cache::{self, Answer, Needs};
+use crate::usage_cache::{self, Answer};
 
-const WEEK_MS: f64 = 7.0 * 24.0 * 60.0 * 60.0 * 1000.0;
+pub const WEEK_MS: f64 = 7.0 * 24.0 * 60.0 * 60.0 * 1000.0;
 
 /// How long the status's percents are taken for current.
 const STATUS_TRUSTED_MS: f64 = 3.0 * 60.0 * 1000.0;
@@ -20,6 +20,7 @@ const SAME_WINDOW_MS: f64 = 60.0 * 1000.0;
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Usage {
     pub weekly: Limit,
+    pub fable: Limit,
     /// Why something needed is missing.
     pub error: Option<UsageError>,
 }
@@ -70,6 +71,55 @@ impl Limit {
     }
 }
 
+/// A value that widgets show, by the limit it belongs to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Field {
+    WeeklyPercent,
+    WeeklyReset,
+    FablePercent,
+    FableReset,
+}
+
+/// A value an item needs.
+struct Need {
+    field: Field,
+    /// Whether the line shows why it is missing.
+    is_essential: bool,
+}
+
+fn needs(item: &WidgetItem, reported: &Limit) -> Vec<Need> {
+    let need = |field, is_essential| Need {
+        field,
+        is_essential,
+    };
+    let mut needs = Vec::new();
+    match item.kind.as_str() {
+        "weekly-usage" => {
+            needs.push(need(Field::WeeklyPercent, true));
+            if shows_cursor(item) {
+                needs.push(need(Field::WeeklyReset, true));
+            }
+        }
+        "fable-weekly-usage" => {
+            needs.push(need(Field::FablePercent, true));
+            // The weekly limit's stands in for it
+            if shows_cursor(item) && reported.resets_at_ms.is_none() {
+                needs.push(need(Field::FableReset, true));
+            }
+        }
+        "weekly-reset-timer" => needs.push(need(Field::WeeklyReset, false)),
+        _ => {}
+    }
+    needs
+}
+
+fn is_usage_widget(item: &WidgetItem) -> bool {
+    matches!(
+        item.kind.as_str(),
+        "weekly-usage" | "fable-weekly-usage" | "weekly-reset-timer"
+    )
+}
+
 /// The usage the lines' widgets show, or `None` when none shows any.
 ///
 /// What the status lacks comes from the usage API. So does a newer percent when
@@ -79,46 +129,53 @@ pub fn load(
     status: &StatusJson,
     system: &dyn System,
 ) -> Result<Option<Usage>, Error> {
-    let items = || {
-        let items = settings.lines.iter().flatten();
-        items.filter(|item| item.kind == "weekly-usage")
-    };
-    if items().next().is_none() {
+    let items = || settings.lines.iter().flatten();
+    if !items().any(is_usage_widget) {
         return Ok(None);
     }
 
     let now_ms = system.now_ms();
     let reported = weekly_limit(status)?;
-    let lacks_percent = reported.used_percent.is_none();
-    let lacks_reset = reported.resets_at_ms.is_none() && items().any(shows_cursor);
-    let idle_since_ms = if lacks_percent {
-        None
-    } else {
+    let needs: Vec<_> = items().flat_map(|item| needs(item, &reported)).collect();
+    let shows_percent = needs.iter().any(|need| need.field == Field::WeeklyPercent);
+    let idle_since_ms = if shows_percent && reported.used_percent.is_some() {
         idle_since_ms(status, now_ms)
+    } else {
+        None
     };
-    if !lacks_percent && !lacks_reset && idle_since_ms.is_none() {
+    let missing: Vec<_> = needs
+        .iter()
+        .filter(|need| match need.field {
+            Field::WeeklyPercent => reported.used_percent.is_none(),
+            Field::WeeklyReset => reported.resets_at_ms.is_none(),
+            Field::FablePercent | Field::FableReset => true,
+        })
+        .collect();
+    let mut fields: Vec<_> = missing.iter().map(|need| need.field).collect();
+    if idle_since_ms.is_some() {
+        fields.push(Field::WeeklyPercent);
+    }
+    if fields.is_empty() {
         return Ok(Some(Usage {
             weekly: reported,
-            error: None,
+            ..Usage::default()
         }));
     }
 
-    let answer = usage_cache::read(
-        system,
-        Needs {
-            used_percent: lacks_percent || idle_since_ms.is_some(),
-            reset_time: lacks_reset,
-        },
-    )?;
+    let answer = usage_cache::read(system, &fields)?;
     let newer = idle_since_ms
         .and_then(|idle_since_ms| newer_limit(&reported, &answer, idle_since_ms, now_ms));
+    let answered = answer.limits;
     Ok(Some(Usage {
         weekly: newer.unwrap_or(Limit {
-            used_percent: reported.used_percent.or(answer.weekly.used_percent),
-            resets_at_ms: reported.resets_at_ms.or(answer.weekly.resets_at_ms),
+            used_percent: reported.used_percent.or(answered.weekly.used_percent),
+            resets_at_ms: reported.resets_at_ms.or(answered.weekly.resets_at_ms),
         }),
+        fable: answered.fable,
         // Without a newer percent, the status's still stands
-        error: answer.error.filter(|_| lacks_percent || lacks_reset),
+        error: answer
+            .error
+            .filter(|_| missing.iter().any(|need| need.is_essential)),
     }))
 }
 
@@ -134,16 +191,16 @@ fn newer_limit(
         return None;
     }
     let reported_reset = reported.resets_at_ms.unwrap_or(f64::NAN);
-    let answered_reset = answer.weekly.resets_at_ms.unwrap_or(f64::NAN);
+    let answered_reset = answer.limits.weekly.resets_at_ms.unwrap_or(f64::NAN);
     let is_newer = if (reported_reset - answered_reset).abs() <= SAME_WINDOW_MS {
         // Usage only grows within a window, so less is another login's
-        answer.weekly.used_percent? >= reported.used_percent?
+        answer.limits.weekly.used_percent? >= reported.used_percent?
     } else {
         // The API sends no reset time for a window nothing has used yet
         let is_current = answered_reset.is_nan() || answered_reset > now_ms;
-        answer.weekly.used_percent.is_some() && reported_reset <= now_ms && is_current
+        answer.limits.weekly.used_percent.is_some() && reported_reset <= now_ms && is_current
     };
-    is_newer.then_some(answer.weekly)
+    is_newer.then_some(answer.limits.weekly)
 }
 
 /// Whether the item marks the elapsed time, which needs the reset time.
@@ -220,7 +277,7 @@ mod tests {
     fn from_status(weekly: Limit) -> Result<Option<Usage>, Error> {
         Ok(Some(Usage {
             weekly,
-            error: None,
+            ..Usage::default()
         }))
     }
 
@@ -320,6 +377,36 @@ mod tests {
             load_with(&system, WEEKLY, &status).unwrap();
             assert_eq!(system.requests().is_empty(), is_current, "{response}");
         }
+    }
+
+    #[test]
+    fn asks_for_what_the_other_widgets_need() {
+        const FABLE: &str = r#"{"type":"fable-weekly-usage"}"#;
+        const FABLE_CURSOR: &str = r#"{"type":"fable-weekly-usage","metadata":{"cursor":"true"}}"#;
+        const TIMER: &str = r#"{"type":"weekly-reset-timer"}"#;
+        let limit = |limit: &str| format!(r#"{{"rate_limits":{{"seven_day":{{{limit}}}}}}}"#);
+        let full = limit(&format!(
+            r#""used_percentage":5,"resets_at":{RESET_SECONDS}"#
+        ));
+        let without_reset = limit(r#""used_percentage":5"#);
+        for item in [FABLE, FABLE_CURSOR] {
+            assert!(asks(item, &full));
+        }
+        assert!(!asks(TIMER, &full));
+        assert!(asks(TIMER, &without_reset));
+
+        // The timer alone doesn't make the failure an error
+        let error = |items: &str| {
+            let system = logged_in();
+            system.fail_request();
+            let usage = load_with(&system, items, &without_reset);
+            usage.unwrap().unwrap().error
+        };
+        assert_eq!(error(TIMER), None);
+        assert_eq!(
+            error(&format!("{TIMER},{FABLE}")),
+            Some(UsageError::ApiError)
+        );
     }
 
     /// Loads for a session idle for 20 minutes, with 50% reported and an API
