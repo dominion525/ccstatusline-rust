@@ -7,6 +7,7 @@ use serde::{Deserialize, Deserializer, de};
 use crate::gradient::Gradient;
 use crate::js;
 use crate::settings::Dim;
+use crate::terminal::split_allowed_sequence;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum ColorLevel {
@@ -225,20 +226,28 @@ pub fn apply(text: &str, style: Style, level: ColorLevel) -> String {
     result
 }
 
-/// Dims each part in parentheses. The code that ends dim ends bold as well, so bold
-/// text turns it on again.
+/// Dims each innermost part in parentheses, but not those in the URL of a link, which
+/// a color code would break. The code that ends dim ends bold as well, so bold text
+/// turns it on again.
 pub fn dim_parentheses(text: &str, bold: bool) -> String {
     let end = if bold { "\x1b[22;1m" } else { "\x1b[22m" };
     let mut result = String::with_capacity(text.len() + 16);
     let mut rest = text;
-    while let Some(close) = rest.find(')') {
-        let (before, after) = rest.split_at(close + 1);
-        // The innermost pair
-        if let Some(open) = before.rfind('(') {
-            let (before, span) = before.split_at(open);
-            result.extend([before, "\x1b[2m", span, end]);
-        } else {
-            result.push_str(before);
+    let mut open = None;
+    while let Some(at) = rest.find(['(', ')', '\x1b']) {
+        let (before, found) = rest.split_at(at);
+        result.push_str(before);
+        let after = split_allowed_sequence(found).map_or(&found[1..], |(_, after)| after);
+        let token = &found[..found.len() - after.len()];
+        if token == "(" {
+            open = Some(result.len());
+        }
+        result.push_str(token);
+        if token == ")"
+            && let Some(open) = open.take()
+        {
+            result.insert_str(open, "\x1b[2m");
+            result.push_str(end);
         }
         rest = after;
     }
@@ -277,6 +286,12 @@ mod tests {
             ("(a) b (c)", "\x1b[2m(a)\x1b[22m b \x1b[2m(c)\x1b[22m"),
             ("(a (b) c)", "(a \x1b[2m(b)\x1b[22m c)"),
             ("a) (b", "a) (b"),
+            (
+                "\x1b]8;;x://(a)\x1b\\b (c)\x1b]8;;\x1b\\",
+                "\x1b]8;;x://(a)\x1b\\b \x1b[2m(c)\x1b[22m\x1b]8;;\x1b\\",
+            ),
+            ("(\x1b[31ma\x1b[39m)", "\x1b[2m(\x1b[31ma\x1b[39m)\x1b[22m"),
+            ("\x1b(a)", "\x1b\x1b[2m(a)\x1b[22m"),
         ] {
             assert_eq!(dim_parentheses(text, false), expected, "{text}");
         }
