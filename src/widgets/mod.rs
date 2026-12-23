@@ -3,6 +3,7 @@
 mod context_usage;
 mod git_branch;
 mod model;
+pub mod speed;
 mod token_count;
 mod usage_bar;
 mod usage_percent;
@@ -31,11 +32,14 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-percentage" => Some(&context_usage::ContextPercentage),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-branch" => Some(&git_branch::GitBranch),
+        "input-speed" => Some(&speed::INPUT),
         "model" => Some(&model::Model),
+        "output-speed" => Some(&speed::OUTPUT),
         "tokens-cached" => Some(&token_count::CACHED),
         "tokens-input" => Some(&token_count::INPUT),
         "tokens-output" => Some(&token_count::OUTPUT),
         "tokens-total" => Some(&token_count::TOTAL),
+        "total-speed" => Some(&speed::TOTAL),
         "version" => Some(&version::Version),
         "weekly-reset-timer" => Some(&weekly_reset_timer::WeeklyResetTimer),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
@@ -84,9 +88,6 @@ const UNPORTED: &[&str] = &[
     "cache-hit-rate",
     "cache-read",
     "cache-write",
-    "input-speed",
-    "output-speed",
-    "total-speed",
     "context-window",
     "context-percentage-usable",
     "session-clock",
@@ -202,11 +203,14 @@ mod tests {
             "context-percentage",
             "fable-weekly-usage",
             "git-branch",
+            "input-speed",
             "model",
+            "output-speed",
             "tokens-cached",
             "tokens-input",
             "tokens-output",
             "tokens-total",
+            "total-speed",
             "version",
             "weekly-reset-timer",
             "weekly-usage",

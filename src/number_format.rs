@@ -39,6 +39,7 @@ fn decimals<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<usize>,
 #[derive(Debug, Default, Deserialize)]
 pub struct GlobalNumberFormat {
     pub token: Option<NumberFormat>,
+    pub speed: Option<NumberFormat>,
     pub percent: Option<NumberFormat>,
 }
 
@@ -46,6 +47,12 @@ impl NumberFormat {
     /// The format for a token count: the global one, else the item's.
     pub fn for_tokens(item: &WidgetItem, settings: &Settings) -> Self {
         let global = settings.number_format.token;
+        global.or(item.number_format).unwrap_or_default()
+    }
+
+    /// The format for a speed: the global one, else the item's.
+    pub fn for_speeds(item: &WidgetItem, settings: &Settings) -> Self {
+        let global = settings.number_format.speed;
         global.or(item.number_format).unwrap_or_default()
     }
 
@@ -94,6 +101,17 @@ fn format_tokens_by(count: f64, format: NumberFormat, k_decimals: usize) -> Stri
     }
 }
 
+/// A speed such as `42.5 t/s` or `1.2k t/s`.
+pub fn format_speed(tokens_per_second: f64, format: NumberFormat) -> String {
+    // What would round up to 1000 is shown in thousands
+    let decimals = format.effective_decimals(1);
+    if tokens_per_second >= 1000.0 - 0.5 / 10f64.powi(decimals as i32) {
+        format!("{}k t/s", format.render(tokens_per_second / 1000.0, 1))
+    } else {
+        format!("{} t/s", format.render(tokens_per_second, 1))
+    }
+}
+
 /// A percentage such as `84.5%`.
 pub fn format_percent(percent: f64, format: NumberFormat) -> String {
     format!("{}%", format.render(percent, 1))
@@ -129,6 +147,22 @@ mod tests {
             (12.0, r#"{"decimals":1}"#, 0, "12.0"),
         ] {
             assert_eq!(format(json).render(value, baseline), expected, "{json}");
+        }
+    }
+
+    /// From src/utils/__tests__/speed-metrics.test.ts
+    #[test]
+    fn formats_speeds() {
+        for (speed, json, expected) in [
+            (42.54, "{}", "42.5 t/s"),
+            (999.94, "{}", "999.9 t/s"),
+            (999.96, "{}", "1.0k t/s"),
+            (1000.0, "{}", "1.0k t/s"),
+            (1250.0, "{}", "1.3k t/s"),
+            (999.4, r#"{"style":"whole"}"#, "999 t/s"),
+            (999.5, r#"{"style":"whole"}"#, "1k t/s"),
+        ] {
+            assert_eq!(format_speed(speed, format(json)), expected);
         }
     }
 

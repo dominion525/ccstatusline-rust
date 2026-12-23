@@ -315,6 +315,58 @@ add 'context of a missing transcript', plain, input: { transcript_path: '/nonexi
 end
 ['500000', '5000x', ' 5000', '0', '-5', 'x', '', '1e6'].each { |size| add "context fallback #{size.inspect}", [plain[0]], input: window(current_usage: 1000), env: { 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => size } }
 
+# Speeds, over the session and over its last seconds
+speed_kinds = %w[input output total]
+speeds = ->(**options) { [speed_kinds.map { |kind| { type: "#{kind}-speed", **options } }.flat_map { [_1, sep] }[..-2]] }
+seconds = ->(n, **options) { speeds.(**options, metadata: { windowSeconds: n.to_s, **options[:metadata].to_h }) }
+every_window = speeds.() + [1, 2, 3, 5, 10, 60, 3600].flat_map(&seconds)
+at = ->(second) { format('2026-01-01T10:%02d:%02d.000Z', *second.divmod(60)) }
+asked = ->(second, **fields) { JSON.generate(type: 'user', timestamp: second && at.(second), **fields) }
+answered = ->(second, input, output, id: nil, **fields) { JSON.generate(type: 'assistant', timestamp: second && at.(second), message: { id:, usage: { input_tokens: input, output_tokens: output } }.compact, **fields) }
+agents = ->(*ids) { ids.map { |id| JSON.generate(type: 'progress', data: { agentId: id }) } }
+add_speed = lambda do |name, *records, agents: {}, lines: every_window, **options|
+  files = agents.to_h { |path, content| [path, { content: Array(content).join("\n"), age: 0 }] }
+  add "speeds #{name}", lines, input: { transcript_path: '{home}/transcript.jsonl' }, transcript: records.join("\n"), files:, **options
+end
+split = [asked.(0), answered.(3, 100, 60, id: 'a'), answered.(4, 100, 60, id: 'a'), asked.(5), answered.(9, 150, 0, id: 'b'), answered.(10, 150, 90, id: 'b'), answered.(11, 151, 80, id: 'b')]
+add_speed.('of nothing')
+add_speed.('of nothing, hidden', lines: speeds.(metadata: { hide: 'no-data' }) + seconds.(5, metadata: { hide: 'no-data' }))
+add_speed.('of split responses', *split)
+[{ rawValue: true }, { metadata: { label: 'S ' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { decimals: 3 } }].each do |options|
+  add_speed.("with #{JSON.generate(options)}", *split, lines: speeds.(**options) + seconds.(7, **options))
+end
+add_speed.('with a global format', *split, numberFormat: { speed: { decimals: 2 }, token: { style: 'whole' } })
+add_speed.('with odd windows', *split, lines: ['0', '-5', 'x', '', '5.9', '5s', ' 5', '99999'].flat_map(&seconds))
+[9994, 9995, 9999, 10_000, 12_500, 9_999_500].each { |output| add_speed.("of #{output} tokens in 10 seconds", asked.(0), answered.(10, 0, output), lines: speeds.() + speeds.(numberFormat: { style: 'whole' })) }
+{ b: 20, c: 120, nil => 20 }.each do |middle, output|
+  add_speed.("of a response around #{middle.inspect} with #{output}", asked.(0), answered.(2, 100, 50, id: 'a'), answered.(3, 100, 80, id: 'a'), asked.(4), answered.(5, 200, 30, id: middle), answered.(nil, 100, 20, id: 'a'), asked.(6), answered.(7, 100, output, id: 'a'))
+end
+add_speed.('of a request before the window', asked.(0), answered.(80, 80, 4000), asked.(85))
+add_speed.('before a record of another kind', *split, JSON.generate(type: 'system', timestamp: at.(14)))
+add_speed.('before a sidechain and an error', *split, asked.(13, isSidechain: true), answered.(14, 1, 1, isApiErrorMessage: true), answered.(15, 1, 1, isSidechain: true))
+add_speed.('of overlapping requests', asked.(0), answered.(8, 10, 20), answered.(6, 30, 40), answered.(9, 50, 60))
+add_speed.('of a response before its request', asked.(5), answered.(3, 10, 20), answered.(5, 1, 2))
+add_speed.('of a response without a request', answered.(5, 10, 20), answered.(9, 10, 20))
+add_speed.('of records without times', asked.(nil), answered.(nil, 7, 9), asked.(1), answered.(nil, 7, 9), answered.(4, 1, 1))
+add_speed.('of records without a type', asked.(0), use.(1, 2, 3, 4), JSON.generate(timestamp: at.(5), message: { usage: { input_tokens: 5 } }), answered.(6, 1, 1))
+add_speed.('of an odd message', asked.(0, message: 'text'), JSON.generate(type: 'assistant', timestamp: at.(5), message: 'text'), JSON.generate(type: 'assistant', timestamp: at.(5), message: { usage: 0 }), answered.(6, -5, '7'))
+add 'speeds of a missing transcript', every_window, input: { transcript_path: '/nonexistent' }
+add 'speeds without a transcript path', every_window, input: {}
+add 'speeds beside tokens', speeds.() + all_tokens.() + plain, input: { transcript_path: '{home}/transcript.jsonl' }, transcript: split.join("\n")
+
+side = { isSidechain: true }
+agent_a = [asked.(5, **side), answered.(15, 150, 300, id: 'a', **side)]
+agent_b = ['not json', asked.(20, **side), answered.(25, 25, 50, id: 'a', **side)]
+places = { 'subagents/agent-a.jsonl' => agent_a, 'transcript/subagents/agent-b.jsonl' => agent_b }
+add_speed.('of named subagents', *split, *agents.('a', 'b', 'missing'), agents: places)
+add_speed.('of one named subagent', *split, *agents.('b'), agents: places)
+add_speed.('of no named subagent', *split, *agents.(' ', 5, nil), agents: places)
+add_speed.('of a subagent named in depth', *split, JSON.generate(x: [{ agentId: { agentId: 'a' } }], agentIds: ['b']), agents: places)
+add_speed.('of a subagent named on a sidechain', JSON.generate(isSidechain: true, agentId: 'a'), *split, agents: places)
+add_speed.('of a subagent in both places', *split, *agents.('a'), agents: { **places, 'transcript/subagents/agent-a.jsonl' => agent_b })
+add_speed.('of a subagent that is a directory', *split, *agents.('a'), agents: { 'subagents/agent-a.jsonl/x' => agent_a })
+add_speed.('with a file for the subagents', *split, *agents.('a'), agents: { 'subagents' => agent_a })
+
 # Usage limits, as far as the status tells them
 DAY = 86_400
 def limit(percent, resets_at = '{now+217728}') = { rate_limits: { seven_day: { used_percentage: percent, resets_at: } }, version: '1' }
