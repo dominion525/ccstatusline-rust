@@ -1,19 +1,26 @@
 //! The widgets a status line is made of.
 
+mod git_branch;
 mod model;
 mod version;
 
+use crate::context::Context;
+use crate::js;
 use crate::settings::WidgetItem;
-use crate::status::StatusJson;
 
 pub trait Widget {
     fn default_color(&self) -> &'static str;
     /// The widget's text, or `None` when there is nothing to show.
-    fn render(&self, item: &WidgetItem, status: &StatusJson) -> Option<String>;
+    fn render(&self, item: &WidgetItem, context: &Context) -> Option<String>;
+    /// An option set on the item that this port doesn't implement yet.
+    fn unsupported_option(&self, _item: &WidgetItem) -> Option<&'static str> {
+        None
+    }
 }
 
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
+        "git-branch" => Some(&git_branch::GitBranch),
         "model" => Some(&model::Model),
         "version" => Some(&version::Version),
         _ => None,
@@ -24,7 +31,6 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 /// old name for `git-review`. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
     "output-style",
-    "git-branch",
     "git-changes",
     "git-insertions",
     "git-deletions",
@@ -143,6 +149,26 @@ fn raw_or_labeled(item: &WidgetItem, label: &str, value: &str) -> String {
     format!("{label}{value}")
 }
 
+/// The item's symbol override or the widget's own symbol, and a space. An empty
+/// override drops the space too.
+fn symbol_prefix(item: &WidgetItem, symbol: &str) -> String {
+    match item.character.as_deref().unwrap_or(symbol) {
+        "" => String::new(),
+        symbol => format!("{symbol} "),
+    }
+}
+
+fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
+    item.metadata.get(key).is_some_and(|value| value == "true")
+}
+
+/// Whether the item's comma-separated `hide` list has the state.
+fn is_hidden(item: &WidgetItem, state: &str) -> bool {
+    item.metadata
+        .get("hide")
+        .is_some_and(|states| states.split(',').any(|key| js::trim(key) == state))
+}
+
 /// Ported from src/widgets/shared/__tests__/raw-or-labeled.test.ts. The label
 /// editing functions tested there belong to the TUI.
 #[cfg(test)]
@@ -164,7 +190,7 @@ mod tests {
     #[test]
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
-        let ported = ["model", "version"];
+        let ported = ["git-branch", "model", "version"];
         assert_eq!(ported.len() + UNPORTED.len(), 104);
         assert!(ported.iter().all(|kind| get(kind).is_some()));
         assert!(UNPORTED.iter().all(|kind| get(kind).is_none()));

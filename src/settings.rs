@@ -30,9 +30,15 @@ pub struct Settings {
     pub global_bold: bool,
     #[serde(default)]
     pub minimalist_mode: bool,
+    #[serde(default = "default_git_cache_ttl_seconds")]
+    pub git_cache_ttl_seconds: f64,
     #[serde(default)]
     powerline: Powerline,
     updatemessage: Option<Value>,
+}
+
+fn default_git_cache_ttl_seconds() -> f64 {
+    5.0
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -64,6 +70,7 @@ pub struct WidgetItem {
     #[serde(default)]
     pub raw_value: bool,
     pub merge: Option<Value>,
+    pub max_width: Option<f64>,
     #[serde(default)]
     pub metadata: HashMap<String, String>,
 }
@@ -84,12 +91,23 @@ impl Settings {
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
         let settings: Settings = serde_json::from_value(value)
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
+        if !(0.0..=60.0).contains(&settings.git_cache_ttl_seconds) {
+            let reason = "gitCacheTtlSeconds must be between 0 and 60";
+            return Err(Error::InvalidSettings(reason.into()));
+        }
         if let Some(name) = settings.unsupported() {
             return Err(Error::UnsupportedSetting(name));
         }
         let unported = settings.unported_widgets();
         if !unported.is_empty() {
             return Err(Error::UnsupportedWidgets(unported));
+        }
+        let option = settings.lines.iter().flatten().find_map(|item| {
+            let option = widgets::get(&item.kind)?.unsupported_option(item)?;
+            Some((item.kind.clone(), option))
+        });
+        if let Some((kind, option)) = option {
+            return Err(Error::UnsupportedOption { kind, option });
         }
         Ok(settings)
     }
@@ -193,15 +211,30 @@ mod tests {
     #[test]
     fn names_every_unported_widget_once() {
         let error = error(
-            r#"{"version":4,"lines":[[{"type":"git-branch"},{"type":"model"}],
-                [{"type":"git-pr"},{"type":"git-branch"},{"type":"not-a-widget"}]]}"#,
+            r#"{"version":4,"lines":[[{"type":"git-changes"},{"type":"model"}],
+                [{"type":"git-pr"},{"type":"git-changes"},{"type":"not-a-widget"}]]}"#,
         );
-        assert_eq!(error.to_string(), "Unsupported widgets: git-branch, git-pr");
+        assert_eq!(
+            error.to_string(),
+            "Unsupported widgets: git-changes, git-pr"
+        );
+    }
+
+    #[test]
+    fn names_an_unsupported_option_with_its_widget() {
+        let error = error(r#"{"version":4,"lines":[[{"type":"git-branch","maxWidth":9}]]}"#);
+        assert_eq!(error.to_string(), "Unsupported option: git-branch maxWidth");
     }
 
     #[test]
     fn rejects_malformed_settings() {
-        for settings in ["{", "[]", r#"{"version":4}"#] {
+        for settings in [
+            "{",
+            "[]",
+            r#"{"version":4}"#,
+            r#"{"version":4,"lines":[],"gitCacheTtlSeconds":61}"#,
+            r#"{"version":4,"lines":[],"gitCacheTtlSeconds":-1}"#,
+        ] {
             assert!(
                 matches!(error(settings), Error::InvalidSettings(_)),
                 "{settings}"

@@ -23,6 +23,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -48,6 +49,7 @@
         ]
       },
       "input": "{\"model\":\"Claude Opus 4.6 (1M context)\",\"version\":\"1\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Claude Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
       "success": true
     },
@@ -73,6 +75,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\"}}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: claude-opus-4-6[1m]\u001b[39m\n",
       "success": true
     },
@@ -98,6 +101,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"x\",\"display_name\":\"\"},\"version\":\"1\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
       "success": true
     },
@@ -123,6 +127,7 @@
         ]
       },
       "input": "{\"model\":\"A (b) c (d)\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
       "success": true
     },
@@ -148,6 +153,7 @@
         ]
       },
       "input": "{\"model\":\"A (b) c\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: A (b) c\u001b[39m\n",
       "success": true
     },
@@ -173,6 +179,7 @@
         ]
       },
       "input": "{\"model\":\"A)\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: A)\u001b[39m\n",
       "success": true
     },
@@ -197,6 +204,7 @@
         ]
       },
       "input": "{\"model\":\"(x)\",\"version\":\"1\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
       "success": true
     },
@@ -222,6 +230,7 @@
         ]
       },
       "input": "{\"model\":\"A　(b)\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
       "success": true
     },
@@ -247,6 +256,7 @@
         ]
       },
       "input": "{\"model\":\"日本語モデル 🚀\",\"version\":\"1\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: 日本語モデル 🚀\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
       "success": true
     },
@@ -272,6 +282,7 @@
         ]
       },
       "input": "{\"model\":\"A\",\"version\":null}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
       "success": true
     },
@@ -297,6 +308,7 @@
         ]
       },
       "input": "{}",
+      "jj": false,
       "stdout": "",
       "success": true
     },
@@ -322,6 +334,7 @@
         ]
       },
       "input": "{\"model\":\"A\",\"model\":\"B\",\"version\":\"1\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: B\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
       "success": true
     },
@@ -347,6 +360,7 @@
         ]
       },
       "input": "{\"model\":null}",
+      "jj": false,
       "stdout": "",
       "success": false
     },
@@ -372,6 +386,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":null,\"display_name\":\"A\"}}",
+      "jj": false,
       "stdout": "",
       "success": false
     },
@@ -397,6 +412,7 @@
         ]
       },
       "input": "{\"model\":1}",
+      "jj": false,
       "stdout": "",
       "success": false
     },
@@ -422,6 +438,7 @@
         ]
       },
       "input": "{\"model\":\"A\",\"version\":1}",
+      "jj": false,
       "stdout": "",
       "success": false
     },
@@ -447,6 +464,7 @@
         ]
       },
       "input": "[]",
+      "jj": false,
       "stdout": "",
       "success": false
     },
@@ -472,6 +490,7 @@
         ]
       },
       "input": "{",
+      "jj": false,
       "stdout": "",
       "success": false
     },
@@ -497,6 +516,7 @@
         ]
       },
       "input": " \n",
+      "jj": false,
       "stdout": "",
       "success": false
     },
@@ -527,6 +547,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n\u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -552,6 +573,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
       "success": true
     },
@@ -582,6 +604,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m - \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -611,6 +634,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -645,6 +669,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -679,6 +704,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -723,6 +749,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -753,6 +780,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -779,6 +807,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -805,6 +834,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m, \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -831,6 +861,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m - \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -857,6 +888,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -883,6 +915,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m :: \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -909,6 +942,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m\u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -935,6 +969,7 @@
         "defaultSeparator": "|"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m | \u001b[38;5;59mv2.1.80\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
       "success": true
     },
@@ -961,6 +996,7 @@
         "defaultSeparator": ","
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m, \u001b[38;5;59m, \u001b[39m, \u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -987,6 +1023,7 @@
         "defaultSeparator": ""
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m\u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -1014,6 +1051,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mOpus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m2.1.80\u001b[39m\n",
       "success": true
     },
@@ -1040,6 +1078,7 @@
         "minimalistMode": true
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mOpus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m2.1.80\u001b[39m\n",
       "success": true
     },
@@ -1071,6 +1110,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mM Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -1100,6 +1140,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[1m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[2m\u001b[38;5;59m | \u001b[39m\u001b[22m\u001b[2m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[22m\n",
       "success": true
     },
@@ -1119,6 +1160,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
       "success": true
     },
@@ -1145,6 +1187,7 @@
         "globalBold": true
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[1m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[38;5;59m | \u001b[39m\u001b[22m\u001b[1m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[22m\n",
       "success": true
     },
@@ -1172,6 +1215,7 @@
         "defaultPaddingSide": "both"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m\n",
       "success": true
     },
@@ -1200,6 +1244,7 @@
         "defaultPaddingSide": "both"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;5;26m  \u001b[49m\u001b[48;5;26m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[48;5;26m  \u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[0m  \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m  \u001b[0m\n",
       "success": true
     },
@@ -1227,6 +1272,7 @@
         "defaultPaddingSide": "left"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -1255,6 +1301,7 @@
         "defaultPaddingSide": "left"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;5;26m  \u001b[49m\u001b[48;5;26m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[0m  \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -1282,6 +1329,7 @@
         "defaultPaddingSide": "right"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m\n",
       "success": true
     },
@@ -1310,6 +1358,7 @@
         "defaultPaddingSide": "right"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;5;26m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[48;5;26m  \u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m  \u001b[0m\n",
       "success": true
     },
@@ -1338,6 +1387,7 @@
         "inheritSeparatorColors": true
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[48;5;188m\u001b[38;5;160m | \u001b[39m\u001b[49m\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -1376,6 +1426,7 @@
         "inheritSeparatorColors": true
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160m | \u001b[39m\u001b[49m\u001b[22m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
       "success": true
     },
@@ -1415,6 +1466,7 @@
         "defaultSeparator": "-"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160m - \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160m - \u001b[39m\u001b[49m\u001b[22m - \u001b[38;5;59mv2.1.80\u001b[39m\u001b[38;5;59m - \u001b[39m\u001b[38;5;59m - \u001b[39m - \u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
       "success": true
     },
@@ -1452,6 +1504,7 @@
         ]
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
       "success": true
     },
@@ -1493,6 +1546,7 @@
         "defaultSeparator": "|"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[1m\u001b[2m\u001b[48;5;16m\u001b[38;5;70mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70mv2.1.80\u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\n",
       "success": true
     },
@@ -1533,6 +1587,7 @@
         "defaultSeparator": "|"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;5;188m\u001b[38;5;23m \u001b[39m\u001b[49m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;23mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;188m\u001b[38;5;23m \u001b[39m\u001b[49m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m \u001b[39m\u001b[38;5;23mv2.1.80\u001b[39m\u001b[38;5;23m \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m \u001b[39m\u001b[38;5;23mModel: Opus 4.6\u001b[39m\u001b[38;5;23m \u001b[39m\n",
       "success": true
     },
@@ -1574,6 +1629,7 @@
         "defaultSeparator": "|"
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;5;188m \u001b[49m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;188m \u001b[49m | \u001b[38;5;59m | \u001b[39m | \u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m | \u001b[38;5;59m | \u001b[39m | \u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
       "success": true
     },
@@ -1605,6 +1661,7 @@
         "defaultPadding": " "
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[0m \u001b[0mModel: Opus 4.6\u001b[0m \u001b[0m\u001b[38;5;30m | \u001b[39m\u001b[0m \u001b[0mv2.1.80\u001b[0m \u001b[0m\n",
       "success": true
     },
@@ -2217,6 +2274,7 @@
         "colorLevel": 0
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n",
       "success": true
     },
@@ -2256,6 +2314,7 @@
         "defaultPadding": " "
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m \u001b[1m\u001b[2mModel: Opus 4.6\u001b[22m  |  v2.1.80  |  Model: Opus 4.6 \n",
       "success": true
     },
@@ -2868,6 +2927,7 @@
         "colorLevel": 1
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[30mModel: Opus 4.6\u001b[39m\u001b[30m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[90mModel: Opus 4.6\u001b[39m\u001b[90m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[31mModel: Opus 4.6\u001b[39m\u001b[31m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[91mModel: Opus 4.6\u001b[39m\u001b[91m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[32mModel: Opus 4.6\u001b[39m\u001b[32m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[92mModel: Opus 4.6\u001b[39m\u001b[92m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[33mModel: Opus 4.6\u001b[39m\u001b[33m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[93mModel: Opus 4.6\u001b[39m\u001b[93m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[34mModel: Opus 4.6\u001b[39m\u001b[34m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[94mModel: Opus 4.6\u001b[39m\u001b[94m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[35mModel: Opus 4.6\u001b[39m\u001b[35m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[95mModel: Opus 4.6\u001b[39m\u001b[95m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[36m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[96mModel: Opus 4.6\u001b[39m\u001b[96m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[37mModel: Opus 4.6\u001b[39m\u001b[37m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[97mModel: Opus 4.6\u001b[39m\u001b[97m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[40mModel: Opus 4.6\u001b[39m\u001b[40m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[100mModel: Opus 4.6\u001b[39m\u001b[100m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[41mModel: Opus 4.6\u001b[39m\u001b[41m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[101mModel: Opus 4.6\u001b[39m\u001b[101m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[42mModel: Opus 4.6\u001b[39m\u001b[42m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[102mModel: Opus 4.6\u001b[39m\u001b[102m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[43mModel: Opus 4.6\u001b[39m\u001b[43m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[103mModel: Opus 4.6\u001b[39m\u001b[103m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[44mModel: Opus 4.6\u001b[39m\u001b[44m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[104mModel: Opus 4.6\u001b[39m\u001b[104m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[45mModel: Opus 4.6\u001b[39m\u001b[45m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[105mModel: Opus 4.6\u001b[39m\u001b[105m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[46mModel: Opus 4.6\u001b[39m\u001b[46m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[106mModel: Opus 4.6\u001b[39m\u001b[106m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[47mModel: Opus 4.6\u001b[39m\u001b[47m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[107mModel: Opus 4.6\u001b[39m\u001b[107m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -2907,6 +2967,7 @@
         "defaultPadding": " "
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[47m \u001b[49m\u001b[1m\u001b[2m\u001b[47m\u001b[31mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[47m \u001b[49m\u001b[90m | \u001b[39m\u001b[0m \u001b[0m\u001b[90mv2.1.80\u001b[39m\u001b[0m \u001b[0m\u001b[90m | \u001b[39m\u001b[0m \u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
       "success": true
     },
@@ -3519,6 +3580,7 @@
         "colorLevel": 2
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;5;16mModel: Opus 4.6\u001b[39m\u001b[38;5;16m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;59mModel: Opus 4.6\u001b[39m\u001b[38;5;59m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[38;5;160m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;203mModel: Opus 4.6\u001b[39m\u001b[38;5;203m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;70mModel: Opus 4.6\u001b[39m\u001b[38;5;70m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;155mModel: Opus 4.6\u001b[39m\u001b[38;5;155m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;178mModel: Opus 4.6\u001b[39m\u001b[38;5;178m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;227mModel: Opus 4.6\u001b[39m\u001b[38;5;227m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;26mModel: Opus 4.6\u001b[39m\u001b[38;5;26m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;111mModel: Opus 4.6\u001b[39m\u001b[38;5;111m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;96mModel: Opus 4.6\u001b[39m\u001b[38;5;96m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;140mModel: Opus 4.6\u001b[39m\u001b[38;5;140m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;30m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;80mModel: Opus 4.6\u001b[39m\u001b[38;5;80m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;188mModel: Opus 4.6\u001b[39m\u001b[38;5;188m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;231mModel: Opus 4.6\u001b[39m\u001b[38;5;231m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;16mModel: Opus 4.6\u001b[39m\u001b[48;5;16m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;59mModel: Opus 4.6\u001b[39m\u001b[48;5;59m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;160mModel: Opus 4.6\u001b[39m\u001b[48;5;160m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;203mModel: Opus 4.6\u001b[39m\u001b[48;5;203m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;70mModel: Opus 4.6\u001b[39m\u001b[48;5;70m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;155mModel: Opus 4.6\u001b[39m\u001b[48;5;155m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;178mModel: Opus 4.6\u001b[39m\u001b[48;5;178m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;227mModel: Opus 4.6\u001b[39m\u001b[48;5;227m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;26mModel: Opus 4.6\u001b[39m\u001b[48;5;26m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;111mModel: Opus 4.6\u001b[39m\u001b[48;5;111m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;96mModel: Opus 4.6\u001b[39m\u001b[48;5;96m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;140mModel: Opus 4.6\u001b[39m\u001b[48;5;140m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;30mModel: Opus 4.6\u001b[39m\u001b[48;5;30m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;80mModel: Opus 4.6\u001b[39m\u001b[48;5;80m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;188mModel: Opus 4.6\u001b[39m\u001b[48;5;188m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;231mModel: Opus 4.6\u001b[39m\u001b[48;5;231m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;0mModel: Opus 4.6\u001b[39m\u001b[48;5;0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;255mModel: Opus 4.6\u001b[39m\u001b[48;5;255m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;5;12mModel: Opus 4.6\u001b[39m\u001b[48;5;12m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;16mModel: Opus 4.6\u001b[39m\u001b[48;5;16m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;231mModel: Opus 4.6\u001b[39m\u001b[48;5;231m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;244mModel: Opus 4.6\u001b[39m\u001b[48;5;244m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;67mModel: Opus 4.6\u001b[39m\u001b[48;5;67m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;5;244mModel: Opus 4.6\u001b[39m\u001b[48;5;244m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;234mModel: Opus 4.6\u001b[39m\u001b[48;5;234m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -3558,6 +3620,7 @@
         "defaultPadding": " "
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;5;188m \u001b[49m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;188m \u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
       "success": true
     },
@@ -4170,6 +4233,7 @@
         "colorLevel": 3
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[38;2;0;0;0mModel: Opus 4.6\u001b[39m\u001b[38;2;0;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;85;87;83mModel: Opus 4.6\u001b[39m\u001b[38;2;85;87;83m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[38;2;204;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;239;41;41mModel: Opus 4.6\u001b[39m\u001b[38;2;239;41;41m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;78;154;6mModel: Opus 4.6\u001b[39m\u001b[38;2;78;154;6m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;138;226;52mModel: Opus 4.6\u001b[39m\u001b[38;2;138;226;52m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;196;160;0mModel: Opus 4.6\u001b[39m\u001b[38;2;196;160;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;252;233;79mModel: Opus 4.6\u001b[39m\u001b[38;2;252;233;79m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;52;101;164mModel: Opus 4.6\u001b[39m\u001b[38;2;52;101;164m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;114;159;207mModel: Opus 4.6\u001b[39m\u001b[38;2;114;159;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;117;80;123mModel: Opus 4.6\u001b[39m\u001b[38;2;117;80;123m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;173;127;168mModel: Opus 4.6\u001b[39m\u001b[38;2;173;127;168m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[38;2;6;152;154m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;52;226;226mModel: Opus 4.6\u001b[39m\u001b[38;2;52;226;226m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;211;215;207mModel: Opus 4.6\u001b[39m\u001b[38;2;211;215;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;238;238;236mModel: Opus 4.6\u001b[39m\u001b[38;2;238;238;236m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;0;0;0mModel: Opus 4.6\u001b[39m\u001b[48;2;0;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;85;87;83mModel: Opus 4.6\u001b[39m\u001b[48;2;85;87;83m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[48;2;204;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;239;41;41mModel: Opus 4.6\u001b[39m\u001b[48;2;239;41;41m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;78;154;6mModel: Opus 4.6\u001b[39m\u001b[48;2;78;154;6m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;138;226;52mModel: Opus 4.6\u001b[39m\u001b[48;2;138;226;52m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;196;160;0mModel: Opus 4.6\u001b[39m\u001b[48;2;196;160;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;252;233;79mModel: Opus 4.6\u001b[39m\u001b[48;2;252;233;79m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;52;101;164mModel: Opus 4.6\u001b[39m\u001b[48;2;52;101;164m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;114;159;207mModel: Opus 4.6\u001b[39m\u001b[48;2;114;159;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;117;80;123mModel: Opus 4.6\u001b[39m\u001b[48;2;117;80;123m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;173;127;168mModel: Opus 4.6\u001b[39m\u001b[48;2;173;127;168m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[48;2;6;152;154m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;52;226;226mModel: Opus 4.6\u001b[39m\u001b[48;2;52;226;226m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;211;215;207mModel: Opus 4.6\u001b[39m\u001b[48;2;211;215;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;238;238;236mModel: Opus 4.6\u001b[39m\u001b[48;2;238;238;236m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;0mModel: Opus 4.6\u001b[39m\u001b[48;5;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;255mModel: Opus 4.6\u001b[39m\u001b[48;5;255m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;5;12mModel: Opus 4.6\u001b[39m\u001b[48;5;12m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;0;0;0mModel: Opus 4.6\u001b[39m\u001b[48;2;0;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;255;255;255mModel: Opus 4.6\u001b[39m\u001b[48;2;255;255;255m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;127;128;129mModel: Opus 4.6\u001b[39m\u001b[48;2;127;128;129m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;95;135;175mModel: Opus 4.6\u001b[39m\u001b[48;2;95;135;175m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;2;128;128;128mModel: Opus 4.6\u001b[39m\u001b[48;2;128;128;128m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;28;28;28mModel: Opus 4.6\u001b[39m\u001b[48;2;28;28;28m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n",
       "success": true
     },
@@ -4209,8 +4273,874 @@
         "defaultPadding": " "
       },
       "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
       "stdout": "\u001b[0m\u001b[48;2;211;215;207m \u001b[49m\u001b[1m\u001b[2m\u001b[48;2;211;215;207m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;2;211;215;207m \u001b[49m\u001b[38;2;85;87;83m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[0m \u001b[0m\u001b[38;2;85;87;83m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
       "success": true
+    },
+    {
+      "name": "control sequences in a name",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"a\\u001b]52;c;AAAA\\u0007b\\u001b[2Jc\\td\\re2Jf\",\"version\":\"\\u001b[31m1\\u001b[39m\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: abc def\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv\u001b[31m1\u001b[39m\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "name with nothing left to show",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"\\u001b[2J\\u0007\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: \u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "hyperlink in a name",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"\\u001b]8;;https://example.com/text\\u001b]8;;\\u0007\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: \u001b]8;;https://example.com/\u001b\\text\u001b]8;;\u0007\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "invisible name",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"\\u001b[31m \\u001b[39m\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true
+    },
+    {
+      "name": "escape before a character outside the BMP",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"a\\u001b🚀b\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: a�b\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "control sequences in a separator",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": "\t\u001b[2J:\n"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m :\n\u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "icons",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "metadata": {
+                "label": " "
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": " "
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m Opus 4.6\u001b[39m\u001b[38;5;59m \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "icon before a space in another element",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": "󰀁"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultPadding": " "
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59m󰀁\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in main/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main/sub\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ linked\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in unborn",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/unborn\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in slash",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/slash\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ feature/日本語#1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in tagged",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/tagged\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ release\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in other",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/other\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ refs/other/x\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ (80fe94c)\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/missing\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in main/malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main/malformed\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in planted/repo.git/refs",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/planted/repo.git/refs\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch in a colocated jj repository",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/colocated\"}",
+      "jj": true,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch hidden in a colocated jj repository",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/colocated\"}",
+      "jj": true,
+      "stdout": "",
+      "success": true
+    },
+    {
+      "name": "git-branch in a git repository under a jj workspace",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": true,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ (80fe94c)\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch without jj in a colocated repository",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/colocated\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ (80fe94c)\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch raw",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96mmain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch minimalist",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "minimalistMode": true
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96mmain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch minimalist outside a repository",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "minimalistMode": true
+      },
+      "input": "{\"cwd\":\"{root}/outside\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch hidden outside a repository",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch with an icon",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch without a symbol",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96mmain\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch styled",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "color": "red",
+              "bold": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-branch"
+            }
+          ]
+        ],
+        "defaultPadding": " "
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;160m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "git-branch without caching",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ],
+        "gitCacheTtlSeconds": 0
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "workspace directories",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\" \",\"workspace\":{\"current_dir\":\"{root}/detached\",\"project_dir\":\"{root}/main\"}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ (80fe94c)\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "workspace project directory",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"workspace\":{\"project_dir\":\"{root}/main\"}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "workspace null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"workspace\":null}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "cwd null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"cwd\":null}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "workspace directory null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"workspace\":{\"current_dir\":null}}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "workspace array",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"workspace\":[]}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "model array",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":[],\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
     }
   ]
 }

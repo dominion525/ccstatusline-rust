@@ -3,9 +3,10 @@
 use std::borrow::Cow;
 
 use crate::color::{self, Style};
+use crate::context::Context;
 use crate::js;
 use crate::settings::{PaddingSide, Settings, WidgetItem};
-use crate::status::StatusJson;
+use crate::terminal;
 use crate::widgets;
 
 struct Element<'a> {
@@ -13,10 +14,10 @@ struct Element<'a> {
     item: &'a WidgetItem,
 }
 
-pub fn render_line(items: &[WidgetItem], settings: &Settings, status: &StatusJson) -> String {
+pub fn render_line(items: &[WidgetItem], settings: &Settings, context: &Context) -> String {
     let texts: Vec<Option<String>> = items
         .iter()
-        .map(|item| widget_text(item, settings, status))
+        .map(|item| widget_text(item, settings, context))
         .collect();
     let elements = build_elements(items, &texts, settings);
     join_elements(&elements, settings)
@@ -24,7 +25,7 @@ pub fn render_line(items: &[WidgetItem], settings: &Settings, status: &StatusJso
 
 /// The widget's text; `None` for separators, unknown widgets and widgets with
 /// nothing to show.
-fn widget_text(item: &WidgetItem, settings: &Settings, status: &StatusJson) -> Option<String> {
+fn widget_text(item: &WidgetItem, settings: &Settings, context: &Context) -> Option<String> {
     let widget = widgets::get(&item.kind)?;
     let item = if settings.minimalist_mode {
         Cow::Owned(WidgetItem {
@@ -34,7 +35,8 @@ fn widget_text(item: &WidgetItem, settings: &Settings, status: &StatusJson) -> O
     } else {
         Cow::Borrowed(item)
     };
-    widget.render(&item, status).filter(|text| !text.is_empty())
+    let text = widget.render(&item, context)?;
+    Some(terminal::sanitize(&text).into_owned()).filter(|text| !text.is_empty())
 }
 
 fn build_elements<'a>(
