@@ -73,12 +73,22 @@ impl NumberFormat {
 
 /// A count such as `950`, `1.5k` or `2.0M`.
 pub fn format_tokens(count: f64, format: NumberFormat) -> String {
+    format_tokens_by(count, format, 1)
+}
+
+/// A count such as `950`, `2k` or `2.0M`.
+pub fn format_tokens_in_whole_k(count: f64, format: NumberFormat) -> String {
+    format_tokens_by(count, format, 0)
+}
+
+/// `k_decimals` are the decimals of thousands unless the format says how many.
+fn format_tokens_by(count: f64, format: NumberFormat, k_decimals: usize) -> String {
     // What would round up to 1000k is shown in millions
-    let k_decimals = format.effective_decimals(1);
-    if count >= 1_000_000.0 - 500.0 / 10f64.powi(k_decimals as i32) {
+    let effective_decimals = format.effective_decimals(k_decimals);
+    if count >= 1_000_000.0 - 500.0 / 10f64.powi(effective_decimals as i32) {
         format!("{}M", format.render(count / 1_000_000.0, 1))
     } else if count >= 1000.0 {
-        format!("{}k", format.render(count / 1000.0, 1))
+        format!("{}k", format.render(count / 1000.0, k_decimals))
     } else {
         js::number_to_string(count)
     }
@@ -87,6 +97,11 @@ pub fn format_tokens(count: f64, format: NumberFormat) -> String {
 /// A percentage such as `84.5%`.
 pub fn format_percent(percent: f64, format: NumberFormat) -> String {
     format!("{}%", format.render(percent, 1))
+}
+
+/// A percentage such as `85%`.
+pub fn format_whole_percent(percent: f64, format: NumberFormat) -> String {
+    format!("{}%", format.render(percent, 0))
 }
 
 /// Ported from src/utils/__tests__/number-format.test.ts, without the cases for

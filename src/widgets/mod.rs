@@ -1,5 +1,6 @@
 //! The widgets a status line is made of.
 
+mod context_usage;
 mod git_branch;
 mod model;
 mod token_count;
@@ -25,6 +26,9 @@ pub trait Widget {
 
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
+        "context-bar" => Some(&context_usage::ContextBar),
+        "context-length" => Some(&context_usage::ContextLength),
+        "context-percentage" => Some(&context_usage::ContextPercentage),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-branch" => Some(&git_branch::GitBranch),
         "model" => Some(&model::Model),
@@ -83,9 +87,7 @@ const UNPORTED: &[&str] = &[
     "input-speed",
     "output-speed",
     "total-speed",
-    "context-length",
     "context-window",
-    "context-percentage",
     "context-percentage-usable",
     "session-clock",
     "session-cost",
@@ -118,7 +120,6 @@ const UNPORTED: &[&str] = &[
     "spend-limit-usage",
     "spend-limit-amount",
     "reset-timer",
-    "context-bar",
     "skills",
     "thinking-effort",
     "vim-mode",
@@ -196,6 +197,9 @@ mod tests {
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
         let ported = [
+            "context-bar",
+            "context-length",
+            "context-percentage",
             "fable-weekly-usage",
             "git-branch",
             "model",

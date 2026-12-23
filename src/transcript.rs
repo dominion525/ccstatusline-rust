@@ -30,18 +30,26 @@ impl TokenTotals {
     }
 }
 
-/// The session's totals. A transcript that is missing or can't be read to its
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct TokenMetrics {
+    pub totals: TokenTotals,
+    /// The tokens in the context, as far as the transcript tells.
+    pub context_length: f64,
+}
+
+/// The session's token counts. A transcript that is missing or can't be read to its
 /// end counts as empty.
-pub fn read_token_totals(path: &Path) -> TokenTotals {
+pub fn read_token_metrics(path: &Path) -> TokenMetrics {
     File::open(path)
         .and_then(|file| count_tokens(BufReader::with_capacity(READ_BUFFER_BYTES, file)))
         .unwrap_or_default()
 }
 
-fn count_tokens(mut reader: impl BufRead) -> io::Result<TokenTotals> {
-    // Most records have no usage. Looking for the key costs less than parsing
-    // them; a key can also be written with \u escapes
+fn count_tokens(mut reader: impl BufRead) -> io::Result<TokenMetrics> {
+    // Most records don't matter here. Looking for what the others have costs
+    // less than parsing them; it can also be written with \u escapes
     let usage_key = Finder::new("\"usage\"");
+    let boundary = Finder::new(COMPACT_BOUNDARY);
     let escape = Finder::new("\\u");
 
     let mut counter = Counter::default();
@@ -53,20 +61,63 @@ fn count_tokens(mut reader: impl BufRead) -> io::Result<TokenTotals> {
             record = record.strip_prefix(b"\xef\xbb\xbf").unwrap_or(record);
             is_first = false;
         }
-        if (usage_key.find(record).is_some() || escape.find(record).is_some())
-            && let Some(message) = parse_message(record)
+        if [&usage_key, &boundary, &escape]
+            .iter()
+            .any(|text| text.find(record).is_some())
+            && let Some(record) = parse_record(record)
         {
-            counter.add(message);
+            counter.add(record);
         }
         line.clear();
     }
     Ok(counter.finish())
 }
 
+/// The subtype of the record Claude Code writes where it compacted the context.
+const COMPACT_BOUNDARY: &str = "compact_boundary";
+
 #[derive(Deserialize)]
 struct Record {
+    r#type: Option<Value>,
+    subtype: Option<Value>,
+    timestamp: Option<Value>,
+    #[serde(rename = "isSidechain")]
+    is_sidechain: Option<Value>,
+    #[serde(rename = "isApiErrorMessage")]
+    is_api_error: Option<Value>,
+    #[serde(rename = "compactMetadata")]
+    compact_metadata: Option<Value>,
     #[serde(default, deserialize_with = "json::object")]
     message: Message,
+}
+
+impl Record {
+    fn is_on_sidechain(&self) -> bool {
+        self.is_sidechain == Some(Value::Bool(true))
+    }
+
+    fn is_compact_boundary(&self) -> bool {
+        self.r#type.as_ref().is_some_and(|kind| kind == "system")
+            && self
+                .subtype
+                .as_ref()
+                .is_some_and(|subtype| subtype == COMPACT_BOUNDARY)
+            && !self.is_on_sidechain()
+    }
+
+    /// The size of the context that a compaction left.
+    fn compacted_tokens(&self) -> Option<f64> {
+        let tokens = self.compact_metadata.as_ref()?.get("postTokens")?;
+        tokens.as_f64().map(|tokens| tokens.max(0.0))
+    }
+
+    /// When a response of the main conversation was written.
+    fn response_at_ms(&self) -> Option<f64> {
+        if self.is_on_sidechain() || self.is_api_error.as_ref().is_some_and(is_truthy) {
+            return None;
+        }
+        js::parse_date(self.timestamp.as_ref()?.as_str()?)
+    }
 }
 
 /// The parts of a message that count. Absent and `null` differ in all of them.
@@ -84,25 +135,33 @@ fn present<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<Value>, 
     Value::deserialize(deserializer).map(Some)
 }
 
-/// The record's message, if the line is a record that has one.
-fn parse_message(line: &[u8]) -> Option<Message> {
+fn parse_record(line: &[u8]) -> Option<Record> {
     let mut deserializer = serde_json::Deserializer::from_slice(line);
     let record: Result<Record, _> = json::object(&mut deserializer);
     if let Ok(record) = record
         && deserializer.end().is_ok()
     {
-        return Some(record.message);
+        return Some(record);
     }
 
     // Reading only the fields above fails on some records the original accepts,
     // such as ones that repeat a key or have a message of another type
     let mut record = json::parse(&String::from_utf8_lossy(line)).ok()?;
-    let message = record.get_mut("message")?;
-    let mut take = |key| message.get_mut(key).map(Value::take);
-    Some(Message {
-        id: take("id"),
-        stop_reason: take("stop_reason"),
-        usage: take("usage"),
+    let mut take = |key| record.get_mut(key).map(Value::take);
+    let mut message = take("message").unwrap_or_default();
+    let mut take_from_message = |key| message.get_mut(key).map(Value::take);
+    Some(Record {
+        message: Message {
+            id: take_from_message("id"),
+            stop_reason: take_from_message("stop_reason"),
+            usage: take_from_message("usage"),
+        },
+        r#type: take("type"),
+        subtype: take("subtype"),
+        timestamp: take("timestamp"),
+        is_sidechain: take("isSidechain"),
+        is_api_error: take("isApiErrorMessage"),
+        compact_metadata: take("compactMetadata"),
     })
 }
 
@@ -111,6 +170,8 @@ struct Entry {
     message_id: Option<String>,
     /// Whether the record says the response is still being written.
     is_unfinished: bool,
+    /// When it was written, if it tells the length of the context.
+    at_ms: Option<f64>,
     tokens: TokenTotals,
 }
 
@@ -122,10 +183,25 @@ struct Counter {
     has_stop_reasons: bool,
     counted_output: HashMap<String, f64>,
     last: Option<Entry>,
+    /// The time and context length of the latest response since the last
+    /// compaction.
+    latest: Option<(f64, f64)>,
+    /// What the last compaction left.
+    compacted_tokens: Option<f64>,
 }
 
 impl Counter {
-    fn add(&mut self, message: Message) {
+    fn add(&mut self, record: Record) {
+        let is_boundary = record.is_compact_boundary();
+        if is_boundary {
+            self.compacted_tokens = record.compacted_tokens();
+            self.latest = None;
+            if let Some(last) = &mut self.last {
+                last.at_ms = None;
+            }
+        }
+        let at_ms = record.response_at_ms().filter(|_| !is_boundary);
+        let message = record.message;
         let Some(usage) = message.usage.filter(is_truthy) else {
             return;
         };
@@ -137,6 +213,7 @@ impl Counter {
                 _ => None,
             },
             is_unfinished: message.stop_reason == Some(Value::Null),
+            at_ms,
             tokens: parse_usage(&usage),
         };
 
@@ -145,6 +222,7 @@ impl Counter {
         if has_stop_reason && !self.has_stop_reasons {
             self.has_stop_reasons = true;
             self.totals = TokenTotals::default();
+            self.latest = None;
             self.counted_output.clear();
         }
         if !self.has_stop_reasons || is_finished {
@@ -170,14 +248,25 @@ impl Counter {
         self.totals.output += tokens.output;
         self.totals.cache_read += tokens.cache_read;
         self.totals.cache_creation += tokens.cache_creation;
+
+        if let Some(at_ms) = entry.at_ms
+            && self.latest.is_none_or(|(latest_ms, _)| at_ms > latest_ms)
+        {
+            let length = tokens.input + tokens.cache_creation + tokens.cache_read;
+            self.latest = Some((at_ms, length));
+        }
     }
 
-    fn finish(mut self) -> TokenTotals {
+    fn finish(mut self) -> TokenMetrics {
         // The response being written right now counts too
         if let Some(entry) = self.last.take_if(|entry| entry.is_unfinished) {
             self.count(&entry);
         }
-        self.totals
+        let latest_length = self.latest.map(|(_, length)| length);
+        TokenMetrics {
+            totals: self.totals,
+            context_length: latest_length.or(self.compacted_tokens).unwrap_or(0.0),
+        }
     }
 }
 
@@ -236,7 +325,7 @@ fn parse_response(line: &[u8]) -> Option<f64> {
     let response: Result<Response, _> = json::object(&mut deserializer);
     let response = match response {
         Ok(response) if deserializer.end().is_ok() => response,
-        // As in `parse_message`
+        // As in `parse_record`
         _ => {
             let mut record = json::parse(&String::from_utf8_lossy(line)).ok()?;
             let mut take = |key| record.get_mut(key).map(Value::take);
@@ -322,8 +411,7 @@ fn is_truthy(value: &Value) -> bool {
 }
 
 /// The token cases of src/utils/__tests__/jsonl-metrics.test.ts and the forward
-/// reading cases of jsonl-lines.test.ts, without the context length, which this
-/// port doesn't have yet.
+/// reading cases of jsonl-lines.test.ts.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -339,7 +427,73 @@ mod tests {
     }
 
     fn count(transcript: impl AsRef<[u8]>) -> TokenTotals {
-        count_tokens(transcript.as_ref()).unwrap()
+        count_tokens(transcript.as_ref()).unwrap().totals
+    }
+
+    fn context_length(records: &[&str]) -> f64 {
+        let transcript = records.join("\n");
+        count_tokens(transcript.as_bytes()).unwrap().context_length
+    }
+
+    /// A finished response written at that second, with more fields as JSON.
+    fn response(second: u32, input: u32, fields: &str) -> String {
+        let message = r#""stop_reason":"end_turn","usage":{"output_tokens":9,"cache_read_input_tokens":20,"cache_creation_input_tokens":3,"input_tokens":"#;
+        format!(
+            r#"{{"timestamp":"2026-01-01T10:00:{second:02}.000Z"{fields},"message":{{{message}{input}}}}}}}"#
+        )
+    }
+
+    fn boundary(fields: &str) -> String {
+        format!(r#"{{"type":"system","subtype":"compact_boundary"{fields}}}"#)
+    }
+
+    #[test]
+    fn measures_the_context_of_the_latest_main_response() {
+        let early = response(1, 100, "");
+        let late = response(2, 200, "");
+        assert_eq!(context_length(&[]), 0.0);
+        assert_eq!(context_length(&[&early, &late]), 223.0);
+        assert_eq!(context_length(&[&late, &early]), 223.0);
+        assert_eq!(context_length(&[&early, &response(1, 300, "")]), 123.0);
+        for fields in [r#","isSidechain":true"#, r#","isApiErrorMessage":true"#] {
+            assert_eq!(context_length(&[&early, &response(3, 300, fields)]), 123.0);
+        }
+        let untimed = response(3, 300, "").replace("2026-01-01T", "not-a-timestamp ");
+        assert_eq!(context_length(&[&untimed, &early]), 123.0);
+        assert_eq!(context_length(&[&untimed]), 0.0);
+        let unfinished = response(3, 300, "").replace(r#""end_turn""#, "null");
+        assert_eq!(context_length(&[&early, &unfinished]), 323.0);
+        assert_eq!(context_length(&[&early, &unfinished, &late]), 223.0);
+    }
+
+    #[test]
+    fn measures_the_context_since_the_last_compaction() {
+        let before = response(1, 5000, "");
+        let after = response(3, 200, "");
+        let compacted = boundary(r#","compactMetadata":{"preTokens":5023,"postTokens":1800}"#);
+        assert_eq!(context_length(&[&before, &compacted]), 1800.0);
+        assert_eq!(context_length(&[&before, &compacted, &after]), 223.0);
+        assert_eq!(context_length(&[&before, &boundary("")]), 0.0);
+        assert_eq!(context_length(&[&compacted, &boundary("")]), 0.0);
+        for fields in [
+            r#","compactMetadata":{"postTokens":"5"}"#,
+            r#","compactMetadata":{"postTokens":-5}"#,
+            r#","compactMetadata":[5]"#,
+        ] {
+            assert_eq!(context_length(&[&before, &boundary(fields)]), 0.0);
+        }
+        let side = boundary(r#","isSidechain":true"#);
+        assert_eq!(context_length(&[&before, &side]), 5023.0);
+
+        // Neither a repeated response nor one that was being written before
+        // brings the old context back
+        let id = |record: &str| record.replace(r#""message":{"#, r#""message":{"id":"a","#);
+        assert_eq!(
+            context_length(&[&id(&before), &compacted, &id(&after)]),
+            1800.0
+        );
+        let unfinished = before.replace(r#""end_turn""#, "null");
+        assert_eq!(context_length(&[&unfinished, &compacted]), 1800.0);
     }
 
     /// A record with `id` and `stop_reason` as JSON, left out when empty.
@@ -566,7 +720,10 @@ mod tests {
             1,
         );
         std::fs::write(&path, format!("{long}\n{}", usage("", END, [5, 6, 7, 2]))).unwrap();
-        assert_eq!(read_token_totals(&path), totals(7.0, 9.0, 11.0, 3.0));
+        assert_eq!(
+            read_token_metrics(&path).totals,
+            totals(7.0, 9.0, 11.0, 3.0)
+        );
     }
 
     fn reverse_lines(content: &[u8]) -> Vec<Vec<u8>> {
@@ -683,10 +840,10 @@ mod tests {
         assert!(count_tokens(reader).is_err());
 
         let directory = TempDir::new();
-        assert_eq!(read_token_totals(&directory), TokenTotals::default());
+        assert_eq!(read_token_metrics(&directory), TokenMetrics::default());
         assert_eq!(
-            read_token_totals(&directory.join("missing")),
-            TokenTotals::default()
+            read_token_metrics(&directory.join("missing")),
+            TokenMetrics::default()
         );
     }
 }

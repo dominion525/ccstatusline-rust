@@ -4,11 +4,15 @@ use crate::js;
 use crate::number_format::{NumberFormat, format_percent};
 use crate::settings::WidgetItem;
 
+/// The way of showing a percentage that the item names.
+pub fn display(item: &WidgetItem) -> Option<&str> {
+    item.metadata.get("display").map(String::as_str)
+}
+
 /// Whether the item's `display` names a bar.
 pub fn is_shown(item: &WidgetItem) -> bool {
-    let display = item.metadata.get("display").map(String::as_str);
     matches!(
-        display,
+        display(item),
         Some("progress" | "progress-short" | "line" | "slider" | "slider-only")
     )
 }
@@ -22,15 +26,25 @@ pub fn render(
     cursor: Option<f64>,
 ) -> String {
     let text = format_percent(percent, format);
+    beside(display(item), percent, &text, cursor).unwrap_or(text)
+}
+
+/// The bar that `display` names and the text, or `None` if it names none.
+pub fn beside(
+    display: Option<&str>,
+    percent: f64,
+    text: &str,
+    cursor: Option<f64>,
+) -> Option<String> {
     let bar = |width, filled, empty| bar(percent, width, [filled, empty], cursor);
-    match item.metadata.get("display").map(String::as_str) {
-        Some("progress") => format!("[{}] {text}", bar(32, '█', '░')),
-        Some("progress-short") => format!("[{}] {text}", bar(16, '█', '░')),
-        Some("line") => format!("{} {text}", bar(16, '━', '─')),
-        Some("slider") => format!("{} {text}", bar(10, '▓', '░')),
-        Some("slider-only") => bar(10, '▓', '░'),
-        _ => text,
-    }
+    Some(match display? {
+        "progress" => format!("[{}] {text}", bar(32, '█', '░')),
+        "progress-short" => format!("[{}] {text}", bar(16, '█', '░')),
+        "line" => format!("{} {text}", bar(16, '━', '─')),
+        "slider" => format!("{} {text}", bar(10, '▓', '░')),
+        "slider-only" => bar(10, '▓', '░'),
+        _ => return None,
+    })
 }
 
 fn bar(percent: f64, width: usize, [filled, empty]: [char; 2], cursor: Option<f64>) -> String {

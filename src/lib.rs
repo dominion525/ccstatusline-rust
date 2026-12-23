@@ -2,6 +2,7 @@
 
 pub mod color;
 pub mod context;
+mod context_window;
 pub mod credentials;
 pub mod git;
 pub mod http;

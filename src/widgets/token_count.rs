@@ -49,8 +49,8 @@ impl Widget for TokenCount {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let tokens = match context.token_totals() {
-            Some(totals) => (self.total)(&totals),
+        let tokens = match context.token_metrics() {
+            Some(metrics) => (self.total)(&metrics.totals),
             None => (self.fallback)(context.status)?,
         };
         if tokens == 0.0 && is_hidden(item, "zero") {
