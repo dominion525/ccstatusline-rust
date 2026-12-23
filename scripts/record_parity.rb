@@ -4,9 +4,17 @@
 # {root} in an input stands for the directory that tests/fixtures/repositories.sh
 # fills. A transcript is written to {root}/transcript.jsonl for its case, and a case with jj: true runs with that script's stand-in for jj.
 #
+# In an input or a transcript, "{now+60}" with its quotes stands for the time a
+# minute from now in seconds since the Unix epoch, and {iso-60} for the time a
+# minute ago in ISO 8601.
+#
+# The original never gets to real credentials or the network here: its `security`
+# is a stand-in that finds nothing, and its proxy a closed port.
+#
 # Usage: ruby scripts/record_parity.rb <path to ccstatusline's dist/ccstatusline.js>
 require 'json'
 require 'open3'
+require 'time'
 require 'tmpdir'
 
 DIST = File.expand_path(ARGV.fetch(0) { abort "usage: ruby #{$PROGRAM_NAME} <dist/ccstatusline.js>" })
@@ -21,11 +29,19 @@ def model(**options) = { type: 'model', **options }
 def version(**options) = { type: 'version', **options }
 def branch(**options) = { type: 'git-branch', **options }
 def tokens(**options) = { type: 'tokens-input', **options }
+def weekly(display = nil, **options) = { type: 'weekly-usage', metadata: { display: }.compact, **options }
 def sep(character = nil, **options) = { type: 'separator', character:, **options }.compact
 # A widget no version knows, which renders nothing
 def empty = { type: 'renders-nothing' }
 
 CASES = []
+def at_run_time(text, root)
+  now = Time.now
+  text.gsub('{root}', root)
+      .gsub(/"\{now([+-]\d+)\}"/) { (now.to_i + $1.to_i).to_s }
+      .gsub(/\{iso([+-]\d+)\}/) { (now + $1.to_i).utc.iso8601(3) }
+end
+
 def add(name, lines, input: STATUS, jj: false, transcript: nil, **settings)
   lines = lines.map { |line| line.each_with_index.map { |item, i| { id: i.to_s, **item } } }
   CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript: }.compact
@@ -199,22 +215,60 @@ end
   add "tokens-input context window #{window.inspect}", [[tokens, version]], input: { context_window: window, version: '1' }
 end
 
+# Usage limits, as far as the status tells them
+DAY = 86_400
+def limit(percent, resets_at = '{now+217728}') = { rate_limits: { seven_day: { used_percentage: percent, resets_at: } }, version: '1' }
+displays = [nil, 'time', 'progress', 'progress-short', 'slider', 'slider-only', 'line', 'other']
+[{}, { invert: 'true' }, { cursor: 'true' }, { cursor: 'true', invert: 'true' }].each do |metadata|
+  lines = displays.map { |display| [weekly(metadata: { display:, **metadata }.compact)] }
+  [42.06, 0, 100].each { |percent| add "weekly-usage #{percent} #{metadata.keys.join(' ')}", lines, input: limit(percent) }
+end
+[-5, 120, 3.125, 46.875, 5, 12.25, 99.95, '42', ' 1e1 '].each do |percent|
+  add "weekly-usage #{percent.inspect} percent", displays.map { |display| [weekly(display)] }, input: limit(percent)
+end
+[nil, -DAY, 0, 1, 1.5, '{now-60}', '{now+691200}'].each do |resets_at|
+  add "weekly-usage resetting at #{resets_at.inspect}", [[weekly('slider', **(resets_at ? { metadata: { display: 'slider', cursor: 'true' } } : {}))]], input: limit(5, resets_at)
+end
+[1e20, -1e20, 'x', '', true].each { |resets_at| add "weekly-usage resetting at #{resets_at.inspect}", [[weekly, version]], input: limit(5, resets_at) }
+add 'weekly-usage raw', [[weekly(rawValue: true), sep, version]], input: limit(5)
+add 'weekly-usage label', [[weekly(metadata: { label: 'W ' })]], input: limit(5)
+add 'weekly-usage format', [[weekly(numberFormat: { style: 'compact' }), sep, weekly('slider', numberFormat: { decimals: 0 })]], input: limit(5)
+add 'weekly-usage global format', [[weekly(numberFormat: { style: 'compact' })]], input: limit(42.5), numberFormat: { percent: { style: 'whole' }, token: { decimals: 3 } }
+[[], 1, { seven_day: nil }, { seven_day: [] }, { seven_day: { used_percentage: 'x' } }, { seven_day: { used_percentage: true } }].each do |limits|
+  add "weekly-usage with rate limits #{JSON.generate(limits)}", [[weekly, version]], input: { rate_limits: limits, version: '1' }
+end
+{
+  'a recent response' => '{"type":"assistant","timestamp":"{iso-120}"}',
+  'a recent response before other records' => %({"type":"assistant","timestamp":"{iso-120}"}\n{"type":"user","timestamp":"{iso-1}"}\n),
+  'no response' => '{"type":"user","timestamp":"{iso-9999}"}',
+  'only failed responses' => %({"type":"assistant","isApiErrorMessage":true,"timestamp":"{iso-9999}"}\n{"type":"assistant","message":{"model":"<synthetic>"},"timestamp":"{iso-9999}"}),
+  'a response without a time' => '{"type":"assistant"}',
+  'a response from the future' => '{"type":"assistant","timestamp":"{iso+9999}"}'
+}.each do |name, transcript|
+  add "weekly-usage after #{name}", [[weekly]], input: { **limit(5), transcript_path: '{root}/transcript.jsonl' }, transcript:
+end
+
 version = Open3.capture2('node', DIST, '--version', stdin_data: '').first.strip
 cases = Dir.mktmpdir do |directory|
   root = File.join(directory, 'root')
   Dir.mkdir(root)
-  env = { 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
+  stubs = File.join(directory, 'stubs')
+  Dir.mkdir(stubs)
+  File.write("#{stubs}/security", "#!/bin/sh\nexit 44\n", perm: 0o755)
+  env = { 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil,
+          'CLAUDE_CONFIG_DIR' => nil, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => nil,
+          'HTTPS_PROXY' => 'http://127.0.0.1:1', 'NO_PROXY' => nil, 'no_proxy' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
   system(env, 'sh', REPOSITORIES, root, exception: true)
   config = File.join(directory, 'settings.json')
   CASES.each_with_index.map do |c, i|
     # A home per case, so that none reads what another cached
     home = File.join(directory, "home#{i}")
     Dir.mkdir(home)
-    path = c[:jj] ? "#{root}/bin:#{ENV['PATH']}" : ENV['PATH']
+    path = [("#{root}/bin" if c[:jj]), stubs, ENV['PATH']].compact.join(':')
     File.write(config, JSON.generate(c[:settings]))
-    File.write("#{root}/transcript.jsonl", c[:transcript]) if c[:transcript]
+    File.write("#{root}/transcript.jsonl", at_run_time(c[:transcript], root)) if c[:transcript]
     stdout, _stderr, status = Open3.capture3(env.merge('HOME' => home, 'PATH' => path), 'node', DIST, '--config', config,
-                                             stdin_data: c[:input].gsub('{root}', root))
+                                             stdin_data: at_run_time(c[:input], root))
     { **c, stdout: stdout.force_encoding('UTF-8'), success: status.success? }
   end
 end

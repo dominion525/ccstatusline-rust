@@ -1,15 +1,17 @@
-//! Token totals from the transcript Claude Code keeps of a session: one JSON
-//! record a line.
+//! What the transcript Claude Code keeps of a session tells: one JSON record a
+//! line.
 
 use std::collections::HashMap;
 use std::fs::File;
-use std::io::{self, BufRead, BufReader};
+use std::io::{self, BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::Path;
 
 use memchr::memmem::Finder;
+use memchr::memrchr;
 use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
+use crate::js;
 use crate::json;
 
 const READ_BUFFER_BYTES: usize = 1024 * 1024;
@@ -185,6 +187,120 @@ fn parse_usage(usage: &Value) -> TokenTotals {
         output: count("output_tokens"),
         cache_read: count("cache_read_input_tokens"),
         cache_creation: count("cache_creation_input_tokens"),
+    }
+}
+
+/// The model Claude Code names in messages it makes up itself.
+const SYNTHETIC_MODEL: &str = "<synthetic>";
+
+/// When the session's last API response was written, in milliseconds since the
+/// Unix epoch.
+pub fn last_response_at_ms(path: &Path) -> Option<f64> {
+    last_response_at(File::open(path).ok()?).ok()?
+}
+
+fn last_response_at(file: impl Read + Seek) -> io::Result<Option<f64>> {
+    let assistant = Finder::new("\"assistant\"");
+    let escape = Finder::new("\\u");
+    let mut lines = ReverseLines::new(file)?;
+    while let Some(line) = lines.next()? {
+        if assistant.find(&line).is_none() && escape.find(&line).is_none() {
+            continue;
+        }
+        let line = line.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&line);
+        if let Some(timestamp) = parse_response(line) {
+            return Ok(Some(timestamp));
+        }
+    }
+    Ok(None)
+}
+
+#[derive(Deserialize)]
+struct Response {
+    r#type: Option<Value>,
+    timestamp: Option<Value>,
+    #[serde(rename = "isApiErrorMessage")]
+    is_api_error: Option<Value>,
+    message: Option<Value>,
+}
+
+/// The timestamp of the record, if it is an API response.
+fn parse_response(line: &[u8]) -> Option<f64> {
+    let mut deserializer = serde_json::Deserializer::from_slice(line);
+    let response: Result<Response, _> = json::object(&mut deserializer);
+    let response = match response {
+        Ok(response) if deserializer.end().is_ok() => response,
+        // As in `parse_message`
+        _ => {
+            let mut record = json::parse(&String::from_utf8_lossy(line)).ok()?;
+            let mut take = |key| record.get_mut(key).map(Value::take);
+            Response {
+                r#type: take("type"),
+                timestamp: take("timestamp"),
+                is_api_error: take("isApiErrorMessage"),
+                message: take("message"),
+            }
+        }
+    };
+    let model = response.message.as_ref().and_then(|m| m.get("model"));
+    if response.r#type? != "assistant"
+        || response.is_api_error == Some(Value::Bool(true))
+        || model.is_some_and(|model| model == SYNTHETIC_MODEL)
+    {
+        return None;
+    }
+    js::parse_date(response.timestamp?.as_str()?)
+}
+
+/// The lines of a file from its last to its first, without the line feeds.
+struct ReverseLines<R> {
+    reader: R,
+    /// Where in the file `unread` starts.
+    position: u64,
+    /// What was read and not returned yet.
+    unread: Vec<u8>,
+    /// How much of `unread`, from its start, may have a line feed.
+    unsearched: usize,
+}
+
+const REVERSE_CHUNK_BYTES: u64 = 64 * 1024;
+
+impl<R: Read + Seek> ReverseLines<R> {
+    fn new(mut reader: R) -> io::Result<Self> {
+        Ok(ReverseLines {
+            position: reader.seek(SeekFrom::End(0))?,
+            reader,
+            unread: Vec::new(),
+            unsearched: 0,
+        })
+    }
+
+    fn next(&mut self) -> io::Result<Option<Vec<u8>>> {
+        loop {
+            if let Some(index) = memrchr(b'\n', &self.unread[..self.unsearched]) {
+                let line = self.unread.split_off(index + 1);
+                self.unread.pop();
+                self.unsearched = index;
+                return Ok(Some(line));
+            }
+            if self.position == 0 {
+                self.unsearched = 0;
+                let line = std::mem::take(&mut self.unread);
+                return Ok((!line.is_empty()).then_some(line));
+            }
+            // As much again as a long line already has, so that moving it
+            // stays in proportion to its length
+            let size = REVERSE_CHUNK_BYTES
+                .max(self.unread.len() as u64)
+                .min(self.position);
+            self.position -= size;
+            self.reader.seek(SeekFrom::Start(self.position))?;
+            let mut chunk = vec![0; size as usize];
+            self.reader.read_exact(&mut chunk)?;
+            self.unsearched = chunk.len();
+            chunk.append(&mut self.unread);
+            self.unread = chunk;
+        }
     }
 }
 
@@ -445,6 +561,107 @@ mod tests {
         );
         std::fs::write(&path, format!("{long}\n{}", usage("", END, [5, 6, 7, 2]))).unwrap();
         assert_eq!(read_token_totals(&path), totals(7.0, 9.0, 11.0, 3.0));
+    }
+
+    fn reverse_lines(content: &[u8]) -> Vec<Vec<u8>> {
+        let mut lines = ReverseLines::new(io::Cursor::new(content)).unwrap();
+        std::iter::from_fn(|| lines.next().unwrap()).collect()
+    }
+
+    #[test]
+    fn reads_lines_from_the_last_to_the_first() {
+        for content in ["", "a", "a\nb", "a\nb\n", "\na\n\nb", "\n", "\n\n"] {
+            let mut expected: Vec<&str> = content.split('\n').collect();
+            // Nothing is before the first line feed or in an empty file
+            if expected[0].is_empty() {
+                expected.remove(0);
+            }
+            expected.reverse();
+            let lines = reverse_lines(content.as_bytes());
+            assert_eq!(
+                lines,
+                expected.iter().map(|l| l.as_bytes()).collect::<Vec<_>>(),
+                "{content:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn reads_long_lines_in_reverse() {
+        let chunk = REVERSE_CHUNK_BYTES as usize;
+        // Line feeds at, next to and far from where a chunk starts
+        for length in [chunk - 1, chunk, chunk + 1, 5 * chunk + 7] {
+            let long = "é".repeat(length / 2) + if length % 2 == 0 { "" } else { "x" };
+            let content = format!("first\n{long}\nmiddle\n{long}");
+            let expected = [&long, "middle", &long, "first"].map(|line| line.as_bytes().to_vec());
+            assert_eq!(reverse_lines(content.as_bytes()), expected, "{length}");
+        }
+    }
+
+    fn last_response(transcript: impl AsRef<[u8]>) -> Option<f64> {
+        last_response_at(io::Cursor::new(transcript)).unwrap()
+    }
+
+    #[test]
+    fn finds_the_last_response() {
+        let at = |second: u32| format!(r#""timestamp":"1970-01-01T00:00:{second:02}Z""#);
+        let response = |second| format!(r#"{{"type":"assistant",{}}}"#, at(second));
+        assert_eq!(last_response(""), None);
+        assert_eq!(last_response(response(1)), Some(1000.0));
+        assert_eq!(
+            last_response(format!("\u{feff}{}", response(1))),
+            Some(1000.0)
+        );
+        assert_eq!(
+            last_response(format!("{}\n{}\r\n", response(1), response(2))),
+            Some(2000.0)
+        );
+
+        for other in [
+            format!(r#"{{"type":"user",{}}}"#, at(9)),
+            format!(r#"{{"type":"user","x":"assistant",{}}}"#, at(9)),
+            format!(
+                r#"{{"type":"assistant","isApiErrorMessage":true,{}}}"#,
+                at(9)
+            ),
+            format!(
+                r#"{{"type":"assistant","message":{{"model":"<synthetic>"}},{}}}"#,
+                at(9)
+            ),
+            r#"{"type":"assistant"}"#.into(),
+            r#"{"type":"assistant","timestamp":9000}"#.into(),
+            r#"{"type":"assistant","timestamp":"x"}"#.into(),
+            r#"["assistant"]"#.into(),
+            r#"{"type":"assistant","#.into(),
+        ] {
+            let transcript = format!("{}\n{other}", response(1));
+            assert_eq!(last_response(transcript), Some(1000.0), "{other}");
+        }
+        for same in [
+            format!(
+                r#"{{"type":"assistant","isApiErrorMessage":false,"message":null,{}}}"#,
+                at(9)
+            ),
+            format!(
+                r#"{{"type":"assistant","message":{{"model":"claude"}},{}}}"#,
+                at(9)
+            ),
+            format!(
+                r#"{{"type":"user","type":"assistant","x":"\ud83d",{}}}"#,
+                at(9)
+            ),
+            format!(r#"{{"\u0074ype":"\u0061ssistant",{}}}"#, at(9)),
+        ] {
+            let transcript = format!("{}\n{same}", response(1));
+            assert_eq!(last_response(transcript), Some(9000.0), "{same}");
+        }
+    }
+
+    #[test]
+    fn finds_no_response_in_an_unreadable_transcript() {
+        let directory = TempDir::new();
+        assert_eq!(last_response_at_ms(&directory), None);
+        assert_eq!(last_response_at_ms(&directory.join("missing")), None);
     }
 
     #[test]

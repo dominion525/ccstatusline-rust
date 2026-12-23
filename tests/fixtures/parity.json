@@ -7461,6 +7461,2474 @@
       "jj": false,
       "stdout": "",
       "success": false
+    },
+    {
+      "name": "weekly-usage 42.06 ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":42.06,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█████████████░░░░░░░░░░░░░░░░░░░] 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███████░░░░░░░░░] 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓░░░░░░ 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━───────── 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 42.1%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 0 ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":0,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░ 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ──────────────── 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 100 ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":100,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 42.06 invert",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "invert": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":42.06,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███████████████████░░░░░░░░░░░░░] 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█████████░░░░░░░] 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓░░░░ 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━━━─────── 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 57.9%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 0 invert",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "invert": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":0,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 100 invert",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "invert": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":100,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░ 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ──────────────── 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 42.06 cursor",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":42.06,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█████████████░░░░░░░│░░░░░░░░░░░] 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███████░░░│░░░░░] 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓░░│░░░ 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓░░│░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━───│───── 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 42.1%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 0 cursor",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":0,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░░░░░░░░░░│░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░│░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░│░░░ 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░│░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ──────────│───── 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 100 cursor",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":100,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████████│███████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [██████████│█████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓│▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓│▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━━━━│━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 42.06 cursor invert",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":42.06,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███████████│███████░░░░░░░░░░░░░] 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█████│███░░░░░░░] 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓│▓▓░░░░ 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓│▓▓░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━│━━━─────── 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 57.9%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 0 cursor invert",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":0,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███████████│████████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█████│██████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓│▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓│▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━│━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 100 cursor invert",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other",
+                "cursor": "true",
+                "invert": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":100,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░│░░░░░░░░░░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░│░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░│░░░░░░ 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░│░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ─────│────────── 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage -5 percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":-5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [░░░░░░░░░░░░░░░░] 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░ 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ──────────────── 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 0.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 120 percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":120,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 3.125 percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":3.125,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 3.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 3.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 3.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█░░░░░░░░░░░░░░░] 3.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░ 3.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ░░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━─────────────── 3.1%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 3.1%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 46.875 percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":46.875,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 46.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 46.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███████████████░░░░░░░░░░░░░░░░░] 46.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████░░░░░░░░] 46.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓░░░░░ 46.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━━──────── 46.9%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 46.9%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 5 percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█░░░░░░░░░░░░░░░] 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░░ 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━─────────────── 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 12.25 percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":12.25,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 12.3%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 12.3%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 12.3%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [██░░░░░░░░░░░░░░] 12.3%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░░ 12.3%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━────────────── 12.3%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 12.3%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage 99.95 percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":99.95,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [████████████████] 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 100.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage \"42\" percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":\"42\",\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 42.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 42.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [█████████████░░░░░░░░░░░░░░░░░░░] 42.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███████░░░░░░░░░] 42.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓░░░░░░ 42.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━━━━━━───────── 42.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 42.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage \" 1e1 \" percent",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":\" 1e1 \",\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 10.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 10.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 10.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: [██░░░░░░░░░░░░░░] 10.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░░ 10.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ━━────────────── 10.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 10.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":null}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░░ 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at -86400",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":-86400}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░│ 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░│ 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░│ 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at 1.5",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":1.5}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░│ 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at \"{now-60}\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now-60}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░░░░│ 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at \"{now+691200}\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+691200}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: │░░░░░░░░░ 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage resetting at 1.0e+20",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":1e+20}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage resetting at -1.0e+20",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":-1e+20}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage resetting at \"x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"x\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage resetting at \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage resetting at true",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":true}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage raw",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {},
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111m5.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage label",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "label": "W "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mW 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider"
+              },
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;111mWeekly: ▓░░░░░░░░░ 5%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage global format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ],
+        "numberFormat": {
+          "percent": {
+            "style": "whole"
+          },
+          "token": {
+            "decimals": 3
+          }
+        }
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":42.5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 43%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage with rate limits []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":[],\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage with rate limits 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":1,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage with rate limits {\"seven_day\":null}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage with rate limits {\"seven_day\":[]}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":[]},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage with rate limits {\"seven_day\":{\"used_percentage\":\"x\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":\"x\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage with rate limits {\"seven_day\":{\"used_percentage\":true}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":true}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "weekly-usage after a recent response",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\",\"transcript_path\":\"{root}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-120}\"}",
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage after a recent response before other records",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\",\"transcript_path\":\"{root}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-120}\"}\n{\"type\":\"user\",\"timestamp\":\"{iso-1}\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage after no response",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\",\"transcript_path\":\"{root}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"user\",\"timestamp\":\"{iso-9999}\"}",
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage after only failed responses",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\",\"transcript_path\":\"{root}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"isApiErrorMessage\":true,\"timestamp\":\"{iso-9999}\"}\n{\"type\":\"assistant\",\"message\":{\"model\":\"<synthetic>\"},\"timestamp\":\"{iso-9999}\"}",
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage after a response without a time",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\",\"transcript_path\":\"{root}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\"}",
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "weekly-usage after a response from the future",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\",\"transcript_path\":\"{root}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso+9999}\"}",
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true
     }
   ]
 }

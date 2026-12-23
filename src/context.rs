@@ -3,11 +3,13 @@
 use std::cell::OnceCell;
 use std::path::Path;
 
+use crate::Error;
 use crate::git::Git;
 use crate::settings::Settings;
 use crate::status::StatusJson;
 use crate::system::System;
 use crate::transcript::{self, TokenTotals};
+use crate::usage::{self, Usage};
 
 pub struct Context<'a> {
     pub status: &'a StatusJson,
@@ -16,20 +18,27 @@ pub struct Context<'a> {
     /// The directory the session is in, if the status names one.
     pub cwd: Option<&'a str>,
     pub git: Git<'a>,
+    /// The usage limits, if a widget shows them.
+    pub usage: Option<Usage>,
     token_totals: OnceCell<Option<TokenTotals>>,
 }
 
 impl<'a> Context<'a> {
-    pub fn new(status: &'a StatusJson, settings: &'a Settings, system: &'a dyn System) -> Self {
+    pub fn new(
+        status: &'a StatusJson,
+        settings: &'a Settings,
+        system: &'a dyn System,
+    ) -> Result<Self, Error> {
         let cwd = status.working_directory();
-        Context {
+        Ok(Context {
             status,
             settings,
             system,
             cwd,
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
+            usage: usage::load(settings, status, system.now_ms())?,
             token_totals: OnceCell::new(),
-        }
+        })
     }
 
     /// The totals of the session's transcript, if the status names one. Read

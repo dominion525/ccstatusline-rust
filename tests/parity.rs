@@ -5,6 +5,7 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::Deserialize;
 use serde_json::Value;
@@ -69,6 +70,51 @@ fn matches_the_original() {
     );
 }
 
+/// Fills in what scripts/record_parity.rb left for each run.
+fn at_run_time(text: &str, root: &Path) -> String {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+    let now = now.as_secs() as i64;
+    let text = text.replace("{root}", root.to_str().unwrap());
+    let text = fill(&text, "\"{now", "}\"", |offset| (now + offset).to_string());
+    fill(&text, "{iso", "}", |offset| iso_8601(now + offset))
+}
+
+fn fill(text: &str, start: &str, end: &str, value: impl Fn(i64) -> String) -> String {
+    let mut parts = text.split(start);
+    let mut result = parts.next().unwrap().to_owned();
+    for part in parts {
+        let (offset, rest) = part.split_once(end).unwrap();
+        result += &value(offset.parse().unwrap());
+        result += rest;
+    }
+    result
+}
+
+fn iso_8601(seconds: i64) -> String {
+    // Days counted from a January 1st, through whole years
+    let mut days = seconds / 86_400;
+    let mut year = 1970;
+    let is_leap = |year: i64| year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    while days >= 365 + i64::from(is_leap(year)) {
+        days -= 365 + i64::from(is_leap(year));
+        year += 1;
+    }
+    let february = 28 + i64::from(is_leap(year));
+    let mut month = 1;
+    for length in [31, february, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] {
+        if days < length {
+            break;
+        }
+        days -= length;
+        month += 1;
+    }
+    let (hour, minute, second) = (seconds / 3600 % 24, seconds / 60 % 60, seconds % 60);
+    format!(
+        "{year}-{month:02}-{:02}T{hour:02}:{minute:02}:{second:02}Z",
+        days + 1
+    )
+}
+
 /// Keeps the user's own git config out.
 fn isolated(command: &mut Command) -> &mut Command {
     command
@@ -80,7 +126,7 @@ fn run(case: &Case, root: &Path, home: &Path) -> (String, bool) {
     let config = home.join("settings.json");
     fs::write(&config, case.settings.to_string()).unwrap();
     if let Some(transcript) = &case.transcript {
-        fs::write(root.join("transcript.jsonl"), transcript).unwrap();
+        fs::write(root.join("transcript.jsonl"), at_run_time(transcript, root)).unwrap();
     }
     let mut path = std::env::var("PATH").unwrap();
     if case.jj {
@@ -97,7 +143,7 @@ fn run(case: &Case, root: &Path, home: &Path) -> (String, bool) {
         .stderr(Stdio::null())
         .spawn()
         .unwrap();
-    let input = case.input.replace("{root}", root.to_str().unwrap());
+    let input = at_run_time(&case.input, root);
     // A failing child may exit without reading its input
     let _ = child.stdin.take().unwrap().write_all(input.as_bytes());
     let output = child.wait_with_output().unwrap();

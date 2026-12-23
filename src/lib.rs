@@ -15,6 +15,7 @@ pub mod terminal;
 #[cfg(test)]
 mod test_support;
 pub mod transcript;
+pub mod usage;
 pub mod widgets;
 
 use std::fmt;
@@ -33,6 +34,7 @@ pub enum Error {
     UnsupportedSetting(&'static str),
     UnsupportedWidgets(Vec<String>),
     UnsupportedOption { kind: String, option: &'static str },
+    UnsupportedUsageApi,
 }
 
 impl fmt::Display for Error {
@@ -46,6 +48,7 @@ impl fmt::Display for Error {
             Error::UnsupportedOption { kind, option } => {
                 write!(f, "Unsupported option: {kind} {option}")
             }
+            Error::UnsupportedUsageApi => write!(f, "Unsupported: asking the usage API"),
             Error::UnsupportedWidgets(kinds) => {
                 write!(f, "Unsupported widgets: {}", kinds.join(", "))
             }
@@ -61,7 +64,7 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
     }
     let status = StatusJson::parse(input)?;
     let settings = Settings::parse(settings)?;
-    let context = Context::new(&status, &settings, &RealSystem);
+    let context = Context::new(&status, &settings, &RealSystem)?;
 
     let mut output = String::new();
     for line in &settings.lines {

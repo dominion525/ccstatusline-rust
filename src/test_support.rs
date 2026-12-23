@@ -136,6 +136,7 @@ pub fn render_widget(
     system: &FakeSystem,
 ) -> Option<String> {
     let status = StatusJson::parse(status).unwrap();
-    let settings = Settings::parse(r#"{"version":4,"lines":[]}"#).unwrap();
-    widget.render(item, &Context::new(&status, &settings, system))
+    let mut settings = Settings::parse(r#"{"version":4,"lines":[]}"#).unwrap();
+    settings.lines.push(vec![item.clone()]);
+    widget.render(item, &Context::new(&status, &settings, system).unwrap())
 }

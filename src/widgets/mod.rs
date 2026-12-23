@@ -3,7 +3,9 @@
 mod git_branch;
 mod model;
 mod tokens_input;
+mod usage_bar;
 mod version;
+mod weekly_usage;
 
 use crate::context::Context;
 use crate::js;
@@ -25,6 +27,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "model" => Some(&model::Model),
         "tokens-input" => Some(&tokens_input::TokensInput),
         "version" => Some(&version::Version),
+        "weekly-usage" => Some(&weekly_usage::WeeklyUsage),
         _ => None,
     }
 }
@@ -98,7 +101,6 @@ const UNPORTED: &[&str] = &[
     "session-usage",
     "block-forecast",
     "block-limit-timer",
-    "weekly-usage",
     "weekly-limit-timer",
     "extra-usage-utilization",
     "extra-usage-remaining",
@@ -191,7 +193,13 @@ mod tests {
     #[test]
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
-        let ported = ["git-branch", "model", "tokens-input", "version"];
+        let ported = [
+            "git-branch",
+            "model",
+            "tokens-input",
+            "version",
+            "weekly-usage",
+        ];
         assert_eq!(ported.len() + UNPORTED.len(), 104);
         assert!(ported.iter().all(|kind| get(kind).is_some()));
         assert!(UNPORTED.iter().all(|kind| get(kind).is_none()));
