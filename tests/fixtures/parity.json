@@ -4278,6 +4278,214 @@
       "success": true
     },
     {
+      "name": "high surrogate in an unused key",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"x\":\"\\ud83d\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "low surrogate in an unused key",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"x\":\"\\ude00\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "surrogate in a key",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"\\ud83d\":1}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "high surrogate before text",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\\ud83dbc\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A�bc\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "high surrogate before an escape",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\\ud83d\\nc\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A�\nc\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "high surrogate before another character",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\\ud83d\\u0041c\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A�Ac\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "high surrogate before a pair",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\\ud83d\\ud83d\\ude00c\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A�😀c\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "surrogates in the wrong order",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\\ude00\\ud83dc\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A��c\u001b[39m\n",
+      "success": true
+    },
+    {
       "name": "control sequences in a name",
       "settings": {
         "version": 4,

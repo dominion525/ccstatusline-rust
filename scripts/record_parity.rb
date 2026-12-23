@@ -101,6 +101,18 @@ custom = %w[ansi256:0 ansi256:255 ansi256:256 ansi256:-1 ansi256:x ansi256:12x
   add "layout at level #{level}", styled, colorLevel: level, defaultPadding: ' '
 end
 
+# Halves of a surrogate pair, which JavaScript leaves when it cuts an emoji
+{
+  'high surrogate in an unused key' => '{"model":"A","x":"\ud83d"}',
+  'low surrogate in an unused key' => '{"model":"A","x":"\ude00"}',
+  'surrogate in a key' => '{"model":"A","\ud83d":1}',
+  'high surrogate before text' => '{"model":"A\ud83dbc"}',
+  'high surrogate before an escape' => '{"model":"A\ud83d\nc"}',
+  'high surrogate before another character' => '{"model":"A\ud83d\u0041c"}',
+  'high surrogate before a pair' => '{"model":"A\ud83d\ud83d\ude00c"}',
+  'surrogates in the wrong order' => '{"model":"A\ude00\ud83dc"}'
+}.each { |name, input| add name, BASIC, input: }
+
 # Control sequences and icons
 add 'control sequences in a name', BASIC, input: { model: "a\e]52;c;AAAA\ab\e[2Jc\td\re\u009b2Jf", version: "\e[31m1\e[39m" }
 add 'name with nothing left to show', BASIC, input: { model: "\e[2J\a", version: '1' }

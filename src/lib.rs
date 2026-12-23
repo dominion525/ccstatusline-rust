@@ -5,6 +5,7 @@ pub mod context;
 pub mod git;
 pub mod jj;
 pub mod js;
+pub mod json;
 pub mod renderer;
 pub mod settings;
 pub mod status;

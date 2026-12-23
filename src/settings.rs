@@ -7,6 +7,7 @@ use serde_json::Value;
 
 use crate::Error;
 use crate::color::ColorLevel;
+use crate::json;
 use crate::widgets;
 
 const CURRENT_VERSION: f64 = 4.0;
@@ -87,8 +88,8 @@ impl WidgetItem {
 
 impl Settings {
     pub fn parse(content: &str) -> Result<Self, Error> {
-        let value: Value = serde_json::from_str(content)
-            .map_err(|error| Error::InvalidSettings(error.to_string()))?;
+        let value: Value =
+            json::parse(content).map_err(|error| Error::InvalidSettings(error.to_string()))?;
         let settings: Settings = serde_json::from_value(value)
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
         if !(0.0..=60.0).contains(&settings.git_cache_ttl_seconds) {
@@ -224,6 +225,13 @@ mod tests {
     fn names_an_unsupported_option_with_its_widget() {
         let error = error(r#"{"version":4,"lines":[[{"type":"git-branch","maxWidth":9}]]}"#);
         assert_eq!(error.to_string(), "Unsupported option: git-branch maxWidth");
+    }
+
+    #[test]
+    fn accepts_half_of_a_surrogate_pair() {
+        let content = r#"{"version":4,"lines":[[{"type":"model","character":"\ud83d"}]]}"#;
+        let settings = Settings::parse(content).unwrap();
+        assert_eq!(settings.lines[0][0].character.as_deref(), Some("\u{fffd}"));
     }
 
     #[test]

@@ -6,6 +6,7 @@ use serde_json::{Map, Value};
 
 use crate::Error;
 use crate::js;
+use crate::json;
 
 #[derive(Debug, Default, Deserialize)]
 pub struct StatusJson {
@@ -78,7 +79,7 @@ impl StatusJson {
         // Through `Value` so that a repeated key keeps its last value, as
         // JSON.parse does, instead of failing
         let value: Value =
-            serde_json::from_str(input).map_err(|error| Error::InvalidJson(error.to_string()))?;
+            json::parse(input).map_err(|error| Error::InvalidJson(error.to_string()))?;
         if !value.is_object() {
             return Err(Error::InvalidStatus("expected an object".into()));
         }
