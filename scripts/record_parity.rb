@@ -1,7 +1,7 @@
 # Records what the original ccstatusline prints for each case below, for
 # tests/parity.rs to compare this port against byte for byte.
 #
-# {root} in an input stands for the directory that tests/fixtures/repositories.sh
+# {root} in an input or an output stands for the directory that tests/fixtures/repositories.sh
 # fills. A transcript is written to {home}/transcript.jsonl for its case, and a case with jj: true runs with that script's stand-in for jj.
 #
 # In an input or a transcript, "{now+60}" with its quotes stands for the time a
@@ -645,6 +645,41 @@ add_wide.('gradient background override', [[model, sep, version]], overrideBackg
 add_wide.('gradient inherited by separators', [[model(color: specs[0]), sep, version]], inheritSeparatorColors: true)
 names.each { |name| add_wide.("gradient over #{name.inspect}", [[model(color: specs[0])], [model, sep, version]], input: { model: name, version: '1.2' }, colorLevel: 3); add_wide.("gradient line over #{name.inspect}", [[model, sep, version]], input: { model: name, version: '1.2' }, overrideForegroundColor: specs[0]) }
 
+# The state of the work tree
+add_git = lambda do |name, types, directories, options, **settings|
+  directories.each { |directory| add "#{name} in #{directory}", types.map { |type| options.map { |o| { type:, **o } } }, input: { cwd: "{root}/#{directory}" }, **settings }
+end
+work_trees = %w[changes changes/sub conflict filter-upper filter-a=b main worktree unborn detached outside missing main/malformed main/.git planted/repo.git/refs]
+status_widgets = %w[git-status git-staged git-unstaged git-untracked git-clean-status git-staged-files git-unstaged-files git-untracked-files]
+# Git isn't run in filter-a=b. The original shows no changes there, and the port an error.
+runnable = work_trees - ['filter-a=b']
+add_git.('git status', status_widgets, runnable, [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }], defaultSeparator: '|')
+symbols = { symbolConflicts: 'C', symbolStaged: 'S', symbolUnstaged: '', symbolUntracked: 'T', symbolClean: 'ok', symbolDirty: 'no', label: 'L ' }
+add_git.('git status with symbols', status_widgets, %w[changes conflict detached outside], [{ character: '★', metadata: symbols }, { character: '' }, { character: '★', metadata: symbols, rawValue: true }], defaultSeparator: '|')
+add_git.('git status without caching', status_widgets, %w[changes], [{}], gitCacheTtlSeconds: 0)
+
+line_widgets = %w[git-changes git-insertions git-deletions]
+add_git.('git diff', line_widgets, runnable, [{}, { rawValue: true, character: 'x' }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }, { metadata: { symbolInsertions: '▲', symbolDeletions: '' } }], defaultSeparator: '|')
+add_git.('git diff beside git status', [*line_widgets, 'git-status', 'git-branch'], %w[changes conflict], [{}])
+
+clean = { zeroDisplay: 'clean' }
+add_git.('git-conflicts', %w[git-conflicts], ['conflict-names', *work_trees], [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }, { metadata: clean }, { metadata: clean, rawValue: true }, { character: '', metadata: { **clean, symbolClean: 'ok' } }, { metadata: { **clean, hide: 'zero' } }], defaultSeparator: '|')
+
+tracking = %w[ahead behind diverged even gone].map { "tracking-#{_1}" }
+add_git.('git-sha', %w[git-sha], work_trees, [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }], defaultSeparator: '|')
+add_git.('git-ahead-behind', %w[git-ahead-behind], [*tracking, *work_trees], [{}, { rawValue: true }, *['', 'zero', 'no-git', 'no-upstream', 'no-git,no-upstream'].flat_map { |hide| [{ metadata: { hide: } }, { rawValue: true, metadata: { hide: } }] }, { metadata: { symbolAhead: 'A', symbolBehind: '', hide: '' } }], defaultSeparator: '|')
+
+root_names = ['root dir #1%', 'root back\\slash', 'root とても長い名前🎉']
+links = %w[vscode cursor zed vim].map { |ide| { linkToIDE: ide } } << { linkToCursor: 'true' }
+add_git.('git-root-dir', %w[git-root-dir], [*root_names, *work_trees], [{}, { rawValue: true, character: 'x' }, { metadata: { hide: 'no-git' } }, *links.map { { metadata: _1 } }, *[1, 3, 4, 8, 9.5, 0, -1].map { { maxWidth: _1 } }, { maxWidth: 8, metadata: links.first }], defaultSeparator: '|')
+
+remote_urls = File.readlines(File.join(File.dirname(REPOSITORIES), 'remote-urls.txt')).size
+remote_widgets = %w[owner repo owner-repo].flat_map { ["git-origin-#{_1}", "git-upstream-#{_1}"] } << 'git-is-fork'
+link = { linkToRepo: 'true' }
+remotes = %w[both renamed same inverted not-inverted tracked nested unreadable].map { "remotes-#{_1}" }
+add_git.('git remotes', remote_widgets, [*remotes, *work_trees], [{}, { rawValue: true, character: 'x' }, { character: '' }, { metadata: link }, { metadata: { ownerOnlyWhenFork: 'true' } }, { metadata: { hide: 'no-remote' } }, { metadata: { hide: 'no-upstream,not-fork' } }], defaultSeparator: '|')
+add_git.('git remote', %w[git-origin-owner git-origin-repo], (1..remote_urls).map { "remote-url-#{_1}" }, [{}, { metadata: link }], defaultSeparator: '|')
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }
@@ -723,7 +758,9 @@ cases = Dir.mktmpdir do |directory|
     locks = Dir["#{home}/.cache/ccstatusline/*.lock"].map do |path|
       [File.basename(path).split('.', 2).last, File.read(path).gsub(home, '{home}').sub(SERVICE_HASH, 'H').sub(/("blockedUntil":)\d+/, '\1N')]
     end.sort
-    { **c, stdout: stdout.force_encoding('UTF-8'), success: status.success?, security_calls:, locks: }
+    # git prints paths with their links resolved
+    stdout = stdout.force_encoding('UTF-8').gsub(File.realpath(root), '{root}')
+    { **c, stdout:, success: status.success?, security_calls:, locks: }
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close

@@ -76,13 +76,15 @@ pub struct FakeSystem {
 
 impl FakeSystem {
     /// `None` stands for a command that fails.
-    pub fn new<const N: usize>(outputs: [Option<&str>; N]) -> Self {
-        Self::with_results(outputs.map(|output| output.ok_or(RunError::Failed)))
+    pub fn new<'a>(outputs: impl IntoIterator<Item = Option<&'a str>>) -> Self {
+        let results = outputs.into_iter();
+        Self::with_results(results.map(|output| output.ok_or(RunError::Failed)))
     }
 
-    pub fn with_results<const N: usize>(results: [Result<&str, RunError>; N]) -> Self {
+    pub fn with_results<'a>(results: impl IntoIterator<Item = Result<&'a str, RunError>>) -> Self {
+        let results = results.into_iter();
         FakeSystem {
-            results: RefCell::new(results.map(|result| result.map(str::to_owned)).into()),
+            results: RefCell::new(results.map(|result| result.map(str::to_owned)).collect()),
             calls: RefCell::default(),
             responses: RefCell::default(),
             requests: RefCell::default(),
@@ -138,7 +140,7 @@ impl FakeSystem {
 }
 
 impl System for FakeSystem {
-    fn run(&self, invocation: &Invocation) -> Result<String, RunError> {
+    fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
         self.calls.borrow_mut().push(Call {
             command: format!("{} {}", invocation.program, invocation.args.join(" ")),
             cwd: invocation.cwd.map(str::to_owned),
@@ -154,6 +156,7 @@ impl System for FakeSystem {
             .borrow_mut()
             .pop_front()
             .expect("a result for every command")
+            .map(String::into_bytes)
     }
 
     fn http_get(&self, request: &Request) -> Option<Response> {

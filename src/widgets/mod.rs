@@ -3,6 +3,12 @@
 mod block_timer;
 mod context_usage;
 mod git_branch;
+mod git_changes;
+mod git_conflicts;
+mod git_history;
+mod git_remote;
+mod git_root_dir;
+mod git_status;
 mod git_worktree;
 mod model;
 mod session_clock;
@@ -19,6 +25,7 @@ mod worktree_name;
 use crate::context::Context;
 use crate::js;
 use crate::settings::WidgetItem;
+use crate::width;
 
 pub trait Widget {
     fn default_color(&self) -> &'static str;
@@ -37,7 +44,29 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
+        "git-ahead-behind" => Some(&git_history::GitAheadBehind),
         "git-branch" => Some(&git_branch::GitBranch),
+        "git-changes" => Some(&git_changes::GitChanges::Both),
+        "git-clean-status" => Some(&git_status::GitCleanStatus),
+        "git-conflicts" => Some(&git_conflicts::GitConflicts),
+        "git-deletions" => Some(&git_changes::GitChanges::Deletions),
+        "git-insertions" => Some(&git_changes::GitChanges::Insertions),
+        "git-is-fork" => Some(&git_remote::GitIsFork),
+        "git-origin-owner" => Some(&git_remote::ORIGIN_OWNER),
+        "git-origin-owner-repo" => Some(&git_remote::ORIGIN_OWNER_REPO),
+        "git-origin-repo" => Some(&git_remote::ORIGIN_REPO),
+        "git-root-dir" => Some(&git_root_dir::GitRootDir),
+        "git-sha" => Some(&git_history::GitSha),
+        "git-staged" => Some(&git_status::STAGED),
+        "git-staged-files" => Some(&git_status::STAGED_FILES),
+        "git-status" => Some(&git_status::GitStatus),
+        "git-unstaged" => Some(&git_status::UNSTAGED),
+        "git-unstaged-files" => Some(&git_status::UNSTAGED_FILES),
+        "git-untracked" => Some(&git_status::UNTRACKED),
+        "git-untracked-files" => Some(&git_status::UNTRACKED_FILES),
+        "git-upstream-owner" => Some(&git_remote::UPSTREAM_OWNER),
+        "git-upstream-owner-repo" => Some(&git_remote::UPSTREAM_OWNER_REPO),
+        "git-upstream-repo" => Some(&git_remote::UPSTREAM_REPO),
         "git-worktree" => Some(&git_worktree::GitWorktree),
         "input-speed" => Some(&speed::INPUT),
         "model" => Some(&model::Model),
@@ -61,30 +90,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 /// old name for `git-review`. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
     "output-style",
-    "git-changes",
-    "git-insertions",
-    "git-deletions",
-    "git-staged-files",
-    "git-unstaged-files",
-    "git-untracked-files",
-    "git-clean-status",
-    "git-root-dir",
     "git-review",
     "git-ci-status",
-    "git-status",
-    "git-staged",
-    "git-unstaged",
-    "git-untracked",
-    "git-ahead-behind",
-    "git-conflicts",
-    "git-sha",
-    "git-origin-owner",
-    "git-origin-repo",
-    "git-origin-owner-repo",
-    "git-upstream-owner",
-    "git-upstream-repo",
-    "git-upstream-owner-repo",
-    "git-is-fork",
     "jj-bookmarks",
     "jj-workspace",
     "jj-root-dir",
@@ -170,6 +177,37 @@ fn symbol_prefix(item: &WidgetItem, symbol: &str) -> String {
     }
 }
 
+/// One of several symbols of a widget: the item's override or the widget's own.
+fn slot_symbol<'a>(item: &'a WidgetItem, slot: &str, symbol: &'a str) -> &'a str {
+    item.metadata.get(slot).map_or(symbol, String::as_str)
+}
+
+/// Renders inside a git work tree; outside, says so unless the item hides that.
+fn render_in_work_tree(
+    item: &WidgetItem,
+    context: &Context,
+    render: impl FnOnce() -> Option<String>,
+) -> Option<String> {
+    if context.git.is_inside_work_tree() {
+        render()
+    } else {
+        (!is_hidden(item, "no-git")).then(|| "(no git)".to_owned())
+    }
+}
+
+/// Shown when git fails to say what changed, which must not pass for no changes.
+fn git_error() -> Option<String> {
+    Some("(git error)".to_owned())
+}
+
+/// The text cut to the item's width limit, if it has one.
+fn apply_max_width(item: &WidgetItem, text: &str) -> String {
+    match item.max_width {
+        Some(columns) if columns > 0.0 => width::truncate(text, columns as usize),
+        _ => text.to_owned(),
+    }
+}
+
 fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
     item.metadata.get(key).is_some_and(|value| value == "true")
 }
@@ -200,6 +238,32 @@ mod tests {
     }
 
     #[test]
+    fn says_so_when_git_cannot_tell_what_changed() {
+        use crate::test_support::{FakeSystem, render_widget};
+
+        for kind in [
+            "git-changes",
+            "git-clean-status",
+            "git-conflicts",
+            "git-deletions",
+            "git-insertions",
+            "git-staged",
+            "git-staged-files",
+            "git-status",
+            "git-unstaged",
+            "git-unstaged-files",
+            "git-untracked",
+            "git-untracked-files",
+        ] {
+            let mut item = item(true, None);
+            item.metadata.insert("hide".into(), "zero".into());
+            let system = FakeSystem::new([Some("true\n"), None]);
+            let shown = render_widget(get(kind).unwrap(), &item, "{}", &system);
+            assert_eq!(shown.as_deref(), Some("(git error)"), "{kind}");
+        }
+    }
+
+    #[test]
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
         let ported = [
@@ -208,7 +272,29 @@ mod tests {
             "context-length",
             "context-percentage",
             "fable-weekly-usage",
+            "git-ahead-behind",
             "git-branch",
+            "git-changes",
+            "git-clean-status",
+            "git-conflicts",
+            "git-deletions",
+            "git-insertions",
+            "git-is-fork",
+            "git-origin-owner",
+            "git-origin-owner-repo",
+            "git-origin-repo",
+            "git-root-dir",
+            "git-sha",
+            "git-staged",
+            "git-staged-files",
+            "git-status",
+            "git-unstaged",
+            "git-unstaged-files",
+            "git-untracked",
+            "git-untracked-files",
+            "git-upstream-owner",
+            "git-upstream-owner-repo",
+            "git-upstream-repo",
             "git-worktree",
             "input-speed",
             "model",

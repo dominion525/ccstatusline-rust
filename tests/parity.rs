@@ -67,6 +67,8 @@ fn matches_the_original() {
         .status()
         .unwrap();
     assert!(built.success());
+    // git prints paths with their links resolved
+    let real_root = root.canonicalize().unwrap();
 
     let mut mismatches = Vec::new();
     for (index, case) in recording.cases.iter().enumerate() {
@@ -78,7 +80,7 @@ fn matches_the_original() {
         let home = directory.join(format!("home{index}"));
         fs::create_dir(&home).unwrap();
         let mut original: Outcome = (
-            case.stdout.clone(),
+            case.stdout.replace("{root}", real_root.to_str().unwrap()),
             case.success,
             case.security_calls.clone(),
             case.locks.clone(),
