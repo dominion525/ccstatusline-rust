@@ -179,6 +179,35 @@ fn days_before_month(year: i64, month: i64) -> i64 {
     year * 365 + leap_days + (month * 153 + 2) / 5 - 719_468
 }
 
+/// The year, month and day that many days after the epoch.
+pub fn civil_date(days: i64) -> (i64, i64, i64) {
+    // In eras of 400 years from March, so that a leap day comes last
+    let days = days + 719_468;
+    let era = days.div_euclid(146_097);
+    let day_of_era = days.rem_euclid(146_097);
+    let year = (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year + year / 4 - year / 100);
+    let month = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * month + 2) / 5 + 1;
+    let (year, month) = if month < 10 {
+        (year, month + 3)
+    } else {
+        (year + 1, month - 9)
+    };
+    (era * 400 + year, month, day)
+}
+
+/// `new Date(ms).toISOString()` for the years 0 to 9999.
+pub fn to_iso_string(ms: f64) -> String {
+    const DAY_MS: i64 = 86_400_000;
+    let ms = ms as i64;
+    let (year, month, day) = civil_date(ms.div_euclid(DAY_MS));
+    let ms = ms.rem_euclid(DAY_MS);
+    let (seconds, ms) = (ms / 1000, ms % 1000);
+    let (hour, minute, second) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}.{ms:03}Z")
+}
+
 /// `String(value)` for a finite value from 0 up to 1e21.
 pub fn number_to_string(value: f64) -> String {
     if value > 0.0 && value < 1e-6 {
@@ -188,9 +217,15 @@ pub fn number_to_string(value: f64) -> String {
     }
 }
 
-/// `value.toFixed(decimals)` for a finite value from 0 up to 1e21. Rust rounds
-/// a value exactly between two results to the even one, JavaScript up.
+/// `value.toFixed(decimals)` for a finite value within 1e21 of 0. Rust
+/// rounds a value exactly between two results to the even one, JavaScript away
+/// from 0.
 pub fn to_fixed(value: f64, decimals: usize) -> String {
+    if value < 0.0 {
+        return format!("-{}", to_fixed(-value, decimals));
+    }
+    // Without the sign of -0
+    let value = value.abs();
     // Enough digits to tell the middle from the nearest other values
     const EXTRA_DIGITS: usize = 30;
     let digits = format!("{value:.*}", decimals + EXTRA_DIGITS);
@@ -291,6 +326,18 @@ mod tests {
     }
 
     #[test]
+    fn writes_iso_dates() {
+        for date in [
+            "2026-01-02T03:04:05.678Z",
+            "2024-02-29T23:59:59.999Z",
+            "1969-12-31T23:59:59.001Z",
+            "0001-01-01T00:00:00.000Z",
+        ] {
+            assert_eq!(to_iso_string(parse_date(date).unwrap()), date);
+        }
+    }
+
+    #[test]
     fn rounds_the_middle_up() {
         for (value, decimals, expected) in [
             (0.25, 1, "0.3"),
@@ -303,6 +350,9 @@ mod tests {
             (0.125, 2, "0.13"),
             (9.5, 0, "10"),
             (0.0, 1, "0.0"),
+            (-0.0, 1, "0.0"),
+            (-0.125, 2, "-0.13"),
+            (-0.001, 2, "-0.00"),
         ] {
             assert_eq!(to_fixed(value, decimals), expected, "{value}");
         }

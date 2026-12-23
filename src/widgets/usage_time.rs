@@ -1,6 +1,7 @@
 //! Times until and of a usage limit's reset, as text.
 
 use super::is_flag_enabled;
+use crate::js;
 use crate::settings::WidgetItem;
 
 /// A duration such as `2d 12hr 5m`, or `2d12h5m` when compact.
@@ -57,7 +58,7 @@ pub fn format_date(item: &WidgetItem, ms: f64) -> String {
         // The epoch was a Thursday
         WEEKDAYS[days.rem_euclid(7) as usize].to_owned()
     } else {
-        let (year, month, day) = civil_date(days);
+        let (year, month, day) = js::civil_date(days);
         if is_compact {
             format!("{month:02}-{day:02}")
         } else {
@@ -67,28 +68,9 @@ pub fn format_date(item: &WidgetItem, ms: f64) -> String {
     format!("{date} {time}{}", if is_compact { "Z" } else { " UTC" })
 }
 
-/// The year, month and day that many days after the epoch.
-fn civil_date(days: i64) -> (i64, i64, i64) {
-    // In eras of 400 years from March, so that a leap day comes last
-    let days = days + 719_468;
-    let era = days.div_euclid(146_097);
-    let day_of_era = days.rem_euclid(146_097);
-    let year = (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
-    let day_of_year = day_of_era - (365 * year + year / 4 - year / 100);
-    let month = (5 * day_of_year + 2) / 153;
-    let day = day_of_year - (153 * month + 2) / 5 + 1;
-    let (year, month) = if month < 10 {
-        (year, month + 3)
-    } else {
-        (year + 1, month - 9)
-    };
-    (era * 400 + year, month, day)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::js;
 
     #[test]
     fn formats_durations() {

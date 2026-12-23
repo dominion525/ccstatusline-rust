@@ -93,6 +93,7 @@ impl Limits {
             .or(self.weekly.used_percent)
             .is_some();
         match field {
+            Field::SessionReset => has_reset(self.session),
             Field::WeeklyPercent => self.weekly.used_percent.is_some(),
             Field::WeeklyReset => has_reset(self.weekly),
             Field::FablePercent => self.fable.used_percent.is_some() || has_answered,

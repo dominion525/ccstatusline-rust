@@ -1,5 +1,6 @@
 //! Rust port of ccstatusline (https://github.com/sirmalloc/ccstatusline).
 
+mod blocks;
 pub mod color;
 pub mod context;
 mod context_window;

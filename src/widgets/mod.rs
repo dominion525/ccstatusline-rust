@@ -1,8 +1,12 @@
 //! The widgets a status line is made of.
 
+mod block_timer;
 mod context_usage;
 mod git_branch;
+mod git_worktree;
 mod model;
+mod session_clock;
+mod session_cost;
 pub mod speed;
 mod token_count;
 mod usage_bar;
@@ -10,6 +14,7 @@ mod usage_percent;
 mod usage_time;
 mod version;
 mod weekly_reset_timer;
+mod worktree_name;
 
 use crate::context::Context;
 use crate::js;
@@ -27,14 +32,18 @@ pub trait Widget {
 
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
+        "block-timer" => Some(&block_timer::BlockTimer),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-branch" => Some(&git_branch::GitBranch),
+        "git-worktree" => Some(&git_worktree::GitWorktree),
         "input-speed" => Some(&speed::INPUT),
         "model" => Some(&model::Model),
         "output-speed" => Some(&speed::OUTPUT),
+        "session-clock" => Some(&session_clock::SessionClock),
+        "session-cost" => Some(&session_cost::SessionCost),
         "tokens-cached" => Some(&token_count::CACHED),
         "tokens-input" => Some(&token_count::INPUT),
         "tokens-output" => Some(&token_count::OUTPUT),
@@ -43,6 +52,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "version" => Some(&version::Version),
         "weekly-reset-timer" => Some(&weekly_reset_timer::WeeklyResetTimer),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
+        "worktree-name" => Some(&worktree_name::WorktreeName),
         _ => None,
     }
 }
@@ -61,7 +71,6 @@ const UNPORTED: &[&str] = &[
     "git-root-dir",
     "git-review",
     "git-ci-status",
-    "git-worktree",
     "git-status",
     "git-staged",
     "git-unstaged",
@@ -90,10 +99,7 @@ const UNPORTED: &[&str] = &[
     "cache-write",
     "context-window",
     "context-percentage-usable",
-    "session-clock",
-    "session-cost",
     "session-cost-rate",
-    "block-timer",
     "terminal-width",
     "custom-text",
     "custom-symbol",
@@ -128,7 +134,6 @@ const UNPORTED: &[&str] = &[
     "fast-mode",
     "remote-control-status",
     "worktree-mode",
-    "worktree-name",
     "worktree-branch",
     "worktree-original-branch",
     "compaction-counter",
@@ -198,14 +203,18 @@ mod tests {
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
         let ported = [
+            "block-timer",
             "context-bar",
             "context-length",
             "context-percentage",
             "fable-weekly-usage",
             "git-branch",
+            "git-worktree",
             "input-speed",
             "model",
             "output-speed",
+            "session-clock",
+            "session-cost",
             "tokens-cached",
             "tokens-input",
             "tokens-output",
@@ -214,6 +223,7 @@ mod tests {
             "version",
             "weekly-reset-timer",
             "weekly-usage",
+            "worktree-name",
         ];
         assert_eq!(ported.len() + UNPORTED.len(), 104);
         assert!(ported.iter().all(|kind| get(kind).is_some()));
