@@ -6,6 +6,7 @@
 //! for the ones that well-known tools install.
 
 use std::fs;
+use std::io;
 use std::path::Path;
 
 use crate::node::resolve;
@@ -72,8 +73,12 @@ pub fn parse_config(output: &str, has_scopes: bool) -> Vec<ConfigEntry<'_>> {
 }
 
 /// The arguments that turn off the repository's own filters. `None` when that
-/// can't be done, so the command must not run.
-pub fn filter_overrides(entries: &[ConfigEntry], work_trees: &[&Path]) -> Option<Vec<String>> {
+/// can't be done, so the command must not run. `search_path` is the user's PATH.
+pub fn filter_overrides(
+    entries: &[ConfigEntry],
+    work_trees: &[&Path],
+    search_path: &str,
+) -> Option<Vec<String>> {
     let mut names: Vec<&str> = Vec::new();
     for entry in entries.iter().filter(|entry| entry.is_from_repository) {
         // Git LFS runs the commands of its extensions, even if the user installed it.
@@ -88,7 +93,7 @@ pub fn filter_overrides(entries: &[ConfigEntry], work_trees: &[&Path]) -> Option
             continue;
         };
         if matches!(key, "clean" | "smudge" | "process")
-            && !is_known_command(key, entry.value, work_trees)
+            && !is_known_command(key, entry.value, work_trees, search_path)
             && !names.contains(&name)
         {
             names.push(name);
@@ -111,19 +116,23 @@ pub fn filter_overrides(entries: &[ConfigEntry], work_trees: &[&Path]) -> Option
 
 /// Whether Git LFS or git-crypt installed the filter. Without them, all of their
 /// files would show as changed.
-fn is_known_command(key: &str, command: &str, work_trees: &[&Path]) -> bool {
+fn is_known_command(key: &str, command: &str, work_trees: &[&Path], search_path: &str) -> bool {
     let lfs = match key {
         "clean" => "git-lfs clean -- %f",
         "smudge" => "git-lfs smudge -- %f",
         _ => "git-lfs filter-process",
     };
-    command == lfs || is_git_crypt(key, command, work_trees).unwrap_or(false)
+    command == lfs || is_git_crypt(key, command, work_trees, search_path).unwrap_or(false)
 }
 
 /// git-crypt writes its absolute path, quoted, then the key and maybe
 /// ` --key-name <name>`. Git runs the command through a shell, so nothing else may
-/// be in it, and the repository must not have brought the program.
-fn is_git_crypt(key: &str, command: &str, work_trees: &[&Path]) -> Option<bool> {
+/// be in it. The program must be the one the user installed: anyone can name one
+/// git-crypt and put it next to the repository.
+fn is_git_crypt(key: &str, command: &str, work_trees: &[&Path], search_path: &str) -> Option<bool> {
+    if !matches!(key, "clean" | "smudge") {
+        return None;
+    }
     let (program, arguments) = match command.strip_prefix('"') {
         Some(rest) => rest.split_once("\" ")?,
         None => command.split_once(' ')?,
@@ -150,10 +159,37 @@ fn is_git_crypt(key: &str, command: &str, work_trees: &[&Path]) -> Option<bool> 
             && has_only_the_key
             && is_absolute
             && matches!(name, Some("git-crypt" | "git-crypt.exe"))
+            && is_on_path(program, search_path)
             && !work_trees
                 .iter()
                 .any(|work_tree| may_be_inside(program, work_tree)),
     )
+}
+
+/// Whether the program is a git-crypt on the PATH, following links.
+fn is_on_path(program: &str, search_path: &str) -> bool {
+    let Ok(program) = identity(Path::new(program)) else {
+        return false;
+    };
+    std::env::split_paths(search_path)
+        .filter(|directory| directory.is_absolute())
+        .flat_map(|directory| ["git-crypt", "git-crypt.exe"].map(|name| directory.join(name)))
+        .any(|installed| identity(&installed).is_ok_and(|installed| installed == program))
+}
+
+/// The same for every path to a file. On macOS, not even canonical paths are:
+/// /System/Volumes/Data has everything under another name.
+#[cfg(unix)]
+fn identity(path: &Path) -> io::Result<(u64, u64)> {
+    use std::os::unix::fs::MetadataExt;
+
+    let metadata = fs::metadata(path)?;
+    Ok((metadata.dev(), metadata.ino()))
+}
+
+#[cfg(not(unix))]
+fn identity(path: &Path) -> io::Result<std::path::PathBuf> {
+    fs::canonicalize(path)
 }
 
 /// Whether the program could come from the repository, following links. Also when
@@ -167,10 +203,12 @@ fn may_be_inside(program: &str, work_tree: &Path) -> bool {
     {
         return true;
     }
-    match (fs::canonicalize(program), fs::canonicalize(work_tree)) {
-        (Ok(program), Ok(work_tree)) => program.starts_with(work_tree),
-        _ => true,
-    }
+    let (Ok(program), Ok(work_tree)) = (fs::canonicalize(program), identity(work_tree)) else {
+        return true;
+    };
+    program
+        .ancestors()
+        .any(|ancestor| identity(ancestor).is_ok_and(|ancestor| ancestor == work_tree))
 }
 
 /// Ported from src/utils/__tests__/git-hardening.test.ts. The environment for git
@@ -185,7 +223,7 @@ mod tests {
             .iter()
             .map(|(scope, key, value)| format!("{scope}\0{key}\n{value}\0"))
             .collect();
-        filter_overrides(&parse_config(&output, true), &[Path::new("/repo")])
+        filter_overrides(&parse_config(&output, true), &[Path::new("/repo")], "")
     }
 
     fn turned_off(names: &[&str]) -> Option<Vec<String>> {
@@ -277,19 +315,30 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
-    fn keeps_git_crypt_from_outside_the_repository() {
+    fn keeps_only_the_git_crypt_the_user_installed() {
         let root = TempDir::new();
-        for directory in ["my apps", "repo/tools", "repository"] {
+        for directory in ["my apps", "repo/tools", "repository", "cellar", "beside"] {
             fs::create_dir_all(root.join(directory)).unwrap();
             fs::write(root.join(directory).join("git-crypt"), "").unwrap();
         }
         fs::write(root.join("my apps/git-crypt-helper"), "").unwrap();
-        std::os::unix::fs::symlink(root.join("repo"), root.join("link")).unwrap();
+        let link = |to: &str, from: &str| {
+            std::os::unix::fs::symlink(root.join(to), root.join(from)).unwrap();
+        };
+        link("repo", "link");
+        fs::create_dir(root.join("bin")).unwrap();
+        link("cellar/git-crypt", "bin/git-crypt");
+        // One in the repository doesn't count, even on the PATH
+        let search_path = "ROOT/bin:ROOT/my apps:ROOT/repository:ROOT/repo/tools:beside";
+        let search_path = search_path.replace("ROOT", root.str());
 
         for (command, is_kept) in [
             (r#""ROOT/my apps/git-crypt" clean"#, true),
             (r#""ROOT/my apps/git-crypt" clean --key-name work"#, true),
             ("ROOT/repository/git-crypt clean", true),
+            (r#""ROOT/cellar/git-crypt" clean"#, true),
+            (r#""ROOT/bin/git-crypt" clean"#, true),
+            (r#""ROOT/beside/git-crypt" clean"#, false),
             (r#""ROOT/repo/tools/git-crypt" clean"#, false),
             (r#""ROOT/repository/../repo/tools/git-crypt" clean"#, false),
             (r#""ROOT/link/tools/git-crypt" clean"#, false),
@@ -311,11 +360,34 @@ mod tests {
             let entries = parse_config(&output, true);
             let expected: &[&str] = if is_kept { &[] } else { &["crypt"] };
             assert_eq!(
-                filter_overrides(&entries, &[&root.join("repo")]),
+                filter_overrides(&entries, &[&root.join("repo")], &search_path),
                 turned_off(expected),
                 "{command}"
             );
         }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keeps_git_crypt_only_for_what_it_installs() {
+        let root = TempDir::new();
+        fs::write(root.join("git-crypt"), "").unwrap();
+        for (key, is_kept) in [("clean", true), ("smudge", true), ("process", false)] {
+            let command = format!("\"{}/git-crypt\" {key}", root.str());
+            let is_known = is_known_command(key, &command, &[], root.str());
+            assert_eq!(is_known, is_kept, "{key}");
+        }
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn finds_the_repository_under_its_other_name() {
+        let root = TempDir::new();
+        fs::write(root.join("git-crypt"), "").unwrap();
+        let root = fs::canonicalize(&*root).unwrap();
+        let program = format!("/System/Volumes/Data{}/git-crypt", root.display());
+        assert!(Path::new(&program).exists());
+        assert!(may_be_inside(&program, &root));
     }
 
     #[test]

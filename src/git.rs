@@ -327,8 +327,9 @@ impl<'a> Git<'a> {
         let mut work_trees: Vec<&Path> = start.ancestors().collect();
         work_trees.retain(|directory| fs::symlink_metadata(directory.join(".git")).is_ok());
         work_trees.push(&start);
+        let search_path = self.system.env("PATH").unwrap_or_default();
         if let Some(output) = self.read_config(&["--includes", "--show-scope"]) {
-            return filter_overrides(&parse_config(&output, true), &work_trees);
+            return filter_overrides(&parse_config(&output, true), &work_trees, &search_path);
         }
         // git before 2.26 has no --show-scope, and --worktree is newer than --local,
         // which covers it where it's missing
@@ -342,7 +343,7 @@ impl<'a> Git<'a> {
         let worktree = worktree.unwrap_or_default();
         let mut entries = parse_config(&local, false);
         entries.extend(parse_config(&worktree, false));
-        filter_overrides(&entries, &work_trees)
+        filter_overrides(&entries, &work_trees, &search_path)
     }
 
     /// All of the config: `--get-regexp` misses names that aren't UTF-8.
