@@ -236,7 +236,7 @@ mod tests {
         let commands = system.commands();
         let arguments = commands
             .iter()
-            .map(|command| command.rsplit_once("=explicit ").unwrap().1.to_owned());
+            .map(|command| command.rsplit_once("=false ").unwrap().1.to_owned());
         (remote.map(|remote| remote.to_string()), arguments.collect())
     }
 
