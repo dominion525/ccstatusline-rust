@@ -4,6 +4,15 @@ use crate::js;
 use crate::number_format::{NumberFormat, format_percent};
 use crate::settings::WidgetItem;
 
+/// Whether the item's `display` names a bar.
+pub fn is_shown(item: &WidgetItem) -> bool {
+    let display = item.metadata.get("display").map(String::as_str);
+    matches!(
+        display,
+        Some("progress" | "progress-short" | "line" | "slider" | "slider-only")
+    )
+}
+
 /// The percentage as text, after or as the bar that the item's `display` names.
 /// The cursor is a percentage too, marked on the bar.
 pub fn render(

@@ -4,8 +4,10 @@ mod git_branch;
 mod model;
 mod tokens_input;
 mod usage_bar;
+mod usage_percent;
+mod usage_time;
 mod version;
-mod weekly_usage;
+mod weekly_reset_timer;
 
 use crate::context::Context;
 use crate::js;
@@ -23,11 +25,13 @@ pub trait Widget {
 
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
+        "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-branch" => Some(&git_branch::GitBranch),
         "model" => Some(&model::Model),
         "tokens-input" => Some(&tokens_input::TokensInput),
         "version" => Some(&version::Version),
-        "weekly-usage" => Some(&weekly_usage::WeeklyUsage),
+        "weekly-reset-timer" => Some(&weekly_reset_timer::WeeklyResetTimer),
+        "weekly-usage" => Some(&usage_percent::WEEKLY),
         _ => None,
     }
 }
@@ -110,12 +114,10 @@ const UNPORTED: &[&str] = &[
     "extra-usage-today",
     "weekly-sonnet-usage",
     "weekly-opus-usage",
-    "fable-weekly-usage",
     "fable-weekly-limit-timer",
     "spend-limit-usage",
     "spend-limit-amount",
     "reset-timer",
-    "weekly-reset-timer",
     "context-bar",
     "skills",
     "thinking-effort",
@@ -194,10 +196,12 @@ mod tests {
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
         let ported = [
+            "fable-weekly-usage",
             "git-branch",
             "model",
             "tokens-input",
             "version",
+            "weekly-reset-timer",
             "weekly-usage",
         ];
         assert_eq!(ported.len() + UNPORTED.len(), 104);

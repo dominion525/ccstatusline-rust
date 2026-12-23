@@ -12,7 +12,7 @@ use crate::js;
 use crate::json;
 use crate::node;
 use crate::system::System;
-use crate::usage::{Limit, UsageError};
+use crate::usage::{Field, Limit, UsageError};
 use crate::usage_api::{self, Reply};
 
 // In seconds, as the original counts in its files
@@ -24,16 +24,16 @@ const BACKOFF: f64 = 30.0;
 /// A lock further ahead was written by a wrong clock.
 const MAX_LOCK_HORIZON: f64 = 24.0 * 60.0 * 60.0;
 
-/// What a caller has to know. At least one is set.
-#[derive(Debug, Clone, Copy)]
-pub struct Needs {
-    pub used_percent: bool,
-    pub reset_time: bool,
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Limits {
+    pub session: Limit,
+    pub weekly: Limit,
+    pub fable: Limit,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Answer {
-    pub weekly: Limit,
+    pub limits: Limits,
     /// Why something needed is missing.
     pub error: Option<UsageError>,
     /// When the API sent the limits, in milliseconds since the Unix epoch.
@@ -41,7 +41,7 @@ pub struct Answer {
 }
 
 /// The cached answer or a new one, or why there is none.
-pub fn read(system: &dyn System, needs: Needs) -> Result<Answer, Error> {
+pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     let now = (system.now_ms() / 1000.0).floor();
     let store = Store::locate(system)?;
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
@@ -50,7 +50,7 @@ pub fn read(system: &dyn System, needs: Needs) -> Result<Answer, Error> {
     let cached = files.read_answer(credentials.as_ref());
     if let Some(cached) = &cached
         && (now - (cached.fetched_at_ms / 1000.0).floor()).abs() < MAX_AGE
-        && needs.are_met(&cached.weekly)
+        && cached.limits.settles_all(needs)
     {
         return Ok(cached.answer(None));
     }
@@ -69,8 +69,10 @@ pub fn read(system: &dyn System, needs: Needs) -> Result<Answer, Error> {
     let cached = files.read_answer(credentials.as_ref());
     Ok(
         match cached.map(|cached| cached.without_ended_windows(now)) {
-            Some(stale) if needs.are_met(&stale.weekly) => stale.answer(None),
-            Some(stale) if needs.are_partly_met(&stale.weekly) => stale.answer(Some(error)),
+            Some(stale) if stale.limits.settles_all(needs) => stale.answer(None),
+            Some(stale) if needs.iter().any(|&field| stale.limits.settles(field)) => {
+                stale.answer(Some(error))
+            }
             _ => Answer {
                 error: Some(error),
                 ..Answer::default()
@@ -79,20 +81,27 @@ pub fn read(system: &dyn System, needs: Needs) -> Result<Answer, Error> {
     )
 }
 
-impl Needs {
-    fn has_reset_time(limit: &Limit) -> bool {
+impl Limits {
+    /// Whether it says all the API has to say about the field.
+    fn settles(&self, field: Field) -> bool {
         // An API that sent a percent without a reset time has none to send
-        limit.resets_at_ms.is_some() || limit.used_percent.is_some()
+        let has_reset = |limit: Limit| limit.resets_at_ms.or(limit.used_percent).is_some();
+        // Nor does every plan have a limit for this model
+        let has_answered = self
+            .session
+            .used_percent
+            .or(self.weekly.used_percent)
+            .is_some();
+        match field {
+            Field::WeeklyPercent => self.weekly.used_percent.is_some(),
+            Field::WeeklyReset => has_reset(self.weekly),
+            Field::FablePercent => self.fable.used_percent.is_some() || has_answered,
+            Field::FableReset => has_reset(self.fable) || has_answered,
+        }
     }
 
-    fn are_met(self, limit: &Limit) -> bool {
-        (!self.used_percent || limit.used_percent.is_some())
-            && (!self.reset_time || Self::has_reset_time(limit))
-    }
-
-    fn are_partly_met(self, limit: &Limit) -> bool {
-        (self.used_percent && limit.used_percent.is_some())
-            || (self.reset_time && Self::has_reset_time(limit))
+    fn settles_all(&self, fields: &[Field]) -> bool {
+        fields.iter().all(|&field| self.settles(field))
     }
 }
 
@@ -103,7 +112,7 @@ struct Files {
 }
 
 struct CachedAnswer {
-    weekly: Limit,
+    limits: Limits,
     fetched_at_ms: f64,
 }
 
@@ -179,9 +188,9 @@ impl Files {
                 return None;
             }
         }
-        let weekly = weekly_limit(&cache)?;
+        let limits = parse_limits(&cache)?;
         Some(CachedAnswer {
-            weekly,
+            limits,
             fetched_at_ms,
         })
     }
@@ -191,7 +200,7 @@ impl Files {
         &self,
         system: &dyn System,
         credentials: &Credentials,
-        needs: Needs,
+        needs: &[Field],
         now: f64,
     ) -> Result<Answer, UsageError> {
         // Holds off other renders meanwhile, and after a failure
@@ -207,9 +216,9 @@ impl Files {
         let answer = usage_api::parse_answer(&body).filter(|answer| {
             answer.contains_key("sessionUsage") || answer.contains_key("weeklyUsage")
         });
-        let Some((mut answer, weekly)) = answer.and_then(|answer| {
-            let weekly = weekly_limit(&answer)?;
-            Some((answer, weekly))
+        let Some((mut answer, limits)) = answer.and_then(|answer| {
+            let limits = parse_limits(&answer)?;
+            Some((answer, limits))
         }) else {
             self.write_lock(now + BACKOFF, "parse-error");
             return Err(UsageError::ParseError);
@@ -221,11 +230,11 @@ impl Files {
         let _ = fs::write(self.path("json"), Value::Object(answer).to_string());
         // Another render may have been told to wait meanwhile
         let lock = self.path("lock");
-        if needs.are_met(&weekly) && node::read_text(&lock).as_ref() == Some(&own_lock) {
+        if limits.settles_all(needs) && node::read_text(&lock).as_ref() == Some(&own_lock) {
             let _ = fs::remove_file(lock);
         }
         Ok(Answer {
-            weekly,
+            limits,
             error: None,
             fetched_at_ms: Some(system.now_ms()),
         })
@@ -259,7 +268,7 @@ impl Files {
 impl CachedAnswer {
     fn answer(&self, error: Option<UsageError>) -> Answer {
         Answer {
-            weekly: self.weekly,
+            limits: self.limits,
             error,
             fetched_at_ms: Some(self.fetched_at_ms),
         }
@@ -267,12 +276,11 @@ impl CachedAnswer {
 
     /// Once a window has ended, its usage says nothing about the next one.
     fn without_ended_windows(mut self, now: f64) -> Self {
-        if self
-            .weekly
-            .resets_at_ms
-            .is_some_and(|ms| ms <= now * 1000.0)
-        {
-            self.weekly = Limit::default();
+        let limits = &mut self.limits;
+        for limit in [&mut limits.session, &mut limits.weekly, &mut limits.fable] {
+            if limit.resets_at_ms.is_some_and(|ms| ms <= now * 1000.0) {
+                *limit = Limit::default();
+            }
         }
         self
     }
@@ -299,9 +307,9 @@ fn parse_lock(lock: &Map<String, Value>) -> Option<(f64, UsageError)> {
     Some((lock.get("blockedUntil")?.as_f64()?, error))
 }
 
-/// The weekly limit in a cached answer. As in the original, one value of a
+/// The limits in a cached answer. As in the original, one value of a
 /// wrong type spoils the whole answer, and so does an error in place of one.
-fn weekly_limit(cache: &Map<String, Value>) -> Option<Limit> {
+fn parse_limits(cache: &Map<String, Value>) -> Option<Limits> {
     const NUMBERS: [&str; 8] = [
         "sessionUsage",
         "weeklyUsage",
@@ -335,10 +343,17 @@ fn weekly_limit(cache: &Map<String, Value>) -> Option<Limit> {
     if error.is_some_and(UsageError::is_name) {
         return None;
     }
-    let resets_at = cache.get("weeklyResetAt").and_then(Value::as_str);
-    Some(Limit {
-        used_percent: cache.get("weeklyUsage").and_then(Value::as_f64),
-        resets_at_ms: resets_at.map(|text| js::parse_date(text).unwrap_or(f64::NAN)),
+    let limit = |percent: &str, resets_at: &str| {
+        let resets_at = cache.get(resets_at).and_then(Value::as_str);
+        Limit {
+            used_percent: cache.get(percent).and_then(Value::as_f64),
+            resets_at_ms: resets_at.map(|text| js::parse_date(text).unwrap_or(f64::NAN)),
+        }
+    };
+    Some(Limits {
+        session: limit("sessionUsage", "sessionResetAt"),
+        weekly: limit("weeklyUsage", "weeklyResetAt"),
+        fable: limit("fableUsage", "fableResetAt"),
     })
 }
 
@@ -354,14 +369,8 @@ mod tests {
     const NOW_MS: f64 = 1_793_196_000_500.0;
     const NOW: i64 = 1_793_196_000;
 
-    const PERCENT: Needs = Needs {
-        used_percent: true,
-        reset_time: false,
-    };
-    const BOTH: Needs = Needs {
-        used_percent: true,
-        reset_time: true,
-    };
+    const PERCENT: &[Field] = &[Field::WeeklyPercent];
+    const BOTH: &[Field] = &[Field::WeeklyPercent, Field::WeeklyReset];
 
     /// A machine logged in with the tokens `access` and `refresh`.
     fn logged_in() -> FakeSystem {
@@ -431,7 +440,7 @@ mod tests {
         let system = logged_in();
         system.reply(200, None, BODY);
         let answer = read(&system, BOTH).unwrap();
-        assert_eq!(answer.weekly.used_percent, Some(17.0));
+        assert_eq!(answer.limits.weekly.used_percent, Some(17.0));
         assert_eq!(answer.fetched_at_ms, Some(NOW_MS));
         assert_eq!(read_file(&system, "lock"), None);
         let cache: Value = serde_json::from_str(&read_file(&system, "json").unwrap()).unwrap();
@@ -471,14 +480,14 @@ mod tests {
             system.reply(status, None, body);
             let answer = read(&system, PERCENT).unwrap();
             assert_eq!(
-                (answer.weekly.used_percent, answer.error),
+                (answer.limits.weekly.used_percent, answer.error),
                 (Some(5.0), None)
             );
         }
     }
 
     fn percent(answer: Result<Answer, Error>) -> Option<f64> {
-        answer.unwrap().weekly.used_percent
+        answer.unwrap().limits.weekly.used_percent
     }
 
     fn failure(error: UsageError) -> Result<Answer, Error> {
@@ -543,12 +552,28 @@ mod tests {
     }
 
     #[test]
+    fn takes_an_answer_without_fable_for_a_plan_without_its_limit() {
+        for (answer, is_settled) in [
+            (r#""weeklyUsage":5"#, true),
+            (r#""sessionUsage":5"#, true),
+            (r#""fableUsage":5"#, true),
+            (r#""extraUsageEnabled":true"#, false),
+        ] {
+            let system = logged_in();
+            cache(&system, answer, "refresh", 1);
+            system.fail_request();
+            read(&system, &[Field::FablePercent, Field::FableReset]).unwrap();
+            assert_eq!(system.requests().is_empty(), is_settled, "{answer}");
+        }
+    }
+
+    #[test]
     fn serves_an_old_cache_while_a_lock_holds() {
         let system = logged_in();
         cache(&system, r#""weeklyUsage":5"#, "refresh", 9999);
         lock(&system, NOW + 3600, "rate-limited");
         let answer = read(&system, BOTH).unwrap();
-        assert_eq!(answer.weekly.used_percent, Some(5.0));
+        assert_eq!(answer.limits.weekly.used_percent, Some(5.0));
         assert_eq!(answer.error, None);
     }
 
@@ -564,7 +589,7 @@ mod tests {
             cache(&system, &weekly, "refresh", 9999);
             lock(&system, NOW + 10, "timeout");
             let answer = read(&system, PERCENT).unwrap();
-            assert_eq!(answer.weekly.used_percent, expected, "{resets_at}");
+            assert_eq!(answer.limits.weekly.used_percent, expected, "{resets_at}");
             assert_eq!(answer.error.is_none(), expected.is_some(), "{resets_at}");
             // A fresh one is shown as it is
             cache(&system, &weekly, "refresh", 1);
@@ -579,7 +604,7 @@ mod tests {
         cache(&system, weekly, "refresh", 9999);
         lock(&system, NOW + 10, "parse-error");
         let answer = read(&system, BOTH).unwrap();
-        assert!(answer.weekly.resets_at_ms.is_some());
+        assert!(answer.limits.weekly.resets_at_ms.is_some());
         assert_eq!(answer.error, Some(UsageError::ParseError));
     }
 
@@ -676,7 +701,7 @@ mod tests {
             (r#"{"weeklyUsage":5,"extraUsageEnabled":1}"#, None),
         ] {
             let object = serde_json::from_str(cache).unwrap();
-            let found = weekly_limit(&object).map(|limit| limit.used_percent);
+            let found = parse_limits(&object).map(|limits| limits.weekly.used_percent);
             assert_eq!(found, expected, "{cache}");
         }
     }

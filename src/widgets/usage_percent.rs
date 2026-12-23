@@ -2,18 +2,36 @@ use super::{Widget, is_flag_enabled, is_hidden, raw_or_labeled, usage_bar};
 use crate::context::Context;
 use crate::number_format::NumberFormat;
 use crate::settings::WidgetItem;
-use crate::usage;
+use crate::usage::{self, Limit, Usage};
 
-pub struct WeeklyUsage;
+/// The used share of one usage limit.
+pub struct UsagePercent {
+    label: &'static str,
+    limit: fn(&Usage) -> Limit,
+}
 
-impl Widget for WeeklyUsage {
+pub static WEEKLY: UsagePercent = UsagePercent {
+    label: "Weekly: ",
+    limit: |usage| usage.weekly,
+};
+
+pub static FABLE_WEEKLY: UsagePercent = UsagePercent {
+    label: "Weekly Fable: ",
+    // Without a reset time of its own, it resets with the limit for all models
+    limit: |usage| Limit {
+        resets_at_ms: usage.fable.resets_at_ms.or(usage.weekly.resets_at_ms),
+        ..usage.fable
+    },
+};
+
+impl Widget for UsagePercent {
     fn default_color(&self) -> &'static str {
         "brightBlue"
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let usage = context.usage?;
-        let limit = usage.weekly;
+        let limit = (self.limit)(&usage);
         let Some(used_percent) = limit.used_percent else {
             let error = usage.error.filter(|_| !is_hidden(item, "no-data"));
             return error.map(|error| error.message().to_owned());
@@ -37,7 +55,7 @@ impl Widget for WeeklyUsage {
             NumberFormat::for_percents(item, context.settings),
             cursor.map(direct),
         );
-        Some(raw_or_labeled(item, "Weekly: ", &value))
+        Some(raw_or_labeled(item, self.label, &value))
     }
 }
 
@@ -58,7 +76,7 @@ mod tests {
         let status = format!(
             r#"{{"rate_limits":{{"seven_day":{{"used_percentage":{used_percent},"resets_at":{resets_at}}}}}}}"#
         );
-        render_widget(&WeeklyUsage, &item, &status, &system)
+        render_widget(&WEEKLY, &item, &status, &system)
     }
 
     #[test]
@@ -95,7 +113,7 @@ mod tests {
         ] {
             let item = format!(r#"{{"type":"weekly-usage"{options}}}"#);
             let item = serde_json::from_str(&item).unwrap();
-            let rendered = render_widget(&WeeklyUsage, &item, "{}", &FakeSystem::new([]));
+            let rendered = render_widget(&WEEKLY, &item, "{}", &FakeSystem::new([]));
             assert_eq!(rendered.as_deref(), expected, "{options}");
         }
     }
