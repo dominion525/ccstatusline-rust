@@ -1,7 +1,7 @@
 # Records what the original ccstatusline prints for each case below, for
 # tests/parity.rs to compare this port against byte for byte.
 #
-# {root} in an input stands for the directory that tests/fixtures/repositories.sh
+# {root} in an input or an output stands for the directory that tests/fixtures/repositories.sh
 # fills. A transcript is written to {home}/transcript.jsonl for its case, and a case with jj: true runs with that script's stand-in for jj.
 #
 # In an input or a transcript, "{now+60}" with its quotes stands for the time a
@@ -667,6 +667,10 @@ tracking = %w[ahead behind diverged even gone].map { "tracking-#{_1}" }
 add_git.('git-sha', %w[git-sha], work_trees, [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }], defaultSeparator: '|')
 add_git.('git-ahead-behind', %w[git-ahead-behind], [*tracking, *work_trees], [{}, { rawValue: true }, *['', 'zero', 'no-git', 'no-upstream', 'no-git,no-upstream'].flat_map { |hide| [{ metadata: { hide: } }, { rawValue: true, metadata: { hide: } }] }, { metadata: { symbolAhead: 'A', symbolBehind: '', hide: '' } }], defaultSeparator: '|')
 
+root_names = ['root dir #1%', 'root back\\slash', 'root とても長い名前🎉']
+links = %w[vscode cursor zed vim].map { |ide| { linkToIDE: ide } } << { linkToCursor: 'true' }
+add_git.('git-root-dir', %w[git-root-dir], [*root_names, *work_trees], [{}, { rawValue: true, character: 'x' }, { metadata: { hide: 'no-git' } }, *links.map { { metadata: _1 } }, *[1, 3, 4, 8, 9.5, 0, -1].map { { maxWidth: _1 } }, { maxWidth: 8, metadata: links.first }], defaultSeparator: '|')
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }
@@ -745,7 +749,9 @@ cases = Dir.mktmpdir do |directory|
     locks = Dir["#{home}/.cache/ccstatusline/*.lock"].map do |path|
       [File.basename(path).split('.', 2).last, File.read(path).gsub(home, '{home}').sub(SERVICE_HASH, 'H').sub(/("blockedUntil":)\d+/, '\1N')]
     end.sort
-    { **c, stdout: stdout.force_encoding('UTF-8'), success: status.success?, security_calls:, locks: }
+    # git prints paths with their links resolved
+    stdout = stdout.force_encoding('UTF-8').gsub(File.realpath(root), '{root}')
+    { **c, stdout:, success: status.success?, security_calls:, locks: }
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close

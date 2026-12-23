@@ -8,6 +8,7 @@ pub mod credentials;
 pub mod git;
 mod gradient;
 pub mod http;
+mod hyperlink;
 pub mod jj;
 pub mod js;
 pub mod json;

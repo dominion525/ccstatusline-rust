@@ -73425,6 +73425,1910 @@
       "locks": []
     },
     {
+      "name": "git-root-dir in root dir #1%",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/root dir #1%\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mroot dir #1%\u001b[39m | \u001b[38;5;30mroot dir #1%\u001b[39m | \u001b[38;5;30mroot dir #1%\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/root%20dir%20%231%25\u001b\\root dir #1%\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/root%20dir%20%231%25\u001b\\root dir #1%\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/root%20dir%20%231%25\u001b\\root dir #1%\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mroot dir #1%\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/root%20dir%20%231%25\u001b\\root dir #1%\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mr...\u001b[39m | \u001b[38;5;30mroot ...\u001b[39m | \u001b[38;5;30mroot d...\u001b[39m | \u001b[38;5;30mroot dir #1%\u001b[39m | \u001b[38;5;30mroot dir #1%\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/root%20dir%20%231%25\u001b\\root ...\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in root back\\slash",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/root back\\\\slash\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/root%20back%5Cslash\u001b\\slash\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/root%20back%5Cslash\u001b\\slash\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/root%20back%5Cslash\u001b\\slash\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/root%20back%5Cslash\u001b\\slash\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30ms...\u001b[39m | \u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30mslash\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/root%20back%5Cslash\u001b\\slash\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in root とても長い名前🎉",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/root とても長い名前🎉\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mroot とても長い名前🎉\u001b[39m | \u001b[38;5;30mroot とても長い名前🎉\u001b[39m | \u001b[38;5;30mroot とても長い名前🎉\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/root%20%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D%F0%9F%8E%89\u001b\\root とても長い名前🎉\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/root%20%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D%F0%9F%8E%89\u001b\\root とても長い名前🎉\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/root%20%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D%F0%9F%8E%89\u001b\\root とても長い名前🎉\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mroot とても長い名前🎉\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/root%20%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D%F0%9F%8E%89\u001b\\root とても長い名前🎉\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mr...\u001b[39m | \u001b[38;5;30mroot ...\u001b[39m | \u001b[38;5;30mroot ...\u001b[39m | \u001b[38;5;30mroot とても長い名前🎉\u001b[39m | \u001b[38;5;30mroot とても長い名前🎉\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/root%20%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D%F0%9F%8E%89\u001b\\root ...\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mc...\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in changes/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes/sub\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mc...\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30mchanges\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/changes\u001b\\changes\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/conflict\u001b\\conflict\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/conflict\u001b\\conflict\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/conflict\u001b\\conflict\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/conflict\u001b\\conflict\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mc...\u001b[39m | \u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30mconflict\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/conflict\u001b\\conflict\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in filter-upper",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-upper\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mfilter-upper\u001b[39m | \u001b[38;5;30mfilter-upper\u001b[39m | \u001b[38;5;30mfilter-upper\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/filter-upper\u001b\\filter-upper\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/filter-upper\u001b\\filter-upper\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/filter-upper\u001b\\filter-upper\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mfilter-upper\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/filter-upper\u001b\\filter-upper\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mf...\u001b[39m | \u001b[38;5;30mfilte...\u001b[39m | \u001b[38;5;30mfilter...\u001b[39m | \u001b[38;5;30mfilter-upper\u001b[39m | \u001b[38;5;30mfilter-upper\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/filter-upper\u001b\\filte...\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in filter-a=b",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-a=b\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mfilter-a=b\u001b[39m | \u001b[38;5;30mfilter-a=b\u001b[39m | \u001b[38;5;30mfilter-a=b\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/filter-a%3Db\u001b\\filter-a=b\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/filter-a%3Db\u001b\\filter-a=b\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/filter-a%3Db\u001b\\filter-a=b\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mfilter-a=b\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/filter-a%3Db\u001b\\filter-a=b\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mf...\u001b[39m | \u001b[38;5;30mfilte...\u001b[39m | \u001b[38;5;30mfilter...\u001b[39m | \u001b[38;5;30mfilter-a=b\u001b[39m | \u001b[38;5;30mfilter-a=b\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/filter-a%3Db\u001b\\filte...\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/main\u001b\\main\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/main\u001b\\main\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/main\u001b\\main\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/main\u001b\\main\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30mmain\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/main\u001b\\main\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/worktree\u001b\\worktree\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/worktree\u001b\\worktree\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/worktree\u001b\\worktree\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/worktree\u001b\\worktree\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mw...\u001b[39m | \u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30mworktree\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/worktree\u001b\\worktree\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in unborn",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/unborn\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/unborn\u001b\\unborn\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/unborn\u001b\\unborn\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/unborn\u001b\\unborn\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/unborn\u001b\\unborn\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30mu...\u001b[39m | \u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30munborn\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/unborn\u001b\\unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/detached\u001b\\detached\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/detached\u001b\\detached\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m\u001b]8;;zed://file{root}/detached\u001b\\detached\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30m\u001b]8;;cursor://file{root}/detached\u001b\\detached\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;30m.\u001b[39m | \u001b[38;5;30m...\u001b[39m | \u001b[38;5;30md...\u001b[39m | \u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30mdetached\u001b[39m | \u001b[38;5;30m\u001b]8;;vscode://file{root}/detached\u001b\\detached\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/missing\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in main/malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/malformed\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in main/.git",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/.git\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-root-dir in planted/repo.git/refs",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-root-dir"
+            },
+            {
+              "id": "1",
+              "type": "git-root-dir",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-root-dir",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "cursor"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "zed"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToIDE": "vim"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-root-dir",
+              "metadata": {
+                "linkToCursor": "true"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-root-dir",
+              "maxWidth": 1
+            },
+            {
+              "id": "9",
+              "type": "git-root-dir",
+              "maxWidth": 3
+            },
+            {
+              "id": "10",
+              "type": "git-root-dir",
+              "maxWidth": 4
+            },
+            {
+              "id": "11",
+              "type": "git-root-dir",
+              "maxWidth": 8
+            },
+            {
+              "id": "12",
+              "type": "git-root-dir",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "13",
+              "type": "git-root-dir",
+              "maxWidth": 0
+            },
+            {
+              "id": "14",
+              "type": "git-root-dir",
+              "maxWidth": -1
+            },
+            {
+              "id": "15",
+              "type": "git-root-dir",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToIDE": "vscode"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/planted/repo.git/refs\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m | \u001b[38;5;30mno git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "weekly-usage in a profile without a login",
       "settings": {
         "version": 4,

@@ -127,3 +127,8 @@ tracking diverged '1 2' '1'
 tracking even '' ''
 tracking gone '1' ''
 git -C tracking-gone branch -q -D base
+
+# Names that change in a URL or when cut
+for name in 'root dir #1%' 'root back\slash' 'root とても長い名前🎉'; do
+    repository "$name" main
+done

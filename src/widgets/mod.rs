@@ -6,6 +6,7 @@ mod git_branch;
 mod git_changes;
 mod git_conflicts;
 mod git_history;
+mod git_root_dir;
 mod git_status;
 mod git_worktree;
 mod model;
@@ -23,6 +24,7 @@ mod worktree_name;
 use crate::context::Context;
 use crate::js;
 use crate::settings::WidgetItem;
+use crate::width;
 
 pub trait Widget {
     fn default_color(&self) -> &'static str;
@@ -48,6 +50,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-conflicts" => Some(&git_conflicts::GitConflicts),
         "git-deletions" => Some(&git_changes::GitChanges::Deletions),
         "git-insertions" => Some(&git_changes::GitChanges::Insertions),
+        "git-root-dir" => Some(&git_root_dir::GitRootDir),
         "git-sha" => Some(&git_history::GitSha),
         "git-staged" => Some(&git_status::STAGED),
         "git-staged-files" => Some(&git_status::STAGED_FILES),
@@ -79,7 +82,6 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 /// old name for `git-review`. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
     "output-style",
-    "git-root-dir",
     "git-review",
     "git-ci-status",
     "git-origin-owner",
@@ -192,6 +194,14 @@ fn render_in_work_tree(
     }
 }
 
+/// The text cut to the item's width limit, if it has one.
+fn apply_max_width(item: &WidgetItem, text: &str) -> String {
+    match item.max_width {
+        Some(columns) if columns > 0.0 => width::truncate(text, columns as usize),
+        _ => text.to_owned(),
+    }
+}
+
 fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
     item.metadata.get(key).is_some_and(|value| value == "true")
 }
@@ -237,6 +247,7 @@ mod tests {
             "git-conflicts",
             "git-deletions",
             "git-insertions",
+            "git-root-dir",
             "git-sha",
             "git-staged",
             "git-staged-files",
