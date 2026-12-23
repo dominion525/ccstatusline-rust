@@ -4,6 +4,7 @@ mod block_timer;
 mod context_usage;
 mod git_branch;
 mod git_changes;
+mod git_conflicts;
 mod git_status;
 mod git_worktree;
 mod model;
@@ -42,6 +43,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-branch" => Some(&git_branch::GitBranch),
         "git-changes" => Some(&git_changes::GitChanges::Both),
         "git-clean-status" => Some(&git_status::GitCleanStatus),
+        "git-conflicts" => Some(&git_conflicts::GitConflicts),
         "git-deletions" => Some(&git_changes::GitChanges::Deletions),
         "git-insertions" => Some(&git_changes::GitChanges::Insertions),
         "git-staged" => Some(&git_status::STAGED),
@@ -78,7 +80,6 @@ const UNPORTED: &[&str] = &[
     "git-review",
     "git-ci-status",
     "git-ahead-behind",
-    "git-conflicts",
     "git-sha",
     "git-origin-owner",
     "git-origin-repo",

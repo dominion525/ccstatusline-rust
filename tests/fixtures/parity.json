@@ -69793,6 +69793,1086 @@
       "locks": []
     },
     {
+      "name": "git-conflicts in conflict-names",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict-names\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠7\u001b[39m | \u001b[38;5;160m7\u001b[39m | \u001b[38;5;160m⚠7\u001b[39m | \u001b[38;5;160m⚠7\u001b[39m | \u001b[38;5;160m⚠7\u001b[39m | \u001b[38;5;160m7\u001b[39m | \u001b[38;5;160m7\u001b[39m | \u001b[38;5;160m⚠7\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in changes/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes/sub\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠3\u001b[39m | \u001b[38;5;160m3\u001b[39m | \u001b[38;5;160m⚠3\u001b[39m | \u001b[38;5;160m⚠3\u001b[39m | \u001b[38;5;160m⚠3\u001b[39m | \u001b[38;5;160m3\u001b[39m | \u001b[38;5;160m3\u001b[39m | \u001b[38;5;160m⚠3\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in filter-upper",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-upper\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in filter-a=b",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-a=b\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in unborn",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/unborn\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160m⚠0\u001b[39m | \u001b[38;5;160m✓\u001b[39m | \u001b[38;5;160m0\u001b[39m | \u001b[38;5;160mok\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/missing\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in main/malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/malformed\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in main/.git",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/.git\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-conflicts in planted/repo.git/refs",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-conflicts"
+            },
+            {
+              "id": "1",
+              "type": "git-conflicts",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-conflicts",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean"
+              },
+              "rawValue": true
+            },
+            {
+              "id": "6",
+              "type": "git-conflicts",
+              "character": "",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "symbolClean": "ok"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-conflicts",
+              "metadata": {
+                "zeroDisplay": "clean",
+                "hide": "zero"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/planted/repo.git/refs\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "weekly-usage in a profile without a login",
       "settings": {
         "version": 4,

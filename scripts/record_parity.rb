@@ -660,6 +660,9 @@ line_widgets = %w[git-changes git-insertions git-deletions]
 add_git.('git diff', line_widgets, work_trees, [{}, { rawValue: true, character: 'x' }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }, { metadata: { symbolInsertions: '▲', symbolDeletions: '' } }], defaultSeparator: '|')
 add_git.('git diff beside git status', [*line_widgets, 'git-status', 'git-branch'], %w[changes conflict], [{}])
 
+clean = { zeroDisplay: 'clean' }
+add_git.('git-conflicts', %w[git-conflicts], ['conflict-names', *work_trees], [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }, { metadata: clean }, { metadata: clean, rawValue: true }, { character: '', metadata: { **clean, symbolClean: 'ok' } }, { metadata: { **clean, hide: 'zero' } }], defaultSeparator: '|')
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

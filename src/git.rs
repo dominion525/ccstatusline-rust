@@ -3,7 +3,7 @@
 mod hardening;
 
 use std::cell::{OnceCell, RefCell};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ffi::OsStr;
 use std::fs;
 use std::io;
@@ -159,9 +159,42 @@ impl<'a> Git<'a> {
         self.run("rev-parse --short HEAD")
     }
 
+    /// How many files have conflicts. None when git fails.
+    pub fn conflict_count(&self) -> usize {
+        // One entry for each version of a file, `<mode> <object> <stage>\t<path>`.
+        // Paths may not be UTF-8, so the original keeps each byte as the character
+        // with its number, under a name of its own in the cache.
+        let command = ["ls-files", "--unmerged", "-z"];
+        let key = format!("latin1\0{}", command.join("\0"));
+        let output = self.cached(&key, || {
+            Some(
+                self.execute(&command)?
+                    .into_iter()
+                    .map(char::from)
+                    .collect(),
+            )
+        });
+        let output = output.unwrap_or_default();
+        let paths = output
+            .split('\0')
+            .filter_map(|entry| entry.split_once('\t'));
+        let paths: HashSet<&str> = paths.map(|(_, path)| path).collect();
+        paths.iter().filter(|path| !path.is_empty()).count()
+    }
+
     /// The output of a space-separated git command, without trailing
     /// whitespace. `None` when it fails or prints nothing.
     pub fn run(&self, command: &str) -> Option<String> {
+        self.cached(command, || {
+            let args: Vec<&str> = command.split_ascii_whitespace().collect();
+            let output = self.execute(&args)?;
+            Some(js::trim_end(&String::from_utf8_lossy(&output)).to_owned())
+        })
+    }
+
+    /// What is cached under the key, or else what `run` returns. An empty output
+    /// counts as none.
+    fn cached(&self, key: &str, run: impl FnOnce() -> Option<String>) -> Option<String> {
         let repository = self.repository();
         if repository.is_none()
             && self
@@ -172,22 +205,18 @@ impl<'a> Git<'a> {
         }
 
         let now = self.system.now_ms();
-        if let Some(entry) = self.memory.borrow().get(command)
+        if let Some(entry) = self.memory.borrow().get(key)
             && self.is_fresh(entry, repository.as_ref(), now)
         {
             return entry.output.clone();
         }
-        if let Some(entry) = self.read_cached(repository.as_ref(), command, now) {
+        if let Some(entry) = self.read_cached(repository.as_ref(), key, now) {
             let output = entry.output.clone();
-            self.memory.borrow_mut().insert(command.to_owned(), entry);
+            self.memory.borrow_mut().insert(key.to_owned(), entry);
             return output;
         }
 
-        let args: Vec<&str> = command.split_ascii_whitespace().collect();
-        let output = self
-            .execute(&args)
-            .map(|output| js::trim_end(&output).to_owned())
-            .filter(|output| !output.is_empty());
+        let output = run().filter(|output| !output.is_empty());
 
         // Stamped after the run, so a command slower than the TTL is still
         // reused for the full TTL
@@ -198,15 +227,15 @@ impl<'a> Git<'a> {
             index_mtime_ms: repository.as_ref().and_then(|r| r.index_mtime_ms),
         };
         if let (Some(repository), Some(cwd)) = (&repository, self.cwd) {
-            write_cached(&repository.cache_path, cwd, command, entry.clone());
+            write_cached(&repository.cache_path, cwd, key, entry.clone());
         }
-        self.memory.borrow_mut().insert(command.to_owned(), entry);
+        self.memory.borrow_mut().insert(key.to_owned(), entry);
         output
     }
 
     /// Runs git so that it doesn't start programs the repository's config names.
     /// `None` when it fails, or when that can't be prevented.
-    fn execute(&self, command: &[&str]) -> Option<String> {
+    fn execute(&self, command: &[&str]) -> Option<Vec<u8>> {
         let (subcommand, rest) = command.split_first()?;
         let work_tree_args = hardening::work_tree_args(subcommand);
         let filters: &[String] = match work_tree_args {
@@ -225,14 +254,14 @@ impl<'a> Git<'a> {
         self.start(&args)
     }
 
-    fn start(&self, args: &[&str]) -> Option<String> {
+    fn start(&self, args: &[&str]) -> Option<Vec<u8>> {
         let args = [&hardening::ARGS, args].concat();
         let invocation = Invocation {
             env: &ENV,
             cwd: self.cwd,
             ..Invocation::new("git", &args)
         };
-        self.system.run(&invocation).ok()
+        self.system.run_bytes(&invocation).ok()
     }
 
     /// The arguments that turn off the repository's own filters, or `None` when that
@@ -280,7 +309,8 @@ impl<'a> Git<'a> {
 
     /// All of the config: `--get-regexp` misses names that aren't UTF-8.
     fn read_config(&self, options: &[&str]) -> Option<String> {
-        self.start(&[&["config"], options, &["-z", "--list"]].concat())
+        let output = self.start(&[&["config"], options, &["-z", "--list"]].concat())?;
+        Some(String::from_utf8_lossy(&output).into_owned())
     }
 
     fn repository(&self) -> Option<Repository> {
@@ -469,9 +499,8 @@ fn read_git_file(path: &Path, directory: &Path) -> Option<PathBuf> {
     Some(resolve(directory, target))
 }
 
-/// Ported from src/utils/__tests__/git.test.ts and git-hardening-exec.test.ts. The
-/// tests for counting conflicts belong to a widget this port doesn't have yet, and
-/// those for finding git.exe to Windows.
+/// Ported from src/utils/__tests__/git.test.ts, git-conflicts.test.ts and
+/// git-hardening-exec.test.ts, except finding git.exe on Windows.
 #[cfg(test)]
 mod tests {
     use std::time::Duration;
@@ -902,6 +931,29 @@ mod tests {
         assert_eq!(system.calls().len(), 2);
     }
 
+    #[test]
+    fn counts_files_with_conflicts_once() {
+        let root = create_repository();
+        let paths = ["a b", "a  b", "tab\tname", "line\nname", " x", "x "];
+        let output: String = paths
+            .iter()
+            .flat_map(|path| [1, 2, 3].map(|stage| format!("100644 x {stage}\t{path}\0")))
+            .collect();
+        let system = FakeSystem::new([Some(&output)]);
+        for _ in 0..2 {
+            let git = Git::new(&system, Some(root.str()), 5.0);
+            assert_eq!(git.conflict_count(), paths.len());
+        }
+        assert_eq!(
+            system.commands(),
+            [format!("{HARDENED} ls-files --unmerged -z")]
+        );
+        for output in [Some(""), None] {
+            let system = FakeSystem::new([output]);
+            assert_eq!(Git::new(&system, None, 5.0).conflict_count(), 0);
+        }
+    }
+
     const HARDENED: &str = "git -c core.fsmonitor= -c safe.bareRepository=explicit";
 
     #[test]
@@ -1019,12 +1071,12 @@ mod tests {
         }
 
         impl System for Isolated<'_> {
-            fn run(&self, invocation: &Invocation) -> Result<String, RunError> {
+            fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
                 let config = self.root.join("global");
                 let mut env = invocation.env.to_vec();
                 env.push(("GIT_CONFIG_GLOBAL", config.to_str().unwrap()));
                 env.push(("GIT_CONFIG_NOSYSTEM", "1"));
-                RealSystem.run(&Invocation {
+                RealSystem.run_bytes(&Invocation {
                     env: &env,
                     ..*invocation
                 })
@@ -1087,7 +1139,8 @@ mod tests {
 
         fn execute(root: &TempDir, cwd: &Path, command: &[&str]) -> Option<String> {
             let system = Isolated { root };
-            Git::new(&system, cwd.to_str(), 0.0).execute(command)
+            let output = Git::new(&system, cwd.to_str(), 0.0).execute(command)?;
+            Some(String::from_utf8(output).unwrap())
         }
 
         const STATUS: [&str; 3] = ["status", "--porcelain", "-z"];

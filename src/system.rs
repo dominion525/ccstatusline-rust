@@ -48,7 +48,7 @@ pub enum RunError {
 
 pub trait System {
     /// The program's standard output.
-    fn run(&self, invocation: &Invocation) -> Result<String, RunError>;
+    fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError>;
     /// `None` when no response came.
     fn http_get(&self, request: &Request) -> Option<Response>;
     /// Milliseconds since the Unix epoch.
@@ -58,6 +58,12 @@ pub trait System {
     fn username(&self) -> Option<String>;
     fn is_macos(&self) -> bool;
     fn env(&self, name: &str) -> Option<String>;
+
+    /// The program's standard output as text.
+    fn run(&self, invocation: &Invocation) -> Result<String, RunError> {
+        let output = self.run_bytes(invocation)?;
+        Ok(String::from_utf8_lossy(&output).into_owned())
+    }
 
     fn has_env(&self, name: &str) -> bool {
         self.env(name).is_some()
@@ -72,7 +78,7 @@ pub trait System {
 pub struct RealSystem;
 
 impl System for RealSystem {
-    fn run(&self, invocation: &Invocation) -> Result<String, RunError> {
+    fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
         let mut command = Command::new(invocation.program);
         command
             .args(invocation.args)
@@ -80,8 +86,7 @@ impl System for RealSystem {
         if let Some(cwd) = invocation.cwd {
             command.current_dir(cwd);
         }
-        let output = run_with_timeout(command, COMMAND_TIMEOUT, invocation.max_output_bytes)?;
-        Ok(String::from_utf8_lossy(&output).into_owned())
+        run_with_timeout(command, COMMAND_TIMEOUT, invocation.max_output_bytes)
     }
 
     fn http_get(&self, request: &Request) -> Option<Response> {

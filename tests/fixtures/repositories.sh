@@ -100,3 +100,13 @@ for name in upper a=b; do
     git -C "filter-$name" config "filter.$name.clean" 'tr a-z A-Z'
     touch -t 203001010000 "filter-$name/file"
 done
+
+# Conflicts in files whose names differ only in spaces or in bytes that aren't
+# UTF-8. They are in the index alone, since not every file system takes them.
+repository conflict-names main
+object=$(echo x | git -C conflict-names hash-object -w --stdin)
+for name in 'a  b' 'a b' 'file-\357\277\275' 'file-\376' 'file-\377' 'line\nname' 'tab\tname'; do
+    for stage in 1 2 3; do
+        printf "100644 $object $stage\t$name\0"
+    done
+done | git -C conflict-names update-index -z --index-info

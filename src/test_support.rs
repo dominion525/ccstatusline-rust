@@ -138,7 +138,7 @@ impl FakeSystem {
 }
 
 impl System for FakeSystem {
-    fn run(&self, invocation: &Invocation) -> Result<String, RunError> {
+    fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
         self.calls.borrow_mut().push(Call {
             command: format!("{} {}", invocation.program, invocation.args.join(" ")),
             cwd: invocation.cwd.map(str::to_owned),
@@ -154,6 +154,7 @@ impl System for FakeSystem {
             .borrow_mut()
             .pop_front()
             .expect("a result for every command")
+            .map(String::into_bytes)
     }
 
     fn http_get(&self, request: &Request) -> Option<Response> {
