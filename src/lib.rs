@@ -4,6 +4,7 @@ pub mod color;
 pub mod context;
 pub mod credentials;
 pub mod git;
+pub mod http;
 pub mod jj;
 pub mod js;
 pub mod json;
@@ -18,6 +19,7 @@ pub mod terminal;
 mod test_support;
 pub mod transcript;
 pub mod usage;
+pub mod usage_api;
 pub mod usage_cache;
 pub mod widgets;
 
@@ -37,7 +39,6 @@ pub enum Error {
     UnsupportedSetting(&'static str),
     UnsupportedWidgets(Vec<String>),
     UnsupportedOption { kind: String, option: &'static str },
-    UnsupportedUsageApi,
     UnsupportedConfigDir,
 }
 
@@ -52,7 +53,6 @@ impl fmt::Display for Error {
             Error::UnsupportedOption { kind, option } => {
                 write!(f, "Unsupported option: {kind} {option}")
             }
-            Error::UnsupportedUsageApi => write!(f, "Unsupported: asking the usage API"),
             Error::UnsupportedConfigDir => {
                 write!(
                     f,

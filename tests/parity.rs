@@ -271,6 +271,11 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         .arg(&config)
         .env_remove("CLAUDE_CONFIG_DIR")
         .env_remove("CLAUDE_SECURESTORAGE_CONFIG_DIR")
+        // Keeps every request off the real API: nothing listens there
+        .env("HTTPS_PROXY", "http://127.0.0.1:1")
+        .env_remove("NO_PROXY")
+        .env_remove("no_proxy")
+        .env_remove("NODE_EXTRA_CA_CERTS")
         .envs(
             case.env
                 .iter()

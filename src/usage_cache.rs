@@ -13,6 +13,7 @@ use crate::json;
 use crate::node;
 use crate::system::System;
 use crate::usage::{Limit, UsageError};
+use crate::usage_api::{self, Reply};
 
 // In seconds, as the original counts in its files
 
@@ -39,9 +40,7 @@ pub struct Answer {
     pub fetched_at_ms: Option<f64>,
 }
 
-/// The cached answer, or why there is none. Fails when the original would ask
-/// the API now, which this port can't yet. It leaves no lock then, so as not to
-/// hold off the original.
+/// The cached answer or a new one, or why there is none.
 pub fn read(system: &dyn System, needs: Needs) -> Result<Answer, Error> {
     let now = (system.now_ms() / 1000.0).floor();
     let store = Store::locate(system)?;
@@ -56,13 +55,18 @@ pub fn read(system: &dyn System, needs: Needs) -> Result<Answer, Error> {
         return Ok(cached.answer(None));
     }
 
-    let error = if credentials.is_none() {
-        UsageError::NoCredentials
-    } else if let Some(error) = files.active_lock(now) {
-        error
-    } else {
-        return Err(Error::UnsupportedUsageApi);
+    let error = match &credentials {
+        None => UsageError::NoCredentials,
+        Some(credentials) => match files.active_lock(now) {
+            Some(error) => error,
+            None => match files.refresh(system, credentials, needs, now) {
+                Ok(answer) => return Ok(answer),
+                Err(error) => error,
+            },
+        },
     };
+    // Another render may have written one meanwhile
+    let cached = files.read_answer(credentials.as_ref());
     Ok(
         match cached.map(|cached| cached.without_ended_windows(now)) {
             Some(stale) if needs.are_met(&stale.weekly) => stale.answer(None),
@@ -182,6 +186,60 @@ impl Files {
         })
     }
 
+    /// Asks the API, and keeps what it said or how long not to ask again.
+    fn refresh(
+        &self,
+        system: &dyn System,
+        credentials: &Credentials,
+        needs: Needs,
+        now: f64,
+    ) -> Result<Answer, UsageError> {
+        // Holds off other renders meanwhile, and after a failure
+        let own_lock = self.write_lock(now + BACKOFF, "timeout");
+        let body = match usage_api::ask(system, &credentials.access_token) {
+            Reply::Body(body) => body,
+            Reply::RateLimited(seconds) => {
+                self.write_lock(now + seconds, "rate-limited");
+                return Err(UsageError::RateLimited);
+            }
+            Reply::Failed => return Err(UsageError::ApiError),
+        };
+        let answer = usage_api::parse_answer(&body).filter(|answer| {
+            answer.contains_key("sessionUsage") || answer.contains_key("weeklyUsage")
+        });
+        let Some((mut answer, weekly)) = answer.and_then(|answer| {
+            let weekly = weekly_limit(&answer)?;
+            Some((answer, weekly))
+        }) else {
+            self.write_lock(now + BACKOFF, "parse-error");
+            return Err(UsageError::ParseError);
+        };
+
+        let refresh_token = credentials.refresh_token.as_ref();
+        let token = refresh_token.unwrap_or(&credentials.access_token);
+        answer.insert("tokenHash".into(), node::sha256_hex(token, 16).into());
+        let _ = fs::write(self.path("json"), Value::Object(answer).to_string());
+        // Another render may have been told to wait meanwhile
+        let lock = self.path("lock");
+        if needs.are_met(&weekly) && node::read_text(&lock).as_ref() == Some(&own_lock) {
+            let _ = fs::remove_file(lock);
+        }
+        Ok(Answer {
+            weekly,
+            error: None,
+            fetched_at_ms: Some(system.now_ms()),
+        })
+    }
+
+    /// Writes the lock if it can, and returns its content.
+    fn write_lock(&self, until: f64, error: &str) -> String {
+        let until = js::number_to_string(until);
+        let lock = format!(r#"{{"blockedUntil":{until},"error":"{error}"}}"#);
+        let _ =
+            fs::create_dir_all(&self.directory).and_then(|()| fs::write(self.path("lock"), &lock));
+        lock
+    }
+
     /// Why the API is not to be asked now, if it isn't.
     fn active_lock(&self, now: f64) -> Option<UsageError> {
         let path = self.path("lock");
@@ -284,8 +342,7 @@ fn weekly_limit(cache: &Map<String, Value>) -> Option<Limit> {
     })
 }
 
-/// The cases of src/utils/__tests__/usage-fetch.test.ts that don't reach the
-/// usage API, asking for the weekly limit where those ask for the session's.
+/// The cases of src/utils/__tests__/usage-fetch.test.ts, asking for the weekly limit where those ask for the session's.
 #[cfg(test)]
 mod tests {
     use std::time::Duration;
@@ -350,6 +407,76 @@ mod tests {
         write(system, "lock", &content, 0);
     }
 
+    /// Whether reading asks the API, which then fails.
+    fn asks(system: &FakeSystem) -> bool {
+        let count = system.requests().len();
+        system.fail_request();
+        let _ = read(system, PERCENT);
+        let _ = fs::remove_file(files(system).path("lock"));
+        system.requests().len() > count
+    }
+
+    const BODY: &str = r#"{"seven_day":{"utilization":17,"resets_at":"2030-01-07T00:00:00.000Z"}}"#;
+
+    fn read_file(system: &FakeSystem, extension: &str) -> Option<String> {
+        fs::read_to_string(files(system).path(extension)).ok()
+    }
+
+    fn lock_text(until: i64, error: &str) -> Option<String> {
+        Some(format!(r#"{{"blockedUntil":{until},"error":"{error}"}}"#))
+    }
+
+    #[test]
+    fn keeps_a_new_answer() {
+        let system = logged_in();
+        system.reply(200, None, BODY);
+        let answer = read(&system, BOTH).unwrap();
+        assert_eq!(answer.weekly.used_percent, Some(17.0));
+        assert_eq!(answer.fetched_at_ms, Some(NOW_MS));
+        assert_eq!(read_file(&system, "lock"), None);
+        let cache: Value = serde_json::from_str(&read_file(&system, "json").unwrap()).unwrap();
+        let expected = serde_json::json!({
+            "weeklyUsage": 17,
+            "weeklyResetAt": "2030-01-07T00:00:00.000Z",
+            "tokenHash": node::sha256_hex("refresh", 16),
+        });
+        assert_eq!(cache, expected);
+    }
+
+    #[test]
+    fn keeps_the_lock_after_an_answer_without_what_is_needed() {
+        let system = logged_in();
+        system.reply(200, None, r#"{"five_hour":null}"#);
+        assert_eq!(read(&system, PERCENT).unwrap().error, None);
+        assert_eq!(read_file(&system, "lock"), lock_text(NOW + 30, "timeout"));
+        assert!(read_file(&system, "json").is_some());
+    }
+
+    #[test]
+    fn holds_off_after_a_failure() {
+        for (status, body, error, until, locked_for) in [
+            (429, "", UsageError::RateLimited, NOW + 60, "rate-limited"),
+            (500, "", UsageError::ApiError, NOW + 30, "timeout"),
+            (200, "{", UsageError::ParseError, NOW + 30, "parse-error"),
+            (200, "{}", UsageError::ParseError, NOW + 30, "parse-error"),
+        ] {
+            let system = logged_in();
+            system.reply(status, Some("60"), body);
+            assert_eq!(read(&system, PERCENT), failure(error));
+            assert_eq!(read_file(&system, "lock"), lock_text(until, locked_for));
+
+            // An old answer does meanwhile
+            let system = logged_in();
+            cache(&system, r#""weeklyUsage":5"#, "refresh", 9999);
+            system.reply(status, None, body);
+            let answer = read(&system, PERCENT).unwrap();
+            assert_eq!(
+                (answer.weekly.used_percent, answer.error),
+                (Some(5.0), None)
+            );
+        }
+    }
+
     fn percent(answer: Result<Answer, Error>) -> Option<f64> {
         answer.unwrap().weekly.used_percent
     }
@@ -362,10 +489,8 @@ mod tests {
     }
 
     #[test]
-    fn needs_the_api_without_a_cache_and_leaves_no_lock() {
-        let system = logged_in();
-        assert_eq!(read(&system, PERCENT), Err(Error::UnsupportedUsageApi));
-        assert!(!system.cache_dir().unwrap().exists());
+    fn asks_the_api_without_a_cache() {
+        assert!(asks(&logged_in()));
     }
 
     #[test]
@@ -378,13 +503,13 @@ mod tests {
         ] {
             let system = logged_in();
             cache(&system, r#""weeklyUsage":5"#, token, 10);
-            let answer = read(&system, PERCENT);
             if is_same {
+                let answer = read(&system, PERCENT);
                 let fetched_at_ms = Some((NOW - 10) as f64 * 1000.0);
                 assert_eq!(answer.as_ref().unwrap().fetched_at_ms, fetched_at_ms);
                 assert_eq!(percent(answer), Some(5.0), "{token}");
             } else {
-                assert_eq!(answer, Err(Error::UnsupportedUsageApi), "{token}");
+                assert!(asks(&system), "{token}");
                 // Nor is it a fallback
                 lock(&system, NOW + 10, "rate-limited");
                 assert_eq!(read(&system, PERCENT), failure(UsageError::RateLimited));
@@ -403,7 +528,7 @@ mod tests {
         ] {
             let system = logged_in();
             cache(&system, r#""weeklyUsage":5"#, "refresh", age);
-            assert_eq!(read(&system, PERCENT).is_ok(), is_fresh, "{age}");
+            assert_eq!(!asks(&system), is_fresh, "{age}");
         }
     }
 
@@ -411,7 +536,7 @@ mod tests {
     fn needs_the_api_for_what_a_fresh_cache_lacks() {
         let system = logged_in();
         cache(&system, r#""sessionUsage":5"#, "refresh", 1);
-        assert_eq!(read(&system, PERCENT), Err(Error::UnsupportedUsageApi));
+        assert!(asks(&system));
         // A percent without a reset time is all the API had
         cache(&system, r#""weeklyUsage":5"#, "refresh", 1);
         assert_eq!(percent(read(&system, BOTH)), Some(5.0));
@@ -487,11 +612,11 @@ mod tests {
             let system = logged_in();
             let content = content.replace("UNTIL", &(NOW + 86_400).to_string());
             write(&system, "lock", &content, age);
-            let expected = match expected {
-                Some(error) => failure(error),
-                None => Err(Error::UnsupportedUsageApi),
+            let Some(error) = expected else {
+                assert!(asks(&system), "{content}");
+                continue;
             };
-            assert_eq!(read(&system, PERCENT), expected, "{content}");
+            assert_eq!(read(&system, PERCENT), failure(error), "{content}");
             let kept = fs::read_to_string(files(&system).path("lock"));
             assert_eq!(kept.unwrap(), content);
         }
@@ -515,7 +640,7 @@ mod tests {
         system.set_now(NOW_MS + 29_000.0);
         assert_eq!(read(&system, PERCENT), failure(UsageError::NoCredentials));
         system.set_now(NOW_MS + 30_000.0);
-        assert_eq!(read(&system, PERCENT), Err(Error::UnsupportedUsageApi));
+        assert!(asks(&system));
 
         // Written before the clock was set back, or for another profile
         for content in [
@@ -524,7 +649,7 @@ mod tests {
         ] {
             fs::write(&path, content).unwrap();
             system.set_now(NOW_MS);
-            assert_eq!(read(&system, PERCENT), Err(Error::UnsupportedUsageApi));
+            assert!(asks(&system));
         }
     }
 

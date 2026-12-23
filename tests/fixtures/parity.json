@@ -11054,6 +11054,265 @@
       ]
     },
     {
+      "name": "weekly-usage with the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m[API Error]\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m[API Error]\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "weekly-usage with the API out of reach and an old cache",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"weeklyResetAt\":\"{iso+217728}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 9999
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓░░░░░│░░░ 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "weekly-usage with a malformed proxy",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "env": {
+        "HTTPS_PROXY": "://bad-proxy"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m[API Error]\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m[API Error]\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "weekly-usage taking the reset time from the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "display": "slider",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":50,\"resets_at\":null}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly: 50.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: ▓▓▓▓▓░░░░░ 50.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 50.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
       "name": "weekly-usage from a cache",
       "settings": {
         "version": 4,

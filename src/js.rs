@@ -65,8 +65,23 @@ pub fn round(value: f64) -> f64 {
 }
 
 /// `Date.parse(text)` for ISO 8601 dates, and times with an offset, which are
-/// what Claude Code and its API write. JavaScript reads other forms too.
+/// what Claude Code and its API write, and for the dates of HTTP headers.
+/// JavaScript reads other forms too.
 pub fn parse_date(text: &str) -> Option<f64> {
+    parse_iso_date(text).or_else(|| parse_iso_date(&http_date_to_iso(text)?))
+}
+
+/// Rewrites a date such as `Wed, 21 Oct 2015 07:28:00 GMT`.
+fn http_date_to_iso(text: &str) -> Option<String> {
+    const MONTHS: &str = "JanFebMarAprMayJunJulAugSepOctNovDec";
+    let (_, date) = text.strip_suffix(" GMT")?.split_once(", ")?;
+    let mut parts = date.split(' ');
+    let (day, month, year, time) = (parts.next()?, parts.next()?, parts.next()?, parts.next()?);
+    let month = MONTHS.find(month).filter(|_| month.len() == 3)? / 3 + 1;
+    Some(format!("{year}-{month:02}-{day}T{time}Z"))
+}
+
+fn parse_iso_date(text: &str) -> Option<f64> {
     let mut rest = text;
     let year = match rest.strip_prefix(['+', '-']) {
         Some(digits) => {

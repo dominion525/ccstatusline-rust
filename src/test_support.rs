@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, UNIX_EPOCH};
 
 use crate::context::Context;
+use crate::http::{Request, Response};
 use crate::settings::{Settings, WidgetItem};
 use crate::status::StatusJson;
 use crate::system::{Invocation, RunError, System};
@@ -63,6 +64,8 @@ pub struct Call {
 pub struct FakeSystem {
     results: RefCell<VecDeque<Result<String, RunError>>>,
     calls: RefCell<Vec<Call>>,
+    responses: RefCell<VecDeque<Option<Response>>>,
+    requests: RefCell<Vec<String>>,
     now_ms: Cell<f64>,
     run_duration_ms: Cell<f64>,
     env: HashMap<&'static str, String>,
@@ -81,6 +84,8 @@ impl FakeSystem {
         FakeSystem {
             results: RefCell::new(results.map(|result| result.map(str::to_owned)).into()),
             calls: RefCell::default(),
+            responses: RefCell::default(),
+            requests: RefCell::default(),
             now_ms: Cell::new(1000.0),
             run_duration_ms: Cell::new(0.0),
             env: HashMap::new(),
@@ -95,6 +100,23 @@ impl FakeSystem {
 
     pub fn commands(&self) -> Vec<String> {
         self.calls().iter().map(|c| c.command.clone()).collect()
+    }
+
+    /// Prepares the response to the next request without one.
+    pub fn reply(&self, status: u16, retry_after: Option<&str>, body: &str) {
+        self.responses.borrow_mut().push_back(Some(Response {
+            status,
+            retry_after: retry_after.map(str::to_owned),
+            body: body.to_owned(),
+        }));
+    }
+
+    pub fn fail_request(&self) {
+        self.responses.borrow_mut().push_back(None);
+    }
+
+    pub fn requests(&self) -> std::cell::Ref<'_, Vec<String>> {
+        self.requests.borrow()
     }
 
     pub fn set_now(&self, now_ms: f64) {
@@ -132,6 +154,22 @@ impl System for FakeSystem {
             .borrow_mut()
             .pop_front()
             .expect("a result for every command")
+    }
+
+    fn http_get(&self, request: &Request) -> Option<Response> {
+        let headers = request.headers.iter();
+        let headers: Vec<_> = headers.map(|(k, v)| format!("{k}: {v}")).collect();
+        let proxy = request.proxy.map(|proxy| format!(" via {proxy}"));
+        self.requests.borrow_mut().push(format!(
+            "{} {}{}",
+            request.url,
+            headers.join(", "),
+            proxy.unwrap_or_default()
+        ));
+        self.responses
+            .borrow_mut()
+            .pop_front()
+            .expect("a response for every request")
     }
 
     fn now_ms(&self) -> f64 {

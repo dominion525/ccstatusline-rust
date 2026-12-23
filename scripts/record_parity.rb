@@ -284,6 +284,11 @@ add_cached 'without a login, with an unknown cached error', files: cached(error:
 add_cached 'without a login, with a malformed cache', files: cached(sessionUsage: '5')
 add_cached 'without a login, with a broken cache', files: { '.cache/ccstatusline/usage-{sha16:{home}/.claude}.json' => file('{') }
 add_cached 'without a login, after moments', files: { **LOGIN, **without_login({ blockedUntil: '{now+20}', source: '[null,"{home}/.claude"]' }) }
+# Nothing listens at the proxy, so asking the API fails
+add_cached 'with the API out of reach', files: LOGIN
+add_cached 'with the API out of reach and an old cache', files: { **LOGIN, **cached(9999, weeklyResetAt: '{iso+217728}') }
+add_cached 'with a malformed proxy', env: { 'HTTPS_PROXY' => '://bad-proxy' }, files: LOGIN
+add_cached 'taking the reset time from the API out of reach', input: limit(50, nil), files: LOGIN
 add_cached 'from a cache', files: { **LOGIN, **cached(weeklyResetAt: '{iso+217728}') }
 add_cached 'from a cache with an offset', files: { **LOGIN, **cached(weeklyResetAt: '2026-01-01T00:00:00.943648+00:00') }
 add_cached 'from a cache without a reset time', files: { **LOGIN, **cached }

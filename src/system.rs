@@ -8,6 +8,8 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use crate::http::{self, Request, Response};
+
 /// A program that blocks (a slow network filesystem, a held lock) must not hold
 /// up the status line.
 const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
@@ -47,6 +49,8 @@ pub enum RunError {
 pub trait System {
     /// The program's standard output.
     fn run(&self, invocation: &Invocation) -> Result<String, RunError>;
+    /// `None` when no response came.
+    fn http_get(&self, request: &Request) -> Option<Response>;
     /// Milliseconds since the Unix epoch.
     fn now_ms(&self) -> f64;
     fn home_dir(&self) -> Option<PathBuf>;
@@ -78,6 +82,10 @@ impl System for RealSystem {
         }
         let output = run_with_timeout(command, COMMAND_TIMEOUT, invocation.max_output_bytes)?;
         Ok(String::from_utf8_lossy(&output).into_owned())
+    }
+
+    fn http_get(&self, request: &Request) -> Option<Response> {
+        http::get(request)
     }
 
     fn now_ms(&self) -> f64 {

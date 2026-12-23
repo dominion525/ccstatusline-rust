@@ -179,8 +179,8 @@ fn idle_since_ms(status: &StatusJson, now_ms: f64) -> Option<f64> {
         .filter(|responded_at_ms| now_ms - responded_at_ms > STATUS_TRUSTED_MS)
 }
 
-/// The cases of src/utils/__tests__/usage-prefetch.test.ts for the weekly limit
-/// that don't reach the usage API, with its cache in place of a mocked fetch, and
+/// The cases of src/utils/__tests__/usage-prefetch.test.ts for the weekly limit,
+/// with the usage API's cache in place of a mocked fetch, and
 /// those of usage.test.ts for its window.
 #[cfg(test)]
 mod tests {
@@ -207,6 +207,14 @@ mod tests {
 
     fn load_at_now(item: &str, status: &str) -> Result<Option<Usage>, Error> {
         load_with(&logged_in(), item, status)
+    }
+
+    /// Whether loading asks the API, which then fails.
+    fn asks(item: &str, status: &str) -> bool {
+        let system = logged_in();
+        system.fail_request();
+        load_with(&system, item, status).unwrap();
+        !system.requests().is_empty()
     }
 
     fn from_status(weekly: Limit) -> Result<Option<Usage>, Error> {
@@ -255,10 +263,7 @@ mod tests {
             resets_at_ms: None,
         };
         assert_eq!(load_at_now(WEEKLY, status), from_status(weekly));
-        assert_eq!(
-            load_at_now(WITH_CURSOR, status),
-            Err(Error::UnsupportedUsageApi)
-        );
+        assert!(asks(WITH_CURSOR, status));
     }
 
     #[test]
@@ -271,11 +276,7 @@ mod tests {
             r#"{"rate_limits":{"seven_day":{}}}"#,
             r#"{"rate_limits":{"seven_day":{"used_percentage":null,"resets_at":1}}}"#,
         ] {
-            assert_eq!(
-                load_at_now(WEEKLY, status),
-                Err(Error::UnsupportedUsageApi),
-                "{status}"
-            );
+            assert!(asks(WEEKLY, status), "{status}");
         }
     }
 
@@ -290,13 +291,6 @@ mod tests {
 
     #[test]
     fn needs_the_api_once_the_last_response_is_over_three_minutes_old() {
-        let system = logged_in();
-        let path = system.home_dir().unwrap().join("session.jsonl");
-        let status = serde_json::json!({
-            "transcript_path": path,
-            "rate_limits": { "seven_day": { "used_percentage": 50 } },
-        })
-        .to_string();
         // NOW_MS is 2026-10-28T14:00:00Z
         for (response, is_current) in [
             (
@@ -313,13 +307,18 @@ mod tests {
             ),
             ("", true),
         ] {
+            let system = logged_in();
+            system.fail_request();
+            let path = system.home_dir().unwrap().join("session.jsonl");
+            let status = serde_json::json!({
+                "transcript_path": path,
+                "rate_limits": { "seven_day": { "used_percentage": 50 } },
+            })
+            .to_string();
             let user = r#"{"type":"user","timestamp":"2026-10-28T12:30:00Z"}"#;
             std::fs::write(&path, format!("{user}\n{response}\n")).unwrap();
-            assert_eq!(
-                load_with(&system, WEEKLY, &status).is_ok(),
-                is_current,
-                "{response}"
-            );
+            load_with(&system, WEEKLY, &status).unwrap();
+            assert_eq!(system.requests().is_empty(), is_current, "{response}");
         }
     }
 
