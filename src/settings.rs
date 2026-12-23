@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer, de};
 use serde_json::Value;
 
 use crate::Error;
@@ -37,7 +37,7 @@ pub struct Settings {
     #[serde(default)]
     pub number_format: GlobalNumberFormat,
     #[serde(default)]
-    powerline: Powerline,
+    pub powerline: PowerlineConfig,
     updatemessage: Option<Value>,
 }
 
@@ -45,10 +45,73 @@ fn default_git_cache_ttl_seconds() -> f64 {
     5.0
 }
 
-#[derive(Debug, Default, Deserialize)]
-struct Powerline {
-    #[serde(default)]
-    enabled: bool,
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct PowerlineConfig {
+    pub enabled: bool,
+    /// Used in turn, as are the caps.
+    pub separators: Vec<String>,
+    /// For the separator at the same position.
+    pub separator_invert_background: Vec<bool>,
+    pub start_caps: Vec<String>,
+    pub end_caps: Vec<String>,
+    pub theme: Option<String>,
+    pub auto_align: bool,
+    pub continue_theme_across_lines: bool,
+}
+
+impl Default for PowerlineConfig {
+    fn default() -> Self {
+        PowerlineConfig {
+            enabled: false,
+            separators: vec!["\u{e0b0}".into()],
+            separator_invert_background: vec![false],
+            start_caps: Vec::new(),
+            end_caps: Vec::new(),
+            theme: None,
+            auto_align: false,
+            continue_theme_across_lines: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Dim {
+    #[default]
+    No,
+    All,
+    Parentheses,
+}
+
+impl<'de> Deserialize<'de> for Dim {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        match Value::deserialize(deserializer)? {
+            Value::Bool(false) => Ok(Dim::No),
+            Value::Bool(true) => Ok(Dim::All),
+            Value::String(value) if value == "parens" => Ok(Dim::Parentheses),
+            other => Err(de::Error::custom(format!("invalid dim {other}"))),
+        }
+    }
+}
+
+/// Whether a widget is joined to the one after it, without a separator.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Merge {
+    #[default]
+    No,
+    WithPadding,
+    WithoutPadding,
+}
+
+impl<'de> Deserialize<'de> for Merge {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        match Value::deserialize(deserializer)? {
+            Value::Bool(false) => Ok(Merge::No),
+            Value::Bool(true) => Ok(Merge::WithPadding),
+            Value::String(value) if value == "no-padding" => Ok(Merge::WithoutPadding),
+            other => Err(de::Error::custom(format!("invalid merge {other}"))),
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
@@ -69,11 +132,15 @@ pub struct WidgetItem {
     pub background_color: Option<String>,
     #[serde(default)]
     pub bold: bool,
-    pub dim: Option<Value>,
+    #[serde(default)]
+    pub dim: Dim,
     pub character: Option<String>,
     #[serde(default)]
     pub raw_value: bool,
-    pub merge: Option<Value>,
+    #[serde(default)]
+    pub merge: Merge,
+    #[serde(default)]
+    pub exclude_from_auto_align: bool,
     pub max_width: Option<f64>,
     pub number_format: Option<NumberFormat>,
     #[serde(default)]
@@ -85,8 +152,9 @@ impl WidgetItem {
         self.kind == "separator"
     }
 
-    pub fn is_dim(&self) -> bool {
-        self.dim == Some(Value::Bool(true))
+    /// Fills the terminal's width with space.
+    pub fn is_flex_separator(&self) -> bool {
+        self.kind == "flex-separator"
     }
 }
 
@@ -137,8 +205,6 @@ impl Settings {
 
         if self.version != Some(CURRENT_VERSION) {
             Some("version other than 4")
-        } else if self.powerline.enabled {
-            Some("powerline")
         } else if self.updatemessage.is_some() {
             Some("updatemessage")
         } else if is_gradient(&self.override_foreground_color)
@@ -146,11 +212,14 @@ impl Settings {
             || items().any(|item| is_gradient(&item.color) || is_gradient(&item.background_color))
         {
             Some("gradient color")
-        } else if items().any(|item| item.kind == "flex-separator") {
+        } else if self.powerline.enabled {
+            // Has the rest
+            None
+        } else if items().any(WidgetItem::is_flex_separator) {
             Some("flex-separator")
-        } else if items().any(|item| !matches!(item.merge, None | Some(Value::Bool(false)))) {
+        } else if items().any(|item| item.merge != Merge::No) {
             Some("merge")
-        } else if items().any(|item| !matches!(item.dim, None | Some(Value::Bool(_)))) {
+        } else if items().any(|item| item.dim == Dim::Parentheses) {
             Some("dim: parens")
         } else {
             None
@@ -171,10 +240,6 @@ mod tests {
         let cases = [
             (r#"{"lines":[]}"#, "version other than 4"),
             (r#"{"version":3,"lines":[]}"#, "version other than 4"),
-            (
-                r#"{"version":4,"lines":[],"powerline":{"enabled":true}}"#,
-                "powerline",
-            ),
             (
                 r#"{"version":4,"lines":[],"updatemessage":{}}"#,
                 "updatemessage",
@@ -245,6 +310,9 @@ mod tests {
             "[]",
             r#"{"version":4}"#,
             r#"{"version":4,"lines":[],"gitCacheTtlSeconds":61}"#,
+            r#"{"version":4,"lines":[[{"type":"model","merge":"x"}]]}"#,
+            r#"{"version":4,"lines":[[{"type":"model","dim":1}]]}"#,
+            r#"{"version":4,"lines":[],"powerline":{"separators":[1]}}"#,
             r#"{"version":4,"lines":[],"gitCacheTtlSeconds":-1}"#,
         ] {
             assert!(

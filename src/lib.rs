@@ -12,11 +12,13 @@ pub mod js;
 pub mod json;
 pub mod node;
 pub mod number_format;
+mod powerline;
 pub mod renderer;
 pub mod settings;
 pub mod status;
 pub mod system;
 pub mod terminal;
+mod terminal_width;
 #[cfg(test)]
 mod test_support;
 pub mod transcript;
@@ -24,10 +26,12 @@ pub mod usage;
 pub mod usage_api;
 pub mod usage_cache;
 pub mod widgets;
+mod width;
 
 use std::fmt;
 
 use context::Context;
+use powerline::{Position, Powerline};
 use settings::Settings;
 use status::StatusJson;
 use system::RealSystem;
@@ -78,14 +82,31 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
     let settings = Settings::parse(settings)?;
     let context = Context::new(&status, &settings, &RealSystem)?;
 
+    let lines = settings.lines.iter();
+    let texts: Vec<_> = lines
+        .map(|items| renderer::widget_texts(items, &settings, &context))
+        .collect();
+    let powerline = settings.powerline.enabled.then(|| {
+        let columns = terminal_width::detect(&RealSystem, std::process::id());
+        Powerline::new(&settings, &texts, columns)
+    });
+
     let mut output = String::new();
-    for line in &settings.lines {
-        let rendered = renderer::render_line(line, &settings, &context);
+    let mut position = Position::default();
+    for (index, items) in settings.lines.iter().enumerate() {
+        let (rendered, next_position) = match &powerline {
+            Some(powerline) => powerline.render_line(index, position),
+            None => (
+                renderer::render_line(items, &texts[index], &settings),
+                position,
+            ),
+        };
         // Widgets are sanitized already; this is for separators and settings
         let rendered = terminal::sanitize(&rendered);
         if !terminal::has_visible_text(&rendered) {
             continue;
         }
+        position = next_position;
         // The leading reset overrides Claude Code's dim styling
         output.push_str("\x1b[0m");
         output.push_str(&terminal::replace_spaces(&rendered));

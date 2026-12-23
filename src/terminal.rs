@@ -49,7 +49,7 @@ fn split_while(text: &str, matches: impl Fn(char) -> bool) -> (&str, &str) {
 
 /// A color code or a hyperlink at the start of the text, in its 7-bit form, and
 /// the text after it.
-fn split_allowed_sequence(text: &str) -> Option<(String, &str)> {
+pub fn split_allowed_sequence(text: &str) -> Option<(String, &str)> {
     let (introducer, body) = split_introducer(text)?;
     match introducer {
         '[' => {

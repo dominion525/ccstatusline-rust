@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use crate::color::{self, Style};
 use crate::context::Context;
 use crate::js;
-use crate::settings::{PaddingSide, Settings, WidgetItem};
+use crate::settings::{Dim, PaddingSide, Settings, WidgetItem};
 use crate::terminal;
 use crate::widgets;
 
@@ -14,12 +14,20 @@ struct Element<'a> {
     item: &'a WidgetItem,
 }
 
-pub fn render_line(items: &[WidgetItem], settings: &Settings, context: &Context) -> String {
-    let texts: Vec<Option<String>> = items
-        .iter()
+/// The text of each item.
+pub fn widget_texts(
+    items: &[WidgetItem],
+    settings: &Settings,
+    context: &Context,
+) -> Vec<Option<String>> {
+    let texts = items.iter();
+    texts
         .map(|item| widget_text(item, settings, context))
-        .collect();
-    let elements = build_elements(items, &texts, settings);
+        .collect()
+}
+
+pub fn render_line(items: &[WidgetItem], texts: &[Option<String>], settings: &Settings) -> String {
+    let elements = build_elements(items, texts, settings);
     join_elements(&elements, settings)
 }
 
@@ -65,7 +73,7 @@ fn build_elements<'a>(
                 foreground: item.color.as_deref().or(default_color(item)),
                 background: item.background_color.as_deref(),
                 bold: item.bold,
-                dim: item.is_dim(),
+                dim: item.dim == Dim::All,
             };
             elements.push(Element {
                 content: apply_style(text, style, settings),
@@ -144,7 +152,7 @@ fn render_separator(item: &WidgetItem, previous: &WidgetItem, settings: &Setting
             foreground: item.color.as_deref().or(Some("brightBlack")),
             background: item.background_color.as_deref(),
             bold: item.bold,
-            dim: item.is_dim(),
+            dim: item.dim == Dim::All,
         }
     };
     apply_style(
@@ -160,7 +168,7 @@ fn inherited_style(previous: &WidgetItem) -> Style<'_> {
         foreground: non_empty(&previous.color).or(default_color(previous)),
         background: previous.background_color.as_deref(),
         bold: previous.bold,
-        dim: previous.is_dim(),
+        dim: previous.dim == Dim::All,
     }
 }
 
@@ -173,16 +181,21 @@ fn format_separator(character: &str) -> &str {
     }
 }
 
+/// The padding before and after a widget.
+pub fn padding_sides(settings: &Settings) -> (&str, &str) {
+    let padding = settings.default_padding.as_deref().unwrap_or("");
+    match settings.default_padding_side {
+        PaddingSide::Both => (padding, padding),
+        PaddingSide::Left => (padding, ""),
+        PaddingSide::Right => ("", padding),
+    }
+}
+
 fn join_elements(elements: &[Element], settings: &Settings) -> String {
     let separator = non_empty(&settings.default_separator).map(format_separator);
     let has_override = active_override(&settings.override_background_color).is_some()
         || active_override(&settings.override_foreground_color).is_some();
-    let padding = settings.default_padding.as_deref().unwrap_or("");
-    let (leading, trailing) = match settings.default_padding_side {
-        PaddingSide::Both => (padding, padding),
-        PaddingSide::Left => (padding, ""),
-        PaddingSide::Right => ("", padding),
-    };
+    let (leading, trailing) = padding_sides(settings);
 
     let mut line = String::new();
     for (index, element) in elements.iter().enumerate() {
@@ -237,15 +250,15 @@ fn apply_style(text: &str, style: Style, settings: &Settings) -> String {
     color::apply(text, style, settings.color_level)
 }
 
-fn default_color(item: &WidgetItem) -> Option<&'static str> {
+pub fn default_color(item: &WidgetItem) -> Option<&'static str> {
     widgets::get(&item.kind).map(|widget| widget.default_color())
 }
 
 /// JavaScript treats an empty string as unset wherever it tests truthiness.
-fn non_empty(value: &Option<String>) -> Option<&str> {
+pub fn non_empty(value: &Option<String>) -> Option<&str> {
     value.as_deref().filter(|value| !value.is_empty())
 }
 
-fn active_override(color: &Option<String>) -> Option<&str> {
+pub fn active_override(color: &Option<String>) -> Option<&str> {
     non_empty(color).filter(|color| *color != "none")
 }
