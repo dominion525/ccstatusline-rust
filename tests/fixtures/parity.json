@@ -7831,6 +7831,1690 @@
       "locks": []
     },
     {
+      "name": "every token count of one response ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1200,\"output_tokens\":3400,\"cache_read_input_tokens\":500,\"cache_creation_input_tokens\":60}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.2k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 3.4k\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 560\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 5.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of one response rawValue",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1200,\"output_tokens\":3400,\"cache_read_input_tokens\":500,\"cache_creation_input_tokens\":60}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26m1.2k\u001b[39m\n\u001b[0m\u001b[38;5;188m3.4k\u001b[39m\n\u001b[0m\u001b[38;5;30m560\u001b[39m\n\u001b[0m\u001b[38;5;30m5.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of one response numberFormat",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1200,\"output_tokens\":3400,\"cache_read_input_tokens\":500,\"cache_creation_input_tokens\":60}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.2k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 3.4k\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 560\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 5.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of one response metadata",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1200,\"output_tokens\":3400,\"cache_read_input_tokens\":500,\"cache_creation_input_tokens\":60}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mT 1.2k\u001b[39m\n\u001b[0m\u001b[38;5;188mT 3.4k\u001b[39m\n\u001b[0m\u001b[38;5;30mT 560\u001b[39m\n\u001b[0m\u001b[38;5;30mT 5.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of no tokens ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":0}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of no tokens rawValue",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":0}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26m0\u001b[39m\n\u001b[0m\u001b[38;5;188m0\u001b[39m\n\u001b[0m\u001b[38;5;30m0\u001b[39m\n\u001b[0m\u001b[38;5;30m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of no tokens numberFormat",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":0}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of no tokens metadata",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":0}}}",
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of large counts ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1234567,\"output_tokens\":89012,\"cache_read_input_tokens\":45678901,\"cache_creation_input_tokens\":2345678}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.2M\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 89.0k\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 48.0M\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 49.3M\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of large counts rawValue",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1234567,\"output_tokens\":89012,\"cache_read_input_tokens\":45678901,\"cache_creation_input_tokens\":2345678}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26m1.2M\u001b[39m\n\u001b[0m\u001b[38;5;188m89.0k\u001b[39m\n\u001b[0m\u001b[38;5;30m48.0M\u001b[39m\n\u001b[0m\u001b[38;5;30m49.3M\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of large counts numberFormat",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1234567,\"output_tokens\":89012,\"cache_read_input_tokens\":45678901,\"cache_creation_input_tokens\":2345678}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.2M\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 89k\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 48M\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 49.3M\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of large counts metadata",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1234567,\"output_tokens\":89012,\"cache_read_input_tokens\":45678901,\"cache_creation_input_tokens\":2345678}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mT 1.2M\u001b[39m\n\u001b[0m\u001b[38;5;188mT 89.0k\u001b[39m\n\u001b[0m\u001b[38;5;30mT 48.0M\u001b[39m\n\u001b[0m\u001b[38;5;30mT 49.3M\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of a split response ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"tool_use\"}}\n{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":40,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":1,\"output_tokens\":2,\"cache_read_input_tokens\":3,\"cache_creation_input_tokens\":4},\"id\":\"b\",\"stop_reason\":\"end_turn\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 6\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 42\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 57\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 105\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of a split response rawValue",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"tool_use\"}}\n{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":40,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":1,\"output_tokens\":2,\"cache_read_input_tokens\":3,\"cache_creation_input_tokens\":4},\"id\":\"b\",\"stop_reason\":\"end_turn\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;26m6\u001b[39m\n\u001b[0m\u001b[38;5;188m42\u001b[39m\n\u001b[0m\u001b[38;5;30m57\u001b[39m\n\u001b[0m\u001b[38;5;30m105\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of a split response numberFormat",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"tool_use\"}}\n{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":40,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":1,\"output_tokens\":2,\"cache_read_input_tokens\":3,\"cache_creation_input_tokens\":4},\"id\":\"b\",\"stop_reason\":\"end_turn\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 6\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 42\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 57\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 105\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of a split response metadata",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"tool_use\"}}\n{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":40,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":1,\"output_tokens\":2,\"cache_read_input_tokens\":3,\"cache_creation_input_tokens\":4},\"id\":\"b\",\"stop_reason\":\"end_turn\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mT 6\u001b[39m\n\u001b[0m\u001b[38;5;188mT 42\u001b[39m\n\u001b[0m\u001b[38;5;30mT 57\u001b[39m\n\u001b[0m\u001b[38;5;30mT 105\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of an unfinished response ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":100,\"output_tokens\":200,\"cache_read_input_tokens\":300,\"cache_creation_input_tokens\":400},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 210\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 750\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 1.1k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of an unfinished response rawValue",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":100,\"output_tokens\":200,\"cache_read_input_tokens\":300,\"cache_creation_input_tokens\":400},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26m105\u001b[39m\n\u001b[0m\u001b[38;5;188m210\u001b[39m\n\u001b[0m\u001b[38;5;30m750\u001b[39m\n\u001b[0m\u001b[38;5;30m1.1k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of an unfinished response numberFormat",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":100,\"output_tokens\":200,\"cache_read_input_tokens\":300,\"cache_creation_input_tokens\":400},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 210\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 750\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 1.1k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of an unfinished response metadata",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":100,\"output_tokens\":200,\"cache_read_input_tokens\":300,\"cache_creation_input_tokens\":400},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mT 105\u001b[39m\n\u001b[0m\u001b[38;5;188mT 210\u001b[39m\n\u001b[0m\u001b[38;5;30mT 750\u001b[39m\n\u001b[0m\u001b[38;5;30mT 1.1k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of malformed counts ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":\"5\",\"output_tokens\":-10,\"cache_read_input_tokens\":null,\"cache_creation_input_tokens\":30.5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 30.5\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 30.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of malformed counts rawValue",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":\"5\",\"output_tokens\":-10,\"cache_read_input_tokens\":null,\"cache_creation_input_tokens\":30.5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26m0\u001b[39m\n\u001b[0m\u001b[38;5;188m0\u001b[39m\n\u001b[0m\u001b[38;5;30m30.5\u001b[39m\n\u001b[0m\u001b[38;5;30m30.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of malformed counts numberFormat",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":\"5\",\"output_tokens\":-10,\"cache_read_input_tokens\":null,\"cache_creation_input_tokens\":30.5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 30.5\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 30.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of malformed counts metadata",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero",
+                "label": "T "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":\"5\",\"output_tokens\":-10,\"cache_read_input_tokens\":null,\"cache_creation_input_tokens\":30.5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;30mT 30.5\u001b[39m\n\u001b[0m\u001b[38;5;30mT 30.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count with output 2222 in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 2.2k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 2.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count with output 0 in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":0}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count with output -5 in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":-5}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count with output \"7\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":\"7\"}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 7\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 7\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count with output nil in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":null}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count with output \"x\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":\"x\"}}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count with output true in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":true}}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every token count of a missing transcript",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-output"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-cached"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"/nonexistent\",\"context_window\":{\"total_input_tokens\":1111,\"total_output_tokens\":2222}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;188mOut: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mCached: 0\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "weekly-usage 42.06 ",
       "settings": {
         "version": 4,

@@ -24,6 +24,12 @@ pub struct TokenTotals {
     pub cache_creation: f64,
 }
 
+impl TokenTotals {
+    pub fn cached(&self) -> f64 {
+        self.cache_read + self.cache_creation
+    }
+}
+
 /// The session's totals. A transcript that is missing or can't be read to its
 /// end counts as empty.
 pub fn read_token_totals(path: &Path) -> TokenTotals {

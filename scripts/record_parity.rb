@@ -227,6 +227,27 @@ end
   add "tokens-input context window #{window.inspect}", [[tokens, version]], input: { context_window: window, version: '1' }
 end
 
+# The other token counts
+all_tokens = ->(**options) { %w[input output cached total].map { |kind| [{ type: "tokens-#{kind}", **options }] } }
+use = ->(input, output, read, creation, **message) { JSON.generate(message: { usage: { input_tokens: input, output_tokens: output, cache_read_input_tokens: read, cache_creation_input_tokens: creation } }.merge(message)) }
+both_totals = { **TRANSCRIPT, context_window: { total_input_tokens: 1111, total_output_tokens: 2222 } }
+{
+  'one response' => [use.(1200, 3400, 500, 60)],
+  'no tokens' => [use.(0, 0, 0, 0)],
+  'large counts' => [use.(1_234_567, 89_012, 45_678_901, 2_345_678)],
+  'a split response' => [use.(5, 10, 20, 30, id: 'a', stop_reason: 'tool_use'), use.(5, 40, 20, 30, id: 'a', stop_reason: 'end_turn'), use.(1, 2, 3, 4, id: 'b', stop_reason: 'end_turn')],
+  'an unfinished response' => [use.(5, 10, 20, 30, stop_reason: 'end_turn'), use.(100, 200, 300, 400, stop_reason: nil)],
+  'malformed counts' => [use.('5', -10, nil, 30.5)]
+}.each do |name, records|
+  [{}, { rawValue: true }, { numberFormat: { style: 'compact' } }, { metadata: { hide: 'zero', label: 'T ' } }].each do |options|
+    add "every token count of #{name} #{options.keys.join}", all_tokens.(**options), input: both_totals, transcript: records.join("\n")
+  end
+end
+[2222, 0, -5, '7', nil, 'x', true].each do |count|
+  add "every token count with output #{count.inspect} in the status", all_tokens.() + all_tokens.(metadata: { hide: 'zero' }), input: { context_window: { total_input_tokens: 1111, total_output_tokens: count } }
+end
+add 'every token count of a missing transcript', all_tokens.(), input: { **both_totals, transcript_path: '/nonexistent' }
+
 # Usage limits, as far as the status tells them
 DAY = 86_400
 def limit(percent, resets_at = '{now+217728}') = { rate_limits: { seven_day: { used_percentage: percent, resets_at: } }, version: '1' }

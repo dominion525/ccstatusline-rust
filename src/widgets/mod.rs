@@ -2,7 +2,7 @@
 
 mod git_branch;
 mod model;
-mod tokens_input;
+mod token_count;
 mod usage_bar;
 mod usage_percent;
 mod usage_time;
@@ -28,7 +28,10 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-branch" => Some(&git_branch::GitBranch),
         "model" => Some(&model::Model),
-        "tokens-input" => Some(&tokens_input::TokensInput),
+        "tokens-cached" => Some(&token_count::CACHED),
+        "tokens-input" => Some(&token_count::INPUT),
+        "tokens-output" => Some(&token_count::OUTPUT),
+        "tokens-total" => Some(&token_count::TOTAL),
         "version" => Some(&version::Version),
         "weekly-reset-timer" => Some(&weekly_reset_timer::WeeklyResetTimer),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
@@ -74,9 +77,6 @@ const UNPORTED: &[&str] = &[
     "jj-description",
     "jj-revision",
     "current-working-dir",
-    "tokens-output",
-    "tokens-cached",
-    "tokens-total",
     "cache-hit-rate",
     "cache-read",
     "cache-write",
@@ -199,7 +199,10 @@ mod tests {
             "fable-weekly-usage",
             "git-branch",
             "model",
+            "tokens-cached",
             "tokens-input",
+            "tokens-output",
+            "tokens-total",
             "version",
             "weekly-reset-timer",
             "weekly-usage",
