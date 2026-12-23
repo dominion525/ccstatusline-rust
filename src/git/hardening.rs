@@ -84,8 +84,11 @@ pub fn filter_overrides(
         // Git LFS runs the commands of its extensions, even if the user installed it.
         // It reads the config line by line, so a value with several lines can pass
         // for one.
-        let has_extension = |text: &str| text.to_ascii_lowercase().contains("lfs.extension");
-        if has_extension(entry.key) || (entry.value.contains('\n') && has_extension(entry.value)) {
+        let key = entry.key.to_ascii_lowercase();
+        let value = entry.value.to_ascii_lowercase();
+        if key.starts_with("lfs.extension.")
+            || (value.contains('\n') && value.contains("lfs.extension"))
+        {
             return None;
         }
         let named = entry.key.strip_prefix("filter.");
@@ -117,12 +120,13 @@ pub fn filter_overrides(
 /// Whether Git LFS or git-crypt installed the filter. Without them, all of their
 /// files would show as changed.
 fn is_known_command(key: &str, command: &str, work_trees: &[&Path], search_path: &str) -> bool {
-    let lfs = match key {
-        "clean" => "git-lfs clean -- %f",
-        "smudge" => "git-lfs smudge -- %f",
-        _ => "git-lfs filter-process",
+    // With --skip after `git lfs install --skip-smudge`
+    let lfs: &[&str] = match key {
+        "clean" => &["git-lfs clean -- %f"],
+        "smudge" => &["git-lfs smudge -- %f", "git-lfs smudge --skip -- %f"],
+        _ => &["git-lfs filter-process", "git-lfs filter-process --skip"],
     };
-    command == lfs || is_git_crypt(key, command, work_trees, search_path).unwrap_or(false)
+    lfs.contains(&command) || is_git_crypt(key, command, work_trees, search_path).unwrap_or(false)
 }
 
 /// git-crypt writes its absolute path, quoted, then the key and maybe
@@ -304,6 +308,17 @@ mod tests {
             ]),
             turned_off(&[])
         );
+        assert_eq!(
+            overrides(&[
+                ("local", "filter.lfs.smudge", "git-lfs smudge --skip -- %f"),
+                (
+                    "local",
+                    "filter.lfs.process",
+                    "git-lfs filter-process --skip"
+                ),
+            ]),
+            turned_off(&[])
+        );
         for command in ["git-lfs filter-process; touch x", "git-lfs clean -- %f"] {
             assert_eq!(
                 overrides(&[("local", "filter.lfs.process", command)]),
@@ -398,6 +413,12 @@ mod tests {
             ("worktree", "lfs.Extension.x.clean", None),
             ("global", "lfs.extension.x.clean", turned_off(&[])),
             ("local", "lfs.url", turned_off(&[])),
+            (
+                "local",
+                "branch.docs/lfs.extension-setup.remote",
+                turned_off(&[]),
+            ),
+            ("local", "branch.lfs.extension.x.remote", turned_off(&[])),
         ] {
             assert_eq!(
                 overrides(&[lfs, (scope, key, "x")]),
