@@ -199,28 +199,10 @@ impl Settings {
     /// A setting that changes the output in a way this port doesn't implement.
     /// Failing on it beats rendering something the original wouldn't.
     fn unsupported(&self) -> Option<&'static str> {
-        let is_gradient =
-            |color: &Option<String>| color.as_deref().is_some_and(|c| c.starts_with("gradient:"));
-        let items = || self.lines.iter().flatten();
-
         if self.version != Some(CURRENT_VERSION) {
             Some("version other than 4")
         } else if self.updatemessage.is_some() {
             Some("updatemessage")
-        } else if is_gradient(&self.override_foreground_color)
-            || is_gradient(&self.override_background_color)
-            || items().any(|item| is_gradient(&item.color) || is_gradient(&item.background_color))
-        {
-            Some("gradient color")
-        } else if self.powerline.enabled {
-            // Has the rest
-            None
-        } else if items().any(WidgetItem::is_flex_separator) {
-            Some("flex-separator")
-        } else if items().any(|item| item.merge != Merge::No) {
-            Some("merge")
-        } else if items().any(|item| item.dim == Dim::Parentheses) {
-            Some("dim: parens")
         } else {
             None
         }
@@ -243,30 +225,6 @@ mod tests {
             (
                 r#"{"version":4,"lines":[],"updatemessage":{}}"#,
                 "updatemessage",
-            ),
-            (
-                r#"{"version":4,"lines":[],"overrideForegroundColor":"gradient:a"}"#,
-                "gradient color",
-            ),
-            (
-                r#"{"version":4,"lines":[],"overrideBackgroundColor":"gradient:a"}"#,
-                "gradient color",
-            ),
-            (
-                r#"{"version":4,"lines":[[{"type":"model","color":"gradient:a"}]]}"#,
-                "gradient color",
-            ),
-            (
-                r#"{"version":4,"lines":[[{"type":"flex-separator"}]]}"#,
-                "flex-separator",
-            ),
-            (
-                r#"{"version":4,"lines":[[{"type":"model","merge":true}]]}"#,
-                "merge",
-            ),
-            (
-                r#"{"version":4,"lines":[[{"type":"model","dim":"parens"}]]}"#,
-                "dim: parens",
             ),
         ];
         for (settings, name) in cases {

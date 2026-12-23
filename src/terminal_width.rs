@@ -6,6 +6,15 @@ use crate::system::{Invocation, System};
 /// How far up the process tree to look for a terminal.
 const MAX_ANCESTORS: usize = 8;
 
+/// Columns left free at the right edge for the padding Claude Code puts around
+/// the status line.
+const RESERVED_COLUMNS: usize = 5;
+
+/// The columns a line may take.
+pub fn usable(terminal_columns: usize) -> usize {
+    terminal_columns.saturating_sub(RESERVED_COLUMNS)
+}
+
 /// `None` when no terminal is found.
 pub fn detect(system: &dyn System, process_id: u32) -> Option<usize> {
     // Claude Code sets COLUMNS, as it gives the status line no terminal to ask

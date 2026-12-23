@@ -1,8 +1,12 @@
 //! Color names and the ANSI codes they turn into.
 
+use std::borrow::Cow;
+
 use serde::{Deserialize, Deserializer, de};
 
+use crate::gradient::Gradient;
 use crate::js;
+use crate::settings::Dim;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum ColorLevel {
@@ -11,6 +15,13 @@ pub enum ColorLevel {
     #[default]
     Ansi256,
     Truecolor,
+}
+
+impl ColorLevel {
+    /// Whether it shows no more than the 16 basic colors.
+    pub fn is_basic(self) -> bool {
+        matches!(self, ColorLevel::None | ColorLevel::Ansi16)
+    }
 }
 
 impl<'de> Deserialize<'de> for ColorLevel {
@@ -25,7 +36,7 @@ impl<'de> Deserialize<'de> for ColorLevel {
     }
 }
 
-type Rgb = (u8, u8, u8);
+pub type Rgb = (u8, u8, u8);
 
 /// Name, 16-color foreground code, 256-color palette index, RGB.
 const NAMED_COLORS: [(&str, u8, u8, Rgb); 16] = [
@@ -55,11 +66,43 @@ fn rgb_code((r, g, b): Rgb, background: bool) -> String {
     format!("\x1b[{};2;{r};{g};{b}m", if background { 48 } else { 38 })
 }
 
+/// The code of a gradient's color, for a level above the basic ones.
+pub fn foreground_code(rgb: Rgb, level: ColorLevel) -> String {
+    gradient_code(rgb, level, false)
+}
+
+fn gradient_code(rgb: Rgb, level: ColorLevel, background: bool) -> String {
+    if level == ColorLevel::Truecolor {
+        rgb_code(rgb, background)
+    } else {
+        palette_code(gradient_palette_index(rgb), background)
+    }
+}
+
+/// The palette entry for a gradient's color. The original picks it in another way
+/// than for a hex color, which gives other entries.
+fn gradient_palette_index((r, g, b): Rgb) -> i64 {
+    let scale = |channel: u8, steps: f64| js::round(f64::from(channel) / 255.0 * steps) as i64;
+    if r == g && g == b {
+        return match r {
+            0..8 => 16,
+            8..=248 => js::round(f64::from(r - 8) / 247.0 * 24.0) as i64 + 232,
+            249.. => 231,
+        };
+    }
+    16 + 36 * scale(r, 5.0) + 6 * scale(g, 5.0) + scale(b, 5.0)
+}
+
 /// The code that turns a color on, or an empty string when the name is unknown
 /// or the level can't show it. A named color is a foreground or a background by
 /// its name (`red`, `bgRed`), whatever `background` says, as in the original.
 pub fn ansi_code(name: &str, level: ColorLevel, background: bool) -> String {
-    let basic = matches!(level, ColorLevel::None | ColorLevel::Ansi16);
+    let basic = level.is_basic();
+
+    // One code can't show a gradient, so it's the first color
+    if let Some(gradient) = Gradient::parse(name).filter(|_| !basic) {
+        return gradient_code(gradient.first(), level, background);
+    }
 
     if let Some(index) = name.strip_prefix("ansi256:") {
         return match js::parse_int(index) {
@@ -102,7 +145,7 @@ fn is_background_of(name: &str, color: &str) -> bool {
         && name[3..] == color[1..]
 }
 
-fn parse_hex(hex: &str) -> Option<Rgb> {
+pub fn parse_hex(hex: &str) -> Option<Rgb> {
     if hex.len() != 6 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
         return None;
     }
@@ -136,7 +179,7 @@ pub struct Style<'a> {
     pub foreground: Option<&'a str>,
     pub background: Option<&'a str>,
     pub bold: bool,
-    pub dim: bool,
+    pub dim: Dim,
 }
 
 /// Wraps text in a style, resetting only what it turned on.
@@ -144,26 +187,39 @@ pub fn apply(text: &str, style: Style, level: ColorLevel) -> String {
     let code = |color: Option<&str>, background| {
         color.map_or_else(String::new, |name| ansi_code(name, level, background))
     };
-    let foreground = code(style.foreground, false);
+    let gradient = style.foreground.and_then(Gradient::parse);
+    let gradient = gradient.filter(|_| !level.is_basic());
+    let foreground = match gradient {
+        Some(_) => String::new(),
+        None => code(style.foreground, false),
+    };
     let background = code(style.background, true);
+    let dim = style.dim == Dim::All;
+    let mut text = Cow::Borrowed(text);
+    if style.dim == Dim::Parentheses {
+        text = dim_parentheses(&text, style.bold).into();
+    }
+    if let Some(gradient) = &gradient {
+        text = gradient.paint_characters(&text, level).into();
+    }
 
     let mut result = String::with_capacity(text.len() + 32);
     if style.bold {
         result.push_str("\x1b[1m");
     }
-    if style.dim {
+    if dim {
         result.push_str("\x1b[2m");
     }
     result.push_str(&background);
     result.push_str(&foreground);
-    result.push_str(text);
-    if !foreground.is_empty() {
+    result.push_str(&text);
+    if gradient.is_some() || !foreground.is_empty() {
         result.push_str("\x1b[39m");
     }
     if !background.is_empty() {
         result.push_str("\x1b[49m");
     }
-    if style.bold || style.dim {
+    if style.bold || dim {
         result.push_str("\x1b[22m");
     }
     result
@@ -187,6 +243,15 @@ pub fn dim_parentheses(text: &str, bold: bool) -> String {
         rest = after;
     }
     result + rest
+}
+
+/// chalk.gray.
+pub fn gray(text: &str, level: ColorLevel) -> String {
+    if level == ColorLevel::None {
+        text.to_owned()
+    } else {
+        format!("\x1b[90m{text}\x1b[39m")
+    }
 }
 
 /// chalk.reset: a full reset on both sides, unless colors are off or there is
@@ -216,6 +281,43 @@ mod tests {
             assert_eq!(dim_parentheses(text, false), expected, "{text}");
         }
         assert_eq!(dim_parentheses("(a) b", true), "\x1b[2m(a)\x1b[22;1m b");
+    }
+
+    /// Ported from src/utils/__tests__/colors-gradient.test.ts.
+    #[test]
+    fn shows_the_first_color_of_a_gradient_in_one_code() {
+        let code = |level, background| ansi_code("gradient:FF0000-0000FF", level, background);
+        assert_eq!(code(ColorLevel::Truecolor, false), "\x1b[38;2;255;0;0m");
+        assert_eq!(code(ColorLevel::Truecolor, true), "\x1b[48;2;255;0;0m");
+        assert_eq!(code(ColorLevel::Ansi256, false), "\x1b[38;5;196m");
+        assert_eq!(code(ColorLevel::Ansi16, false), "");
+        assert_eq!(ansi_code("gradient:x", ColorLevel::Truecolor, false), "");
+    }
+
+    #[test]
+    fn picks_a_palette_entry_for_a_gradient() {
+        for (rgb, index) in [
+            ((0, 0, 0), 16),
+            ((255, 255, 255), 231),
+            ((128, 128, 128), 244),
+            ((248, 248, 248), 255),
+            ((255, 0, 0), 196),
+        ] {
+            assert_eq!(gradient_palette_index(rgb), index, "{rgb:?}");
+        }
+    }
+
+    #[test]
+    fn dims_parentheses_under_a_gradient() {
+        let style = Style {
+            foreground: Some("gradient:FF0000-0000FF"),
+            dim: Dim::Parentheses,
+            ..Default::default()
+        };
+        assert_eq!(
+            apply("a()", style, ColorLevel::Ansi256),
+            "\x1b[38;5;196ma\x1b[2m\x1b[38;5;139m(\x1b[38;5;21m)\x1b[22m\x1b[39m"
+        );
     }
 
     #[test]
