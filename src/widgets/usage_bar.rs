@@ -1,5 +1,6 @@
 //! The bars that widgets can show a percentage as.
 
+use super::is_flag_enabled;
 use crate::js;
 use crate::number_format::{NumberFormat, format_percent};
 use crate::settings::WidgetItem;
@@ -27,6 +28,23 @@ pub fn render(
 ) -> String {
     let text = format_percent(percent, format);
     beside(display(item), percent, &text, cursor).unwrap_or(text)
+}
+
+/// The used share of a limit, or the remaining one if the item asks for it. That
+/// one runs down, and so does the time left it is shown against.
+pub fn render_used(
+    item: &WidgetItem,
+    used_percent: f64,
+    format: NumberFormat,
+    elapsed_percent: Option<f64>,
+) -> String {
+    let used_percent = used_percent.clamp(0.0, 100.0);
+    if is_flag_enabled(item, "invert") {
+        let time_left = elapsed_percent.map(|percent| 100.0 - percent);
+        render(item, 100.0 - used_percent, format, time_left)
+    } else {
+        render(item, used_percent, format, elapsed_percent)
+    }
 }
 
 /// The bar that `display` names and the text, or `None` if it names none.

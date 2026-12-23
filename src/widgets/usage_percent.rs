@@ -1,5 +1,5 @@
 use super::usage_time::Progress;
-use super::{Widget, is_flag_enabled, is_hidden, raw_or_labeled, usage_bar};
+use super::{Widget, is_hidden, raw_or_labeled, usage_bar};
 use crate::context::Context;
 use crate::number_format::NumberFormat;
 use crate::settings::WidgetItem;
@@ -53,25 +53,15 @@ impl Widget for UsagePercent {
             let error = usage.error.filter(|_| !is_hidden(item, "no-data"));
             return error.map(|error| error.message().to_owned());
         };
-        // The remaining share runs down, and so does the time left it is shown
-        // against
-        let is_inverted = is_flag_enabled(item, "invert");
-        let direct = |percent: f64| {
-            if is_inverted {
-                100.0 - percent
-            } else {
-                percent
-            }
-        };
         // Finding when the session began can mean reading transcripts
         let cursor = (usage_bar::is_shown(item) && usage::shows_cursor(item))
             .then(|| Progress::of(self.window, context))
             .flatten();
-        let value = usage_bar::render(
+        let value = usage_bar::render_used(
             item,
-            direct(used_percent.clamp(0.0, 100.0)),
+            used_percent,
             NumberFormat::for_percents(item, context.settings),
-            cursor.map(|progress| direct(progress.elapsed_percent())),
+            cursor.map(|progress| progress.elapsed_percent()),
         );
         Some(raw_or_labeled(item, self.label, &value))
     }
@@ -87,9 +77,9 @@ pub fn is_at_session_limit(context: &Context) -> bool {
         .is_some_and(|percent| percent >= 100.0)
 }
 
-/// Ported from src/widgets/__tests__/WeeklyUsage.test.ts, SessionUsage.test.ts and the suite it shares
-/// in helpers/usage-widget-suites.ts. The preview and editor cases there belong
-/// to the TUI.
+/// Ported from src/widgets/__tests__/WeeklyUsage.test.ts, SessionUsage.test.ts
+/// and the suite they share in helpers/usage-widget-suites.ts. The preview and
+/// editor cases there belong to the TUI.
 #[cfg(test)]
 mod tests {
     use super::*;

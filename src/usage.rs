@@ -230,7 +230,11 @@ fn needs(item: &WidgetItem, reported: &Limits) -> Vec<Need> {
 }
 
 fn is_usage_widget(item: &WidgetItem) -> bool {
-    !needs(item, &Limits::default()).is_empty()
+    // Those of the spend limit show only what the status has
+    matches!(
+        item.kind.as_str(),
+        "spend-limit-usage" | "spend-limit-amount"
+    ) || !needs(item, &Limits::default()).is_empty()
 }
 
 /// Whether the item shows or hides by whether the session's limit is reached.

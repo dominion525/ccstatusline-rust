@@ -607,6 +607,23 @@ add_usage 'extra usage with a status', [*all_extra.first(4), [weekly]], input: l
 add_usage 'extra usage without a login', all_extra
 add_usage 'extra usage with the API out of reach', all_extra, files: LOGIN
 
+# The spend limit, which only the status has
+spent = ->(display = nil, **metadata) { { type: 'spend-limit-usage', metadata: { display:, **metadata }.compact } }
+spending = ->(**metadata) { { type: 'spend-limit-amount', metadata: } }
+spend_status = ->(limit, **others) { { rate_limits: { spend_limit: limit, **others }, version: '1' } }
+spend_lines = [[spent.(), sep, spending.(), sep, version], [spent.(hide: 'no-data'), sep, spending.(hide: 'no-data')]]
+full_spend = { used_percentage: 62.8, used_usd: 314.12, limit_usd: 5000, period: 'monthly', resets_at: 1 }
+add_usage 'spend limit displays', displays.flat_map { |d| [[spent.(d)], [spent.(d, invert: on, cursor: on)]] }, input: spend_status.(full_spend)
+add_usage 'spend limit texts', [spent, spending].flat_map { |w| [{ rawValue: true }, { metadata: { label: 'S ' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 3 } }].map { |o| [w.().merge(o)] } }, input: spend_status.(full_spend)
+[nil, {}, [], 1, { used_percentage: 112.4 }, { used_percentage: -3 }, { used_percentage: '5', used_usd: '1.005', limit_usd: '2' }, { used_percentage: 'x' }, { used_usd: 1 }, { limit_usd: 1 }, { used_usd: nil, limit_usd: 1 },
+ { used_usd: true }, { used_usd: -1.5, limit_usd: 0 }, { **full_spend, period: 5 }, { **full_spend, period: nil }, { **full_spend, resets_at: 1e20 }, { **full_spend, resets_at: 'x' }].each do |l|
+  add_usage "spend limit of #{JSON.generate(l)}", spend_lines, input: spend_status.(l)
+end
+add_usage 'spend limit without rate limits', spend_lines
+add_usage 'spend limit with a session reset out of range', spend_lines, input: spend_status.(full_spend, five_hour: { resets_at: 1e20 })
+add_usage 'spend limit beside extra usage without a login', [[spent.(), sep, spending.(), sep, extra.('used')]], input: spend_status.(full_spend)
+add_usage 'no spend limit beside extra usage without a login', [[spent.(), sep, spending.(), sep, extra.('used')]]
+
 # The usage of the session's block and the time until its reset
 used = ->(display = nil, **metadata) { { type: 'session-usage', metadata: { display:, **metadata }.compact } }
 until_reset = ->(display = nil, **metadata) { { type: 'reset-timer', metadata: { display:, **metadata }.compact } }

@@ -44689,6 +44689,1483 @@
       ]
     },
     {
+      "name": "spend limit displays",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "time",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "progress",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "progress-short",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "slider",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "slider-only",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "line",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "display": "other",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 37.2%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 37.2%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: [████████████████████░░░░░░░░░░░░] 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: [████████████░░░░░░░░░░░░░░░░░░░░] 37.2%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: [██████████░░░░░░] 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: [██████░░░░░░░░░░] 37.2%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: ▓▓▓▓▓▓░░░░ 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: ▓▓▓▓░░░░░░ 37.2%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: ▓▓▓▓▓▓░░░░\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: ▓▓▓▓░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: ━━━━━━━━━━────── 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: ━━━━━━────────── 37.2%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 37.2%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit texts",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-amount",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-amount",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-amount",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-amount",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140m62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mS 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 63%\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 62.800%\u001b[39m\n\u001b[0m\u001b[38;5;140m$314.12 / $5,000.00\u001b[39m\n\u001b[0m\u001b[38;5;140mS $314.12 / $5,000.00\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend: $314.12 / $5,000\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend: $314 / $5,000\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend: $314.120 / $5,000.000\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":[]},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":1},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":112.4}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":112.4}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend Limit: 100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 100.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":-3}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":-3}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend Limit: 0.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 0.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":\"5\",\"used_usd\":\"1.005\",\"limit_usd\":\"2\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":\"5\",\"used_usd\":\"1.005\",\"limit_usd\":\"2\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend Limit: 5.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;140mSpend: $1.01 / $2.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 5.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;140mSpend: $1.01 / $2.00\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":\"x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":\"x\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_usd\":1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_usd\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"limit_usd\":1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"limit_usd\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_usd\":null,\"limit_usd\":1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_usd\":null,\"limit_usd\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_usd\":true}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_usd\":true}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_usd\":-1.5,\"limit_usd\":0}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_usd\":-1.5,\"limit_usd\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend: -$1.50 / $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend: -$1.50 / $0.00\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":5,\"resets_at\":1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":5,\"resets_at\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":null,\"resets_at\":1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":null,\"resets_at\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;140mSpend: $314.12 / $5,000.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;140mSpend: $314.12 / $5,000.00\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":1e+20}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":1e+20}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;140mSpend: $314.12 / $5,000.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;140mSpend: $314.12 / $5,000.00\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit of {\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":\"x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":\"x\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit without rate limits",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit with a session reset out of range",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {
+                "hide": "no-data"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":1},\"five_hour\":{\"resets_at\":1e+20}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "spend limit beside extra usage without a login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"spend_limit\":{\"used_percentage\":62.8,\"used_usd\":314.12,\"limit_usd\":5000,\"period\":\"monthly\",\"resets_at\":1}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;140mSpend Limit: 62.8%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;140mSpend: $314.12 / $5,000.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m[No credentials]\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "no spend limit beside extra usage without a login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "spend-limit-usage",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "spend-limit-amount",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m[No credentials]\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
       "name": "session displays resetting at {now+4530}",
       "settings": {
         "version": 4,

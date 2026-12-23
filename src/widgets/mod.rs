@@ -17,6 +17,7 @@ mod reset_timer;
 mod session_clock;
 mod session_cost;
 pub mod speed;
+mod spend_limit;
 mod token_count;
 mod usage_bar;
 mod usage_percent;
@@ -85,6 +86,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "session-clock" => Some(&session_clock::SessionClock),
         "session-cost" => Some(&session_cost::SessionCost),
         "session-usage" => Some(&usage_percent::SESSION),
+        "spend-limit-amount" => Some(&spend_limit::SpendLimit::Amount),
+        "spend-limit-usage" => Some(&spend_limit::SpendLimit::Usage),
         "tokens-cached" => Some(&token_count::CACHED),
         "tokens-input" => Some(&token_count::INPUT),
         "tokens-output" => Some(&token_count::OUTPUT),
@@ -136,8 +139,6 @@ const UNPORTED: &[&str] = &[
     "block-forecast",
     "block-limit-timer",
     "extra-usage-today",
-    "spend-limit-usage",
-    "spend-limit-amount",
     "skills",
     "thinking-effort",
     "vim-mode",
@@ -313,6 +314,8 @@ mod tests {
             "session-clock",
             "session-cost",
             "session-usage",
+            "spend-limit-amount",
+            "spend-limit-usage",
             "tokens-cached",
             "tokens-input",
             "tokens-output",

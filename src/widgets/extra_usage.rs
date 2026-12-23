@@ -59,14 +59,13 @@ impl ExtraUsageWidget {
                 None => return Some("none".to_owned()),
             },
             ExtraUsageWidget::Utilization => {
-                let percent = utilization(extra)?.clamp(0.0, 100.0);
-                let percent = if is_flag_enabled(item, "invert") {
-                    100.0 - percent
-                } else {
-                    percent
-                };
                 let format = NumberFormat::for_percents(item, context.settings);
-                return Some(usage_bar::render(item, percent, format, None));
+                return Some(usage_bar::render_used(
+                    item,
+                    utilization(extra)?,
+                    format,
+                    None,
+                ));
             }
             ExtraUsageWidget::DailyBudget => {
                 let cents = (extra.limit_cents? - extra.used_cents?).max(0.0);
