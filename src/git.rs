@@ -29,6 +29,10 @@ const ENV: [(&str, &str); 3] = [
     ("GIT_ALLOW_PROTOCOL", ""),
 ];
 
+/// `git config` would read the file this names, and nothing else does. Filters found
+/// that way aren't those that `status` and `diff` run.
+const REMOVED_ENV: [&str; 1] = ["GIT_CONFIG"];
+
 const CACHE_VERSION: u8 = 1;
 
 pub struct Git<'a> {
@@ -291,6 +295,7 @@ impl<'a> Git<'a> {
         let args = [&hardening::ARGS, args].concat();
         let invocation = Invocation {
             env: &ENV,
+            removed_env: &REMOVED_ENV,
             cwd: self.cwd,
             ..Invocation::new("git", &args)
         };
@@ -1129,6 +1134,8 @@ mod tests {
                 let mut env = invocation.env.to_vec();
                 env.push(("GIT_CONFIG_GLOBAL", config.to_str().unwrap()));
                 env.push(("GIT_CONFIG_NOSYSTEM", "1"));
+                // As if inherited: a file without the repository's filters
+                env.push(("GIT_CONFIG", config.to_str().unwrap()));
                 RealSystem.run_bytes(&Invocation {
                     env: &env,
                     ..*invocation

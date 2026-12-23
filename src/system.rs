@@ -25,6 +25,8 @@ pub struct Invocation<'a> {
     pub program: &'a str,
     pub args: &'a [&'a str],
     pub env: &'a [(&'a str, &'a str)],
+    /// Variables the program must not see.
+    pub removed_env: &'a [&'a str],
     /// The current directory when `None`.
     pub cwd: Option<&'a str>,
     pub max_output_bytes: usize,
@@ -36,6 +38,7 @@ impl<'a> Invocation<'a> {
             program,
             args,
             env: &[],
+            removed_env: &[],
             cwd: None,
             max_output_bytes: MAX_OUTPUT_BYTES,
         }
@@ -86,6 +89,9 @@ impl System for RealSystem {
         command
             .args(invocation.args)
             .envs(invocation.env.iter().copied());
+        for name in invocation.removed_env {
+            command.env_remove(name);
+        }
         if let Some(cwd) = invocation.cwd {
             command.current_dir(cwd);
         }
