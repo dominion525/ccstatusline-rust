@@ -2,16 +2,24 @@
 # tests/parity.rs to compare this port against byte for byte.
 #
 # {root} in an input stands for the directory that tests/fixtures/repositories.sh
-# fills. A transcript is written to {root}/transcript.jsonl for its case, and a case with jj: true runs with that script's stand-in for jj.
+# fills. A transcript is written to {home}/transcript.jsonl for its case, and a case with jj: true runs with that script's stand-in for jj.
 #
 # In an input or a transcript, "{now+60}" with its quotes stands for the time a
 # minute from now in seconds since the Unix epoch, and {iso-60} for the time a
 # minute ago in ISO 8601.
 #
+# files: are written to the case's home directory, {home}, with an age in
+# seconds. {sha16:text} and {sha8:text} stand for the start of the text's
+# SHA-256, which names the files and keychain items of a config directory.
+#
 # The original never gets to real credentials or the network here: its `security`
-# is a stand-in that finds nothing, and its proxy a closed port.
+# is a stand-in that finds nothing or runs the case's security: script, and its
+# proxy a closed port.
 #
 # Usage: ruby scripts/record_parity.rb <path to ccstatusline's dist/ccstatusline.js>
+require 'digest'
+require 'etc'
+require 'fileutils'
 require 'json'
 require 'open3'
 require 'time'
@@ -34,17 +42,21 @@ def sep(character = nil, **options) = { type: 'separator', character:, **options
 # A widget no version knows, which renders nothing
 def empty = { type: 'renders-nothing' }
 
+# The hash that ends a keychain service, which differs with the home directory
+SERVICE_HASH = /(?<=Claude Code-credentials-)\h{8}(?!\h)/
+
 CASES = []
-def at_run_time(text, root)
+def at_run_time(text, root, home)
   now = Time.now
-  text.gsub('{root}', root)
+  text.gsub('{root}', root).gsub('{home}', home)
+      .gsub(/\{sha(8|16):([^}]*)\}/) { Digest::SHA256.hexdigest($2)[0, $1.to_i] }
       .gsub(/"\{now([+-]\d+)\}"/) { (now.to_i + $1.to_i).to_s }
       .gsub(/\{iso([+-]\d+)\}/) { (now + $1.to_i).utc.iso8601(3) }
 end
 
-def add(name, lines, input: STATUS, jj: false, transcript: nil, **settings)
+def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, **settings)
   lines = lines.map { |line| line.each_with_index.map { |item, i| { id: i.to_s, **item } } }
-  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript: }.compact
+  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security: }.compact
 end
 
 BASIC = [[model, sep, version]].freeze
@@ -167,7 +179,7 @@ add 'workspace array', BASIC, input: { model: 'A', workspace: [] }
 add 'model array', BASIC, input: { model: [], version: '1' }
 
 # Tokens
-TRANSCRIPT = { transcript_path: '{root}/transcript.jsonl', context_window: { total_input_tokens: 1111 } }.freeze
+TRANSCRIPT = { transcript_path: '{home}/transcript.jsonl', context_window: { total_input_tokens: 1111 } }.freeze
 def record(tokens, id: nil, **message)
   JSON.generate({ message: { id:, usage: { input_tokens: tokens } }.compact.merge(message) })
 end
@@ -245,32 +257,170 @@ end
   'a response without a time' => '{"type":"assistant"}',
   'a response from the future' => '{"type":"assistant","timestamp":"{iso+9999}"}'
 }.each do |name, transcript|
-  add "weekly-usage after #{name}", [[weekly]], input: { **limit(5), transcript_path: '{root}/transcript.jsonl' }, transcript:
+  add "weekly-usage after #{name}", [[weekly]], input: { **limit(5), transcript_path: '{home}/transcript.jsonl' }, transcript:
 end
+
+# Usage limits from the usage API's cache. Cases where the original would ask the
+# API aren't here.
+def login(access = 'access', refresh = 'refresh') = JSON.generate(claudeAiOauth: { accessToken: access, refreshToken: refresh }.compact)
+def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
+def cached(age = 10, token: 'refresh', directory: '{home}/.claude', **answer)
+  { ".cache/ccstatusline/usage-{sha16:#{directory}}.json" => file({ weeklyUsage: 5, **answer, tokenHash: Digest::SHA256.hexdigest(token)[0, 16] }, age) }
+end
+def locked(content = { blockedUntil: '{now+20}', error: 'rate-limited' }, age = 0) = { '.cache/ccstatusline/usage-{sha16:{home}/.claude}.lock' => file(content, age) }
+def without_login(content) = { '.cache/ccstatusline/usage-{sha16:{home}/.claude}.credentials.lock' => file(content) }
+LOGIN = { '.claude/.credentials.json' => file(login) }.freeze
+SHOWN = [[weekly, sep, version], [weekly('slider', metadata: { display: 'slider', cursor: 'true' })], [weekly(metadata: { hide: 'no-data' })]].freeze
+def add_cached(name, lines: SHOWN, input: { version: '1' }, **options) = add("weekly-usage #{name}", lines, input:, **options)
+
+add_cached 'without a login'
+add_cached 'without a login, raw', lines: [[weekly(rawValue: true, metadata: { label: 'W ' })]]
+add_cached 'without a login, with any cache', files: cached(token: 'other')
+add_cached 'without a login, with an old cache', files: cached(9999, token: 'other', weeklyResetAt: '{iso+217728}')
+add_cached 'without a login, with an ended window', files: cached(9999, weeklyResetAt: '{iso-60}')
+add_cached 'without a login, with only a reset time', files: cached(weeklyUsage: nil, weeklyResetAt: '{iso+217728}')
+add_cached 'without a login, with a cached error', files: cached(error: 'timeout')
+add_cached 'without a login, with an unknown cached error', files: cached(error: 'other')
+add_cached 'without a login, with a malformed cache', files: cached(sessionUsage: '5')
+add_cached 'without a login, with a broken cache', files: { '.cache/ccstatusline/usage-{sha16:{home}/.claude}.json' => file('{') }
+add_cached 'without a login, after moments', files: { **LOGIN, **without_login({ blockedUntil: '{now+20}', source: '[null,"{home}/.claude"]' }) }
+add_cached 'from a cache', files: { **LOGIN, **cached(weeklyResetAt: '{iso+217728}') }
+add_cached 'from a cache with an offset', files: { **LOGIN, **cached(weeklyResetAt: '2026-01-01T00:00:00.943648+00:00') }
+add_cached 'from a cache without a reset time', files: { **LOGIN, **cached }
+add_cached 'from a cache with no date', files: { **LOGIN, **cached(weeklyResetAt: 'never') }
+add_cached 'from a cache dated ahead', files: { **LOGIN, **cached(-100) }
+add_cached "from a cache by the access token", files: { **LOGIN, **cached(token: 'access') }
+add_cached 'after a login was seen as missing elsewhere', files: { **LOGIN, **cached, **without_login({ blockedUntil: '{now+20}', source: '[null,"/other"]' }) }
+add_cached 'after a login was seen as missing by a wrong clock', files: { **LOGIN, **cached, **without_login({ blockedUntil: '{now+99}', source: '[null,"{home}/.claude"]' }) }
+{
+  'rate-limited' => { blockedUntil: '{now+3600}', error: 'rate-limited' }, 'timeout' => { blockedUntil: '{now+20}', error: 'timeout' },
+  'parse-error' => { blockedUntil: '{now+20}', error: 'parse-error' }, 'no reason' => { blockedUntil: '{now+20}' },
+  'an unknown reason' => { blockedUntil: '{now+20}', error: 'x' }, 'an empty file' => ''
+}.each do |name, lock|
+  add_cached "locked for #{name}", files: { **LOGIN, **locked(lock) }
+  add_cached "locked for #{name}, with an old cache", files: { **LOGIN, **locked(lock), **cached(9999, weeklyResetAt: '{iso+217728}') }
+end
+add_cached "locked, with another login's cache", files: { **LOGIN, **locked, **cached(token: 'other') }
+add_cached 'locked, with an ended window', files: { **LOGIN, **locked, **cached(9999, weeklyResetAt: '{iso-60}') }
+add_cached 'locked, with only a reset time', files: { **LOGIN, **locked, **cached(9999, weeklyUsage: nil, weeklyResetAt: '{iso+217728}') }
+
+# The status's percent, with a reset time only the API knows
+add_cached 'taking only the reset time from a cache', input: limit(50, nil), files: { **LOGIN, **cached(weeklyResetAt: '{iso+217728}') }
+add_cached 'taking no reset time without a login', input: limit(50, nil)
+
+# A session that was left idle 20 minutes ago
+idle = '{"type":"assistant","timestamp":"{iso-1200}"}'
+hour = '{now+3600}'
+over = '{now-600}'
+[
+  ['more', hour, 60, { weeklyUsage: 55, weeklyResetAt: '{iso+3600}' }],
+  ['as much', hour, 60, { weeklyUsage: 50, weeklyResetAt: '{iso+3630}' }],
+  ['less', hour, 60, { weeklyUsage: 10, weeklyResetAt: '{iso+3600}' }],
+  ['more before the last response', hour, 1800, { weeklyUsage: 55, weeklyResetAt: '{iso+3600}' }],
+  ['another window', hour, 60, { weeklyUsage: 55, weeklyResetAt: '{iso+7200}' }],
+  ['no window', hour, 60, { weeklyUsage: 55 }],
+  ['the next window', over, 60, { weeklyUsage: 3, weeklyResetAt: '{iso+7200}' }],
+  ['no next window yet', over, 60, { weeklyUsage: 0 }],
+  ['nothing', over, 60, { weeklyUsage: nil, sessionUsage: 1 }],
+  ['an ended window too', '{now-9999}', 60, { weeklyUsage: 55, weeklyResetAt: '{iso-600}' }]
+].each do |name, resets_at, age, answer|
+  add_cached "idle, with a cache that has #{name}", input: { **limit(50, resets_at), transcript_path: '{home}/transcript.jsonl' }, transcript: idle,
+                                                    files: { **LOGIN, **locked, **cached(age, **answer) }
+end
+add_cached 'idle without a login', lines: [[weekly]], input: { **limit(50), transcript_path: '{home}/transcript.jsonl' }, transcript: idle
+add_cached 'idle without a login or a reset time', input: { **limit(50, nil), transcript_path: '{home}/transcript.jsonl' }, transcript: idle
+
+# Where the login is
+profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
+add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }
+add_cached 'in a profile', env: profile, files: { 'profile/.credentials.json' => file(login), **cached(directory: '{home}/profile') }
+add_cached 'in a profile whose path is not plain', env: { 'CLAUDE_CONFIG_DIR' => '{home}/x/../profile/' }, files: { 'profile/.credentials.json' => file(login), **cached(directory: '{home}/profile') }
+add_cached 'in a profile that is a file', env: { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }, files: { **LOGIN, **cached, 'profile' => file('') }
+add_cached 'in an empty profile', env: { 'CLAUDE_CONFIG_DIR' => '' }, files: { **LOGIN, **cached }
+add_cached 'in a profile with a plain keychain service', env: { **profile, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => '' }, files: { 'profile/.credentials.json' => file(login), **cached(directory: '{home}/profile') }
+add_cached 'in a profile with a Japanese name', env: { 'CLAUDE_CONFIG_DIR' => '{home}/設定ガ' }, files: cached(directory: '{home}/設定ガ')
+add_cached 'in a profile of the keychain', env: profile, files: cached(directory: '{home}/profile'), security: <<~SH
+  [ "$3" = 'Claude Code-credentials-{sha8:{home}/profile}' ] || exit 44
+  echo '#{login}'
+SH
+add_cached 'in the keychain', files: { **cached, '.claude/.credentials.json' => file(login('other', 'other')) }, security: "echo '#{login}'"
+add_cached "in the user's own item of the keychain", files: cached, security: "[ \"$4\" = -a ] && echo '#{login}' || echo '{\"mcpOAuth\":{}}'"
+add_cached 'in another service of the keychain', files: cached, security: <<~SH
+  case "$*" in
+  dump-keychain) cat <<'END'
+  keychain: "/k"
+      "svce"<blob>="Claude Code-credentials-a"
+      "mdat"<timedate>=0x32303234303130313031303130315A00  "20240101010101Z\\000"
+  keychain: "/k"
+      "svce"<blob>="Claude Code-credentials"
+  keychain: "/k"
+      "svce"<blob>="Claude Code-credentials-none"
+  keychain: "/k"
+      "svce"<blob>="Claude Code-credentials-b"
+      "mdat"<timedate>="20240201010101Z\\000"
+  END
+  ;;
+  *-credentials-a*) echo '#{login}' ;;
+  *) exit 44 ;;
+  esac
+SH
+add_cached 'in a keychain too large to dump', files: { **LOGIN, **cached }, security: '[ "$1" = dump-keychain ] && head -c 8388609 /dev/zero || exit 44'
+add_cached 'in a large keychain', files: cached, security: <<~SH
+  case "$*" in
+  dump-keychain) head -c 4194304 /dev/zero; printf '\\nkeychain: x\\n"svce"<blob>="Claude Code-credentials-a"\\n' ;;
+  *-credentials-a*) echo '#{login}' ;;
+  *) exit 44 ;;
+  esac
+SH
 
 version = Open3.capture2('node', DIST, '--version', stdin_data: '').first.strip
 cases = Dir.mktmpdir do |directory|
   root = File.join(directory, 'root')
   Dir.mkdir(root)
-  stubs = File.join(directory, 'stubs')
-  Dir.mkdir(stubs)
-  File.write("#{stubs}/security", "#!/bin/sh\nexit 44\n", perm: 0o755)
   env = { 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil,
           'CLAUDE_CONFIG_DIR' => nil, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => nil,
           'HTTPS_PROXY' => 'http://127.0.0.1:1', 'NO_PROXY' => nil, 'no_proxy' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
   system(env, 'sh', REPOSITORIES, root, exception: true)
-  config = File.join(directory, 'settings.json')
-  CASES.each_with_index.map do |c, i|
+  record = lambda do |c, i|
     # A home per case, so that none reads what another cached
     home = File.join(directory, "home#{i}")
-    Dir.mkdir(home)
+    stubs = File.join(home, 'stubs')
+    FileUtils.mkdir_p(stubs)
+    script = at_run_time(c[:security] || 'exit 44', root, home)
+    File.write("#{stubs}/security", %(#!/bin/sh\necho "$*" >> "$HOME/security.log"\n#{script}\n), perm: 0o755)
+    (c[:files] || {}).each do |path, file|
+      path = File.join(home, at_run_time(path, root, home))
+      FileUtils.mkdir_p(File.dirname(path))
+      File.write(path, at_run_time(file[:content], root, home))
+      File.utime(Time.now, Time.now - file[:age], path)
+    end
     path = [("#{root}/bin" if c[:jj]), stubs, ENV['PATH']].compact.join(':')
+    case_env = (c[:env] || {}).transform_values { at_run_time(_1, root, home) }
+    config = File.join(home, 'settings.json')
     File.write(config, JSON.generate(c[:settings]))
-    File.write("#{root}/transcript.jsonl", at_run_time(c[:transcript], root)) if c[:transcript]
-    stdout, _stderr, status = Open3.capture3(env.merge('HOME' => home, 'PATH' => path), 'node', DIST, '--config', config,
-                                             stdin_data: at_run_time(c[:input], root))
-    { **c, stdout: stdout.force_encoding('UTF-8'), success: status.success? }
+    File.write("#{home}/transcript.jsonl", at_run_time(c[:transcript], root, home)) if c[:transcript]
+    stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path), 'node', DIST, '--config', config,
+                                             stdin_data: at_run_time(c[:input], root, home))
+    log = "#{home}/security.log"
+    security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
+    security_calls.map! { _1.sub(" -a #{Etc.getpwuid.name} ", ' -a {user} ').sub(SERVICE_HASH, 'H') }
+    locks = Dir["#{home}/.cache/ccstatusline/*.lock"].map do |path|
+      [File.basename(path).split('.', 2).last, File.read(path).gsub(home, '{home}').sub(SERVICE_HASH, 'H').sub(/("blockedUntil":)\d+/, '\1N')]
+    end.sort
+    { **c, stdout: stdout.force_encoding('UTF-8'), success: status.success?, security_calls:, locks: }
   end
+
+  queue = Queue.new(CASES.each_with_index.to_a).close
+  workers = Array.new(4) do
+    Thread.new do
+      results = {}
+      while (c, i = queue.pop)
+        results[i] = record.call(c, i)
+      end
+      results
+    end
+  end
+  workers.map(&:value).reduce(:merge).sort.map(&:last)
 end
 File.write(OUTPUT, JSON.pretty_generate(ccstatusline: version, cases:) + "\n")
 puts "ccstatusline #{version}: #{cases.size} cases recorded (#{cases.count { !_1[:success] }} exit with an error)"

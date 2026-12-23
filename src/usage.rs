@@ -5,40 +5,80 @@ use std::path::Path;
 use crate::Error;
 use crate::settings::{Settings, WidgetItem};
 use crate::status::StatusJson;
+use crate::system::System;
 use crate::transcript;
+use crate::usage_cache::{self, Answer, Needs};
 
 const WEEK_MS: f64 = 7.0 * 24.0 * 60.0 * 60.0 * 1000.0;
 
 /// How long the status's percents are taken for current.
 const STATUS_TRUSTED_MS: f64 = 3.0 * 60.0 * 1000.0;
 
+/// How far apart the status and the API may put the end of one window.
+const SAME_WINDOW_MS: f64 = 60.0 * 1000.0;
+
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Usage {
     pub weekly: Limit,
+    /// Why something needed is missing.
+    pub error: Option<UsageError>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UsageError {
+    NoCredentials,
+    Timeout,
+    RateLimited,
+    ApiError,
+    ParseError,
+}
+
+impl UsageError {
+    pub fn message(self) -> &'static str {
+        match self {
+            UsageError::NoCredentials => "[No credentials]",
+            UsageError::Timeout => "[Timeout]",
+            UsageError::RateLimited => "[Rate limited]",
+            UsageError::ApiError => "[API Error]",
+            UsageError::ParseError => "[Parse Error]",
+        }
+    }
+
+    /// Whether the original's cache can name an error so.
+    pub fn is_name(name: &str) -> bool {
+        matches!(
+            name,
+            "no-credentials" | "timeout" | "rate-limited" | "api-error" | "parse-error"
+        )
+    }
 }
 
 /// One usage limit.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Limit {
     pub used_percent: Option<f64>,
-    /// When its window ends, in milliseconds since the Unix epoch.
+    /// When its window ends, in milliseconds since the Unix epoch. NaN when the
+    /// API sent something else than a date.
     pub resets_at_ms: Option<f64>,
 }
 
 impl Limit {
     /// The elapsed share of the limit's week, in percent.
     pub fn elapsed_percent_of_week(&self, now_ms: f64) -> Option<f64> {
-        let start_ms = self.resets_at_ms? - WEEK_MS;
+        let start_ms = self.resets_at_ms.filter(|ms| !ms.is_nan())? - WEEK_MS;
         Some((now_ms - start_ms).clamp(0.0, WEEK_MS) / WEEK_MS * 100.0)
     }
 }
 
 /// The usage the lines' widgets show, or `None` when none shows any.
 ///
-/// The original asks the usage API for what the status lacks, and when the
-/// session has been idle, as other sessions use up the limits meanwhile. This
-/// port can't yet, and fails then.
-pub fn load(settings: &Settings, status: &StatusJson, now_ms: f64) -> Result<Option<Usage>, Error> {
+/// What the status lacks comes from the usage API. So does a newer percent when
+/// the session has been idle, as other sessions use up the limits meanwhile.
+pub fn load(
+    settings: &Settings,
+    status: &StatusJson,
+    system: &dyn System,
+) -> Result<Option<Usage>, Error> {
     let items = || {
         let items = settings.lines.iter().flatten();
         items.filter(|item| item.kind == "weekly-usage")
@@ -47,12 +87,63 @@ pub fn load(settings: &Settings, status: &StatusJson, now_ms: f64) -> Result<Opt
         return Ok(None);
     }
 
-    let weekly = weekly_limit(status)?;
-    let lacks_reset = weekly.resets_at_ms.is_none() && items().any(shows_cursor);
-    if weekly.used_percent.is_none() || lacks_reset || is_idle(status, now_ms) {
-        return Err(Error::UnsupportedUsageApi);
+    let now_ms = system.now_ms();
+    let reported = weekly_limit(status)?;
+    let lacks_percent = reported.used_percent.is_none();
+    let lacks_reset = reported.resets_at_ms.is_none() && items().any(shows_cursor);
+    let idle_since_ms = if lacks_percent {
+        None
+    } else {
+        idle_since_ms(status, now_ms)
+    };
+    if !lacks_percent && !lacks_reset && idle_since_ms.is_none() {
+        return Ok(Some(Usage {
+            weekly: reported,
+            error: None,
+        }));
     }
-    Ok(Some(Usage { weekly }))
+
+    let answer = usage_cache::read(
+        system,
+        Needs {
+            used_percent: lacks_percent || idle_since_ms.is_some(),
+            reset_time: lacks_reset,
+        },
+    )?;
+    let newer = idle_since_ms
+        .and_then(|idle_since_ms| newer_limit(&reported, &answer, idle_since_ms, now_ms));
+    Ok(Some(Usage {
+        weekly: newer.unwrap_or(Limit {
+            used_percent: reported.used_percent.or(answer.weekly.used_percent),
+            resets_at_ms: reported.resets_at_ms.or(answer.weekly.resets_at_ms),
+        }),
+        // Without a newer percent, the status's still stands
+        error: answer.error.filter(|_| lacks_percent || lacks_reset),
+    }))
+}
+
+/// The API's limit, if it says more than what the status reported when the
+/// session went idle.
+fn newer_limit(
+    reported: &Limit,
+    answer: &Answer,
+    idle_since_ms: f64,
+    now_ms: f64,
+) -> Option<Limit> {
+    if answer.error.is_some() || answer.fetched_at_ms? <= idle_since_ms {
+        return None;
+    }
+    let reported_reset = reported.resets_at_ms.unwrap_or(f64::NAN);
+    let answered_reset = answer.weekly.resets_at_ms.unwrap_or(f64::NAN);
+    let is_newer = if (reported_reset - answered_reset).abs() <= SAME_WINDOW_MS {
+        // Usage only grows within a window, so less is another login's
+        answer.weekly.used_percent? >= reported.used_percent?
+    } else {
+        // The API sends no reset time for a window nothing has used yet
+        let is_current = answered_reset.is_nan() || answered_reset > now_ms;
+        answer.weekly.used_percent.is_some() && reported_reset <= now_ms && is_current
+    };
+    is_newer.then_some(answer.weekly)
 }
 
 /// Whether the item marks the elapsed time, which needs the reset time.
@@ -80,32 +171,57 @@ fn weekly_limit(status: &StatusJson) -> Result<Limit, Error> {
     })
 }
 
-/// Whether the session's last response, which the status's percents came with,
-/// is old. Without one to date them by, they stand.
-fn is_idle(status: &StatusJson, now_ms: f64) -> bool {
-    status
-        .transcript_path
-        .as_deref()
-        .and_then(|path| transcript::last_response_at_ms(Path::new(path)))
-        .is_some_and(|responded_at_ms| now_ms - responded_at_ms > STATUS_TRUSTED_MS)
+/// When the session's last response came, and the status's percents with it, if
+/// that is long ago. Without a response to date them by, they stand.
+fn idle_since_ms(status: &StatusJson, now_ms: f64) -> Option<f64> {
+    let path = status.transcript_path.as_deref()?;
+    transcript::last_response_at_ms(Path::new(path))
+        .filter(|responded_at_ms| now_ms - responded_at_ms > STATUS_TRUSTED_MS)
 }
 
 /// The cases of src/utils/__tests__/usage-prefetch.test.ts for the weekly limit
-/// that don't reach the usage API, and those of usage.test.ts for its window.
+/// that don't reach the usage API, with its cache in place of a mocked fetch, and
+/// those of usage.test.ts for its window.
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::TempDir;
+    use std::fs;
+    use std::time::Duration;
+
+    use crate::node;
+    use crate::test_support::{FakeSystem, set_mtime};
 
     const NOW_MS: f64 = 1_793_196_000_000.0;
     const RESET_SECONDS: u64 = 1_793_455_200;
 
+    /// A machine with a login and nothing cached.
+    fn logged_in() -> FakeSystem {
+        let system = FakeSystem::new([]);
+        system.set_now(NOW_MS);
+        let directory = system.home_dir().unwrap().join(".claude");
+        fs::create_dir(&directory).unwrap();
+        let login = r#"{"claudeAiOauth":{"accessToken":"token"}}"#;
+        fs::write(directory.join(".credentials.json"), login).unwrap();
+        system
+    }
+
     fn load_at_now(item: &str, status: &str) -> Result<Option<Usage>, Error> {
+        load_with(&logged_in(), item, status)
+    }
+
+    fn from_status(weekly: Limit) -> Result<Option<Usage>, Error> {
+        Ok(Some(Usage {
+            weekly,
+            error: None,
+        }))
+    }
+
+    fn load_with(system: &FakeSystem, item: &str, status: &str) -> Result<Option<Usage>, Error> {
         let settings = format!(r#"{{"version":4,"lines":[[{item}]]}}"#);
         load(
             &Settings::parse(&settings).unwrap(),
             &StatusJson::parse(status).unwrap(),
-            NOW_MS,
+            system,
         )
     }
 
@@ -127,7 +243,7 @@ mod tests {
             resets_at_ms: Some(1_793_455_200_000.0),
         };
         for item in [WEEKLY, WITH_CURSOR] {
-            assert_eq!(load_at_now(item, &status), Ok(Some(Usage { weekly })));
+            assert_eq!(load_at_now(item, &status), from_status(weekly));
         }
     }
 
@@ -138,7 +254,7 @@ mod tests {
             used_percent: Some(0.0),
             resets_at_ms: None,
         };
-        assert_eq!(load_at_now(WEEKLY, status), Ok(Some(Usage { weekly })));
+        assert_eq!(load_at_now(WEEKLY, status), from_status(weekly));
         assert_eq!(
             load_at_now(WITH_CURSOR, status),
             Err(Error::UnsupportedUsageApi)
@@ -174,8 +290,8 @@ mod tests {
 
     #[test]
     fn needs_the_api_once_the_last_response_is_over_three_minutes_old() {
-        let directory = TempDir::new();
-        let path = directory.join("session.jsonl");
+        let system = logged_in();
+        let path = system.home_dir().unwrap().join("session.jsonl");
         let status = serde_json::json!({
             "transcript_path": path,
             "rate_limits": { "seven_day": { "used_percentage": 50 } },
@@ -200,11 +316,104 @@ mod tests {
             let user = r#"{"type":"user","timestamp":"2026-10-28T12:30:00Z"}"#;
             std::fs::write(&path, format!("{user}\n{response}\n")).unwrap();
             assert_eq!(
-                load_at_now(WEEKLY, &status).is_ok(),
+                load_with(&system, WEEKLY, &status).is_ok(),
                 is_current,
                 "{response}"
             );
         }
+    }
+
+    /// Loads for a session idle for 20 minutes, with 50% reported and an API
+    /// answer that is `age` seconds old. The times are in seconds from now.
+    fn load_idle(reported_reset: i64, answer: (f64, Option<i64>), age: u64) -> Limit {
+        let system = logged_in();
+        let home = system.home_dir().unwrap();
+        let transcript = home.join("session.jsonl");
+        // NOW_MS is 2026-10-28T14:00:00Z
+        let response = r#"{"type":"assistant","timestamp":"2026-10-28T13:40:00Z"}"#;
+        fs::write(&transcript, response).unwrap();
+
+        let now = NOW_MS as i64 / 1000;
+        let (percent, reset) = answer;
+        let reset = reset.map(|reset| {
+            let time = (14 * 3600 + reset) % 86_400;
+            let day = 28 + (14 * 3600 + reset) / 86_400;
+            let (hour, minute, second) = (time / 3600, time / 60 % 60, time % 60);
+            format!("2026-10-{day}T{hour:02}:{minute:02}:{second:02}Z")
+        });
+        let cache = serde_json::json!({
+            "weeklyUsage": percent,
+            "weeklyResetAt": reset,
+            "tokenHash": node::sha256_hex("token", 16),
+        });
+        let name = node::sha256_hex(home.join(".claude").to_str().unwrap(), 16);
+        let directory = system.cache_dir().unwrap();
+        fs::create_dir(&directory).unwrap();
+        let path = directory.join(format!("usage-{name}.json"));
+        fs::write(&path, cache.to_string()).unwrap();
+        set_mtime(&path, Duration::from_secs(now as u64 - age));
+        // Keeps an old answer in use
+        let lock = format!(r#"{{"blockedUntil":{}}}"#, now + 10);
+        fs::write(directory.join(format!("usage-{name}.lock")), lock).unwrap();
+
+        let status = serde_json::json!({
+            "transcript_path": transcript,
+            "rate_limits": {
+                "seven_day": { "used_percentage": 50, "resets_at": now + reported_reset },
+            },
+        });
+        let usage = load_with(&system, WEEKLY, &status.to_string());
+        let usage = usage.unwrap().unwrap();
+        assert_eq!(usage.error, None);
+        usage.weekly
+    }
+
+    #[test]
+    fn takes_a_newer_percent_for_an_idle_session() {
+        const HOUR: i64 = 3600;
+        for (reported_reset, answer, age, expected) in [
+            (HOUR, (55.0, Some(HOUR)), 60, 55.0),
+            (HOUR, (55.0, Some(HOUR + 60)), 60, 55.0),
+            (HOUR, (50.0, Some(HOUR)), 60, 50.0),
+            // Older than the session's last response
+            (HOUR, (55.0, Some(HOUR)), 30 * 60, 50.0),
+            // Another login's
+            (HOUR, (10.0, Some(HOUR)), 60, 50.0),
+            // A window that the reported one hasn't reached
+            (HOUR, (55.0, Some(HOUR + 61)), 60, 50.0),
+            (HOUR, (55.0, None), 60, 50.0),
+            // The reported window is over
+            (-600, (3.0, Some(2 * HOUR)), 60, 3.0),
+            (-600, (0.0, None), 60, 0.0),
+        ] {
+            let limit = load_idle(reported_reset, answer, age);
+            assert_eq!(limit.used_percent, Some(expected), "{answer:?} {age}");
+        }
+        // The window comes with the percent
+        assert_eq!(load_idle(-600, (0.0, None), 60).resets_at_ms, None);
+    }
+
+    #[test]
+    fn keeps_the_reported_percent_when_the_api_has_no_answer() {
+        let system = FakeSystem::new([]);
+        system.set_now(NOW_MS);
+        let path = system.home_dir().unwrap().join("session.jsonl");
+        let response = r#"{"type":"assistant","timestamp":"2026-10-28T13:40:00Z"}"#;
+        fs::write(&path, response).unwrap();
+        let status = serde_json::json!({
+            "transcript_path": path,
+            "rate_limits": { "seven_day": { "used_percentage": 50 } },
+        })
+        .to_string();
+        let weekly = Limit {
+            used_percent: Some(50.0),
+            resets_at_ms: None,
+        };
+        assert_eq!(load_with(&system, WEEKLY, &status), from_status(weekly));
+        // The cursor's reset time is missing for real
+        let usage = load_with(&system, WITH_CURSOR, &status).unwrap().unwrap();
+        assert_eq!(usage.weekly, weekly);
+        assert_eq!(usage.error, Some(UsageError::NoCredentials));
     }
 
     #[test]

@@ -36,7 +36,7 @@ impl<'a> Context<'a> {
             system,
             cwd,
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
-            usage: usage::load(settings, status, system.now_ms())?,
+            usage: usage::load(settings, status, system)?,
             token_totals: OnceCell::new(),
         })
     }

@@ -7,10 +7,8 @@ use crate::system::{Invocation, System};
 pub fn is_inside_repository(system: &dyn System, cwd: Option<&str>) -> bool {
     system
         .run(&Invocation {
-            program: "jj",
-            args: &["--color=never", "root"],
-            env: &[],
             cwd,
+            ..Invocation::new("jj", &["--color=never", "root"])
         })
-        .is_some_and(|output| !crate::js::trim_end(&output).is_empty())
+        .is_ok_and(|output| !crate::js::trim_end(&output).is_empty())
 }

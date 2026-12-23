@@ -1,4 +1,4 @@
-use super::{Widget, is_flag_enabled, raw_or_labeled, usage_bar};
+use super::{Widget, is_flag_enabled, is_hidden, raw_or_labeled, usage_bar};
 use crate::context::Context;
 use crate::number_format::NumberFormat;
 use crate::settings::WidgetItem;
@@ -12,7 +12,12 @@ impl Widget for WeeklyUsage {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let limit = context.usage?.weekly;
+        let usage = context.usage?;
+        let limit = usage.weekly;
+        let Some(used_percent) = limit.used_percent else {
+            let error = usage.error.filter(|_| !is_hidden(item, "no-data"));
+            return error.map(|error| error.message().to_owned());
+        };
         // The remaining share runs down, and so does the time left it is shown
         // against
         let is_inverted = is_flag_enabled(item, "invert");
@@ -28,7 +33,7 @@ impl Widget for WeeklyUsage {
             .flatten();
         let value = usage_bar::render(
             item,
-            direct(limit.used_percent?.clamp(0.0, 100.0)),
+            direct(used_percent.clamp(0.0, 100.0)),
             NumberFormat::for_percents(item, context.settings),
             cursor.map(direct),
         );
@@ -78,6 +83,20 @@ mod tests {
             (r#","numberFormat":{"style":"whole"}"#, "Weekly: 42%"),
         ] {
             assert_eq!(render(options, 42.06).as_deref(), Some(expected));
+        }
+    }
+
+    #[test]
+    fn shows_why_there_is_no_percent_unless_told_to_hide_it() {
+        for (options, expected) in [
+            ("", Some("[No credentials]")),
+            (r#","rawValue":true"#, Some("[No credentials]")),
+            (r#","metadata":{"hide":"no-data"}"#, None),
+        ] {
+            let item = format!(r#"{{"type":"weekly-usage"{options}}}"#);
+            let item = serde_json::from_str(&item).unwrap();
+            let rendered = render_widget(&WeeklyUsage, &item, "{}", &FakeSystem::new([]));
+            assert_eq!(rendered.as_deref(), expected, "{options}");
         }
     }
 

@@ -1,15 +1,16 @@
 //! Stand-ins for the machine in unit tests.
 
 use std::cell::{Cell, RefCell};
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::time::{Duration, UNIX_EPOCH};
 
 use crate::context::Context;
 use crate::settings::{Settings, WidgetItem};
 use crate::status::StatusJson;
-use crate::system::{Invocation, System};
+use crate::system::{Invocation, RunError, System};
 use crate::widgets::Widget;
 
 /// A directory that is removed when dropped.
@@ -47,30 +48,43 @@ impl Drop for TempDir {
     }
 }
 
+pub fn set_mtime(path: &Path, since_epoch: Duration) {
+    let file = std::fs::File::options().write(true).open(path).unwrap();
+    file.set_modified(UNIX_EPOCH + since_epoch).unwrap();
+}
+
 pub struct Call {
     pub command: String,
     pub cwd: Option<String>,
     pub env: Vec<(String, String)>,
 }
 
-/// Answers commands with prepared outputs, in order, and records them.
+/// Answers commands with prepared results, in order, and records them.
 pub struct FakeSystem {
-    outputs: RefCell<VecDeque<Option<String>>>,
+    results: RefCell<VecDeque<Result<String, RunError>>>,
     calls: RefCell<Vec<Call>>,
     now_ms: Cell<f64>,
     run_duration_ms: Cell<f64>,
-    env: Vec<&'static str>,
+    env: HashMap<&'static str, String>,
+    /// On macOS, where a test asks for it.
+    username: Option<String>,
     home: TempDir,
 }
 
 impl FakeSystem {
+    /// `None` stands for a command that fails.
     pub fn new<const N: usize>(outputs: [Option<&str>; N]) -> Self {
+        Self::with_results(outputs.map(|output| output.ok_or(RunError::Failed)))
+    }
+
+    pub fn with_results<const N: usize>(results: [Result<&str, RunError>; N]) -> Self {
         FakeSystem {
-            outputs: RefCell::new(outputs.iter().map(|o| o.map(str::to_owned)).collect()),
+            results: RefCell::new(results.map(|result| result.map(str::to_owned)).into()),
             calls: RefCell::default(),
             now_ms: Cell::new(1000.0),
             run_duration_ms: Cell::new(0.0),
-            env: Vec::new(),
+            env: HashMap::new(),
+            username: None,
             home: TempDir::new(),
         }
     }
@@ -91,13 +105,18 @@ impl FakeSystem {
         self.run_duration_ms.set(duration_ms);
     }
 
-    pub fn set_env(&mut self, name: &'static str) {
-        self.env.push(name);
+    pub fn set_env(&mut self, name: &'static str, value: &str) {
+        self.env.insert(name, value.to_owned());
+    }
+
+    /// Without a username, it can't be found out.
+    pub fn set_macos(&mut self, username: &str) {
+        self.username = Some(username.to_owned());
     }
 }
 
 impl System for FakeSystem {
-    fn run(&self, invocation: &Invocation) -> Option<String> {
+    fn run(&self, invocation: &Invocation) -> Result<String, RunError> {
         self.calls.borrow_mut().push(Call {
             command: format!("{} {}", invocation.program, invocation.args.join(" ")),
             cwd: invocation.cwd.map(str::to_owned),
@@ -109,10 +128,10 @@ impl System for FakeSystem {
         });
         self.now_ms
             .set(self.now_ms.get() + self.run_duration_ms.get());
-        self.outputs
+        self.results
             .borrow_mut()
             .pop_front()
-            .expect("an output for every command")
+            .expect("a result for every command")
     }
 
     fn now_ms(&self) -> f64 {
@@ -123,8 +142,20 @@ impl System for FakeSystem {
         Some(self.home.join("cache"))
     }
 
-    fn has_env(&self, name: &str) -> bool {
-        self.env.contains(&name)
+    fn home_dir(&self) -> Option<PathBuf> {
+        Some(self.home.to_path_buf())
+    }
+
+    fn username(&self) -> Option<String> {
+        self.username.clone().filter(|name| !name.is_empty())
+    }
+
+    fn is_macos(&self) -> bool {
+        self.username.is_some()
+    }
+
+    fn env(&self, name: &str) -> Option<String> {
+        self.env.get(name).cloned()
     }
 }
 

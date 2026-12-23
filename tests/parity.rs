@@ -1,14 +1,16 @@
 //! Compares this port with what the original printed for the same settings and
 //! input, recorded by scripts/record_parity.rb.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::Deserialize;
 use serde_json::Value;
+use sha2::{Digest, Sha256};
 
 #[derive(Deserialize)]
 struct Recording {
@@ -22,9 +24,30 @@ struct Case {
     input: String,
     jj: bool,
     transcript: Option<String>,
+    /// By their paths in the home directory.
+    #[serde(default)]
+    files: BTreeMap<String, File>,
+    #[serde(default)]
+    env: BTreeMap<String, String>,
+    /// The script that stands in for macOS's `security`.
+    security: Option<String>,
     stdout: String,
     success: bool,
+    /// The arguments of each call of `security`.
+    security_calls: Vec<String>,
+    /// The usage locks left behind, with their contents.
+    locks: Vec<[String; 2]>,
 }
+
+#[derive(Deserialize)]
+struct File {
+    content: String,
+    /// In seconds, negative for a date ahead of now.
+    age: i64,
+}
+
+/// What a run of the port did, in the order a case records it.
+type Outcome = (String, bool, Vec<String>, Vec<[String; 2]>);
 
 #[test]
 fn matches_the_original() {
@@ -47,14 +70,27 @@ fn matches_the_original() {
 
     let mut mismatches = Vec::new();
     for (index, case) in recording.cases.iter().enumerate() {
+        // Only macOS has the keychain
+        if case.security.is_some() && !cfg!(target_os = "macos") {
+            continue;
+        }
         // A home per case, so that none reads what another cached
         let home = directory.join(format!("home{index}"));
         fs::create_dir(&home).unwrap();
-        let (stdout, success) = run(case, &root, &home);
-        if stdout != case.stdout || success != case.success {
+        let mut original: Outcome = (
+            case.stdout.clone(),
+            case.success,
+            case.security_calls.clone(),
+            case.locks.clone(),
+        );
+        if !cfg!(target_os = "macos") {
+            original.2.clear();
+        }
+        let port = run(case, &root, &home);
+        if port != original {
             mismatches.push(format!(
-                "{}\n  original: {:?} (success: {})\n  port:     {stdout:?} (success: {success})",
-                case.name, case.stdout, case.success
+                "{}\n  original: {original:?}\n  port:     {port:?}",
+                case.name
             ));
         }
     }
@@ -71,23 +107,33 @@ fn matches_the_original() {
 }
 
 /// Fills in what scripts/record_parity.rb left for each run.
-fn at_run_time(text: &str, root: &Path) -> String {
+fn at_run_time(text: &str, root: &Path, home: &Path) -> String {
     let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     let now = now.as_secs() as i64;
-    let text = text.replace("{root}", root.to_str().unwrap());
-    let text = fill(&text, "\"{now", "}\"", |offset| (now + offset).to_string());
-    fill(&text, "{iso", "}", |offset| iso_8601(now + offset))
+    let text = text
+        .replace("{root}", root.to_str().unwrap())
+        .replace("{home}", home.to_str().unwrap());
+    let text = fill(&text, "{sha16:", "}", |text| sha256_hex(text, 8));
+    let text = fill(&text, "{sha8:", "}", |text| sha256_hex(text, 4));
+    let time = |offset: &str| now + offset.parse::<i64>().unwrap();
+    let text = fill(&text, "\"{now", "}\"", |offset| time(offset).to_string());
+    fill(&text, "{iso", "}", |offset| iso_8601(time(offset)))
 }
 
-fn fill(text: &str, start: &str, end: &str, value: impl Fn(i64) -> String) -> String {
+fn fill(text: &str, start: &str, end: &str, value: impl Fn(&str) -> String) -> String {
     let mut parts = text.split(start);
     let mut result = parts.next().unwrap().to_owned();
     for part in parts {
-        let (offset, rest) = part.split_once(end).unwrap();
-        result += &value(offset.parse().unwrap());
+        let (argument, rest) = part.split_once(end).unwrap();
+        result += &value(argument);
         result += rest;
     }
     result
+}
+
+fn sha256_hex(text: &str, bytes: usize) -> String {
+    let digest = Sha256::digest(text);
+    digest[..bytes].iter().map(|b| format!("{b:02x}")).collect()
 }
 
 fn iso_8601(seconds: i64) -> String {
@@ -122,13 +168,100 @@ fn isolated(command: &mut Command) -> &mut Command {
         .env("GIT_CONFIG_NOSYSTEM", "1")
 }
 
-fn run(case: &Case, root: &Path, home: &Path) -> (String, bool) {
+/// A program that stands in for `security`, so that no test reads the user's
+/// keychain. It logs its arguments.
+fn write_security_stub(directory: &Path, script: &str) {
+    fs::create_dir(directory).unwrap();
+    let path = directory.join("security");
+    let log = r#"echo "$*" >> "$HOME/security.log""#;
+    fs::write(&path, format!("#!/bin/sh\n{log}\n{script}\n")).unwrap();
+    let made_executable = Command::new("chmod").arg("+x").arg(&path).status().unwrap();
+    assert!(made_executable.success());
+}
+
+fn username() -> String {
+    let output = Command::new("id").arg("-un").output().unwrap();
+    String::from_utf8(output.stdout).unwrap().trim().to_owned()
+}
+
+fn security_calls(home: &Path) -> Vec<String> {
+    let log = fs::read_to_string(home.join("security.log")).unwrap_or_default();
+    let account = format!(" -a {} ", username());
+    log.lines()
+        .map(|line| without_service_hash(&line.replace(&account, " -a {user} ")))
+        .collect()
+}
+
+/// Drops the hash that ends a keychain service, as it differs with the home
+/// directory.
+fn without_service_hash(text: &str) -> String {
+    const SERVICE: &str = "Claude Code-credentials-";
+    if let Some((before, after)) = text.split_once(SERVICE) {
+        let rest = after.trim_start_matches(|c: char| c.is_ascii_hexdigit());
+        if after.len() - rest.len() == 8 {
+            return format!("{before}{SERVICE}H{rest}");
+        }
+    }
+    text.to_owned()
+}
+
+fn locks(home: &Path) -> Vec<[String; 2]> {
+    let Ok(entries) = fs::read_dir(home.join(".cache/ccstatusline")) else {
+        return Vec::new();
+    };
+    let mut locks: Vec<_> = entries
+        .map(|entry| entry.unwrap().path())
+        .filter(|path| {
+            path.extension()
+                .is_some_and(|extension| extension == "lock")
+        })
+        .map(|path| {
+            let content = fs::read_to_string(&path).unwrap();
+            let content = content.replace(home.to_str().unwrap(), "{home}");
+            let content = match content.split_once("\"blockedUntil\":") {
+                Some((before, after)) => {
+                    let rest = after.trim_start_matches(|c: char| c.is_ascii_digit());
+                    format!("{before}\"blockedUntil\":N{rest}")
+                }
+                None => content,
+            };
+            let name = path.file_name().unwrap().to_str().unwrap();
+            // usage-<hash>.lock or usage-<hash>.credentials.lock
+            let extension = name.split_once('.').unwrap().1;
+            [extension.to_owned(), without_service_hash(&content)]
+        })
+        .collect();
+    locks.sort();
+    locks
+}
+
+fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let config = home.join("settings.json");
     fs::write(&config, case.settings.to_string()).unwrap();
     if let Some(transcript) = &case.transcript {
-        fs::write(root.join("transcript.jsonl"), at_run_time(transcript, root)).unwrap();
+        fs::write(
+            home.join("transcript.jsonl"),
+            at_run_time(transcript, root, home),
+        )
+        .unwrap();
     }
-    let mut path = std::env::var("PATH").unwrap();
+    for (path, file) in &case.files {
+        let path = home.join(at_run_time(path, root, home));
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, at_run_time(&file.content, root, home)).unwrap();
+        let distance = Duration::from_secs(file.age.unsigned_abs());
+        let modified = if file.age < 0 {
+            SystemTime::now() + distance
+        } else {
+            SystemTime::now() - distance
+        };
+        let file = fs::File::options().write(true).open(&path).unwrap();
+        file.set_modified(modified).unwrap();
+    }
+    let stubs = home.join("stubs");
+    let script = case.security.as_deref().unwrap_or("exit 44");
+    write_security_stub(&stubs, &at_run_time(script, root, home));
+    let mut path = format!("{}:{}", stubs.display(), std::env::var("PATH").unwrap());
     if case.jj {
         path = format!("{}:{path}", root.join("bin").display());
     }
@@ -136,6 +269,13 @@ fn run(case: &Case, root: &Path, home: &Path) -> (String, bool) {
     let mut child = isolated(&mut Command::new(env!("CARGO_BIN_EXE_ccstatusline-rust")))
         .arg("--config")
         .arg(&config)
+        .env_remove("CLAUDE_CONFIG_DIR")
+        .env_remove("CLAUDE_SECURESTORAGE_CONFIG_DIR")
+        .envs(
+            case.env
+                .iter()
+                .map(|(name, value)| (name, at_run_time(value, root, home))),
+        )
         .env("HOME", home)
         .env("PATH", path)
         .stdin(Stdio::piped())
@@ -143,12 +283,14 @@ fn run(case: &Case, root: &Path, home: &Path) -> (String, bool) {
         .stderr(Stdio::null())
         .spawn()
         .unwrap();
-    let input = at_run_time(&case.input, root);
+    let input = at_run_time(&case.input, root, home);
     // A failing child may exit without reading its input
     let _ = child.stdin.take().unwrap().write_all(input.as_bytes());
     let output = child.wait_with_output().unwrap();
     (
         String::from_utf8(output.stdout).unwrap(),
         output.status.success(),
+        security_calls(home),
+        locks(home),
     )
 }

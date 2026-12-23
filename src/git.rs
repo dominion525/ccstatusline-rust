@@ -4,15 +4,14 @@ use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap};
 use std::ffi::OsStr;
 use std::fs;
-use std::path::{Component, Path, PathBuf};
-use std::time::UNIX_EPOCH;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use sha2::{Digest, Sha256};
 
 use crate::js;
 use crate::json;
+use crate::node::{self, mtime_ms, resolve};
 use crate::system::{Invocation, System};
 
 /// The status line runs git wherever the session is, including inside a project
@@ -110,11 +109,11 @@ impl<'a> Git<'a> {
         let output = self
             .system
             .run(&Invocation {
-                program: "git",
-                args: &args,
                 env: &ENV,
                 cwd: self.cwd,
+                ..Invocation::new("git", &args)
             })
+            .ok()
             .map(|output| js::trim_end(&output).to_owned())
             .filter(|output| !output.is_empty());
 
@@ -183,11 +182,7 @@ impl<'a> Git<'a> {
 
 /// One file per repository and directory, since some outputs depend on both.
 fn cache_path(cache_dir: &Path, git_dir: &Path, cwd: &str) -> PathBuf {
-    let digest = Sha256::digest(format!("{}\0{cwd}", git_dir.display()));
-    let hash: String = digest[..8]
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect();
+    let hash = node::sha256_hex(&format!("{}\0{cwd}", git_dir.display()), 16);
     cache_dir.join("git-cache").join(format!("git-{hash}.json"))
 }
 
@@ -225,30 +220,6 @@ fn write_cached(path: &Path, cwd: &str, command: &str, entry: CacheEntry) {
     if written.is_err() {
         let _ = fs::remove_file(&temporary);
     }
-}
-
-/// Node's `stats.mtimeMs`, down to the last bit: the original compares it with
-/// the number it stored.
-fn mtime_ms(path: &Path) -> Option<f64> {
-    let modified = fs::metadata(path).ok()?.modified().ok()?;
-    let elapsed = modified.duration_since(UNIX_EPOCH).ok()?;
-    Some(elapsed.as_secs() as f64 * 1000.0 + f64::from(elapsed.subsec_nanos()) / 1e6)
-}
-
-/// Node's `path.resolve(base, path)`: absolute, with `.` and `..` folded without
-/// looking at the file system. Cache file names depend on the result.
-fn resolve(base: &Path, path: &str) -> PathBuf {
-    let mut resolved = PathBuf::new();
-    for component in base.join(path).components() {
-        match component {
-            Component::CurDir => {}
-            Component::ParentDir => {
-                resolved.pop();
-            }
-            other => resolved.push(other),
-        }
-    }
-    resolved
 }
 
 fn existing_directory(cwd: &str) -> Option<PathBuf> {
@@ -296,7 +267,7 @@ mod tests {
     use std::time::Duration;
 
     use super::*;
-    use crate::test_support::{FakeSystem, TempDir};
+    use crate::test_support::{FakeSystem, TempDir, set_mtime};
 
     const COMMAND: &str = "symbolic-ref --short HEAD";
 
@@ -306,11 +277,6 @@ mod tests {
         fs::write(root.join(".git/HEAD"), "ref: refs/heads/main\n").unwrap();
         fs::write(root.join(".git/index"), "").unwrap();
         root
-    }
-
-    fn set_mtime(path: &Path, since_epoch: Duration) {
-        let file = fs::File::options().write(true).open(path).unwrap();
-        file.set_modified(UNIX_EPOCH + since_epoch).unwrap();
     }
 
     /// Runs a command as a new process would, with nothing in memory.
@@ -629,7 +595,7 @@ mod tests {
         };
 
         let mut system = FakeSystem::new([Some("true")]);
-        system.set_env("GIT_DIR");
+        system.set_env("GIT_DIR", "x");
         start(&TempDir::new(), &system);
 
         for (file, content) in [
@@ -642,23 +608,6 @@ mod tests {
         }
     }
 
-    #[test]
-    fn resolves_paths_as_node_does() {
-        for (path, expected) in [
-            ("/a/b/", "/a/b"),
-            ("/a//./b/../c", "/a/c"),
-            ("/../a", "/a"),
-            ("x/../y", "/base/y"),
-            ("", "/base"),
-        ] {
-            assert_eq!(
-                resolve(Path::new("/base"), path),
-                Path::new(expected),
-                "{path:?}"
-            );
-        }
-    }
-
     // The expected name is from Node:
     // createHash('sha256').update('/r/.git\0/r/src').digest('hex').slice(0, 16)
     #[test]
@@ -667,24 +616,5 @@ mod tests {
             cache_path(Path::new("/c"), Path::new("/r/.git"), "/r/src"),
             Path::new("/c/git-cache/git-bd4a50b620c6a04f.json")
         );
-    }
-
-    // Times and the numbers Node printed for them. The default float parsing of
-    // serde_json gets some of these wrong by one bit.
-    #[test]
-    fn reads_and_computes_times_as_node_does() {
-        let root = TempDir::new();
-        let path = root.join("file");
-        fs::write(&path, "").unwrap();
-        let samples = include_str!("../tests/fixtures/node_mtimes.txt");
-        assert!(samples.lines().count() >= 200);
-        for line in samples.lines() {
-            let (nanoseconds, printed) = line.split_once(' ').unwrap();
-            let expected: f64 = printed.parse().unwrap();
-            set_mtime(&path, Duration::from_nanos(nanoseconds.parse().unwrap()));
-            assert_eq!(mtime_ms(&path), Some(expected), "{line}");
-            let parsed: Value = serde_json::from_str(printed).unwrap();
-            assert_eq!(parsed.as_f64(), Some(expected), "{line}");
-        }
     }
 }
