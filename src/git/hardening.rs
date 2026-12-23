@@ -35,10 +35,9 @@ pub fn work_tree_args(subcommand: &str) -> Option<&'static [&'static str]> {
 }
 
 #[derive(Debug, PartialEq, Eq)]
-pub struct FilterEntry<'a> {
+pub struct ConfigEntry<'a> {
     /// Whether the repository's own config has it, and not the user's.
     is_from_repository: bool,
-    name: &'a str,
     key: &'a str,
     value: &'a str,
 }
@@ -46,7 +45,7 @@ pub struct FilterEntry<'a> {
 /// Reads what `git config -z --get-regexp` prints: `<key>\n<value>\0` for each
 /// entry, after `<scope>\0` with `--show-scope`. Without scopes, all entries count
 /// as the repository's own.
-pub fn parse_filters(output: &str, has_scopes: bool) -> Vec<FilterEntry<'_>> {
+pub fn parse_config(output: &str, has_scopes: bool) -> Vec<ConfigEntry<'_>> {
     let mut fields = output.split('\0');
     let mut entries = Vec::new();
     loop {
@@ -59,13 +58,9 @@ pub fn parse_filters(output: &str, has_scopes: bool) -> Vec<FilterEntry<'_>> {
             return entries;
         };
         let (key, value) = field.split_once('\n').unwrap_or((field, ""));
-        let named = key
-            .strip_prefix("filter.")
-            .and_then(|key| key.rsplit_once('.'));
-        if let Some((name, key)) = named.filter(|(name, _)| !name.is_empty()) {
-            entries.push(FilterEntry {
+        if !key.is_empty() {
+            entries.push(ConfigEntry {
                 is_from_repository: matches!(scope, "local" | "worktree"),
-                name,
                 key,
                 value,
             });
@@ -73,20 +68,33 @@ pub fn parse_filters(output: &str, has_scopes: bool) -> Vec<FilterEntry<'_>> {
     }
 }
 
-/// The arguments that turn off the repository's own filters. `None` when a name
-/// can't be given on the command line, so the command must not run.
-pub fn filter_overrides(entries: &[FilterEntry], work_tree: &Path) -> Option<Vec<String>> {
+/// The arguments that turn off the repository's own filters. `None` when that
+/// can't be done, so the command must not run.
+pub fn filter_overrides(entries: &[ConfigEntry], work_trees: &[&Path]) -> Option<Vec<String>> {
     let mut names: Vec<&str> = Vec::new();
-    for entry in entries {
-        if entry.is_from_repository
-            && matches!(entry.key, "clean" | "smudge" | "process")
-            && !is_known_command(entry.key, entry.value, work_tree)
-            && !names.contains(&entry.name)
+    for entry in entries.iter().filter(|entry| entry.is_from_repository) {
+        // Git LFS runs the commands of its extensions, even if the user installed it.
+        // It reads the config line by line, so a value with several lines can pass
+        // for one.
+        let has_extension = |text: &str| text.to_ascii_lowercase().contains("lfs.extension");
+        if has_extension(entry.key) || (entry.value.contains('\n') && has_extension(entry.value)) {
+            return None;
+        }
+        let named = entry.key.strip_prefix("filter.");
+        let Some((name, key)) = named.and_then(|key| key.rsplit_once('.')) else {
+            continue;
+        };
+        if matches!(key, "clean" | "smudge" | "process")
+            && !is_known_command(key, entry.value, work_trees)
+            && !names.contains(&name)
         {
-            names.push(entry.name);
+            names.push(name);
         }
     }
-    if names.iter().any(|name| name.contains('=')) {
+    // The command line can't have a name with a `=`. An empty name or one that wasn't
+    // UTF-8, and so was changed when read, might not reach the same filter.
+    let is_unusable = |name: &&str| name.is_empty() || name.contains(['=', '\u{fffd}']);
+    if names.iter().any(is_unusable) {
         return None;
     }
     let settings = ["clean=", "smudge=", "process=", "required=false"];
@@ -100,19 +108,19 @@ pub fn filter_overrides(entries: &[FilterEntry], work_tree: &Path) -> Option<Vec
 
 /// Whether Git LFS or git-crypt installed the filter. Without them, all of their
 /// files would show as changed.
-fn is_known_command(key: &str, command: &str, work_tree: &Path) -> bool {
+fn is_known_command(key: &str, command: &str, work_trees: &[&Path]) -> bool {
     let lfs = match key {
         "clean" => "git-lfs clean -- %f",
         "smudge" => "git-lfs smudge -- %f",
         _ => "git-lfs filter-process",
     };
-    command == lfs || is_git_crypt(key, command, work_tree).unwrap_or(false)
+    command == lfs || is_git_crypt(key, command, work_trees).unwrap_or(false)
 }
 
 /// git-crypt writes its absolute path, quoted, then the key and maybe
 /// ` --key-name <name>`. Git runs the command through a shell, so nothing else may
 /// be in it, and the repository must not have brought the program.
-fn is_git_crypt(key: &str, command: &str, work_tree: &Path) -> Option<bool> {
+fn is_git_crypt(key: &str, command: &str, work_trees: &[&Path]) -> Option<bool> {
     let (program, arguments) = match command.strip_prefix('"') {
         Some(rest) => rest.split_once("\" ")?,
         None => command.split_once(' ')?,
@@ -139,7 +147,9 @@ fn is_git_crypt(key: &str, command: &str, work_tree: &Path) -> Option<bool> {
             && has_only_the_key
             && is_absolute
             && matches!(name, Some("git-crypt" | "git-crypt.exe"))
-            && !may_be_inside(program, work_tree),
+            && !work_trees
+                .iter()
+                .any(|work_tree| may_be_inside(program, work_tree)),
     )
 }
 
@@ -172,7 +182,7 @@ mod tests {
             .iter()
             .map(|(scope, key, value)| format!("{scope}\0{key}\n{value}\0"))
             .collect();
-        filter_overrides(&parse_filters(&output, true), Path::new("/repo"))
+        filter_overrides(&parse_config(&output, true), &[Path::new("/repo")])
     }
 
     fn turned_off(names: &[&str]) -> Option<Vec<String>> {
@@ -193,34 +203,29 @@ mod tests {
 
     #[test]
     fn reads_entries_with_and_without_scopes() {
-        let entry = |is_from_repository, name, key, value| FilterEntry {
+        let entry = |is_from_repository, key, value| ConfigEntry {
             is_from_repository,
-            name,
             key,
             value,
         };
         assert_eq!(
-            parse_filters(
+            parse_config(
                 "local\0filter.evil.clean\ntouch x; cat\0global\0filter.my.dotted.smudge\ncat\0",
                 true
             ),
             [
-                entry(true, "evil", "clean", "touch x; cat"),
-                entry(false, "my.dotted", "smudge", "cat")
+                entry(true, "filter.evil.clean", "touch x; cat"),
+                entry(false, "filter.my.dotted.smudge", "cat")
             ]
         );
         assert_eq!(
-            parse_filters("filter.evil.process\nrun\nme\0filter.a.clean\0", false),
+            parse_config("filter.evil.process\nrun\nme\0filter.a.clean\0", false),
             [
-                entry(true, "evil", "process", "run\nme"),
-                entry(true, "a", "clean", "")
+                entry(true, "filter.evil.process", "run\nme"),
+                entry(true, "filter.a.clean", "")
             ]
         );
-        assert_eq!(
-            parse_filters("filter.clean\nx\0filter..clean\nx\0", false),
-            []
-        );
-        assert_eq!(parse_filters("", true), []);
+        assert_eq!(parse_config("", true), []);
     }
 
     #[test]
@@ -300,10 +305,10 @@ mod tests {
         ] {
             let command = command.replace("ROOT", root.str());
             let output = format!("local\0filter.crypt.clean\n{command}\0");
-            let entries = parse_filters(&output, true);
+            let entries = parse_config(&output, true);
             let expected: &[&str] = if is_kept { &[] } else { &["crypt"] };
             assert_eq!(
-                filter_overrides(&entries, &root.join("repo")),
+                filter_overrides(&entries, &[&root.join("repo")]),
                 turned_off(expected),
                 "{command}"
             );
@@ -311,8 +316,34 @@ mod tests {
     }
 
     #[test]
+    fn gives_up_on_git_lfs_extensions_of_the_repository() {
+        let lfs = ("global", "filter.lfs.clean", "git-lfs clean -- %f");
+        for (scope, key, expected) in [
+            ("local", "lfs.extension.x.clean", None),
+            ("worktree", "lfs.Extension.x.clean", None),
+            ("global", "lfs.extension.x.clean", turned_off(&[])),
+            ("local", "lfs.url", turned_off(&[])),
+        ] {
+            assert_eq!(
+                overrides(&[lfs, (scope, key, "x")]),
+                expected,
+                "{scope} {key}"
+            );
+        }
+        let injected = "a\nLFS.extension.x.clean=run";
+        assert_eq!(overrides(&[lfs, ("local", "x.y", injected)]), None);
+        assert_eq!(
+            overrides(&[lfs, ("global", "x.y", injected)]),
+            turned_off(&[])
+        );
+    }
+
+    #[test]
     fn gives_up_on_a_name_that_cannot_be_overridden() {
-        assert_eq!(overrides(&[("local", "filter.a=b.clean", "x")]), None);
+        for name in ["a=b", "", "a\u{fffd}"] {
+            let key = format!("filter.{name}.clean");
+            assert_eq!(overrides(&[("local", &key, "x")]), None, "{key}");
+        }
         assert_eq!(
             overrides(&[("global", "filter.a=b.clean", "x")]),
             turned_off(&[])

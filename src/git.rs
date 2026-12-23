@@ -6,20 +6,28 @@ use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, HashMap};
 use std::ffi::OsStr;
 use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use self::hardening::{filter_overrides, parse_filters};
+use self::hardening::{filter_overrides, parse_config};
 use crate::js;
 use crate::json;
 use crate::node::{self, mtime_ms, resolve};
 use crate::system::{Invocation, System};
 
-/// Keeps read-only commands from taking .git/index.lock. Older versions of git
-/// don't know the --no-optional-locks flag.
-const ENV: [(&str, &str); 1] = [("GIT_OPTIONAL_LOCKS", "0")];
+const ENV: [(&str, &str); 3] = [
+    // Keeps read-only commands from taking .git/index.lock. Older versions of git
+    // don't know the --no-optional-locks flag.
+    ("GIT_OPTIONAL_LOCKS", "0"),
+    // Fetching objects that a partial clone lacks would run programs that the
+    // repository's config names. Older versions of git only know the second one,
+    // which allows no way of fetching.
+    ("GIT_NO_LAZY_FETCH", "1"),
+    ("GIT_ALLOW_PROTOCOL", ""),
+];
 
 const CACHE_VERSION: u8 = 1;
 
@@ -136,15 +144,14 @@ impl<'a> Git<'a> {
         args.push(subcommand);
         args.extend(work_tree_args.unwrap_or_default());
         args.extend(rest);
-        self.start(&args, None)
+        self.start(&args)
     }
 
-    fn start(&self, args: &[&str], empty_exit_code: Option<i32>) -> Option<String> {
+    fn start(&self, args: &[&str]) -> Option<String> {
         let args = [&hardening::ARGS, args].concat();
         let invocation = Invocation {
             env: &ENV,
             cwd: self.cwd,
-            empty_exit_code,
             ..Invocation::new("git", &args)
         };
         self.system.run(&invocation).ok()
@@ -154,38 +161,48 @@ impl<'a> Git<'a> {
     /// isn't possible.
     fn filter_overrides(&self) -> Option<Vec<String>> {
         let current = || std::env::current_dir().unwrap_or_default();
-        let start = self.cwd.and_then(existing_directory);
-        let start = start.unwrap_or_else(current);
-        // Without a .git, git could only find a bare repository, which it refuses
-        let git_dir = discover_git_dir(&start).filter(|dir| may_define_filters(dir));
-        let Some(git_dir) = git_dir else {
-            return Some(Vec::new());
+        let start = self.cwd.map_or_else(current, PathBuf::from);
+        let start = fs::canonicalize(start).ok()?;
+        let overrides = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"];
+        let directories = if overrides.iter().any(|name| self.system.has_env(name)) {
+            None
+        } else {
+            config_directories(&start)
         };
+        // Reading the files is far cheaper than asking git, and most have no filters
+        let may_have_filters = |all: &Vec<PathBuf>| all.iter().any(|d| may_define_filters(d));
+        if directories
+            .as_ref()
+            .is_some_and(|all| !may_have_filters(all))
+        {
+            return Some(Vec::new());
+        }
 
-        let mut ancestors = start.ancestors();
-        let work_tree = ancestors.find(|directory| directory.join(".git").exists());
-        let work_tree = work_tree.unwrap_or(&start);
-        if let Some(output) = self.read_filters(&["--includes", "--show-scope"]) {
-            return filter_overrides(&parse_filters(&output, true), work_tree);
+        // Which of them git uses isn't certain, so a program in any is suspect
+        let mut work_trees: Vec<&Path> = start.ancestors().collect();
+        work_trees.retain(|directory| fs::symlink_metadata(directory.join(".git")).is_ok());
+        work_trees.push(&start);
+        if let Some(output) = self.read_config(&["--includes", "--show-scope"]) {
+            return filter_overrides(&parse_config(&output, true), &work_trees);
         }
         // git before 2.26 has no --show-scope, and --worktree is newer than --local,
         // which covers it where it's missing
-        let local = self.read_filters(&["--local", "--includes"])?;
-        let worktree = self.read_filters(&["--worktree", "--includes"]);
+        let local = self.read_config(&["--local", "--includes"])?;
+        let worktree = self.read_config(&["--worktree", "--includes"]);
         // Any other reason must not pass for having no filters
-        if worktree.is_none() && fs::symlink_metadata(git_dir.join("config.worktree")).is_ok() {
+        let has_file = |d: &PathBuf| fs::symlink_metadata(d.join("config.worktree")).is_ok();
+        if worktree.is_none() && directories.is_none_or(|all| all.iter().any(has_file)) {
             return None;
         }
         let worktree = worktree.unwrap_or_default();
-        let mut entries = parse_filters(&local, false);
-        entries.extend(parse_filters(&worktree, false));
-        filter_overrides(&entries, work_tree)
+        let mut entries = parse_config(&local, false);
+        entries.extend(parse_config(&worktree, false));
+        filter_overrides(&entries, &work_trees)
     }
 
-    fn read_filters(&self, options: &[&str]) -> Option<String> {
-        const NO_MATCH: i32 = 1;
-        let args = [&["config"], options, &["-z", "--get-regexp", r"^filter\."]];
-        self.start(&args.concat(), Some(NO_MATCH))
+    /// All of the config: `--get-regexp` misses names that aren't UTF-8.
+    fn read_config(&self, options: &[&str]) -> Option<String> {
+        self.start(&[&["config"], options, &["-z", "--list"]].concat())
     }
 
     fn repository(&self) -> Option<Repository> {
@@ -236,22 +253,63 @@ impl<'a> Git<'a> {
     }
 }
 
-/// Whether the repository's config files could define a filter, maybe through an
-/// include. Reading them is far cheaper than asking git, and most have none.
-fn may_define_filters(git_dir: &Path) -> bool {
-    let read = |path: PathBuf| node::read_text(&path).unwrap_or_default();
-    let common_dir = read(git_dir.join("commondir"));
-    let common_dir = js::trim(&common_dir);
-    let mut directories = vec![git_dir.to_path_buf()];
-    if !common_dir.is_empty() {
-        directories.push(resolve(git_dir, common_dir));
+/// Every directory whose config git could use from `start`, a physical path, or
+/// `None` when that can't be told. Git passes over a .git that isn't valid, which
+/// this doesn't try to judge, so all of them count.
+fn config_directories(start: &Path) -> Option<Vec<PathBuf>> {
+    let mut directories = Vec::new();
+    for ancestor in start.ancestors() {
+        let git_path = ancestor.join(".git");
+        let git_dir = match fs::metadata(&git_path) {
+            Ok(metadata) if metadata.is_dir() => Some(git_path),
+            Ok(_) => {
+                let content = String::from_utf8(fs::read(&git_path).ok()?).ok()?;
+                let target = content.strip_prefix("gitdir: ")?;
+                Some(ancestor.join(target.trim_end_matches(['\r', '\n'])))
+            }
+            Err(error) if is_missing(&error) => None,
+            Err(_) => return None,
+        };
+        // Inside a .git, or that of a submodule
+        let is_git_dir = fs::symlink_metadata(ancestor.join("HEAD")).is_ok();
+        let own = is_git_dir.then(|| ancestor.to_path_buf());
+        for git_dir in git_dir.into_iter().chain(own) {
+            match fs::read(git_dir.join("commondir")) {
+                Ok(content) => {
+                    let common = String::from_utf8(content).ok()?;
+                    directories.push(git_dir.join(common.trim_end_matches(['\r', '\n'])));
+                }
+                Err(error) if is_missing(&error) => {}
+                Err(_) => return None,
+            }
+            directories.push(git_dir);
+        }
     }
-    directories.iter().any(|directory| {
-        ["config", "config.worktree"].iter().any(|name| {
-            let config = read(directory.join(name)).to_ascii_lowercase();
-            config.contains("filter") || config.contains("include")
+    Some(directories)
+}
+
+fn is_missing(error: &io::Error) -> bool {
+    matches!(
+        error.kind(),
+        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
+    )
+}
+
+/// Whether the config files in a directory could define a filter, maybe through an
+/// include, or change what Git LFS runs. A backslash can hide a line that Git LFS
+/// reads as another setting.
+fn may_define_filters(directory: &Path) -> bool {
+    ["config", "config.worktree"]
+        .iter()
+        .any(|name| match fs::read(directory.join(name)) {
+            Ok(config) => {
+                let config = String::from_utf8_lossy(&config).to_ascii_lowercase();
+                ["filter", "include", "lfs", "\\"]
+                    .iter()
+                    .any(|section| config.contains(section))
+            }
+            Err(error) => !is_missing(&error),
         })
-    })
 }
 
 /// One file per repository and directory, since some outputs depend on both.
@@ -382,7 +440,12 @@ mod tests {
         assert_eq!(calls[0].cwd.as_deref(), Some(root.str()));
         assert_eq!(
             calls[0].env,
-            [("GIT_OPTIONAL_LOCKS".to_owned(), "0".to_owned())]
+            [
+                ("GIT_OPTIONAL_LOCKS", "0"),
+                ("GIT_NO_LAZY_FETCH", "1"),
+                ("GIT_ALLOW_PROTOCOL", "")
+            ]
+            .map(|(name, value)| (name.to_owned(), value.to_owned()))
         );
     }
 
@@ -700,6 +763,7 @@ mod tests {
             ("config", "[core]\n", false),
             ("config", "[FILTER \"x\"]\n", true),
             ("config.worktree", "[include]\n", true),
+            ("config", "[x]\ny = \"a\\n\"\n", true),
         ] {
             let root = create_repository();
             fs::write(root.join(".git").join(file), content).unwrap();
@@ -707,8 +771,7 @@ mod tests {
             let git = Git::new(&system, Some(root.str()), 5.0);
             git.run("status -z");
             git.run("diff --shortstat");
-            let config =
-                format!("{HARDENED} config --includes --show-scope -z --get-regexp ^filter\\.");
+            let config = format!("{HARDENED} config --includes --show-scope -z --list");
             let status = format!("{HARDENED} status --ignore-submodules=dirty -z");
             let diff = format!(
                 "{HARDENED} diff --no-ext-diff --no-textconv --ignore-submodules=dirty --shortstat"
@@ -723,14 +786,48 @@ mod tests {
     }
 
     #[test]
-    fn reads_the_config_shared_by_worktrees() {
+    fn finds_every_config_git_could_use() {
         let root = TempDir::new();
-        let git_dir = root.join("main/.git/worktrees/x");
-        fs::create_dir_all(&git_dir).unwrap();
-        assert!(!may_define_filters(&git_dir));
-        fs::write(git_dir.join("commondir"), "../..\n").unwrap();
-        fs::write(root.join("main/.git/config"), "[filter \"x\"]\n").unwrap();
-        assert!(may_define_filters(&git_dir));
+        let base = fs::canonicalize(&*root).unwrap();
+        let find = |directory: &str| {
+            let found = config_directories(&base.join(directory))?;
+            let found = found.iter().filter(|path| path.starts_with(&base));
+            let mut found: Vec<_> = found
+                .map(|path| resolve(&base, path.to_str().unwrap()))
+                .collect();
+            found.sort();
+            Some(found)
+        };
+        let paths = |names: &[&str]| Some(names.iter().map(|name| base.join(name)).collect());
+        for directory in [
+            "main/.git/worktrees/x",
+            "main/.git/modules/m",
+            "main/sub/.git",
+            "main/sub/deep",
+            "x",
+            "bad",
+        ] {
+            fs::create_dir_all(base.join(directory)).unwrap();
+        }
+        fs::write(base.join("main/.git/worktrees/x/commondir"), "../..\n").unwrap();
+        fs::write(base.join("main/.git/modules/m/HEAD"), "").unwrap();
+        fs::write(base.join("x/.git"), "gitdir: ../main/.git/worktrees/x\n").unwrap();
+
+        assert_eq!(find("main"), paths(&["main/.git"]));
+        // Git passes over the empty .git in between
+        assert_eq!(
+            find("main/sub/deep"),
+            paths(&["main/.git", "main/sub/.git"])
+        );
+        assert_eq!(find("x"), paths(&["main/.git", "main/.git/worktrees/x"]));
+        assert_eq!(
+            find("main/.git/modules/m"),
+            paths(&["main/.git", "main/.git/modules/m"])
+        );
+        for content in [&b"gitdir:x"[..], b"gitdir: \xff"] {
+            fs::write(base.join("bad/.git"), content).unwrap();
+            assert_eq!(find("bad"), None);
+        }
     }
 
     #[test]
@@ -929,6 +1026,59 @@ mod tests {
             assert!(!ran.exists());
             plain_git(&root, &repo, &STATUS);
             assert!(ran.exists());
+        }
+
+        const EVIL: [(&str, &str); 1] = [("filter.evil.clean", "touch 'RAN'; cat")];
+
+        #[test]
+        fn finds_the_filters_of_the_repository_git_uses() {
+            // Through a link from outside, and past a .git that isn't valid
+            let (root, repo) = create("* filter=evil", &EVIL);
+            fs::create_dir_all(repo.join("sub/.git")).unwrap();
+            std::os::unix::fs::symlink(repo.join("sub"), root.join("link")).unwrap();
+            for directory in [root.join("link"), repo.join("sub")] {
+                assert!(execute(&root, &directory, &STATUS).is_some());
+                assert!(!root.join("ran").exists(), "{directory:?}");
+            }
+            plain_git(&root, &root.join("link"), &STATUS);
+            assert!(root.join("ran").exists());
+        }
+
+        #[test]
+        fn runs_no_command_with_a_filter_name_it_cannot_repeat() {
+            for (section, attributes) in [
+                (&b"[filter \"\"]"[..], &b"* filter="[..]),
+                (b"[filter \"\xff\"]", b"* filter=\xff"),
+            ] {
+                let (root, repo) = create("", &[]);
+                let ran = root.join("ran");
+                let command = format!("\nclean = \"touch '{}'; cat\"\n", ran.display());
+                fs::write(repo.join(".gitattributes"), attributes).unwrap();
+                let config = [section, command.as_bytes()].concat();
+                fs::write(repo.join(".git/config"), config).unwrap();
+                assert_eq!(execute(&root, &repo, &STATUS), None);
+                assert!(!ran.exists());
+                plain_git(&root, &repo, &STATUS);
+                assert!(ran.exists());
+            }
+        }
+
+        #[test]
+        fn does_not_fetch_missing_objects() {
+            let config = [
+                ("remote.origin.url", "."),
+                ("remote.origin.promisor", "true"),
+                ("remote.origin.uploadpack", "touch 'RAN'; false"),
+            ];
+            let (root, repo) = create("", &config);
+            // The committed "hi\n"
+            fs::remove_file(repo.join(".git/objects/45/b983be36b73c0788dc9cbcb76cbb80fc7bb057"))
+                .unwrap();
+            fs::write(repo.join("f"), "changed\n").unwrap();
+            execute(&root, &repo, &["diff", "--shortstat"]);
+            assert!(!root.join("ran").exists());
+            plain_git(&root, &repo, &["diff", "--shortstat"]);
+            assert!(root.join("ran").exists());
         }
 
         #[test]

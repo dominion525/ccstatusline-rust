@@ -25,8 +25,6 @@ pub struct Invocation<'a> {
     /// The current directory when `None`.
     pub cwd: Option<&'a str>,
     pub max_output_bytes: usize,
-    /// The exit code by which the program says it found nothing, which is no failure.
-    pub empty_exit_code: Option<i32>,
 }
 
 impl<'a> Invocation<'a> {
@@ -37,7 +35,6 @@ impl<'a> Invocation<'a> {
             env: &[],
             cwd: None,
             max_output_bytes: MAX_OUTPUT_BYTES,
-            empty_exit_code: None,
         }
     }
 }
@@ -83,12 +80,7 @@ impl System for RealSystem {
         if let Some(cwd) = invocation.cwd {
             command.current_dir(cwd);
         }
-        let output = run_with_timeout(
-            command,
-            COMMAND_TIMEOUT,
-            invocation.max_output_bytes,
-            invocation.empty_exit_code,
-        )?;
+        let output = run_with_timeout(command, COMMAND_TIMEOUT, invocation.max_output_bytes)?;
         Ok(String::from_utf8_lossy(&output).into_owned())
     }
 
@@ -124,7 +116,6 @@ fn run_with_timeout(
     mut command: Command,
     timeout: Duration,
     max_output_bytes: usize,
-    empty_exit_code: Option<i32>,
 ) -> Result<Vec<u8>, RunError> {
     let deadline = Instant::now() + timeout;
     let mut child = command
@@ -160,9 +151,6 @@ fn run_with_timeout(
     loop {
         match child.try_wait() {
             Ok(Some(status)) if status.success() => return Ok(output),
-            Ok(Some(status)) if empty_exit_code.is_some_and(|code| status.code() == Some(code)) => {
-                return Ok(Vec::new());
-            }
             Ok(Some(_)) => return Err(RunError::Failed),
             Ok(None) if Instant::now() < deadline => thread::sleep(Duration::from_micros(100)),
             result => {
@@ -188,17 +176,16 @@ mod tests {
     fn sh(script: &str, timeout: Duration) -> Result<Vec<u8>, RunError> {
         let mut command = Command::new("sh");
         command.args(["-c", script]);
-        run_with_timeout(command, timeout, MAX_OUTPUT_BYTES, Some(9))
+        run_with_timeout(command, timeout, MAX_OUTPUT_BYTES)
     }
 
     #[test]
     fn returns_output_only_on_success() {
         let timeout = Duration::from_secs(10);
         assert_eq!(sh("printf ok", timeout).as_deref(), Ok(&b"ok"[..]));
-        assert_eq!(sh("printf ok; exit 9", timeout).as_deref(), Ok(&b""[..]));
         assert_eq!(sh("printf ok; exit 1", timeout), Err(RunError::Failed));
         assert_eq!(
-            run_with_timeout(Command::new("/nonexistent/program"), timeout, 1, None),
+            run_with_timeout(Command::new("/nonexistent/program"), timeout, 1),
             Err(RunError::Failed)
         );
     }
