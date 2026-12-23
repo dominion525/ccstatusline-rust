@@ -1,7 +1,9 @@
 //! What the transcript Claude Code keeps of a session tells: one JSON record a
 //! line.
 
-use std::collections::HashMap;
+mod speed;
+
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::{self, BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::Path;
@@ -13,6 +15,9 @@ use serde_json::Value;
 
 use crate::js;
 use crate::json;
+
+use speed::{Collector, collect_agent_ids, subagent_transcripts};
+pub use speed::{SpeedLog, SpeedMetrics};
 
 const READ_BUFFER_BYTES: usize = 1024 * 1024;
 
@@ -37,22 +42,118 @@ pub struct TokenMetrics {
     pub context_length: f64,
 }
 
-/// The session's token counts. A transcript that is missing or can't be read to its
-/// end counts as empty.
-pub fn read_token_metrics(path: &Path) -> TokenMetrics {
-    File::open(path)
-        .and_then(|file| count_tokens(BufReader::with_capacity(READ_BUFFER_BYTES, file)))
-        .unwrap_or_default()
+/// What to read besides the token counts.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Wanted {
+    pub speed: bool,
+    /// The speed of the last seconds too.
+    pub speed_windows: bool,
 }
 
-fn count_tokens(mut reader: impl BufRead) -> io::Result<TokenMetrics> {
-    // Most records don't matter here. Looking for what the others have costs
-    // less than parsing them; it can also be written with \u escapes
-    let usage_key = Finder::new("\"usage\"");
-    let boundary = Finder::new(COMPACT_BOUNDARY);
-    let escape = Finder::new("\\u");
+#[derive(Debug, Default)]
+pub struct Transcript {
+    pub tokens: TokenMetrics,
+    /// Only if wanted.
+    pub speed: Option<SpeedLog>,
+}
 
+/// Reads a session's transcript once for all that is wanted. One that is
+/// missing or can't be read to its end counts as empty.
+pub fn read(path: &Path, wanted: Wanted) -> Transcript {
+    if !wanted.speed {
+        let tokens = open(path).and_then(count_tokens).unwrap_or_default();
+        return Transcript {
+            tokens,
+            speed: None,
+        };
+    }
+    read_with_speed(path, wanted.speed_windows).unwrap_or_else(|_| Transcript {
+        speed: Some(SpeedLog::default()),
+        ..Default::default()
+    })
+}
+
+fn open(path: &Path) -> io::Result<impl BufRead + use<>> {
+    let file = File::open(path)?;
+    Ok(BufReader::with_capacity(READ_BUFFER_BYTES, file))
+}
+
+fn count_tokens(reader: impl BufRead) -> io::Result<TokenMetrics> {
     let mut counter = Counter::default();
+    let is_relevant = has_any(&["\"usage\"", COMPACT_BOUNDARY, ESCAPE]);
+    for_each_line(reader, |line| {
+        if is_relevant(line)
+            && let Some(record) = parse_record(line)
+        {
+            counter.add(record);
+        }
+    })?;
+    Ok(counter.finish())
+}
+
+/// What a line of a user record or a response has.
+const SPEED_MARKS: [&str; 3] = ["\"usage\"", "\"user\"", ESCAPE];
+
+fn read_with_speed(path: &Path, windows: bool) -> io::Result<Transcript> {
+    let mut counter = Counter::default();
+    let mut collector = Collector::of_session();
+    let mut agent_ids = HashSet::new();
+    let is_relevant = has_any(&[SPEED_MARKS.as_slice(), &[COMPACT_BOUNDARY]].concat());
+    let names_agent = has_any(&["\"agentId\""]);
+    for_each_line(open(path)?, |line| {
+        // A window ends at the latest record of any kind
+        if (windows || is_relevant(line))
+            && let Some(record) = parse_record(line)
+        {
+            collector.add(&record);
+            counter.add(record);
+        }
+        if names_agent(line)
+            && let Ok(record) = json::parse(&String::from_utf8_lossy(line))
+        {
+            collect_agent_ids(&record, &mut agent_ids);
+        }
+    })?;
+
+    let mut speed = collector.finish();
+    for path in subagent_transcripts(path, &agent_ids) {
+        if let Ok(log) = read_subagent(&path, windows) {
+            speed.append(log);
+        }
+    }
+    Ok(Transcript {
+        tokens: counter.finish(),
+        speed: Some(speed),
+    })
+}
+
+fn read_subagent(path: &Path, windows: bool) -> io::Result<SpeedLog> {
+    let mut collector = Collector::of_subagent();
+    let is_relevant = has_any(&SPEED_MARKS);
+    for_each_line(open(path)?, |line| {
+        if (windows || is_relevant(line))
+            && let Some(record) = parse_record(line)
+        {
+            collector.add(&record);
+        }
+    })?;
+    Ok(collector.finish())
+}
+
+/// The start of a \u escape, which any text can be written with.
+const ESCAPE: &str = "\\u";
+
+/// Whether a line has any of the texts. Most records don't matter, and looking
+/// for what the others have costs less than parsing them.
+fn has_any(texts: &[&str]) -> impl Fn(&[u8]) -> bool + use<> {
+    let finders: Vec<_> = texts
+        .iter()
+        .map(|text| Finder::new(text).into_owned())
+        .collect();
+    move |line| finders.iter().any(|finder| finder.find(line).is_some())
+}
+
+fn for_each_line(mut reader: impl BufRead, mut f: impl FnMut(&[u8])) -> io::Result<()> {
     let mut line = Vec::new();
     let mut is_first = true;
     while reader.read_until(b'\n', &mut line)? > 0 {
@@ -61,16 +162,10 @@ fn count_tokens(mut reader: impl BufRead) -> io::Result<TokenMetrics> {
             record = record.strip_prefix(b"\xef\xbb\xbf").unwrap_or(record);
             is_first = false;
         }
-        if [&usage_key, &boundary, &escape]
-            .iter()
-            .any(|text| text.find(record).is_some())
-            && let Some(record) = parse_record(record)
-        {
-            counter.add(record);
-        }
+        f(record);
         line.clear();
     }
-    Ok(counter.finish())
+    Ok(())
 }
 
 /// The subtype of the record Claude Code writes where it compacted the context.
@@ -111,12 +206,19 @@ impl Record {
         tokens.as_f64().map(|tokens| tokens.max(0.0))
     }
 
+    fn is_api_error(&self) -> bool {
+        self.is_api_error.as_ref().is_some_and(is_truthy)
+    }
+
+    /// When it was written, in milliseconds since the Unix epoch.
+    fn at_ms(&self) -> Option<f64> {
+        js::parse_date(self.timestamp.as_ref()?.as_str()?)
+    }
+
     /// When a response of the main conversation was written.
     fn response_at_ms(&self) -> Option<f64> {
-        if self.is_on_sidechain() || self.is_api_error.as_ref().is_some_and(is_truthy) {
-            return None;
-        }
-        js::parse_date(self.timestamp.as_ref()?.as_str()?)
+        let is_main = !self.is_on_sidechain() && !self.is_api_error();
+        is_main.then(|| self.at_ms())?
     }
 }
 
@@ -721,7 +823,7 @@ mod tests {
         );
         std::fs::write(&path, format!("{long}\n{}", usage("", END, [5, 6, 7, 2]))).unwrap();
         assert_eq!(
-            read_token_metrics(&path).totals,
+            read(&path, Wanted::default()).tokens.totals,
             totals(7.0, 9.0, 11.0, 3.0)
         );
     }
@@ -840,10 +942,9 @@ mod tests {
         assert!(count_tokens(reader).is_err());
 
         let directory = TempDir::new();
-        assert_eq!(read_token_metrics(&directory), TokenMetrics::default());
-        assert_eq!(
-            read_token_metrics(&directory.join("missing")),
-            TokenMetrics::default()
-        );
+        for path in [directory.to_path_buf(), directory.join("missing")] {
+            let transcript = read(&path, Wanted::default());
+            assert_eq!(transcript.tokens, TokenMetrics::default());
+        }
     }
 }

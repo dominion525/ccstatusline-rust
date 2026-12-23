@@ -8,8 +8,9 @@ use crate::git::Git;
 use crate::settings::Settings;
 use crate::status::StatusJson;
 use crate::system::System;
-use crate::transcript::{self, TokenMetrics};
+use crate::transcript::{self, SpeedLog, TokenMetrics, Transcript, Wanted};
 use crate::usage::{self, Usage};
+use crate::widgets::speed;
 
 pub struct Context<'a> {
     pub status: &'a StatusJson,
@@ -20,7 +21,7 @@ pub struct Context<'a> {
     pub git: Git<'a>,
     /// The usage limits, if a widget shows them.
     pub usage: Option<Usage>,
-    token_metrics: OnceCell<Option<TokenMetrics>>,
+    transcript: OnceCell<Option<Transcript>>,
 }
 
 impl<'a> Context<'a> {
@@ -37,16 +38,33 @@ impl<'a> Context<'a> {
             cwd,
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
             usage: usage::load(settings, status, system)?,
-            token_metrics: OnceCell::new(),
+            transcript: OnceCell::new(),
         })
     }
 
-    /// The token counts of the session's transcript, if the status names one. Read
-    /// on first use, as a long session's transcript takes a while.
-    pub fn token_metrics(&self) -> Option<TokenMetrics> {
-        *self.token_metrics.get_or_init(|| {
+    /// The session's transcript, if the status names one. Read on first use, as
+    /// a long session's takes a while.
+    fn transcript(&self) -> Option<&Transcript> {
+        let read = || {
             let path = self.status.transcript_path.as_deref()?;
-            (!path.is_empty()).then(|| transcript::read_token_metrics(Path::new(path)))
-        })
+            let items = self.settings.lines.iter().flatten();
+            let mut speeds = items.filter(|item| speed::is_speed(&item.kind)).peekable();
+            let wanted = Wanted {
+                speed: speeds.peek().is_some(),
+                speed_windows: speeds.any(|item| speed::window_seconds(item).is_some()),
+            };
+            (!path.is_empty()).then(|| transcript::read(Path::new(path), wanted))
+        };
+        self.transcript.get_or_init(read).as_ref()
+    }
+
+    /// The token counts of the session's transcript, if the status names one.
+    pub fn token_metrics(&self) -> Option<TokenMetrics> {
+        Some(self.transcript()?.tokens)
+    }
+
+    /// The responses of the session, if a widget shows a speed.
+    pub fn speed_log(&self) -> Option<&SpeedLog> {
+        self.transcript()?.speed.as_ref()
     }
 }
