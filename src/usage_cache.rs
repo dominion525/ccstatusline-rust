@@ -11,8 +11,9 @@ use crate::credentials::{Credentials, Store};
 use crate::js;
 use crate::json;
 use crate::node;
+use crate::number_format::Currency;
 use crate::system::System;
-use crate::usage::{Field, Limit, Limits, UsageError, Window};
+use crate::usage::{ExtraUsage, Field, Limit, Limits, UsageError, Window};
 use crate::usage_api::{self, Reply};
 
 // In seconds, as the original counts in its files
@@ -92,6 +93,12 @@ fn settles(limits: &Limits, field: Field) -> bool {
             let limit = limits.get(window);
             limit.resets_at_ms.or(limit.used_percent).is_some()
         }
+        Field::ExtraEnabled => limits.extra.is_enabled.is_some(),
+        // Nor does every account have a limit to its extra usage
+        _ if limits.extra.is_enabled.is_some() => true,
+        Field::ExtraLimit => limits.extra.limit_cents.is_some(),
+        Field::ExtraUsed => limits.extra.used_cents.is_some(),
+        Field::ExtraUtilization => limits.extra.utilization.is_some(),
     }
 }
 
@@ -272,11 +279,13 @@ impl CachedAnswer {
 
     /// Once a window has ended, its usage says nothing about the next one.
     fn without_ended_windows(mut self, now: f64) -> Self {
+        let extra = self.limits.extra;
         self.limits = Limits::from_fn(|window| {
             let limit = self.limits.get(window);
             let has_ended = limit.resets_at_ms.is_some_and(|ms| ms <= now * 1000.0);
             if has_ended { Limit::default() } else { limit }
         });
+        self.limits.extra = extra;
         self
     }
 }
@@ -345,12 +354,21 @@ fn parse_limits(cache: &Map<String, Value>) -> Option<Limits> {
             resets_at_ms: resets_at.map(|text| js::parse_date(text).unwrap_or(f64::NAN)),
         }
     };
+    let number = |key: &str| cache.get(key).and_then(Value::as_f64);
+    let currency = cache.get("extraUsageCurrency").and_then(Value::as_str);
     Some(Limits {
         session: limit("sessionUsage", "sessionResetAt"),
         weekly: limit("weeklyUsage", "weeklyResetAt"),
         sonnet: limit("weeklySonnetUsage", "weeklySonnetResetAt"),
         opus: limit("weeklyOpusUsage", "weeklyOpusResetAt"),
         fable: limit("fableUsage", "fableResetAt"),
+        extra: ExtraUsage {
+            is_enabled: cache.get("extraUsageEnabled").and_then(Value::as_bool),
+            limit_cents: number("extraUsageLimit"),
+            used_cents: number("extraUsageUsed"),
+            utilization: number("extraUsageUtilization"),
+            currency: currency.and_then(Currency::parse),
+        },
     })
 }
 

@@ -2,6 +2,7 @@
 
 mod block_timer;
 mod context_usage;
+mod extra_usage;
 mod git_branch;
 mod git_changes;
 mod git_conflicts;
@@ -22,6 +23,8 @@ mod usage_percent;
 mod usage_time;
 mod version;
 mod worktree_name;
+
+use extra_usage::ExtraUsageWidget;
 
 use crate::context::Context;
 use crate::js;
@@ -44,6 +47,11 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
+        "extra-usage-daily-budget" => Some(&ExtraUsageWidget::DailyBudget),
+        "extra-usage-limit" => Some(&ExtraUsageWidget::Limit),
+        "extra-usage-remaining" => Some(&ExtraUsageWidget::Remaining),
+        "extra-usage-used" => Some(&ExtraUsageWidget::Used),
+        "extra-usage-utilization" => Some(&ExtraUsageWidget::Utilization),
         "fable-weekly-limit-timer" => Some(&limit_timer::FABLE_WEEKLY),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-ahead-behind" => Some(&git_history::GitAheadBehind),
@@ -127,11 +135,6 @@ const UNPORTED: &[&str] = &[
     "free-memory",
     "block-forecast",
     "block-limit-timer",
-    "extra-usage-utilization",
-    "extra-usage-remaining",
-    "extra-usage-used",
-    "extra-usage-limit",
-    "extra-usage-daily-budget",
     "extra-usage-today",
     "spend-limit-usage",
     "spend-limit-amount",
@@ -272,6 +275,11 @@ mod tests {
             "context-bar",
             "context-length",
             "context-percentage",
+            "extra-usage-daily-budget",
+            "extra-usage-limit",
+            "extra-usage-remaining",
+            "extra-usage-used",
+            "extra-usage-utilization",
             "fable-weekly-limit-timer",
             "fable-weekly-usage",
             "git-ahead-behind",

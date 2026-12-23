@@ -577,6 +577,36 @@ add_usage 'limit timer beside weekly without a login', [[until_limit.(), sep, we
 add_usage 'limit timers locked, with an ended window', limit_lines, files: { **LOGIN, **locked, **cached(9999, weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72, fableResetAt: '{iso-60}') }
 add_usage 'limit timer idle, with a cache that has more', [[until_limit.()]], input: { **limit(72, '{now+172750}'), transcript_path: '{home}/transcript.jsonl' }, transcript: idle, files: { **LOGIN, **cached(60, weeklyUsage: 80, weeklyResetAt: two_days) }
 
+# The spending beyond the plan. What remains for each day depends on the date,
+# so cases have that only where nothing remains.
+extra = ->(name, display = nil, **metadata) { { type: "extra-usage-#{name}", metadata: { display:, **metadata }.compact } }
+amounts = %w[used remaining limit]
+extras = [*amounts, 'utilization', 'daily-budget']
+extra_cache = ->(age = 10, **values) { { **LOGIN, **cached(age, **values.transform_keys { |key| :"extraUsage#{key}" }) } }
+all_extra = extras.map { |name| [extra.(name)] }
+costs_of = ->(names) { [{ rawValue: true }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 4 } }].flat_map { |o| names.map { |name| [extra.(name).merge(o)] } } }
+on_extra = { Enabled: true, Limit: 400_000, Used: 10_600, Utilization: 2.6, Currency: 'USD' }
+add_usage 'extra usage', [*all_extra.first(4), *costs_of.(amounts), *amounts.map { |name| [extra.(name, label: 'E ')] }], files: extra_cache.(**on_extra)
+add_usage 'extra usage global format', all_extra.first(4), files: extra_cache.(**on_extra), numberFormat: { cost: { style: 'compact' }, percent: { style: 'whole' } }
+add_usage 'extra usage displays', displays.flat_map { |d| [[extra.('utilization', d)], [extra.('utilization', d, invert: on, cursor: on)]] }, files: extra_cache.(**on_extra, Utilization: 42.06)
+{ 'off' => { Enabled: false }, 'off with amounts' => { **on_extra, Enabled: false }, 'without details' => { Enabled: true }, 'without a limit' => { Enabled: true, Used: 542 }, 'without an amount' => { Enabled: true, Limit: 400_000 },
+  'used up' => { Enabled: true, Limit: 50_000, Used: 52_000 }, 'exactly used up' => { Enabled: true, Limit: 50_000, Used: 50_000 }, 'with no limit left to use' => { Enabled: true, Limit: 0, Used: 0 },
+  'with only amounts' => { Limit: 50_000, Used: 52_000 }, 'without anything' => {} }.each do |name, values|
+  hidden = extras.map { |extra_name| [extra.(extra_name, hide: 'disabled,no-data'), sep, version] }
+  add_usage "extra usage #{name}", [*all_extra, *hidden], files: { **extra_cache.(**values), **locked }
+end
+[-250, 2.6, 0].each { |utilization| add_usage "extra usage of #{utilization}%", [[extra.('utilization')]], files: extra_cache.(**on_extra, Utilization: utilization) }
+[0, 0.4, 12.5, 100.5, 99_999.5, -0.1, -123_456, 123_456_789_012, 1e23, 1e-9].each do |cents|
+  add_usage "extra usage of #{cents} cents", [[extra.('used')], [extra.('limit')], [extra.('remaining')], *costs_of.(['used'])], files: extra_cache.(Enabled: true, Limit: cents, Used: cents / 3.0)
+end
+%w[AUD BRL CAD CNY EUR GBP HKD ILS INR JPY KRW MXN NZD PHP TWD VND XAF XCD XCG XOF XPF XXX CHF KWD ZZZ eur US USDT U$D].push('', nil).each do |code|
+  add_usage "extra usage in #{code.inspect}", [[extra.('used')], [extra.('used').merge(numberFormat: { style: 'compact' })]], files: extra_cache.(Enabled: true, Limit: 1, Used: -123_450, Currency: code)
+end
+add_usage 'extra usage locked, with an ended week', all_extra.first(4), files: { **extra_cache.(9999, **on_extra), **locked, **cached(9999, weeklyResetAt: '{iso-60}', **on_extra.transform_keys { |key| :"extraUsage#{key}" }) }
+add_usage 'extra usage with a status', [*all_extra.first(4), [weekly]], input: limit(9), files: extra_cache.(**on_extra)
+add_usage 'extra usage without a login', all_extra
+add_usage 'extra usage with the API out of reach', all_extra, files: LOGIN
+
 # The usage of the session's block and the time until its reset
 used = ->(display = nil, **metadata) { { type: 'session-usage', metadata: { display:, **metadata }.compact } }
 until_reset = ->(display = nil, **metadata) { { type: 'reset-timer', metadata: { display:, **metadata }.compact } }

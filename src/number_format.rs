@@ -134,8 +134,110 @@ pub fn format_cost(dollars: f64, format: NumberFormat) -> String {
     format!("${}", format.render(dollars, 2))
 }
 
+/// An ISO 4217 code in upper case.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Currency([u8; 3]);
+
+impl Currency {
+    /// Unless it isn't formed like one. Whether it exists doesn't matter.
+    pub fn parse(code: &str) -> Option<Self> {
+        let code: [u8; 3] = code.as_bytes().try_into().ok()?;
+        code.iter()
+            .all(u8::is_ascii_alphabetic)
+            .then(|| Currency(code.map(|letter| letter.to_ascii_uppercase())))
+    }
+
+    /// What American English writes before an amount.
+    fn prefix(self) -> String {
+        let symbol = match &self.0 {
+            b"AUD" => "A$",
+            b"BRL" => "R$",
+            b"CAD" => "CA$",
+            b"CNY" => "CN¥",
+            b"EUR" => "€",
+            b"GBP" => "£",
+            b"HKD" => "HK$",
+            b"ILS" => "₪",
+            b"INR" => "₹",
+            b"JPY" => "¥",
+            b"KRW" => "₩",
+            b"MXN" => "MX$",
+            b"NZD" => "NZ$",
+            b"PHP" => "₱",
+            b"TWD" => "NT$",
+            b"USD" => "$",
+            b"VND" => "₫",
+            b"XCD" => "EC$",
+            b"XXX" => "¤",
+            b"XAF" => "FCFA\u{a0}",
+            b"XCG" => "Cg.\u{a0}",
+            b"XOF" => "F\u{202f}CFA\u{a0}",
+            b"XPF" => "CFPF\u{a0}",
+            code => {
+                return code
+                    .iter()
+                    .map(|&letter| letter as char)
+                    .chain(['\u{a0}'])
+                    .collect();
+            }
+        };
+        symbol.to_owned()
+    }
+}
+
+/// An amount such as `€1,234.50`, as JavaScript's `toLocaleString` writes it in
+/// American English. US dollars when the currency is unknown.
+pub fn format_currency(amount: f64, currency: Option<Currency>, format: NumberFormat) -> String {
+    let mut number = round_decimal(amount.abs(), format.effective_decimals(2));
+    if format.style == NumberStyle::Compact && number.contains('.') {
+        number.truncate(number.trim_end_matches('0').trim_end_matches('.').len());
+    }
+    let whole_len = number.find('.').unwrap_or(number.len());
+    for index in (1..whole_len)
+        .rev()
+        .filter(|index| (whole_len - index).is_multiple_of(3))
+    {
+        number.insert(index, ',');
+    }
+    let sign = if amount.is_sign_negative() { "-" } else { "" };
+    let prefix = currency.unwrap_or(Currency(*b"USD")).prefix();
+    format!("{sign}{prefix}{number}")
+}
+
+/// Rounds the decimal that the number is written as, a 5 up. `toFixed` rounds
+/// the binary number instead, which makes 1.005 a little less.
+fn round_decimal(value: f64, decimals: usize) -> String {
+    let text = value.to_string();
+    let (whole, fraction) = text.split_once('.').unwrap_or((&text, ""));
+    let kept = &fraction[..decimals.min(fraction.len())];
+    let mut digits = format!("{whole}{kept:0<decimals$}").into_bytes();
+    if fraction
+        .as_bytes()
+        .get(decimals)
+        .is_some_and(|&digit| digit >= b'5')
+    {
+        let nines = digits
+            .iter()
+            .rev()
+            .take_while(|&&digit| digit == b'9')
+            .count();
+        let first_nine = digits.len() - nines;
+        digits[first_nine..].fill(b'0');
+        match first_nine.checked_sub(1) {
+            Some(last) => digits[last] += 1,
+            None => digits.insert(0, b'1'),
+        }
+    }
+    let mut number: String = digits.into_iter().map(char::from).collect();
+    if decimals > 0 {
+        number.insert(number.len() - decimals, '.');
+    }
+    number
+}
+
 /// Ported from src/utils/__tests__/number-format.test.ts, without the cases for
-/// the TUI and for kinds of number no ported widget shows.
+/// the TUI and for kinds of number no ported widget shows, and from
+/// src/widgets/__tests__/shared/currency.test.ts.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -188,6 +290,39 @@ mod tests {
             (-1.2, "{}", "$-1.20"),
         ] {
             assert_eq!(format_cost(dollars, format(json)), expected);
+        }
+    }
+
+    #[test]
+    fn formats_currencies() {
+        const COMPACT: &str = r#"{"style":"compact"}"#;
+        const WHOLE: &str = r#"{"style":"whole"}"#;
+        for (amount, code, json, expected) in [
+            (3894.0, "USD", "{}", "$3,894.00"),
+            (3894.0, "eur", "{}", "€3,894.00"),
+            (5.42, "GBP", "{}", "£5.42"),
+            (5.42, "CHF", "{}", "CHF\u{a0}5.42"),
+            (5.42, "XOF", "{}", "F\u{202f}CFA\u{a0}5.42"),
+            (3894.0, "not-a-currency", "{}", "$3,894.00"),
+            (3894.0, "U$D", "{}", "$3,894.00"),
+            (3894.0, "", "{}", "$3,894.00"),
+            (3894.0, "EUR", COMPACT, "€3,894"),
+            (3894.5, "EUR", COMPACT, "€3,894.5"),
+            (100.0, "EUR", COMPACT, "€100"),
+            (5.42, "GBP", WHOLE, "£5"),
+            (0.5, "GBP", WHOLE, "£1"),
+            (5.42, "USD", r#"{"decimals":3}"#, "$5.420"),
+            // Where toFixed would round down
+            (1.005, "USD", "{}", "$1.01"),
+            (999.995, "USD", "{}", "$1,000.00"),
+            (123_456_789.995, "USD", "{}", "$123,456,790.00"),
+            (1e21, "USD", WHOLE, "$1,000,000,000,000,000,000,000"),
+            (1e-7, "USD", "{}", "$0.00"),
+            (-1234.5, "USD", "{}", "-$1,234.50"),
+            (-0.001, "USD", "{}", "-$0.00"),
+        ] {
+            let currency = Currency::parse(code);
+            assert_eq!(format_currency(amount, currency, format(json)), expected);
         }
     }
 

@@ -3,6 +3,7 @@
 use std::path::Path;
 
 use crate::Error;
+use crate::number_format::Currency;
 use crate::settings::{Settings, WidgetItem};
 use crate::status::{RateLimit, StatusJson};
 use crate::system::System;
@@ -85,7 +86,7 @@ impl Window {
     }
 }
 
-/// The limit of each window.
+/// The limit of each window, and that of the spending beyond them.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Limits {
     pub session: Limit,
@@ -93,9 +94,22 @@ pub struct Limits {
     pub sonnet: Limit,
     pub opus: Limit,
     pub fable: Limit,
+    pub extra: ExtraUsage,
+}
+
+/// The spending beyond the plan's limits, by month.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct ExtraUsage {
+    pub is_enabled: Option<bool>,
+    pub limit_cents: Option<f64>,
+    pub used_cents: Option<f64>,
+    /// The used share of the limit, in percent.
+    pub utilization: Option<f64>,
+    pub currency: Option<Currency>,
 }
 
 impl Limits {
+    /// Without extra usage.
     pub fn from_fn(mut limit: impl FnMut(Window) -> Limit) -> Self {
         Limits {
             session: limit(Window::Session),
@@ -103,6 +117,7 @@ impl Limits {
             sonnet: limit(Window::Sonnet),
             opus: limit(Window::Opus),
             fable: limit(Window::Fable),
+            extra: ExtraUsage::default(),
         }
     }
 
@@ -142,6 +157,10 @@ pub struct Limit {
 pub enum Field {
     Percent(Window),
     Reset(Window),
+    ExtraEnabled,
+    ExtraLimit,
+    ExtraUsed,
+    ExtraUtilization,
 }
 
 /// A value an item needs.
@@ -189,20 +208,29 @@ fn needs(item: &WidgetItem, reported: &Limits) -> Vec<Need> {
         }
         "weekly-reset-timer" => vec![need(Field::Reset(Window::Weekly), false)],
         "block-timer" | "reset-timer" => vec![need(Field::Reset(Window::Session), false)],
+        "extra-usage-utilization" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraUtilization, true),
+        ],
+        "extra-usage-used" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraUsed, true),
+        ],
+        "extra-usage-limit" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraLimit, true),
+        ],
+        "extra-usage-remaining" | "extra-usage-daily-budget" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraLimit, true),
+            need(Field::ExtraUsed, true),
+        ],
         _ => Vec::new(),
     }
 }
 
 fn is_usage_widget(item: &WidgetItem) -> bool {
-    percent_window(&item.kind).is_some()
-        || matches!(
-            item.kind.as_str(),
-            "weekly-reset-timer"
-                | "block-timer"
-                | "reset-timer"
-                | "weekly-limit-timer"
-                | "fable-weekly-limit-timer"
-        )
+    !needs(item, &Limits::default()).is_empty()
 }
 
 /// Whether the item shows or hides by whether the session's limit is reached.
@@ -248,6 +276,11 @@ pub fn load(
         .filter(|need| match need.field {
             Field::Percent(window) => reported.get(window).used_percent.is_none(),
             Field::Reset(window) => reported.get(window).resets_at_ms.is_none(),
+            // Only the API knows them
+            Field::ExtraEnabled
+            | Field::ExtraLimit
+            | Field::ExtraUsed
+            | Field::ExtraUtilization => true,
         })
         .collect();
     let mut fields: Vec<_> = missing.iter().map(|need| need.field).collect();
@@ -269,7 +302,7 @@ pub fn load(
     let is_answer_newer = answer.error.is_none()
         && idle_since_ms
             .is_some_and(|idle_since_ms| answer.fetched_at_ms.is_some_and(|ms| ms > idle_since_ms));
-    let limits = Limits::from_fn(|window| {
+    let mut limits = Limits::from_fn(|window| {
         let (reported, answered) = (reported.get(window), answer.limits.get(window));
         if is_answer_newer && says_more(&reported, &answered, now_ms) {
             return answered;
@@ -279,6 +312,7 @@ pub fn load(
             resets_at_ms: reported.resets_at_ms.or(answered.resets_at_ms),
         }
     });
+    limits.extra = answer.limits.extra;
     // Without a newer percent, the status's still stands
     let is_error_shown = missing.iter().any(|need| need.is_essential);
     let session = answer.limits.session;
@@ -332,6 +366,7 @@ fn reported_limits(status: &StatusJson) -> Result<Limits, Error> {
         opus: reported_limit(status.opus_limit())?,
         // Only the API knows it
         fable: Limit::default(),
+        extra: ExtraUsage::default(),
     })
 }
 

@@ -40053,6 +40053,4642 @@
       "locks": []
     },
     {
+      "name": "extra usage",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "label": "E "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "label": "E "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "label": "E "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":2.6,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $106.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $3,894.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 2.6%\u001b[39m\n\u001b[0m\u001b[38;5;70m$106.00\u001b[39m\n\u001b[0m\u001b[38;5;70m$3,894.00\u001b[39m\n\u001b[0m\u001b[38;5;70m$4,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $106\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $3,894\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $106\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $3,894\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $106.0000\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $3,894.0000\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000.0000\u001b[39m\n\u001b[0m\u001b[38;5;70mE $106.00\u001b[39m\n\u001b[0m\u001b[38;5;70mE $3,894.00\u001b[39m\n\u001b[0m\u001b[38;5;70mE $4,000.00\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage global format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ]
+        ],
+        "numberFormat": {
+          "cost": {
+            "style": "compact"
+          },
+          "percent": {
+            "style": "whole"
+          }
+        }
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":2.6,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $106\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $3,894\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 3%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage displays",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "time"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "time",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "progress",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "progress-short"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "progress-short",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "slider",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "slider-only",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "line",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "display": "other",
+                "invert": "true",
+                "cursor": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":42.06,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage: 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: [█████████████░░░░░░░░░░░░░░░░░░░] 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: [███████████████████░░░░░░░░░░░░░] 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: [███████░░░░░░░░░] 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: [█████████░░░░░░░] 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: ▓▓▓▓░░░░░░ 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: ▓▓▓▓▓▓░░░░ 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: ▓▓▓▓░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: ▓▓▓▓▓▓░░░░\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: ━━━━━━━───────── 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: ━━━━━━━━━─────── 57.9%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 42.1%\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 57.9%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage off",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":false,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage off with amounts",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":false,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":2.6,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage without details",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Limit: none\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: none\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage without a limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageUsed\":542,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $5.42\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: none\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $5.42\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: none\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage without an amount",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Limit: $4,000.00\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage used up",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":50000,\"extraUsageUsed\":52000,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $520.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $500.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $520.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $500.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage exactly used up",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":50000,\"extraUsageUsed\":50000,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $500.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $500.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $500.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $500.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage with no limit left to use",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":0,\"extraUsageUsed\":0,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;70mDaily Budget: $0.00\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage with only amounts",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageLimit\":50000,\"extraUsageUsed\":52000,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage without anything",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {
+                "hide": "disabled,no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;70m[Rate limited]\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage of -250%",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":-250,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage: 0.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 2.6%",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":2.6,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage: 2.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 0%",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":0,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage: 0.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 0 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":0,\"extraUsageUsed\":0.0,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70m$0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.0000\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 0.4 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":0.4,\"extraUsageUsed\":0.13333333333333333,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70m$0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.0013\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 12.5 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":12.5,\"extraUsageUsed\":4.166666666666667,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $0.04\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $0.13\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.08\u001b[39m\n\u001b[0m\u001b[38;5;70m$0.04\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.04\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.0417\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 100.5 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":100.5,\"extraUsageUsed\":33.5,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $0.34\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $1.01\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.67\u001b[39m\n\u001b[0m\u001b[38;5;70m$0.34\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.34\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.3350\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 99999.5 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":99999.5,\"extraUsageUsed\":33333.166666666664,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $333.33\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $1,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $666.66\u001b[39m\n\u001b[0m\u001b[38;5;70m$333.33\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $333.33\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $333\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $333.3317\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of -0.1 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":-0.1,\"extraUsageUsed\":-0.03333333333333333,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -$0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: -$0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70m-$0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$0.0003\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of -123456 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":-123456,\"extraUsageUsed\":-41152.0,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -$411.52\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: -$1,234.56\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70m-$411.52\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$411.52\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$412\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$411.5200\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 123456789012 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":123456789012,\"extraUsageUsed\":41152263004.0,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $411,522,630.04\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $1,234,567,890.12\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $823,045,260.08\u001b[39m\n\u001b[0m\u001b[38;5;70m$411,522,630.04\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $411,522,630.04\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $411,522,630\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $411,522,630.0400\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 1.0e+23 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":9.999999999999999e+22,\"extraUsageUsed\":3.333333333333333e+22,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $333,333,333,333,333,300,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $999,999,999,999,999,900,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $666,666,666,666,666,500,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70m$333,333,333,333,333,300,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $333,333,333,333,333,300,000\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $333,333,333,333,333,300,000\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $333,333,333,333,333,300,000.0000\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage of 1.0e-09 cents",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":0.000000001,\"extraUsageUsed\":3.3333333333333337e-10,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $0.00\u001b[39m\n\u001b[0m\u001b[38;5;70m$0.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: $0.0000\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"AUD\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"AUD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -A$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -A$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"BRL\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"BRL\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -R$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -R$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"CAD\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"CAD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -CA$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -CA$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"CNY\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"CNY\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -CN¥1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -CN¥1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"EUR\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"EUR\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -€1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -€1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"GBP\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"GBP\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -£1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -£1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"HKD\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"HKD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -HK$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -HK$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"ILS\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"ILS\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -₪1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -₪1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"INR\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"INR\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -₹1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -₹1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"JPY\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"JPY\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -¥1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -¥1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"KRW\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"KRW\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -₩1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -₩1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"MXN\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"MXN\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -MX$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -MX$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"NZD\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"NZD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -NZ$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -NZ$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"PHP\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"PHP\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -₱1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -₱1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"TWD\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"TWD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -NT$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -NT$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"VND\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"VND\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -₫1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -₫1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"XAF\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"XAF\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -FCFA 1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -FCFA 1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"XCD\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"XCD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -EC$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -EC$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"XCG\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"XCG\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -Cg. 1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -Cg. 1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"XOF\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"XOF\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -F CFA 1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -F CFA 1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"XPF\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"XPF\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -CFPF 1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -CFPF 1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"XXX\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"XXX\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -¤1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -¤1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"CHF\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"CHF\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -CHF 1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -CHF 1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"KWD\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"KWD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -KWD 1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -KWD 1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"ZZZ\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"ZZZ\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -ZZZ 1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -ZZZ 1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"eur\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"eur\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -€1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -€1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"US\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"US\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"USDT\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"USDT\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"U$D\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"U$D\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":\"\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage in nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":1,\"extraUsageUsed\":-123450,\"extraUsageCurrency\":null,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.50\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Used: -$1,234.5\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage locked, with an ended week",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"weeklyResetAt\":\"{iso-60}\",\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":2.6,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 9999
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"error\":\"rate-limited\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $106.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $3,894.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 2.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"rate-limited\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage with a status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":9,\"resets_at\":\"{now+217728}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":2.6,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mOverage Used: $106.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Left: $3,894.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage Limit: $4,000.00\u001b[39m\n\u001b[0m\u001b[38;5;70mOverage: 2.6%\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly: 9.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "extra usage without a login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70m[No credentials]\u001b[39m\n\u001b[0m\u001b[38;5;70m[No credentials]\u001b[39m\n\u001b[0m\u001b[38;5;70m[No credentials]\u001b[39m\n\u001b[0m\u001b[38;5;70m[No credentials]\u001b[39m\n\u001b[0m\u001b[38;5;70m[No credentials]\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "extra usage with the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-used",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-remaining",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-limit",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-utilization",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "extra-usage-daily-budget",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70m[API Error]\u001b[39m\n\u001b[0m\u001b[38;5;70m[API Error]\u001b[39m\n\u001b[0m\u001b[38;5;70m[API Error]\u001b[39m\n\u001b[0m\u001b[38;5;70m[API Error]\u001b[39m\n\u001b[0m\u001b[38;5;70m[API Error]\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
       "name": "session displays resetting at {now+4530}",
       "settings": {
         "version": 4,
