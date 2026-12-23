@@ -2,6 +2,7 @@
 
 mod git_branch;
 mod model;
+mod tokens_input;
 mod version;
 
 use crate::context::Context;
@@ -22,6 +23,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
         "git-branch" => Some(&git_branch::GitBranch),
         "model" => Some(&model::Model),
+        "tokens-input" => Some(&tokens_input::TokensInput),
         "version" => Some(&version::Version),
         _ => None,
     }
@@ -65,7 +67,6 @@ const UNPORTED: &[&str] = &[
     "jj-description",
     "jj-revision",
     "current-working-dir",
-    "tokens-input",
     "tokens-output",
     "tokens-cached",
     "tokens-total",
@@ -190,7 +191,7 @@ mod tests {
     #[test]
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
-        let ported = ["git-branch", "model", "version"];
+        let ported = ["git-branch", "model", "tokens-input", "version"];
         assert_eq!(ported.len() + UNPORTED.len(), 104);
         assert!(ported.iter().all(|kind| get(kind).is_some()));
         assert!(UNPORTED.iter().all(|kind| get(kind).is_none()));

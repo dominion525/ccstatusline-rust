@@ -1,5 +1,11 @@
 //! JSON as the original reads it.
 
+use std::fmt;
+use std::marker::PhantomData;
+
+use serde::de::value::MapAccessDeserializer;
+use serde::de::{MapAccess, Visitor};
+use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
 /// Parses JSON, reading half of a surrogate pair (`"\ud83d"`) as U+FFFD.
@@ -12,6 +18,29 @@ pub fn parse(text: &str) -> serde_json::Result<Value> {
         Some(replaced) => serde_json::from_str(&replaced),
         None => Err(error),
     })
+}
+
+/// A struct from an object only. Serde alone would also read it from an array.
+pub fn object<'de, D, T>(deserializer: D) -> Result<T, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    struct ObjectVisitor<T>(PhantomData<T>);
+
+    impl<'de, T: Deserialize<'de>> Visitor<'de> for ObjectVisitor<T> {
+        type Value = T;
+
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+            formatter.write_str("an object")
+        }
+
+        fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<T, A::Error> {
+            T::deserialize(MapAccessDeserializer::new(map))
+        }
+    }
+
+    deserializer.deserialize_map(ObjectVisitor(PhantomData))
 }
 
 /// The text with `\ufffd` for every escape of an unpaired surrogate, or `None`

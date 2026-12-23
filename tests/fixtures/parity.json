@@ -5349,6 +5349,2118 @@
       "jj": false,
       "stdout": "",
       "success": false
+    },
+    {
+      "name": "tokens-input 0 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 999 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":999}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 999\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 1000 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.0k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.0k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.000k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 1250 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1250}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.3k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.3k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.3k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.250k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.25k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 1350 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1350}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.4k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.4k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.4k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.350k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.35k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 2500 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":2500}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 2.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 2.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 2.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 3k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 3k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 2.500k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 2.5k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 999499 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":999499}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.499k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 999500 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":999500}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.500k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.5k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 999949 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":999949}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 999.9k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.9k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.9k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.949k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.95k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 999950 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":999950}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.950k\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 999.95k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 1250000 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1250000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.3M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.3M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.3M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.250M\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.25M\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input 1.5 in every format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "precise"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 0
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact",
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1.5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.5\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.5\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.5\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.5\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.5\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.5\u001b[39m\n\u001b[0m\u001b[38;5;26mIn: 1.5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input global format",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ],
+        "numberFormat": {
+          "token": {
+            "style": "whole"
+          },
+          "cost": {
+            "decimals": 4
+          }
+        }
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":2500}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 3k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input raw",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26m5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input label",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "label": "T "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mT 5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input zero hidden",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0}}}",
+      "stdout": "",
+      "success": true
+    },
+    {
+      "name": "tokens-input empty transcript",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input split response",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"id\":\"a\",\"usage\":{\"input_tokens\":5},\"stop_reason\":\"tool_use\"}}\n{\"message\":{\"id\":\"b\",\"usage\":{\"input_tokens\":7},\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"id\":\"a\",\"usage\":{\"input_tokens\":5},\"stop_reason\":\"end_turn\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 12\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input unfinished responses",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5},\"stop_reason\":null}}\n{\"message\":{\"usage\":{\"input_tokens\":6},\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":7},\"stop_reason\":null}}\n{\"message\":{\"usage\":{\"input_tokens\":8},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 14\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input stop reasons start late",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":6},\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":7}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 6\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input stop reason \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5},\"stop_reason\":\"\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input stop reason false",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5},\"stop_reason\":false}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input stop reason 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5},\"stop_reason\":0}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input stop reason []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5},\"stop_reason\":[]}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input stop reason {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5},\"stop_reason\":{}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input id \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"id\":\"\",\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"id\":\"\",\"usage\":{\"input_tokens\":5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 10\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input id 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"id\":1,\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"id\":1,\"usage\":{\"input_tokens\":5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 10\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input id {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"id\":{},\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"id\":{},\"usage\":{\"input_tokens\":5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 10\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":null,\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":0,\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":1,\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":\"\",\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 5\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage \"x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":\"x\",\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":[],\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage true",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":true,\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage {input_tokens: \"5\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":\"5\"},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage {input_tokens: -5}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":-5},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input usage {input_tokens: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":null},\"stop_reason\":null}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input repeated message",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":1,\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input repeated usage",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":1,\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input array record",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "[{\"usage\":{\"input_tokens\":5}}]\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 100\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input array message",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":[\"a\",null,{\"input_tokens\":5}],\"x\":\"usage\"}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 100\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input text message",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":\"usage\",\"x\":\"usage\"}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 100\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input escaped keys",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"\\u006dessage\":{\"\\u0075sage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input surrogate halves",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"\\ud83d\":\"\\ud83d\",\"message\":{\"id\":\"\\ud83d\",\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input large number",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"x\":1e999,\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input deep nesting",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],\"message\":{\"usage\":{\"input_tokens\":5}}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 105\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input trailing text",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}} x\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 100\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input cut record",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 100\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input line endings",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/transcript.jsonl\",\"context_window\":{\"total_input_tokens\":1111}}",
+      "jj": false,
+      "transcript": "﻿{\"message\":{\"usage\":{\"input_tokens\":1}}}\r\n\n﻿{\"message\":{\"usage\":{\"input_tokens\":10}}}\n{\"message\":{\"usage\":{\"input_tokens\":100}}}\r{\"message\":{\"usage\":{\"input_tokens\":100}}}\n{\"message\":{\"usage\":{\"input_tokens\":1000}}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.0k\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input transcript path \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"\",\"context_window\":{\"total_input_tokens\":1111},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.1k\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input transcript path \"{root}/nonexistent\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}/nonexistent\",\"context_window\":{\"total_input_tokens\":1111},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input transcript path \"{root}\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{root}\",\"context_window\":{\"total_input_tokens\":1111},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input transcript path nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":null,\"context_window\":{\"total_input_tokens\":1111},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input total 0 in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":0},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input total -5 in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":-5},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 0\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input total 1234 in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":1234},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.2k\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input total \"1234\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\"1234\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.2k\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input total \" 1.25e3 \" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\" 1.25e3 \"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 1.3k\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input total \"0x10\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\"0x10\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 16\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input total \"5.\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\"5.\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26mIn: 5\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input total \"\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\"\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input total \" \" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\" \"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input total \"x\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\"x\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input total \"Infinity\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\"Infinity\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input total \"inf\" in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":\"inf\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input total true in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":true},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input total nil in the status",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"total_input_tokens\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input context window nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input context window []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":[],\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "tokens-input context window {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "tokens-input context window 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "tokens-input"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":1,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false
     }
   ]
 }

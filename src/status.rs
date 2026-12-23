@@ -17,6 +17,30 @@ pub struct StatusJson {
     cwd: Option<String>,
     #[serde(default, deserialize_with = "nullable_object")]
     workspace: Option<Workspace>,
+    #[serde(default, deserialize_with = "non_null")]
+    pub transcript_path: Option<String>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    context_window: Option<ContextWindow>,
+}
+
+#[derive(Debug, Deserialize)]
+struct ContextWindow {
+    total_input_tokens: Option<CoercedNumber>,
+}
+
+/// A number, or a string that JavaScript converts to a finite one.
+#[derive(Debug, Clone, Copy)]
+struct CoercedNumber(f64);
+
+impl<'de> Deserialize<'de> for CoercedNumber {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = Value::deserialize(deserializer)?;
+        value
+            .as_f64()
+            .or_else(|| js::parse_number(value.as_str()?).filter(|number| number.is_finite()))
+            .map(CoercedNumber)
+            .ok_or_else(|| D::Error::custom("expected a number"))
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -75,6 +99,12 @@ impl StatusJson {
         .find(|directory| !js::trim(directory).is_empty())
     }
 
+    /// The input tokens Claude Code itself counts for the session.
+    pub fn total_input_tokens(&self) -> Option<f64> {
+        let CoercedNumber(tokens) = self.context_window.as_ref()?.total_input_tokens?;
+        Some(tokens.max(0.0))
+    }
+
     pub fn parse(input: &str) -> Result<Self, Error> {
         // Through `Value` so that a repeated key keeps its last value, as
         // JSON.parse does, instead of failing
@@ -91,6 +121,24 @@ impl StatusJson {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_token_counts_as_numbers_or_numeric_strings() {
+        for (tokens, expected) in [
+            ("12", Some(12.0)),
+            ("-1", Some(0.0)),
+            ("null", None),
+            (r#"" 0x10 ""#, Some(16.0)),
+        ] {
+            let status = format!(r#"{{"context_window":{{"total_input_tokens":{tokens}}}}}"#);
+            let status = StatusJson::parse(&status).unwrap();
+            assert_eq!(status.total_input_tokens(), expected, "{tokens}");
+        }
+        for tokens in [r#""""#, r#""x""#, r#""Infinity""#, "true", "{}"] {
+            let status = format!(r#"{{"context_window":{{"total_input_tokens":{tokens}}}}}"#);
+            assert!(StatusJson::parse(&status).is_err(), "{tokens}");
+        }
+    }
 
     #[test]
     fn picks_the_first_directory_that_is_not_blank() {

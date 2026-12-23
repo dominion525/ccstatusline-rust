@@ -2,7 +2,7 @@
 # tests/parity.rs to compare this port against byte for byte.
 #
 # {root} in an input stands for the directory that tests/fixtures/repositories.sh
-# fills, and a case with jj: true runs with that script's stand-in for jj.
+# fills. A transcript is written to {root}/transcript.jsonl for its case, and a case with jj: true runs with that script's stand-in for jj.
 #
 # Usage: ruby scripts/record_parity.rb <path to ccstatusline's dist/ccstatusline.js>
 require 'json'
@@ -20,14 +20,15 @@ BACKGROUNDS = COLORS.map { "bg#{_1[0].upcase}#{_1[1..]}" }
 def model(**options) = { type: 'model', **options }
 def version(**options) = { type: 'version', **options }
 def branch(**options) = { type: 'git-branch', **options }
+def tokens(**options) = { type: 'tokens-input', **options }
 def sep(character = nil, **options) = { type: 'separator', character:, **options }.compact
 # A widget no version knows, which renders nothing
 def empty = { type: 'renders-nothing' }
 
 CASES = []
-def add(name, lines, input: STATUS, jj: false, **settings)
+def add(name, lines, input: STATUS, jj: false, transcript: nil, **settings)
   lines = lines.map { |line| line.each_with_index.map { |item, i| { id: i.to_s, **item } } }
-  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj: }
+  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript: }.compact
 end
 
 BASIC = [[model, sep, version]].freeze
@@ -149,6 +150,55 @@ add 'workspace directory null', BASIC, input: { model: 'A', workspace: { current
 add 'workspace array', BASIC, input: { model: 'A', workspace: [] }
 add 'model array', BASIC, input: { model: [], version: '1' }
 
+# Tokens
+TRANSCRIPT = { transcript_path: '{root}/transcript.jsonl', context_window: { total_input_tokens: 1111 } }.freeze
+def record(tokens, id: nil, **message)
+  JSON.generate({ message: { id:, usage: { input_tokens: tokens } }.compact.merge(message) })
+end
+def add_tokens(name, *records, **options)
+  add "tokens-input #{name}", [[tokens(**options)]], input: TRANSCRIPT, transcript: records.join("\n")
+end
+[0, 999, 1000, 1250, 1350, 2500, 999_499, 999_500, 999_949, 999_950, 1_250_000, 1.5].each do |count|
+  formats = [nil, { style: 'precise' }, { style: 'compact' }, { style: 'whole' }, { decimals: 0 }, { decimals: 3 }, { style: 'compact', decimals: 2 }]
+  add "tokens-input #{count} in every format", formats.map { |f| [tokens(**{ numberFormat: f }.compact)] }, input: TRANSCRIPT, transcript: record(count)
+end
+add 'tokens-input global format', [[tokens(numberFormat: { style: 'compact' })]], input: TRANSCRIPT, transcript: record(2500), numberFormat: { token: { style: 'whole' }, cost: { decimals: 4 } }
+add_tokens 'raw', record(5), rawValue: true
+add_tokens 'label', record(5), metadata: { label: 'T ' }
+add_tokens 'zero hidden', record(0), metadata: { hide: 'zero' }
+add_tokens 'empty transcript', ''
+add_tokens 'split response', record(5, id: 'a', stop_reason: 'tool_use'), record(7, id: 'b', stop_reason: 'end_turn'), record(5, id: 'a', stop_reason: 'end_turn')
+add_tokens 'unfinished responses', record(5, stop_reason: nil), record(6, stop_reason: 'end_turn'), record(7, stop_reason: nil), record(8, stop_reason: nil)
+add_tokens 'stop reasons start late', record(5), record(6, stop_reason: 'end_turn'), record(7)
+['', false, 0, [], {}].each { |reason| add_tokens "stop reason #{reason.inspect}", record(5, stop_reason: reason) }
+['', 1, {}].each { |id| add_tokens "id #{id.inspect}", record(5, id:), record(5, id:) }
+[nil, 0, 1, '', 'x', [], true, { input_tokens: '5' }, { input_tokens: -5 }, { input_tokens: nil }].each do |usage|
+  add_tokens "usage #{usage.inspect}", record(5), JSON.generate(message: { usage:, stop_reason: nil })
+end
+{
+  'repeated message' => '{"message":1,"message":{"usage":{"input_tokens":5}}}',
+  'repeated usage' => '{"message":{"usage":1,"usage":{"input_tokens":5}}}',
+  'array record' => '[{"usage":{"input_tokens":5}}]',
+  'array message' => '{"message":["a",null,{"input_tokens":5}],"x":"usage"}',
+  'text message' => '{"message":"usage","x":"usage"}',
+  'escaped keys' => '{"\u006dessage":{"\u0075sage":{"input_tokens":5}}}',
+  'surrogate halves' => '{"\ud83d":"\ud83d","message":{"id":"\ud83d","usage":{"input_tokens":5}}}',
+  'large number' => '{"x":1e999,"message":{"usage":{"input_tokens":5}}}',
+  'deep nesting' => %({"x":#{'[' * 200}#{']' * 200},"message":{"usage":{"input_tokens":5}}}),
+  'trailing text' => '{"message":{"usage":{"input_tokens":5}}} x',
+  'cut record' => '{"message":{"usage":{"input_tokens":5}}'
+}.each { |name, line| add_tokens name, line, record(100) }
+add_tokens 'line endings', "\uFEFF#{record(1)}\r", '', "\uFEFF#{record(10)}", "#{record(100)}\r#{record(100)}", record(1000), ''
+['', '{root}/nonexistent', '{root}', nil].each do |path|
+  add "tokens-input transcript path #{path.inspect}", [[tokens, version]], input: { **TRANSCRIPT, transcript_path: path, version: '1' }
+end
+[0, -5, 1234, '1234', ' 1.25e3 ', '0x10', '5.', '', ' ', 'x', 'Infinity', 'inf', true, nil].each do |count|
+  add "tokens-input total #{count.inspect} in the status", [[tokens, version]], input: { context_window: { total_input_tokens: count }, version: '1' }
+end
+[nil, [], {}, 1].each do |window|
+  add "tokens-input context window #{window.inspect}", [[tokens, version]], input: { context_window: window, version: '1' }
+end
+
 version = Open3.capture2('node', DIST, '--version', stdin_data: '').first.strip
 cases = Dir.mktmpdir do |directory|
   root = File.join(directory, 'root')
@@ -162,6 +212,7 @@ cases = Dir.mktmpdir do |directory|
     Dir.mkdir(home)
     path = c[:jj] ? "#{root}/bin:#{ENV['PATH']}" : ENV['PATH']
     File.write(config, JSON.generate(c[:settings]))
+    File.write("#{root}/transcript.jsonl", c[:transcript]) if c[:transcript]
     stdout, _stderr, status = Open3.capture3(env.merge('HOME' => home, 'PATH' => path), 'node', DIST, '--config', config,
                                              stdin_data: c[:input].gsub('{root}', root))
     { **c, stdout: stdout.force_encoding('UTF-8'), success: status.success? }
