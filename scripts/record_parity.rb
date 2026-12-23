@@ -663,6 +663,10 @@ add_git.('git diff beside git status', [*line_widgets, 'git-status', 'git-branch
 clean = { zeroDisplay: 'clean' }
 add_git.('git-conflicts', %w[git-conflicts], ['conflict-names', *work_trees], [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }, { metadata: { hide: 'zero' } }, { metadata: clean }, { metadata: clean, rawValue: true }, { character: '', metadata: { **clean, symbolClean: 'ok' } }, { metadata: { **clean, hide: 'zero' } }], defaultSeparator: '|')
 
+tracking = %w[ahead behind diverged even gone].map { "tracking-#{_1}" }
+add_git.('git-sha', %w[git-sha], work_trees, [{}, { rawValue: true }, { metadata: { hide: 'no-git' } }], defaultSeparator: '|')
+add_git.('git-ahead-behind', %w[git-ahead-behind], [*tracking, *work_trees], [{}, { rawValue: true }, *['', 'zero', 'no-git', 'no-upstream', 'no-git,no-upstream'].flat_map { |hide| [{ metadata: { hide: } }, { rawValue: true, metadata: { hide: } }] }, { metadata: { symbolAhead: 'A', symbolBehind: '', hide: '' } }], defaultSeparator: '|')
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

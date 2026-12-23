@@ -5,6 +5,7 @@ mod context_usage;
 mod git_branch;
 mod git_changes;
 mod git_conflicts;
+mod git_history;
 mod git_status;
 mod git_worktree;
 mod model;
@@ -40,12 +41,14 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
+        "git-ahead-behind" => Some(&git_history::GitAheadBehind),
         "git-branch" => Some(&git_branch::GitBranch),
         "git-changes" => Some(&git_changes::GitChanges::Both),
         "git-clean-status" => Some(&git_status::GitCleanStatus),
         "git-conflicts" => Some(&git_conflicts::GitConflicts),
         "git-deletions" => Some(&git_changes::GitChanges::Deletions),
         "git-insertions" => Some(&git_changes::GitChanges::Insertions),
+        "git-sha" => Some(&git_history::GitSha),
         "git-staged" => Some(&git_status::STAGED),
         "git-staged-files" => Some(&git_status::STAGED_FILES),
         "git-status" => Some(&git_status::GitStatus),
@@ -79,8 +82,6 @@ const UNPORTED: &[&str] = &[
     "git-root-dir",
     "git-review",
     "git-ci-status",
-    "git-ahead-behind",
-    "git-sha",
     "git-origin-owner",
     "git-origin-repo",
     "git-origin-owner-repo",

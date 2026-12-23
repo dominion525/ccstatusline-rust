@@ -155,6 +155,14 @@ impl<'a> Git<'a> {
         }
     }
 
+    /// How many commits HEAD has that its upstream doesn't, and the other way
+    /// around. `None` without an upstream.
+    pub fn ahead_behind(&self) -> Option<(u64, u64)> {
+        let output = self.run("rev-list --left-right --count HEAD...@{upstream}")?;
+        let (ahead, behind) = output.split_once(js::is_whitespace)?;
+        Some((ahead.parse().ok()?, behind.parse().ok()?))
+    }
+
     pub fn short_sha(&self) -> Option<String> {
         self.run("rev-parse --short HEAD")
     }

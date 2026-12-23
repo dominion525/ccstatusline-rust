@@ -110,3 +110,20 @@ for name in 'a  b' 'a b' 'file-\357\277\275' 'file-\376' 'file-\377' 'line\nname
         printf "100644 $object $stage\t$name\0"
     done
 done | git -C conflict-names update-index -z --index-info
+
+# tracking <name> <commits ahead of the upstream> <commits behind it>
+tracking() {
+    repository "tracking-$1" main
+    git -C "tracking-$1" branch -q base
+    git -C "tracking-$1" branch -q --set-upstream-to=base
+    for _ in $2; do git -C "tracking-$1" commit -q --allow-empty -m ahead; done
+    git -C "tracking-$1" checkout -q base
+    for _ in $3; do git -C "tracking-$1" commit -q --allow-empty -m behind; done
+    git -C "tracking-$1" checkout -q main
+}
+tracking ahead '1 2' ''
+tracking behind '' '1 2 3'
+tracking diverged '1 2' '1'
+tracking even '' ''
+tracking gone '1' ''
+git -C tracking-gone branch -q -D base

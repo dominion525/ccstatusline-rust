@@ -70873,6 +70873,2558 @@
       "locks": []
     },
     {
+      "name": "git-sha in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59me4e7be0\u001b[39m | \u001b[38;5;59me4e7be0\u001b[39m | \u001b[38;5;59me4e7be0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in changes/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes/sub\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59me4e7be0\u001b[39m | \u001b[38;5;59me4e7be0\u001b[39m | \u001b[38;5;59me4e7be0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m2982c38\u001b[39m | \u001b[38;5;59m2982c38\u001b[39m | \u001b[38;5;59m2982c38\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in filter-upper",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-upper\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m2a69d03\u001b[39m | \u001b[38;5;59m2a69d03\u001b[39m | \u001b[38;5;59m2a69d03\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in filter-a=b",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-a=b\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m9d2987b\u001b[39m | \u001b[38;5;59m9d2987b\u001b[39m | \u001b[38;5;59m9d2987b\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m80fe94c\u001b[39m | \u001b[38;5;59m80fe94c\u001b[39m | \u001b[38;5;59m80fe94c\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m80fe94c\u001b[39m | \u001b[38;5;59m80fe94c\u001b[39m | \u001b[38;5;59m80fe94c\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in unborn",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/unborn\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m(no commit)\u001b[39m | \u001b[38;5;59m(no commit)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m80fe94c\u001b[39m | \u001b[38;5;59m80fe94c\u001b[39m | \u001b[38;5;59m80fe94c\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m(no git)\u001b[39m | \u001b[38;5;59m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/missing\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m(no git)\u001b[39m | \u001b[38;5;59m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in main/malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/malformed\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m(no git)\u001b[39m | \u001b[38;5;59m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in main/.git",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/.git\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m(no git)\u001b[39m | \u001b[38;5;59m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-sha in planted/repo.git/refs",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-sha"
+            },
+            {
+              "id": "1",
+              "type": "git-sha",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-sha",
+              "metadata": {
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/planted/repo.git/refs\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59m(no git)\u001b[39m | \u001b[38;5;59m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in tracking-ahead",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/tracking-ahead\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m↑2\u001b[39m | \u001b[38;5;30m2,0\u001b[39m | \u001b[38;5;30m↑2\u001b[39m | \u001b[38;5;30m2,0\u001b[39m | \u001b[38;5;30m↑2\u001b[39m | \u001b[38;5;30m2,0\u001b[39m | \u001b[38;5;30m↑2\u001b[39m | \u001b[38;5;30m2,0\u001b[39m | \u001b[38;5;30m↑2\u001b[39m | \u001b[38;5;30m2,0\u001b[39m | \u001b[38;5;30m↑2\u001b[39m | \u001b[38;5;30m2,0\u001b[39m | \u001b[38;5;30mA2\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in tracking-behind",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/tracking-behind\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m↓3\u001b[39m | \u001b[38;5;30m0,3\u001b[39m | \u001b[38;5;30m↓3\u001b[39m | \u001b[38;5;30m0,3\u001b[39m | \u001b[38;5;30m↓3\u001b[39m | \u001b[38;5;30m0,3\u001b[39m | \u001b[38;5;30m↓3\u001b[39m | \u001b[38;5;30m0,3\u001b[39m | \u001b[38;5;30m↓3\u001b[39m | \u001b[38;5;30m0,3\u001b[39m | \u001b[38;5;30m↓3\u001b[39m | \u001b[38;5;30m0,3\u001b[39m | \u001b[38;5;30m3\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in tracking-diverged",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/tracking-diverged\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m↑2↓1\u001b[39m | \u001b[38;5;30m2,1\u001b[39m | \u001b[38;5;30m↑2↓1\u001b[39m | \u001b[38;5;30m2,1\u001b[39m | \u001b[38;5;30m↑2↓1\u001b[39m | \u001b[38;5;30m2,1\u001b[39m | \u001b[38;5;30m↑2↓1\u001b[39m | \u001b[38;5;30m2,1\u001b[39m | \u001b[38;5;30m↑2↓1\u001b[39m | \u001b[38;5;30m2,1\u001b[39m | \u001b[38;5;30m↑2↓1\u001b[39m | \u001b[38;5;30m2,1\u001b[39m | \u001b[38;5;30mA21\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in tracking-even",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/tracking-even\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m↑0↓0\u001b[39m | \u001b[38;5;30m0,0\u001b[39m | \u001b[38;5;30m↑0↓0\u001b[39m | \u001b[38;5;30m0,0\u001b[39m | \u001b[38;5;30m↑0↓0\u001b[39m | \u001b[38;5;30m0,0\u001b[39m | \u001b[38;5;30m↑0↓0\u001b[39m | \u001b[38;5;30m0,0\u001b[39m | \u001b[38;5;30mA00\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in tracking-gone",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/tracking-gone\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in changes/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes/sub\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in filter-upper",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-upper\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in filter-a=b",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-a=b\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in unborn",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/unborn\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m | \u001b[38;5;30m(no upstream)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/missing\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in main/malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/malformed\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in main/.git",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/.git\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-ahead-behind in planted/repo.git/refs",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-ahead-behind"
+            },
+            {
+              "id": "1",
+              "type": "git-ahead-behind",
+              "rawValue": true
+            },
+            {
+              "id": "2",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": ""
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "7",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "8",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "9",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-upstream"
+              }
+            },
+            {
+              "id": "10",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "11",
+              "type": "git-ahead-behind",
+              "rawValue": true,
+              "metadata": {
+                "hide": "no-git,no-upstream"
+              }
+            },
+            {
+              "id": "12",
+              "type": "git-ahead-behind",
+              "metadata": {
+                "symbolAhead": "A",
+                "symbolBehind": "",
+                "hide": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/planted/repo.git/refs\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m | \u001b[38;5;30m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "weekly-usage in a profile without a login",
       "settings": {
         "version": 4,
