@@ -20,7 +20,7 @@ pub struct StatusJson {
     #[serde(default, deserialize_with = "non_null")]
     pub transcript_path: Option<String>,
     #[serde(default, deserialize_with = "nullable_object")]
-    context_window: Option<ContextWindow>,
+    pub context_window: Option<ContextWindow>,
     #[serde(default, deserialize_with = "nullable_object")]
     rate_limits: Option<RateLimits>,
 }
@@ -49,14 +49,79 @@ impl RateLimit {
 }
 
 #[derive(Debug, Deserialize)]
-struct ContextWindow {
+pub struct ContextWindow {
+    context_window_size: Option<CoercedNumber>,
     total_input_tokens: Option<CoercedNumber>,
     total_output_tokens: Option<CoercedNumber>,
+    current_usage: Option<CurrentUsage>,
+    used_percentage: Option<CoercedNumber>,
+    #[serde(rename = "remaining_percentage")]
+    _remaining_percentage: Option<CoercedNumber>,
+}
+
+/// The tokens of the last response, which are what the context holds.
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum CurrentUsage {
+    Total(CoercedNumber),
+    Counts {
+        #[serde(default, deserialize_with = "non_null")]
+        input_tokens: Option<CoercedNumber>,
+        #[serde(default, deserialize_with = "non_null", rename = "output_tokens")]
+        _output_tokens: Option<CoercedNumber>,
+        #[serde(default, deserialize_with = "non_null")]
+        cache_creation_input_tokens: Option<CoercedNumber>,
+        #[serde(default, deserialize_with = "non_null")]
+        cache_read_input_tokens: Option<CoercedNumber>,
+    },
+}
+
+impl ContextWindow {
+    pub fn size(&self) -> Option<f64> {
+        let CoercedNumber(size) = self.context_window_size?;
+        (size > 0.0).then_some(size)
+    }
+
+    /// The tokens in the context. Output only gets there with the next request.
+    pub fn used_tokens(&self) -> Option<f64> {
+        let count =
+            |tokens: &Option<CoercedNumber>| tokens.map_or(0.0, CoercedNumber::at_least_zero);
+        match &self.current_usage {
+            Some(CurrentUsage::Total(tokens)) => Some(tokens.at_least_zero()),
+            Some(CurrentUsage::Counts {
+                input_tokens,
+                cache_creation_input_tokens,
+                cache_read_input_tokens,
+                ..
+            }) => Some(
+                count(input_tokens)
+                    + count(cache_creation_input_tokens)
+                    + count(cache_read_input_tokens),
+            ),
+            None => Some(self.used_percentage?.at_least_zero() / 100.0 * self.size()?),
+        }
+    }
+
+    /// The percentage of the window that the context fills, from 0 to 100.
+    pub fn used_percent(&self) -> Option<f64> {
+        let percent = match self.used_percentage {
+            Some(percent) => percent.at_least_zero(),
+            None => self.used_tokens()? / self.size()? * 100.0,
+        };
+        Some(percent.min(100.0))
+    }
 }
 
 /// A number, or a string that JavaScript converts to a finite one.
 #[derive(Debug, Clone, Copy)]
 struct CoercedNumber(f64);
+
+impl CoercedNumber {
+    /// The number, or 0 for a negative one.
+    fn at_least_zero(self) -> f64 {
+        self.0.max(0.0)
+    }
+}
 
 impl<'de> Deserialize<'de> for CoercedNumber {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -135,14 +200,14 @@ impl StatusJson {
 
     /// The input tokens Claude Code itself counts for the session.
     pub fn total_input_tokens(&self) -> Option<f64> {
-        let CoercedNumber(tokens) = self.context_window.as_ref()?.total_input_tokens?;
-        Some(tokens.max(0.0))
+        let tokens = self.context_window.as_ref()?.total_input_tokens?;
+        Some(tokens.at_least_zero())
     }
 
     /// The output tokens Claude Code itself counts for the session.
     pub fn total_output_tokens(&self) -> Option<f64> {
-        let CoercedNumber(tokens) = self.context_window.as_ref()?.total_output_tokens?;
-        Some(tokens.max(0.0))
+        let tokens = self.context_window.as_ref()?.total_output_tokens?;
+        Some(tokens.at_least_zero())
     }
 
     pub fn weekly_limit(&self) -> Option<&RateLimit> {

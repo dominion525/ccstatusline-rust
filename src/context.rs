@@ -8,7 +8,7 @@ use crate::git::Git;
 use crate::settings::Settings;
 use crate::status::StatusJson;
 use crate::system::System;
-use crate::transcript::{self, TokenTotals};
+use crate::transcript::{self, TokenMetrics};
 use crate::usage::{self, Usage};
 
 pub struct Context<'a> {
@@ -20,7 +20,7 @@ pub struct Context<'a> {
     pub git: Git<'a>,
     /// The usage limits, if a widget shows them.
     pub usage: Option<Usage>,
-    token_totals: OnceCell<Option<TokenTotals>>,
+    token_metrics: OnceCell<Option<TokenMetrics>>,
 }
 
 impl<'a> Context<'a> {
@@ -37,16 +37,16 @@ impl<'a> Context<'a> {
             cwd,
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
             usage: usage::load(settings, status, system)?,
-            token_totals: OnceCell::new(),
+            token_metrics: OnceCell::new(),
         })
     }
 
-    /// The totals of the session's transcript, if the status names one. Read
+    /// The token counts of the session's transcript, if the status names one. Read
     /// on first use, as a long session's transcript takes a while.
-    pub fn token_totals(&self) -> Option<TokenTotals> {
-        *self.token_totals.get_or_init(|| {
+    pub fn token_metrics(&self) -> Option<TokenMetrics> {
+        *self.token_metrics.get_or_init(|| {
             let path = self.status.transcript_path.as_deref()?;
-            (!path.is_empty()).then(|| transcript::read_token_totals(Path::new(path)))
+            (!path.is_empty()).then(|| transcript::read_token_metrics(Path::new(path)))
         })
     }
 }

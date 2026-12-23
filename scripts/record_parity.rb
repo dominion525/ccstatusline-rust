@@ -248,6 +248,73 @@ end
 end
 add 'every token count of a missing transcript', all_tokens.(), input: { **both_totals, transcript_path: '/nonexistent' }
 
+# The context
+context = %w[bar length percentage].map { |kind| ->(**metadata) { { type: "context-#{kind}", metadata: } } }
+plain = context.map { |widget| [widget.()] }
+bar_displays = [nil, 'progress', 'progress-short', 'slider', 'slider-only', 'line', 'other']
+every_display = context.values_at(0, 2).flat_map { |w| bar_displays.flat_map { |display| [[w.(**{ display: }.compact)], [w.(**{ display:, inverse: 'true' }.compact)]] } }
+def window(**window) = { context_window: window, version: '1' }
+counts = { input_tokens: 20_000, output_tokens: 10_000, cache_creation_input_tokens: 5000, cache_read_input_tokens: 5000 }.freeze
+used = ->(count, size = 200_000) { window(context_window_size: size, current_usage: count) }
+[0, 1, 950, 6250, 18_600, 30_000, 93_750, 199_999, 250_000].each { |count| add "context displays of #{count}", every_display + [plain[1]], input: used.(count) }
+add 'context counts', every_display + [plain[1]], input: used.(counts)
+[{ rawValue: true }, { metadata: { label: 'C ' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 2 } }].each do |options|
+  add "context with #{JSON.generate(options)}", plain.map { |(item)| [item.merge(options)] }, input: used.(18_640)
+end
+add 'context global formats', plain, input: used.(18_640), numberFormat: { token: { decimals: 1 }, percent: { style: 'whole' } }
+[
+  {}, { used_percentage: 9.3 }, { used_percentage: 120 }, { used_percentage: -5 }, { context_window_size: 200_000, used_percentage: 12.5 }, { context_window_size: 0, used_percentage: 5 },
+  { context_window_size: 200_000 }, { context_window_size: 200_000, remaining_percentage: 40 }, { current_usage: 5000 }, { current_usage: '5e3', context_window_size: '1000000' }, { current_usage: -5 },
+  { current_usage: {} }, { current_usage: { input_tokens: -1, cache_read_input_tokens: '7' } }, { current_usage: nil, context_window_size: nil, used_percentage: nil },
+  { current_usage: 1000, used_percentage: 49 }, { current_usage: [] }, { current_usage: 'x' }, { current_usage: true }, { current_usage: { input_tokens: nil } }, { current_usage: { output_tokens: 'x' } },
+  { used_percentage: 'x' }, { remaining_percentage: 'x' }, { context_window_size: 'x' }
+].each { |w| add "context of #{JSON.generate(w)}", [*plain, [version]], input: window(**w) }
+
+context_of = ->(name, *records, **input) { add "context of a transcript with #{name}", [*plain, [tokens]], input: { transcript_path: '{home}/transcript.jsonl', **input }, transcript: records.join("\n") }
+written = ->(second, count, reason: 'end_turn', id: nil, **fields) { JSON.generate(timestamp: format('2026-01-01T10:00:%02d.000Z', second), **fields, message: { id:, stop_reason: reason, usage: { input_tokens: count, output_tokens: 9, cache_read_input_tokens: 2000 } }.compact) }
+unfinished = ->(second, count) { written.(second, count).sub('"end_turn"', 'null') }
+compacted = ->(metadata = { postTokens: 1800 }, **fields) { JSON.generate(type: 'system', subtype: 'compact_boundary', compactMetadata: metadata, **fields) }
+context_of.('nothing')
+context_of.('responses', written.(1, 100), written.(2, 40_000))
+context_of.('responses out of order', written.(2, 100), written.(1, 40_000))
+context_of.('responses at one time', written.(1, 100), written.(1, 40_000))
+context_of.('a response without a time', written.(1, 100), record(40_000))
+context_of.('a malformed time', written.(1, 100), written.(2, 40_000, timestamp: 'x'))
+context_of.('a sidechain', written.(1, 100), written.(2, 40_000, isSidechain: true))
+context_of.('an odd sidechain', written.(1, 100), written.(2, 40_000, isSidechain: 1))
+[true, 1, '', nil].each { |error| context_of.("API error #{error.inspect}", written.(1, 100), written.(2, 40_000, isApiErrorMessage: error)) }
+context_of.('an unfinished response', written.(1, 100), unfinished.(2, 40_000))
+context_of.('a finished response after an unfinished one', unfinished.(2, 40_000), written.(1, 100))
+context_of.('late stop reasons', record(5, id: 'x'), JSON.generate(timestamp: '2026-01-01T11:00:00Z', message: { usage: { input_tokens: 5 } }), written.(1, 100))
+context_of.('a repeated response', written.(1, 100, id: 'a'), written.(2, 40_000, id: 'a'))
+context_of.('a repeated message key', %({"timestamp":"2026-01-01T10:00:00Z","message":1,"message":{"usage":{"input_tokens":5}}}))
+context_of.('a compaction', written.(1, 100_000), compacted.())
+context_of.('a response after a compaction', written.(5, 100_000), compacted.(), written.(3, 100))
+context_of.('two compactions', compacted.(), written.(5, 100_000), compacted.({ postTokens: 7 }))
+[{}, nil, [], 5, { postTokens: '5' }, { postTokens: -5 }, { postTokens: 1.5 }].each { |m| context_of.("compaction metadata #{m.inspect}", written.(1, 100), compacted.(m)) }
+context_of.('a compaction of a sidechain', written.(1, 100), compacted.(isSidechain: true))
+context_of.('an escaped compaction', written.(1, 100), compacted.().sub('compact_', '\u0063ompact_'))
+context_of.('a repeated response after a compaction', written.(1, 100, id: 'a'), compacted.(), written.(3, 40_000, id: 'a'))
+context_of.('an unfinished response before a compaction', unfinished.(1, 100), compacted.())
+context_of.('a compaction with usage', written.(1, 100), compacted.(timestamp: '2026-01-01T10:00:09Z', message: { stop_reason: 'end_turn', usage: { input_tokens: 9 } }))
+context_of.('an unfinished compaction with usage', written.(1, 100), compacted.(timestamp: '2026-01-01T10:00:09Z', message: { stop_reason: nil, usage: { input_tokens: 9 } }))
+context_of.('a size in the status', written.(1, 40_000), context_window: { context_window_size: 1_000_000 })
+context_of.('a percentage in the status', written.(1, 40_000), context_window: { used_percentage: 50 })
+context_of.('usage in the status', written.(1, 40_000), context_window: { current_usage: 10 })
+add 'context of a missing transcript', plain, input: { transcript_path: '/nonexistent' }
+
+[
+  'claude[1m]', 'claude[1M]', 'Opus (1M context)', 'Opus - 1M token context', 'Opus [ 1.5 M )', 'a 1m [200k]', 'a [0k] 1m', 'a [0k] [1m]', 'a 1,000kcontext', 'a 1mTokenContext', 'a 1mtoken',
+  'a 1mcontexts 2m', 'a 1m contexts', 'a1m', 'a_1m', 'a-1m', '1.2.3k', '1,,2k', '1_2k', '1.k', "\u65e51m", "1m\u65e5", "1\u3000m", '1m_', '500 k', 'claude-sonnet-4-5-20250929', ' ', 'x[1m', "1\u212A",
+  { id: 'a', display_name: 'B (1M)' }, { display_name: 'B (1M)' }, { id: ' ', display_name: 'B (1M)' }, { id: 'a [1m]', display_name: 'B (2M)' }, { id: '4', display_name: 'k' }, {}
+].each { |name| add "context window of #{JSON.generate(name)}", [plain[0]], input: { model: name, context_window: { current_usage: 50_000 } } }
+['1M', '1_000_000', '1,000,000', '1.5M', '  300k  ', '300 K', '1000', '999', '999.5', '0.9996k', '1.5', 'nope', '0', '-1', '', ' ', '1Mx', "1M\n", '1000.'].each do |size|
+  { reported: { context_window_size: 200_000, current_usage: 100_000, used_percentage: 49 }, inferred: { context_window_size: 200_000, used_percentage: 50 }, percent: { used_percentage: 50 } }.each do |name, w|
+    add "context override #{size.inspect} of #{name}", plain, input: window(**w), env: { 'CCSTATUSLINE_CONTEXT_WINDOW_SIZE' => size, 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => '500000' }
+  end
+end
+['500000', '5000x', ' 5000', '0', '-5', 'x', '', '1e6'].each { |size| add "context fallback #{size.inspect}", [plain[0]], input: window(current_usage: 1000), env: { 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => size } }
+
 # Usage limits, as far as the status tells them
 DAY = 86_400
 def limit(percent, resets_at = '{now+217728}') = { rate_limits: { seven_day: { used_percentage: percent, resets_at: } }, version: '1' }
@@ -432,6 +499,7 @@ cases = Dir.mktmpdir do |directory|
   root = File.join(directory, 'root')
   Dir.mkdir(root)
   env = { 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil,
+          'CCSTATUSLINE_CONTEXT_WINDOW_SIZE' => nil, 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => nil,
           'CLAUDE_CONFIG_DIR' => nil, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => nil,
           'HTTPS_PROXY' => 'http://127.0.0.1:1', 'NO_PROXY' => nil, 'no_proxy' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
   system(env, 'sh', REPOSITORIES, root, exception: true)

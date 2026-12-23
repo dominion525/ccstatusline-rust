@@ -269,6 +269,8 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let mut child = isolated(&mut Command::new(env!("CARGO_BIN_EXE_ccstatusline-rust")))
         .arg("--config")
         .arg(&config)
+        .env_remove("CCSTATUSLINE_CONTEXT_WINDOW_SIZE")
+        .env_remove("CCSTATUSLINE_CONTEXT_SIZE_FALLBACK")
         .env_remove("CLAUDE_CONFIG_DIR")
         .env_remove("CLAUDE_SECURESTORAGE_CONFIG_DIR")
         // Keeps every request off the real API: nothing listens there
