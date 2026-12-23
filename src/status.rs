@@ -51,6 +51,7 @@ impl RateLimit {
 #[derive(Debug, Deserialize)]
 struct ContextWindow {
     total_input_tokens: Option<CoercedNumber>,
+    total_output_tokens: Option<CoercedNumber>,
 }
 
 /// A number, or a string that JavaScript converts to a finite one.
@@ -135,6 +136,12 @@ impl StatusJson {
     /// The input tokens Claude Code itself counts for the session.
     pub fn total_input_tokens(&self) -> Option<f64> {
         let CoercedNumber(tokens) = self.context_window.as_ref()?.total_input_tokens?;
+        Some(tokens.max(0.0))
+    }
+
+    /// The output tokens Claude Code itself counts for the session.
+    pub fn total_output_tokens(&self) -> Option<f64> {
+        let CoercedNumber(tokens) = self.context_window.as_ref()?.total_output_tokens?;
         Some(tokens.max(0.0))
     }
 
