@@ -123,6 +123,18 @@ impl LineChanges {
     }
 }
 
+/// Drops the user and password from a URL such as `https://user:password@host/`.
+fn without_user(url: &str) -> String {
+    let Some((scheme, rest)) = url.split_once("://") else {
+        return url.to_owned();
+    };
+    let host_end = rest.find(['/', '\\', '?', '#']).unwrap_or(rest.len());
+    match rest[..host_end].rfind('@') {
+        Some(at) => format!("{scheme}://{}", &rest[at + 1..]),
+        None => url.to_owned(),
+    }
+}
+
 impl<'a> Git<'a> {
     pub fn new(system: &'a dyn System, cwd: Option<&'a str>, cache_ttl_seconds: f64) -> Self {
         Git {
@@ -190,11 +202,14 @@ impl<'a> Git<'a> {
         paths.iter().filter(|path| !path.is_empty()).count()
     }
 
-    /// The URL of the remote with that name.
+    /// The URL of the remote with that name, without its user,
+    /// which can hold a password or a token.
     pub fn remote_url(&self, name: &str) -> Option<String> {
         // A name can have spaces, so it isn't split off the command
         let args = ["remote", "get-url", "--", name];
-        self.cached(&args.join(" "), || self.execute_text(&args))
+        self.cached(&args.join(" "), || {
+            Some(without_user(&self.execute_text(&args)?))
+        })
     }
 
     /// The output of a space-separated git command, without trailing
@@ -969,6 +984,25 @@ mod tests {
         for output in [Some(""), None] {
             let system = FakeSystem::new([output]);
             assert_eq!(Git::new(&system, None, 5.0).conflict_count(), 0);
+        }
+    }
+
+    #[test]
+    fn keeps_the_user_of_a_remote_out_of_the_cache() {
+        for (url, expected) in [
+            ("https://me:secret@host/o/r.git\n", "https://host/o/r.git"),
+            ("https://secret@host:8443/o/r@1", "https://host:8443/o/r@1"),
+            ("https://me:se@cret@host", "https://host"),
+            ("https://host/o@x/r", "https://host/o@x/r"),
+            ("git@host:o/r.git", "git@host:o/r.git"),
+        ] {
+            let root = create_repository();
+            let system = FakeSystem::new([Some(url)]);
+            for _ in 0..2 {
+                let git = Git::new(&system, Some(root.str()), 5.0);
+                assert_eq!(git.remote_url("origin").as_deref(), Some(expected));
+            }
+            assert_eq!(system.calls().len(), 1);
         }
     }
 
