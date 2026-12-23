@@ -1,0 +1,4216 @@
+{
+  "ccstatusline": "2.2.34",
+  "cases": [
+    {
+      "name": "defaults",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "model as string",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"Claude Opus 4.6 (1M context)\",\"version\":\"1\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Claude Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "model id only",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: claude-opus-4-6[1m]\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "empty display name",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"x\",\"display_name\":\"\"},\"version\":\"1\"}",
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "nested parentheses",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A (b) c (d)\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "parenthesis not at the end",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A (b) c\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A (b) c\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "closing parenthesis only",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A)\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A)\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "only a parenthetical",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"(x)\",\"version\":\"1\"}",
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "parenthetical after a wide space",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A　(b)\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "non-ASCII name",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"日本語モデル 🚀\",\"version\":\"1\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: 日本語モデル 🚀\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "version null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"version\":null}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: A\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "nothing to show",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{}",
+      "stdout": "",
+      "success": true
+    },
+    {
+      "name": "repeated key",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"model\":\"B\",\"version\":\"1\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: B\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "model null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":null}",
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "model id null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":null,\"display_name\":\"A\"}}",
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "model number",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":1}",
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "version number",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"A\",\"version\":1}",
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "array input",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "[]",
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "broken JSON",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{",
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "blank input",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": " \n",
+      "stdout": "",
+      "success": false
+    },
+    {
+      "name": "several lines",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            }
+          ],
+          [],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "renders-nothing"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n\u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "leading and trailing separators",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "separator"
+            },
+            {
+              "id": "1",
+              "type": "model"
+            },
+            {
+              "id": "2",
+              "type": "separator"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator run",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "separator",
+              "character": "-"
+            },
+            {
+              "id": "3",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m - \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator after an empty widget",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "renders-nothing"
+            },
+            {
+              "id": "2",
+              "type": "separator"
+            },
+            {
+              "id": "3",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "visible separator owns the boundary",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "renders-nothing"
+            },
+            {
+              "id": "3",
+              "type": "separator",
+              "character": "-"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "spacing separator is replaced",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": " "
+            },
+            {
+              "id": "2",
+              "type": "renders-nothing"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "spacing separators are replaced by the first of a run",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": " "
+            },
+            {
+              "id": "2",
+              "type": "separator",
+              "character": " "
+            },
+            {
+              "id": "3",
+              "type": "renders-nothing"
+            },
+            {
+              "id": "4",
+              "type": "separator"
+            },
+            {
+              "id": "5",
+              "type": "separator",
+              "character": " "
+            },
+            {
+              "id": "6",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "spacing separator kept without replacement",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": " "
+            },
+            {
+              "id": "2",
+              "type": "renders-nothing"
+            },
+            {
+              "id": "3",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator \" \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": " "
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator \",\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": ","
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m, \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator \"-\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": "-"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m - \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator \"|\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": "|"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator \" :: \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": " :: "
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m :: \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "character": ""
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m\u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "default separator",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            },
+            {
+              "id": "2",
+              "type": "model"
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m | \u001b[38;5;59mv2.1.80\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "default separator with explicit separator",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultSeparator": ","
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m, \u001b[38;5;59m, \u001b[39m, \u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "empty default separator",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultSeparator": ""
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m\u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "raw values",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mOpus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "minimalist mode",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "minimalistMode": true
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mOpus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59m2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "label override",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "metadata": {
+                "label": "M "
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version",
+              "metadata": {
+                "label": "x"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mM Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "bold and dim",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "bold": true
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "2",
+              "type": "version",
+              "dim": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[1m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[2m\u001b[38;5;59m | \u001b[39m\u001b[22m\u001b[2m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[22m\n",
+      "success": true
+    },
+    {
+      "name": "dim false",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "dim": false,
+              "merge": false
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "global bold",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "globalBold": true
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[1m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[38;5;59m | \u001b[39m\u001b[22m\u001b[1m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[22m\n",
+      "success": true
+    },
+    {
+      "name": "padding both",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultPadding": " ",
+        "defaultPaddingSide": "both"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "padding both with background",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "backgroundColor": "bgBlue"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultPadding": "  ",
+        "defaultPaddingSide": "both"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;5;26m  \u001b[49m\u001b[48;5;26m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[48;5;26m  \u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[0m  \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m  \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "padding left",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultPadding": " ",
+        "defaultPaddingSide": "left"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "padding left with background",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "backgroundColor": "bgBlue"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultPadding": "  ",
+        "defaultPaddingSide": "left"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;5;26m  \u001b[49m\u001b[48;5;26m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[0m  \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "padding right",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultPadding": " ",
+        "defaultPaddingSide": "right"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "padding right with background",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "backgroundColor": "bgBlue"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "defaultPadding": "  ",
+        "defaultPaddingSide": "right"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;5;26m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[48;5;26m  \u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m  \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "separator with its own color",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model"
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "color": "red",
+              "backgroundColor": "bgWhite"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ],
+        "inheritSeparatorColors": true
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[48;5;188m\u001b[38;5;160m | \u001b[39m\u001b[49m\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator inherits",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "inheritSeparatorColors": true
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160m | \u001b[39m\u001b[49m\u001b[22m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "default separator inherits",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "inheritSeparatorColors": true,
+        "defaultSeparator": "-"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160m - \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160m - \u001b[39m\u001b[49m\u001b[22m - \u001b[38;5;59mv2.1.80\u001b[39m\u001b[38;5;59m - \u001b[39m\u001b[38;5;59m - \u001b[39m - \u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "separator does not inherit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "overrides",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "overrideForegroundColor": "green",
+        "overrideBackgroundColor": "bgBlack",
+        "defaultPadding": " ",
+        "defaultSeparator": "|"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[1m\u001b[2m\u001b[48;5;16m\u001b[38;5;70mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70mv2.1.80\u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m | \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[48;5;16m\u001b[38;5;70m \u001b[39m\u001b[49m\n",
+      "success": true
+    },
+    {
+      "name": "foreground override",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "overrideForegroundColor": "hex:123456",
+        "defaultPadding": " ",
+        "defaultSeparator": "|"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;5;188m\u001b[38;5;23m \u001b[39m\u001b[49m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;23mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;188m\u001b[38;5;23m \u001b[39m\u001b[49m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m \u001b[39m\u001b[38;5;23mv2.1.80\u001b[39m\u001b[38;5;23m \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m | \u001b[39m\u001b[38;5;23m \u001b[39m\u001b[38;5;23mModel: Opus 4.6\u001b[39m\u001b[38;5;23m \u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "override none",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "overrideForegroundColor": "none",
+        "overrideBackgroundColor": "none",
+        "defaultPadding": " ",
+        "defaultSeparator": "|"
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;5;188m \u001b[49m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;188m \u001b[49m | \u001b[38;5;59m | \u001b[39m | \u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m | \u001b[38;5;59m | \u001b[39m | \u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "empty colors",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "",
+              "backgroundColor": ""
+            },
+            {
+              "id": "1",
+              "type": "separator",
+              "color": ""
+            },
+            {
+              "id": "2",
+              "type": "version",
+              "color": ""
+            }
+          ]
+        ],
+        "inheritSeparatorColors": true,
+        "defaultPadding": " "
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[0m \u001b[0mModel: Opus 4.6\u001b[0m \u001b[0m\u001b[38;5;30m | \u001b[39m\u001b[0m \u001b[0mv2.1.80\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "colors at level 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "black"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "black"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "red"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "green"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "green"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "yellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "yellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "blue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "blue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "magenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "magenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "cyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "cyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "white"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "white"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:0"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:0"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:255"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:255"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:256"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:256"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:-1"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:-1"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:12x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:12x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:000000"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:000000"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:FFFFFF"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:FFFFFF"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:7f8081"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:7f8081"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:5F87af"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:5F87af"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:12345"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:12345"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:GGGGGG"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:GGGGGG"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:808080"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:808080"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:1c1c1c"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:1c1c1c"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "unknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "unknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgUnknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgUnknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bg"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bg"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgred"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgred"
+            }
+          ]
+        ],
+        "colorLevel": 0
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n\u001b[0mModel: Opus 4.6v2.1.80\n",
+      "success": true
+    },
+    {
+      "name": "layout at level 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "colorLevel": 0,
+        "defaultPadding": " "
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m \u001b[1m\u001b[2mModel: Opus 4.6\u001b[22m  |  v2.1.80  |  Model: Opus 4.6 \n",
+      "success": true
+    },
+    {
+      "name": "colors at level 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "black"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "black"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "red"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "green"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "green"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "yellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "yellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "blue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "blue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "magenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "magenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "cyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "cyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "white"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "white"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:0"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:0"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:255"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:255"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:256"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:256"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:-1"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:-1"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:12x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:12x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:000000"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:000000"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:FFFFFF"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:FFFFFF"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:7f8081"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:7f8081"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:5F87af"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:5F87af"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:12345"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:12345"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:GGGGGG"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:GGGGGG"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:808080"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:808080"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:1c1c1c"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:1c1c1c"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "unknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "unknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgUnknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgUnknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bg"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bg"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgred"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgred"
+            }
+          ]
+        ],
+        "colorLevel": 1
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[30mModel: Opus 4.6\u001b[39m\u001b[30m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[90mModel: Opus 4.6\u001b[39m\u001b[90m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[31mModel: Opus 4.6\u001b[39m\u001b[31m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[91mModel: Opus 4.6\u001b[39m\u001b[91m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[32mModel: Opus 4.6\u001b[39m\u001b[32m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[92mModel: Opus 4.6\u001b[39m\u001b[92m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[33mModel: Opus 4.6\u001b[39m\u001b[33m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[93mModel: Opus 4.6\u001b[39m\u001b[93m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[34mModel: Opus 4.6\u001b[39m\u001b[34m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[94mModel: Opus 4.6\u001b[39m\u001b[94m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[35mModel: Opus 4.6\u001b[39m\u001b[35m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[95mModel: Opus 4.6\u001b[39m\u001b[95m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[36m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[96mModel: Opus 4.6\u001b[39m\u001b[96m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[37mModel: Opus 4.6\u001b[39m\u001b[37m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[97mModel: Opus 4.6\u001b[39m\u001b[97m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[40mModel: Opus 4.6\u001b[39m\u001b[40m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[100mModel: Opus 4.6\u001b[39m\u001b[100m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[41mModel: Opus 4.6\u001b[39m\u001b[41m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[101mModel: Opus 4.6\u001b[39m\u001b[101m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[42mModel: Opus 4.6\u001b[39m\u001b[42m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[102mModel: Opus 4.6\u001b[39m\u001b[102m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[43mModel: Opus 4.6\u001b[39m\u001b[43m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[103mModel: Opus 4.6\u001b[39m\u001b[103m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[44mModel: Opus 4.6\u001b[39m\u001b[44m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[104mModel: Opus 4.6\u001b[39m\u001b[104m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[45mModel: Opus 4.6\u001b[39m\u001b[45m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[105mModel: Opus 4.6\u001b[39m\u001b[105m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[46mModel: Opus 4.6\u001b[39m\u001b[46m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[106mModel: Opus 4.6\u001b[39m\u001b[106m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[47mModel: Opus 4.6\u001b[39m\u001b[47m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[107mModel: Opus 4.6\u001b[39m\u001b[107m\u001b[90mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[90mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "layout at level 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "colorLevel": 1,
+        "defaultPadding": " "
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[47m \u001b[49m\u001b[1m\u001b[2m\u001b[47m\u001b[31mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[47m \u001b[49m\u001b[90m | \u001b[39m\u001b[0m \u001b[0m\u001b[90mv2.1.80\u001b[39m\u001b[0m \u001b[0m\u001b[90m | \u001b[39m\u001b[0m \u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "colors at level 2",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "black"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "black"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "red"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "green"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "green"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "yellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "yellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "blue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "blue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "magenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "magenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "cyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "cyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "white"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "white"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:0"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:0"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:255"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:255"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:256"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:256"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:-1"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:-1"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:12x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:12x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:000000"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:000000"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:FFFFFF"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:FFFFFF"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:7f8081"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:7f8081"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:5F87af"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:5F87af"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:12345"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:12345"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:GGGGGG"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:GGGGGG"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:808080"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:808080"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:1c1c1c"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:1c1c1c"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "unknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "unknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgUnknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgUnknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bg"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bg"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgred"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgred"
+            }
+          ]
+        ],
+        "colorLevel": 2
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;5;16mModel: Opus 4.6\u001b[39m\u001b[38;5;16m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;59mModel: Opus 4.6\u001b[39m\u001b[38;5;59m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[38;5;160m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;203mModel: Opus 4.6\u001b[39m\u001b[38;5;203m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;70mModel: Opus 4.6\u001b[39m\u001b[38;5;70m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;155mModel: Opus 4.6\u001b[39m\u001b[38;5;155m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;178mModel: Opus 4.6\u001b[39m\u001b[38;5;178m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;227mModel: Opus 4.6\u001b[39m\u001b[38;5;227m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;26mModel: Opus 4.6\u001b[39m\u001b[38;5;26m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;111mModel: Opus 4.6\u001b[39m\u001b[38;5;111m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;96mModel: Opus 4.6\u001b[39m\u001b[38;5;96m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;140mModel: Opus 4.6\u001b[39m\u001b[38;5;140m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;30m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;80mModel: Opus 4.6\u001b[39m\u001b[38;5;80m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;188mModel: Opus 4.6\u001b[39m\u001b[38;5;188m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;231mModel: Opus 4.6\u001b[39m\u001b[38;5;231m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;16mModel: Opus 4.6\u001b[39m\u001b[48;5;16m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;59mModel: Opus 4.6\u001b[39m\u001b[48;5;59m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;160mModel: Opus 4.6\u001b[39m\u001b[48;5;160m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;203mModel: Opus 4.6\u001b[39m\u001b[48;5;203m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;70mModel: Opus 4.6\u001b[39m\u001b[48;5;70m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;155mModel: Opus 4.6\u001b[39m\u001b[48;5;155m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;178mModel: Opus 4.6\u001b[39m\u001b[48;5;178m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;227mModel: Opus 4.6\u001b[39m\u001b[48;5;227m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;26mModel: Opus 4.6\u001b[39m\u001b[48;5;26m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;111mModel: Opus 4.6\u001b[39m\u001b[48;5;111m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;96mModel: Opus 4.6\u001b[39m\u001b[48;5;96m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;140mModel: Opus 4.6\u001b[39m\u001b[48;5;140m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;30mModel: Opus 4.6\u001b[39m\u001b[48;5;30m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;80mModel: Opus 4.6\u001b[39m\u001b[48;5;80m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;188mModel: Opus 4.6\u001b[39m\u001b[48;5;188m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;5;231mModel: Opus 4.6\u001b[39m\u001b[48;5;231m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;0mModel: Opus 4.6\u001b[39m\u001b[48;5;0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;255mModel: Opus 4.6\u001b[39m\u001b[48;5;255m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;5;12mModel: Opus 4.6\u001b[39m\u001b[48;5;12m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;16mModel: Opus 4.6\u001b[39m\u001b[48;5;16m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;231mModel: Opus 4.6\u001b[39m\u001b[48;5;231m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;244mModel: Opus 4.6\u001b[39m\u001b[48;5;244m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;67mModel: Opus 4.6\u001b[39m\u001b[48;5;67m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;5;244mModel: Opus 4.6\u001b[39m\u001b[48;5;244m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;234mModel: Opus 4.6\u001b[39m\u001b[48;5;234m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;5;59mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "layout at level 2",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "colorLevel": 2,
+        "defaultPadding": " "
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;5;188m \u001b[49m\u001b[1m\u001b[2m\u001b[48;5;188m\u001b[38;5;160mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;5;188m \u001b[49m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59mv2.1.80\u001b[39m\u001b[0m \u001b[0m\u001b[38;5;59m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    },
+    {
+      "name": "colors at level 3",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "black"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "black"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "red"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "green"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "green"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "yellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "yellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "blue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "blue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "magenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "magenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "cyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "cyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "white"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "white"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "brightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "brightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlack"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlack"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightRed"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightRed"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightGreen"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightGreen"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightYellow"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightYellow"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightBlue"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightBlue"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightMagenta"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightMagenta"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightCyan"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightCyan"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgBrightWhite"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgBrightWhite"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:0"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:0"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:255"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:255"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:256"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:256"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:-1"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:-1"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "ansi256:12x"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "ansi256:12x"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:000000"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:000000"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:FFFFFF"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:FFFFFF"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:7f8081"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:7f8081"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:5F87af"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:5F87af"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:12345"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:12345"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:GGGGGG"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:GGGGGG"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:808080"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:808080"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "hex:1c1c1c"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "hex:1c1c1c"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "unknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "unknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgUnknown"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgUnknown"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bg"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bg"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "bgred"
+            },
+            {
+              "id": "1",
+              "type": "version",
+              "backgroundColor": "bgred"
+            }
+          ]
+        ],
+        "colorLevel": 3
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[38;2;0;0;0mModel: Opus 4.6\u001b[39m\u001b[38;2;0;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;85;87;83mModel: Opus 4.6\u001b[39m\u001b[38;2;85;87;83m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[38;2;204;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;239;41;41mModel: Opus 4.6\u001b[39m\u001b[38;2;239;41;41m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;78;154;6mModel: Opus 4.6\u001b[39m\u001b[38;2;78;154;6m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;138;226;52mModel: Opus 4.6\u001b[39m\u001b[38;2;138;226;52m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;196;160;0mModel: Opus 4.6\u001b[39m\u001b[38;2;196;160;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;252;233;79mModel: Opus 4.6\u001b[39m\u001b[38;2;252;233;79m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;52;101;164mModel: Opus 4.6\u001b[39m\u001b[38;2;52;101;164m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;114;159;207mModel: Opus 4.6\u001b[39m\u001b[38;2;114;159;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;117;80;123mModel: Opus 4.6\u001b[39m\u001b[38;2;117;80;123m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;173;127;168mModel: Opus 4.6\u001b[39m\u001b[38;2;173;127;168m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[38;2;6;152;154m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;52;226;226mModel: Opus 4.6\u001b[39m\u001b[38;2;52;226;226m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;211;215;207mModel: Opus 4.6\u001b[39m\u001b[38;2;211;215;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;238;238;236mModel: Opus 4.6\u001b[39m\u001b[38;2;238;238;236m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;0;0;0mModel: Opus 4.6\u001b[39m\u001b[48;2;0;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;85;87;83mModel: Opus 4.6\u001b[39m\u001b[48;2;85;87;83m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[48;2;204;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;239;41;41mModel: Opus 4.6\u001b[39m\u001b[48;2;239;41;41m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;78;154;6mModel: Opus 4.6\u001b[39m\u001b[48;2;78;154;6m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;138;226;52mModel: Opus 4.6\u001b[39m\u001b[48;2;138;226;52m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;196;160;0mModel: Opus 4.6\u001b[39m\u001b[48;2;196;160;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;252;233;79mModel: Opus 4.6\u001b[39m\u001b[48;2;252;233;79m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;52;101;164mModel: Opus 4.6\u001b[39m\u001b[48;2;52;101;164m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;114;159;207mModel: Opus 4.6\u001b[39m\u001b[48;2;114;159;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;117;80;123mModel: Opus 4.6\u001b[39m\u001b[48;2;117;80;123m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;173;127;168mModel: Opus 4.6\u001b[39m\u001b[48;2;173;127;168m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[48;2;6;152;154m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;52;226;226mModel: Opus 4.6\u001b[39m\u001b[48;2;52;226;226m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;211;215;207mModel: Opus 4.6\u001b[39m\u001b[48;2;211;215;207m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[48;2;238;238;236mModel: Opus 4.6\u001b[39m\u001b[48;2;238;238;236m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;0mModel: Opus 4.6\u001b[39m\u001b[48;5;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;5;255mModel: Opus 4.6\u001b[39m\u001b[48;5;255m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;5;12mModel: Opus 4.6\u001b[39m\u001b[48;5;12m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;0;0;0mModel: Opus 4.6\u001b[39m\u001b[48;2;0;0;0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;255;255;255mModel: Opus 4.6\u001b[39m\u001b[48;2;255;255;255m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;127;128;129mModel: Opus 4.6\u001b[39m\u001b[48;2;127;128;129m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;95;135;175mModel: Opus 4.6\u001b[39m\u001b[48;2;95;135;175m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0m\u001b[38;2;128;128;128mModel: Opus 4.6\u001b[39m\u001b[48;2;128;128;128m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0m\u001b[38;2;28;28;28mModel: Opus 4.6\u001b[39m\u001b[48;2;28;28;28m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[49m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n\u001b[0mModel: Opus 4.6\u001b[38;2;85;87;83mv2.1.80\u001b[39m\n",
+      "success": true
+    },
+    {
+      "name": "layout at level 3",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "model",
+              "color": "red",
+              "backgroundColor": "bgWhite",
+              "bold": true,
+              "dim": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "model"
+            }
+          ]
+        ],
+        "colorLevel": 3,
+        "defaultPadding": " "
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "stdout": "\u001b[0m\u001b[48;2;211;215;207m \u001b[49m\u001b[1m\u001b[2m\u001b[48;2;211;215;207m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[48;2;211;215;207m \u001b[49m\u001b[38;2;85;87;83m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;2;85;87;83mv2.1.80\u001b[39m\u001b[0m \u001b[0m\u001b[38;2;85;87;83m | \u001b[39m\u001b[0m \u001b[0m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[0m \u001b[0m\n",
+      "success": true
+    }
+  ]
+}

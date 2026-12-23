@@ -1,0 +1,217 @@
+//! Color names and the ANSI codes they turn into.
+
+use serde::{Deserialize, Deserializer, de};
+
+use crate::js;
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum ColorLevel {
+    None,
+    Ansi16,
+    #[default]
+    Ansi256,
+    Truecolor,
+}
+
+impl<'de> Deserialize<'de> for ColorLevel {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        match u8::deserialize(deserializer)? {
+            0 => Ok(ColorLevel::None),
+            1 => Ok(ColorLevel::Ansi16),
+            2 => Ok(ColorLevel::Ansi256),
+            3 => Ok(ColorLevel::Truecolor),
+            other => Err(de::Error::custom(format!("invalid colorLevel {other}"))),
+        }
+    }
+}
+
+type Rgb = (u8, u8, u8);
+
+/// Name, 16-color foreground code, 256-color palette index, RGB.
+const NAMED_COLORS: [(&str, u8, u8, Rgb); 16] = [
+    ("black", 30, 16, (0x00, 0x00, 0x00)),
+    ("red", 31, 160, (0xcc, 0x00, 0x00)),
+    ("green", 32, 70, (0x4e, 0x9a, 0x06)),
+    ("yellow", 33, 178, (0xc4, 0xa0, 0x00)),
+    ("blue", 34, 26, (0x34, 0x65, 0xa4)),
+    ("magenta", 35, 96, (0x75, 0x50, 0x7b)),
+    ("cyan", 36, 30, (0x06, 0x98, 0x9a)),
+    ("white", 37, 188, (0xd3, 0xd7, 0xcf)),
+    ("brightBlack", 90, 59, (0x55, 0x57, 0x53)),
+    ("brightRed", 91, 203, (0xef, 0x29, 0x29)),
+    ("brightGreen", 92, 155, (0x8a, 0xe2, 0x34)),
+    ("brightYellow", 93, 227, (0xfc, 0xe9, 0x4f)),
+    ("brightBlue", 94, 111, (0x72, 0x9f, 0xcf)),
+    ("brightMagenta", 95, 140, (0xad, 0x7f, 0xa8)),
+    ("brightCyan", 96, 80, (0x34, 0xe2, 0xe2)),
+    ("brightWhite", 97, 231, (0xee, 0xee, 0xec)),
+];
+
+fn palette_code(index: i64, background: bool) -> String {
+    format!("\x1b[{};5;{index}m", if background { 48 } else { 38 })
+}
+
+fn rgb_code((r, g, b): Rgb, background: bool) -> String {
+    format!("\x1b[{};2;{r};{g};{b}m", if background { 48 } else { 38 })
+}
+
+/// The code that turns a color on, or an empty string when the name is unknown
+/// or the level can't show it. A named color is a foreground or a background by
+/// its name (`red`, `bgRed`), whatever `background` says, as in the original.
+pub fn ansi_code(name: &str, level: ColorLevel, background: bool) -> String {
+    let basic = matches!(level, ColorLevel::None | ColorLevel::Ansi16);
+
+    if let Some(index) = name.strip_prefix("ansi256:") {
+        return match js::parse_int(index) {
+            Some(index @ 0..=255) if !basic => palette_code(index, background),
+            _ => String::new(),
+        };
+    }
+    if let Some(hex) = name.strip_prefix("hex:") {
+        return match parse_hex(hex) {
+            Some(rgb) if level == ColorLevel::Truecolor => rgb_code(rgb, background),
+            Some(rgb) if !basic => palette_code(nearest_palette_index(rgb), background),
+            _ => String::new(),
+        };
+    }
+
+    let background = name.starts_with("bg");
+    let Some((_, basic_code, index, rgb)) = NAMED_COLORS.iter().find(|(color, ..)| {
+        if background {
+            is_background_of(name, color)
+        } else {
+            name == *color
+        }
+    }) else {
+        return String::new();
+    };
+    match level {
+        ColorLevel::None => String::new(),
+        ColorLevel::Ansi16 => format!("\x1b[{}m", basic_code + if background { 10 } else { 0 }),
+        ColorLevel::Ansi256 => palette_code(i64::from(*index), background),
+        ColorLevel::Truecolor => rgb_code(*rgb, background),
+    }
+}
+
+/// Whether `name` is `bg` + `color` with its first letter capitalized.
+fn is_background_of(name: &str, color: &str) -> bool {
+    let name = name.as_bytes();
+    let color = color.as_bytes();
+    name.len() == color.len() + 2
+        && name[2] == color[0].to_ascii_uppercase()
+        && name[3..] == color[1..]
+}
+
+fn parse_hex(hex: &str) -> Option<Rgb> {
+    if hex.len() != 6 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    let value = u32::from_str_radix(hex, 16).ok()?;
+    Some(((value >> 16) as u8, (value >> 8) as u8, value as u8))
+}
+
+/// The closest entry of the 256-color palette, leaving out the 16 basic colors
+/// because terminals theme them.
+fn nearest_palette_index((r, g, b): Rgb) -> i64 {
+    const CUBE: [i64; 6] = [0, 95, 135, 175, 215, 255];
+    let entry = |index: i64| {
+        if index >= 232 {
+            let gray = 8 + 10 * (index - 232);
+            (gray, gray, gray)
+        } else {
+            let offset = (index - 16) as usize;
+            (CUBE[offset / 36], CUBE[offset / 6 % 6], CUBE[offset % 6])
+        }
+    };
+    let distance = |index: &i64| {
+        let (er, eg, eb) = entry(*index);
+        (er - i64::from(r)).pow(2) + (eg - i64::from(g)).pow(2) + (eb - i64::from(b)).pow(2)
+    };
+    // The first of equally close entries, as min_by_key returns
+    (16..256).min_by_key(distance).unwrap_or(16)
+}
+
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Style<'a> {
+    pub foreground: Option<&'a str>,
+    pub background: Option<&'a str>,
+    pub bold: bool,
+    pub dim: bool,
+}
+
+/// Wraps text in a style, resetting only what it turned on.
+pub fn apply(text: &str, style: Style, level: ColorLevel) -> String {
+    let code = |color: Option<&str>, background| {
+        color.map_or_else(String::new, |name| ansi_code(name, level, background))
+    };
+    let foreground = code(style.foreground, false);
+    let background = code(style.background, true);
+
+    let mut result = String::with_capacity(text.len() + 32);
+    if style.bold {
+        result.push_str("\x1b[1m");
+    }
+    if style.dim {
+        result.push_str("\x1b[2m");
+    }
+    result.push_str(&background);
+    result.push_str(&foreground);
+    result.push_str(text);
+    if !foreground.is_empty() {
+        result.push_str("\x1b[39m");
+    }
+    if !background.is_empty() {
+        result.push_str("\x1b[49m");
+    }
+    if style.bold || style.dim {
+        result.push_str("\x1b[22m");
+    }
+    result
+}
+
+/// chalk.reset: a full reset on both sides, unless colors are off or there is
+/// nothing to wrap.
+pub fn reset(text: &str, level: ColorLevel) -> String {
+    if text.is_empty() || level == ColorLevel::None {
+        text.to_owned()
+    } else {
+        format!("\x1b[0m{text}\x1b[0m")
+    }
+}
+
+/// Text without its color codes (ESC [ digits, `;` and `:`, then `m`).
+pub fn strip_sgr(text: &str) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find("\x1b[") {
+        let body = &rest[start + 2..];
+        let end = body
+            .find(|c: char| !(c.is_ascii_digit() || c == ';' || c == ':'))
+            .unwrap_or(body.len());
+        result.push_str(&rest[..start]);
+        if body[end..].starts_with('m') {
+            rest = &body[end + 1..];
+        } else {
+            result.push_str("\x1b[");
+            rest = body;
+        }
+    }
+    result.push_str(rest);
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn strips_only_color_codes() {
+        assert_eq!(strip_sgr("\x1b[0m\x1b[38;5;30ma\x1b[39m b"), "a b");
+        assert_eq!(strip_sgr("\x1b[2Ja\x1b["), "\x1b[2Ja\x1b[");
+    }
+
+    #[test]
+    fn rejects_a_color_level_out_of_range() {
+        assert!(serde_json::from_str::<ColorLevel>("4").is_err());
+    }
+}

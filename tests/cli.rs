@@ -1,0 +1,61 @@
+//! How the command line picks the settings file and reports errors.
+
+use std::fs;
+use std::io::Write;
+use std::path::Path;
+use std::process::{Command, Output, Stdio};
+
+fn run(args: &[&str], home: &Path) -> Output {
+    let mut child = Command::new(env!("CARGO_BIN_EXE_ccstatusline-rust"))
+        .args(args)
+        .env("HOME", home)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    // A failing child may exit without reading its input
+    let _ = child.stdin.take().unwrap().write_all(br#"{"version":"1"}"#);
+    child.wait_with_output().unwrap()
+}
+
+#[test]
+fn reads_the_default_settings_file() {
+    let home = std::env::temp_dir().join(format!("ccstatusline-rust-cli-{}", std::process::id()));
+    let config = home.join(".config/ccstatusline");
+    fs::create_dir_all(&config).unwrap();
+    fs::write(
+        config.join("settings.json"),
+        r#"{"version":4,"lines":[[{"type":"version"}]]}"#,
+    )
+    .unwrap();
+
+    let output = run(&[], &home);
+    fs::remove_dir_all(&home).unwrap();
+    assert!(output.status.success());
+    assert_eq!(output.stdout, b"\x1b[0m\x1b[38;5;59mv1\x1b[39m\n");
+}
+
+#[test]
+fn reports_errors_on_stderr_only() {
+    let missing = Path::new("/nonexistent");
+    for (args, message) in [
+        (&["--config"][..], "--config requires a file path argument"),
+        (
+            &["--config", "--hook"],
+            "--config requires a file path argument",
+        ),
+        (
+            &["--config", "/nonexistent/settings.json"],
+            "Failed to read /nonexistent/settings.json",
+        ),
+    ] {
+        let output = run(args, missing);
+        assert!(!output.status.success(), "{args:?}");
+        assert!(output.stdout.is_empty(), "{args:?}");
+        assert!(
+            String::from_utf8_lossy(&output.stderr).starts_with(message),
+            "{args:?}"
+        );
+    }
+}
