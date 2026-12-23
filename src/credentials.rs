@@ -85,7 +85,7 @@ impl Store {
 }
 
 /// Claude Code's config directory.
-fn config_dir(system: &dyn System) -> Option<PathBuf> {
+pub fn config_dir(system: &dyn System) -> Option<PathBuf> {
     let current = std::env::current_dir().unwrap_or_default();
     if let Some(configured) = system.env("CLAUDE_CONFIG_DIR")
         && !configured.is_empty()

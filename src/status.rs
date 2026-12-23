@@ -23,10 +23,49 @@ pub struct StatusJson {
     pub context_window: Option<ContextWindow>,
     #[serde(default, deserialize_with = "nullable_object")]
     rate_limits: Option<RateLimits>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    cost: Option<Cost>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    worktree: Option<Worktree>,
+}
+
+#[derive(Debug, Deserialize)]
+struct Cost {
+    #[serde(default, deserialize_with = "non_null")]
+    total_cost_usd: Option<CoercedNumber>,
+    #[serde(default, deserialize_with = "non_null")]
+    total_duration_ms: Option<CoercedNumber>,
+    #[serde(
+        default,
+        deserialize_with = "non_null",
+        rename = "total_api_duration_ms"
+    )]
+    _total_api_duration_ms: Option<CoercedNumber>,
+    #[serde(default, deserialize_with = "non_null", rename = "total_lines_added")]
+    _total_lines_added: Option<CoercedNumber>,
+    #[serde(default, deserialize_with = "non_null", rename = "total_lines_removed")]
+    _total_lines_removed: Option<CoercedNumber>,
+}
+
+/// The worktree Claude Code made for the session.
+#[derive(Debug, Deserialize)]
+struct Worktree {
+    #[serde(default, deserialize_with = "non_null")]
+    name: Option<String>,
+    #[serde(default, deserialize_with = "non_null", rename = "path")]
+    _path: Option<String>,
+    #[serde(default, deserialize_with = "non_null", rename = "branch")]
+    _branch: Option<String>,
+    #[serde(default, deserialize_with = "non_null", rename = "original_cwd")]
+    _original_cwd: Option<String>,
+    #[serde(default, deserialize_with = "non_null", rename = "original_branch")]
+    _original_branch: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
 struct RateLimits {
+    #[serde(default, deserialize_with = "non_null_object")]
+    five_hour: Option<RateLimit>,
     #[serde(default, deserialize_with = "non_null_object")]
     seven_day: Option<RateLimit>,
 }
@@ -208,6 +247,26 @@ impl StatusJson {
     pub fn total_output_tokens(&self) -> Option<f64> {
         let tokens = self.context_window.as_ref()?.total_output_tokens?;
         Some(tokens.at_least_zero())
+    }
+
+    /// What the session cost so far, in US dollars.
+    pub fn total_cost(&self) -> Option<f64> {
+        let CoercedNumber(dollars) = self.cost.as_ref()?.total_cost_usd?;
+        Some(dollars)
+    }
+
+    /// How long the session has lasted.
+    pub fn total_duration_ms(&self) -> Option<f64> {
+        let CoercedNumber(ms) = self.cost.as_ref()?.total_duration_ms?;
+        (ms >= 0.0).then_some(ms)
+    }
+
+    pub fn worktree_name(&self) -> Option<&str> {
+        self.worktree.as_ref()?.name.as_deref()
+    }
+
+    pub fn session_limit(&self) -> Option<&RateLimit> {
+        self.rate_limits.as_ref()?.five_hour.as_ref()
     }
 
     pub fn weekly_limit(&self) -> Option<&RateLimit> {

@@ -41,6 +41,7 @@ pub struct GlobalNumberFormat {
     pub token: Option<NumberFormat>,
     pub speed: Option<NumberFormat>,
     pub percent: Option<NumberFormat>,
+    pub cost: Option<NumberFormat>,
 }
 
 impl NumberFormat {
@@ -59,6 +60,12 @@ impl NumberFormat {
     /// The format for a percentage: the global one, else the item's.
     pub fn for_percents(item: &WidgetItem, settings: &Settings) -> Self {
         let global = settings.number_format.percent;
+        global.or(item.number_format).unwrap_or_default()
+    }
+
+    /// The format for a cost: the global one, else the item's.
+    pub fn for_costs(item: &WidgetItem, settings: &Settings) -> Self {
+        let global = settings.number_format.cost;
         global.or(item.number_format).unwrap_or_default()
     }
 
@@ -122,6 +129,11 @@ pub fn format_whole_percent(percent: f64, format: NumberFormat) -> String {
     format!("{}%", format.render(percent, 0))
 }
 
+/// A cost in US dollars such as `$1.20`.
+pub fn format_cost(dollars: f64, format: NumberFormat) -> String {
+    format!("${}", format.render(dollars, 2))
+}
+
 /// Ported from src/utils/__tests__/number-format.test.ts, without the cases for
 /// the TUI and for kinds of number no ported widget shows.
 #[cfg(test)]
@@ -163,6 +175,19 @@ mod tests {
             (999.5, r#"{"style":"whole"}"#, "1k t/s"),
         ] {
             assert_eq!(format_speed(speed, format(json)), expected);
+        }
+    }
+
+    #[test]
+    fn formats_costs() {
+        for (dollars, json, expected) in [
+            (1.2, "{}", "$1.20"),
+            (2.45, "{}", "$2.45"),
+            (1.2, r#"{"style":"compact"}"#, "$1.2"),
+            (1.0, r#"{"style":"whole"}"#, "$1"),
+            (-1.2, "{}", "$-1.20"),
+        ] {
+            assert_eq!(format_cost(dollars, format(json)), expected);
         }
     }
 

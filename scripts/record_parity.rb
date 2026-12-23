@@ -503,6 +503,64 @@ end
 add_cached 'idle without a login', lines: [[weekly]], input: { **limit(50), transcript_path: '{home}/transcript.jsonl' }, transcript: idle
 add_cached 'idle without a login or a reset time', input: { **limit(50, nil), transcript_path: '{home}/transcript.jsonl' }, transcript: idle
 
+# The session's five-hour block. Searching the transcripts for its start depends
+# on the hour of the day, so cases do that only where there is none.
+block = ->(display = nil, **metadata) { { type: 'block-timer', metadata: { display:, **metadata }.compact } }
+every_block = displays.flat_map { |d| [[block.(d)], [block.(d, invert: on, cursor: on)]] } + [[block.(compact: on)], [block.(hide: 'no-data')], [block.(label: 'B ')], [block.().merge(rawValue: true)]]
+five_hours = ->(resets_at, percent = 5) { { rate_limits: { five_hour: { used_percentage: percent, resets_at: } }, version: '1' } }
+block_cache = ->(**content) { { '.cache/ccstatusline/block-cache-{sha16:{home}/.claude}.json' => file({ configDir: '{home}/.claude', **content }) } }
+served = ->(time, **fields) { JSON.generate(timestamp: time, message: { usage: { input_tokens: 1, output_tokens: 1 } }, **fields) }
+['{now+4530}', '{now+17970}', '{now-60}', '{now+99999}', 0].each { |at| add_usage "block displays resetting at #{at}", every_block, input: five_hours.(at) }
+[1e20, 'x', true].each { |at| add_usage "block resetting at #{at.inspect}", [[block.(), version]], input: five_hours.(at) }
+[nil, [], { used_percentage: 'x' }].each { |l| add_usage "block with a limit of #{l.inspect}", [[block.(), version]], input: { rate_limits: { five_hour: l }, version: '1' } }
+add_usage 'weekly-usage with a session reset out of range', [[weekly, version]], input: { rate_limits: { five_hour: { resets_at: 1e20 }, seven_day: { used_percentage: 5 } }, version: '1' }
+add_usage 'block displays without a block', every_block
+add_usage 'block formats', [[block.('slider').merge(numberFormat: { style: 'whole' })], [block.('line').merge(numberFormat: { decimals: 3 })]], input: five_hours.('{now-60}')
+add_usage 'block from the usage cache', [[block.(), sep, timer.()]], files: { **LOGIN, **cached(**reset, sessionUsage: 5, sessionResetAt: '{iso+4530}') }
+add_usage 'block from a usage cache with no date', [[block.()]], files: { **LOGIN, **cached(sessionUsage: 5, sessionResetAt: 'never'), **block_cache.(startTime: '{iso-5430}') }
+add_usage 'block from a usage cache without its reset', [[block.()]], files: { **LOGIN, **cached(sessionUsage: 0), **block_cache.(startTime: '{iso-5430}') }
+add_usage 'block locked, with an ended window', [[block.()]], files: { **LOGIN, **locked, **cached(9999, sessionUsage: 5, sessionResetAt: '{iso-60}') }
+add_usage 'block beside weekly with the API out of reach', [[block.(), sep, weekly]], files: LOGIN
+{
+  'a start' => { startTime: '{iso-5430}' }, 'an ended start' => { startTime: '{iso-18060}' }, 'a start ahead' => { startTime: '{iso+60}' }, 'a malformed start' => { startTime: 5 },
+  'a start of another directory' => { startTime: '{iso-5430}', configDir: '/other' }, 'a start of no directory' => { startTime: '{iso-5430}', configDir: nil },
+  'no block' => { emptyUntil: '{iso+30}' }
+}.each { |name, content| add_usage "block from a cache of #{name}", [[block.(), sep, version]], files: block_cache.(**content) }
+add_usage 'block cached as missing despite a transcript', [[block.()]], files: { **block_cache.(emptyUntil: '{iso+30}'), '.claude/projects/a/s.jsonl' => file(served.('{iso-1}')) }
+add_usage 'block without a recent request', [[block.()]], files: { '.claude/projects/a/s.jsonl' => file([served.('{iso-18060}'), served.('{iso-1}', isSidechain: true), served.('{iso-1}', isApiErrorMessage: true)].join("\n")) }
+[['the same window', '{now+3630}', '{iso+3630}', 9], ['the next window', '{now-60}', '{iso+4530}', 1], ['less', '{now+3630}', '{iso+3600}', 1]].each do |name, resets_at, answered_at, percent|
+  input = { rate_limits: { five_hour: { used_percentage: 5, resets_at: }, seven_day: { used_percentage: 5, resets_at: '{now+217728}' } }, transcript_path: '{home}/transcript.jsonl' }
+  add_usage "block beside weekly, idle, with #{name}", [[block.(), sep, weekly]], input:, transcript: idle, files: { **LOGIN, **cached(60, **reset, sessionUsage: percent, sessionResetAt: answered_at) }
+end
+
+# The session's cost and duration, and its worktree
+clock = ->(**options) { { type: 'session-clock', **options } }
+cost = ->(**options) { { type: 'session-cost', **options } }
+zero = { metadata: { hide: 'zero' } }
+clocks = [[clock.()], [clock.(rawValue: true)], [clock.(metadata: { label: 'S ' })], [clock.(**zero)]]
+costs = [{}, { rawValue: true }, { metadata: { label: 'C ' } }, zero, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 4 } }, { numberFormat: { style: 'compact' }, **zero }].map { |o| [cost.(**o)] }
+[0, 59_999, 60_000, 3_600_000, 8_100_000, 90_000_000, 60_000.5, -1, -0.5, '90000', 'x', nil, true].each { |ms| add "session-clock of #{ms.inspect}", [*clocks, [version]], input: { cost: { total_duration_ms: ms }, version: '1' } }
+[0, 0.004, 0.005, 0.125, 1.005, 2.456, 1234.5, -0.001, -1.255, '2.5', 'x', nil, true].each { |usd| add "session-cost of #{usd.inspect}", [*costs, [version]], input: { cost: { total_cost_usd: usd }, version: '1' } }
+add 'session-cost global format', costs, input: { cost: { total_cost_usd: 2.456 } }, numberFormat: { cost: { decimals: 1 } }
+[nil, {}, [], 1, { total_api_duration_ms: 'x' }, { total_lines_added: nil }, { total_lines_removed: true }].each { |c| add "session with a cost of #{c.inspect}", [[clock.()], [cost.()], [version]], input: { cost: c, version: '1' } }
+timed = ->(time, **fields) { JSON.generate(type: 'user', timestamp: time, **fields) }
+{
+  'two records' => [timed.('2026-01-01T10:00:00Z'), timed.('2026-01-01T13:20:59Z')], 'one record' => [timed.('2026-01-01T10:00:00Z')], 'nothing' => [], 'no times' => [timed.('x'), timed.(nil), '{'],
+  'records out of order' => [timed.('2026-01-01T10:00:00Z'), timed.('2026-01-01T15:00:00Z'), timed.('2026-01-01T09:00:00Z')],
+  'untimed ends' => ['{', timed.('x'), timed.('2026-01-01T10:00:00Z', isSidechain: true), timed.('2026-01-01T10:07:00Z'), timed.(nil), '[]', '']
+}.each { |name, records| add "session-clock of a transcript with #{name}", clocks, input: { transcript_path: '{home}/transcript.jsonl' }, transcript: records.join("\n") }
+add 'session-clock of a missing transcript', clocks, input: { transcript_path: '/nonexistent' }
+add 'session-clock of a negative duration and a transcript', clocks, input: { transcript_path: '{home}/transcript.jsonl', cost: { total_duration_ms: -1 } }, transcript: [timed.('2026-01-01T10:00:00Z'), timed.('2026-01-01T10:07:00Z')].join("\n")
+worktree_name = { type: 'worktree-name' }
+['my-feature', '', ' ', "a\e[2Jb", nil, 1].each { |name| add "worktree-name #{name.inspect}", [[worktree_name, sep, version], [worktree_name.merge(rawValue: true, metadata: { label: 'W ' })]], input: { worktree: { name: }, version: '1' } }
+[nil, {}, [], 1, { path: 1 }, { branch: nil }, { original_cwd: 1 }, { original_branch: 1 }].each { |w| add "worktree-name with a worktree of #{w.inspect}", [[worktree_name, version]], input: { worktree: w, version: '1' } }
+
+worktree = ->(**options) { { type: 'git-worktree', **options } }
+%w[main main/sub worktree unborn detached outside missing main/malformed main/.git planted/repo.git/refs].each do |directory|
+  add "git-worktree in #{directory}", [[worktree.()], [worktree.(rawValue: true)], [worktree.(metadata: { hide: 'no-git' })], [worktree.(character: 'W')], [worktree.(character: '')]], input: { cwd: "{root}/#{directory}" }
+end
+add 'git-worktree beside git-branch', [[branch, sep, worktree.()]], input: { cwd: '{root}/worktree' }
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

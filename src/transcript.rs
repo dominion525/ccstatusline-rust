@@ -153,7 +153,18 @@ fn has_any(texts: &[&str]) -> impl Fn(&[u8]) -> bool + use<> {
     move |line| finders.iter().any(|finder| finder.find(line).is_some())
 }
 
-fn for_each_line(mut reader: impl BufRead, mut f: impl FnMut(&[u8])) -> io::Result<()> {
+fn for_each_line(reader: impl BufRead, mut f: impl FnMut(&[u8])) -> io::Result<()> {
+    for_each_line_while(reader, |line| {
+        f(line);
+        true
+    })
+}
+
+/// Reads lines until one for which `f` returns false.
+fn for_each_line_while(
+    mut reader: impl BufRead,
+    mut f: impl FnMut(&[u8]) -> bool,
+) -> io::Result<()> {
     let mut line = Vec::new();
     let mut is_first = true;
     while reader.read_until(b'\n', &mut line)? > 0 {
@@ -162,7 +173,9 @@ fn for_each_line(mut reader: impl BufRead, mut f: impl FnMut(&[u8])) -> io::Resu
             record = record.strip_prefix(b"\xef\xbb\xbf").unwrap_or(record);
             is_first = false;
         }
-        f(record);
+        if !f(record) {
+            break;
+        }
         line.clear();
     }
     Ok(())
@@ -213,6 +226,17 @@ impl Record {
     /// When it was written, in milliseconds since the Unix epoch.
     fn at_ms(&self) -> Option<f64> {
         js::parse_date(self.timestamp.as_ref()?.as_str()?)
+    }
+
+    /// When it was written, if it is a response that used tokens.
+    fn served_at_ms(&self) -> Option<f64> {
+        let usage = self.message.usage.as_ref()?;
+        let has_count = |key| usage.get(key).is_some_and(Value::is_number);
+        let is_served = has_count("input_tokens")
+            && has_count("output_tokens")
+            && !self.is_on_sidechain()
+            && self.is_api_error != Some(Value::Bool(true));
+        is_served.then(|| self.at_ms())?
     }
 
     /// When a response of the main conversation was written.
@@ -384,6 +408,46 @@ fn parse_usage(usage: &Value) -> TokenTotals {
         output: count("output_tokens"),
         cache_read: count("cache_read_input_tokens"),
         cache_creation: count("cache_creation_input_tokens"),
+    }
+}
+
+/// The time between the first and the last record that have one, whichever kind
+/// they are. The records in between don't matter, so they aren't read.
+pub fn duration_ms(path: &Path) -> Option<f64> {
+    let mut first_ms = None;
+    let mut reader = open(path).ok()?;
+    for_each_line_while(&mut reader, |line| {
+        first_ms = parse_record(line).and_then(|record| record.at_ms());
+        first_ms.is_none()
+    })
+    .ok()?;
+    let first_ms = first_ms?;
+
+    let mut lines = ReverseLines::new(File::open(path).ok()?).ok()?;
+    while let Some(line) = lines.next().ok()? {
+        let line = line.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&line);
+        if let Some(last_ms) = parse_record(line).and_then(|record| record.at_ms()) {
+            return Some(last_ms - first_ms);
+        }
+    }
+    None
+}
+
+/// When the API served each of the transcript's requests. Rejected ones and
+/// those of subagents are left out. A transcript that can't be read has none.
+pub fn served_at_ms(path: &Path) -> Vec<f64> {
+    let mut times = Vec::new();
+    let is_relevant = has_any(&["\"usage\"", ESCAPE]);
+    let read = open(path).and_then(|reader| {
+        for_each_line(reader, |line| {
+            if is_relevant(line) {
+                times.extend(parse_record(line).and_then(|record| record.served_at_ms()));
+            }
+        })
+    });
+    match read {
+        Ok(()) => times,
+        Err(_) => Vec::new(),
     }
 }
 
@@ -927,6 +991,38 @@ mod tests {
         let directory = TempDir::new();
         assert_eq!(last_response_at_ms(&directory), None);
         assert_eq!(last_response_at_ms(&directory.join("missing")), None);
+    }
+
+    #[test]
+    fn measures_the_session_from_its_first_to_its_last_time() {
+        let directory = TempDir::new();
+        let path = directory.join("transcript.jsonl");
+        let at = |time: &str| format!(r#"{{"timestamp":"2026-01-01T{time}Z"}}"#);
+        let minutes = |lines: &[String]| {
+            std::fs::write(&path, lines.join("\n")).unwrap();
+            duration_ms(&path).map(|ms| ms / 60_000.0)
+        };
+        let (start, end) = (at("10:00:00"), at("12:05:00"));
+        let untimed = r#"{"timestamp":"x"}"#.to_owned();
+        let broken = "not json".to_owned();
+        assert_eq!(minutes(&[start.clone(), end.clone()]), Some(125.0));
+        assert_eq!(
+            minutes(&[
+                broken.clone(),
+                untimed.clone(),
+                start.clone(),
+                at("23:00:00"),
+                end.clone(),
+                untimed.clone(),
+                broken
+            ]),
+            Some(125.0)
+        );
+        assert_eq!(minutes(&[format!("\u{feff}{start}")]), Some(0.0));
+        assert_eq!(minutes(&[end, start]), Some(-125.0));
+        assert_eq!(minutes(&[untimed]), None);
+        assert_eq!(minutes(&[]), None);
+        assert_eq!(duration_ms(&directory.join("missing")), None);
     }
 
     #[test]
