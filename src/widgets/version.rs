@@ -1,6 +1,6 @@
 use super::Widget;
+use crate::context::Context;
 use crate::settings::WidgetItem;
-use crate::status::StatusJson;
 
 pub struct Version;
 
@@ -9,8 +9,9 @@ impl Widget for Version {
         "brightBlack"
     }
 
-    fn render(&self, item: &WidgetItem, status: &StatusJson) -> Option<String> {
-        let version = status
+    fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        let version = context
+            .status
             .version
             .as_deref()
             .filter(|version| !version.is_empty())?;
@@ -26,6 +27,7 @@ impl Widget for Version {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{FakeSystem, render_widget};
 
     fn render(raw_value: bool, status: &str) -> Option<String> {
         let item = WidgetItem {
@@ -33,7 +35,7 @@ mod tests {
             raw_value,
             ..Default::default()
         };
-        Version.render(&item, &StatusJson::parse(status).unwrap())
+        render_widget(&Version, &item, status, &FakeSystem::new([]))
     }
 
     #[test]

@@ -15,6 +15,11 @@ pub fn trim(text: &str) -> &str {
     text.trim_matches(is_whitespace)
 }
 
+/// `String.prototype.trimEnd`
+pub fn trim_end(text: &str) -> &str {
+    text.trim_end_matches(is_whitespace)
+}
+
 /// `Number.parseInt(text, 10)`, or `None` for NaN and values beyond `i64`.
 pub fn parse_int(text: &str) -> Option<i64> {
     let text = text.trim_start_matches(is_whitespace);

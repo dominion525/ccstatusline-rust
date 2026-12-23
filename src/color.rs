@@ -179,36 +179,9 @@ pub fn reset(text: &str, level: ColorLevel) -> String {
     }
 }
 
-/// Text without its color codes (ESC [ digits, `;` and `:`, then `m`).
-pub fn strip_sgr(text: &str) -> String {
-    let mut result = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(start) = rest.find("\x1b[") {
-        let body = &rest[start + 2..];
-        let end = body
-            .find(|c: char| !(c.is_ascii_digit() || c == ';' || c == ':'))
-            .unwrap_or(body.len());
-        result.push_str(&rest[..start]);
-        if body[end..].starts_with('m') {
-            rest = &body[end + 1..];
-        } else {
-            result.push_str("\x1b[");
-            rest = body;
-        }
-    }
-    result.push_str(rest);
-    result
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn strips_only_color_codes() {
-        assert_eq!(strip_sgr("\x1b[0m\x1b[38;5;30ma\x1b[39m b"), "a b");
-        assert_eq!(strip_sgr("\x1b[2Ja\x1b["), "\x1b[2Ja\x1b[");
-    }
 
     #[test]
     fn rejects_a_color_level_out_of_range() {

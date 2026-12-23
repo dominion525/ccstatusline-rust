@@ -1,6 +1,9 @@
 # Records what the original ccstatusline prints for each case below, for
 # tests/parity.rs to compare this port against byte for byte.
 #
+# {root} in an input stands for the directory that tests/fixtures/repositories.sh
+# fills, and a case with jj: true runs with that script's stand-in for jj.
+#
 # Usage: ruby scripts/record_parity.rb <path to ccstatusline's dist/ccstatusline.js>
 require 'json'
 require 'open3'
@@ -8,6 +11,7 @@ require 'tmpdir'
 
 DIST = File.expand_path(ARGV.fetch(0) { abort "usage: ruby #{$PROGRAM_NAME} <dist/ccstatusline.js>" })
 OUTPUT = File.expand_path('../tests/fixtures/parity.json', __dir__)
+REPOSITORIES = File.expand_path('../tests/fixtures/repositories.sh', __dir__)
 
 STATUS = { model: { id: 'claude-opus-4-6[1m]', display_name: 'Opus 4.6 (1M context)' }, version: '2.1.80' }.freeze
 COLORS = %w[black red green yellow blue magenta cyan white].flat_map { [_1, "bright#{_1.capitalize}"] }
@@ -15,14 +19,15 @@ BACKGROUNDS = COLORS.map { "bg#{_1[0].upcase}#{_1[1..]}" }
 
 def model(**options) = { type: 'model', **options }
 def version(**options) = { type: 'version', **options }
+def branch(**options) = { type: 'git-branch', **options }
 def sep(character = nil, **options) = { type: 'separator', character:, **options }.compact
 # A widget no version knows, which renders nothing
 def empty = { type: 'renders-nothing' }
 
 CASES = []
-def add(name, lines, input: STATUS, **settings)
+def add(name, lines, input: STATUS, jj: false, **settings)
   lines = lines.map { |line| line.each_with_index.map { |item, i| { id: i.to_s, **item } } }
-  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input) }
+  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj: }
 end
 
 BASIC = [[model, sep, version]].freeze
@@ -96,13 +101,57 @@ custom = %w[ansi256:0 ansi256:255 ansi256:256 ansi256:-1 ansi256:x ansi256:12x
   add "layout at level #{level}", styled, colorLevel: level, defaultPadding: ' '
 end
 
+# Control sequences and icons
+add 'control sequences in a name', BASIC, input: { model: "a\e]52;c;AAAA\ab\e[2Jc\td\re\u009b2Jf", version: "\e[31m1\e[39m" }
+add 'name with nothing left to show', BASIC, input: { model: "\e[2J\a", version: '1' }
+add 'hyperlink in a name', BASIC, input: { model: "\e]8;;https://example.com/\u009ctext\e]8;;\a", version: '1' }
+add 'invisible name', [[model(rawValue: true)]], input: { model: "\e[31m \e[39m" }
+add 'escape before a character outside the BMP', BASIC, input: { model: "a\e🚀b" }
+add 'control sequences in a separator', [[model, sep("\t\e[2J:\n"), version]]
+add 'icons', [[model(metadata: { label: "\uE0A0 " }), sep("\uE0B0 "), version]]
+add 'icon before a space in another element', [[model, sep("\u{F0001}"), version]], defaultPadding: ' '
+
+# Git
+%w[main main/sub worktree unborn slash tagged other detached outside missing main/malformed planted/repo.git/refs].each do |directory|
+  add "git-branch in #{directory}", [[branch]], input: { cwd: "{root}/#{directory}" }
+end
+add 'git-branch in a colocated jj repository', [[branch]], input: { cwd: '{root}/colocated' }, jj: true
+add 'git-branch hidden in a colocated jj repository', [[branch(metadata: { hide: 'no-git' })]], input: { cwd: '{root}/colocated' }, jj: true
+add 'git-branch in a git repository under a jj workspace', [[branch]], input: { cwd: '{root}/detached' }, jj: true
+add 'git-branch without jj in a colocated repository', [[branch]], input: { cwd: '{root}/colocated' }
+in_main = { cwd: '{root}/main', version: '1' }
+outside = { cwd: '{root}/outside', version: '1' }
+add 'git-branch raw', [[branch(rawValue: true), sep, version]], input: in_main
+add 'git-branch minimalist', [[branch, sep, version]], input: in_main, minimalistMode: true
+add 'git-branch minimalist outside a repository', [[branch, sep, version]], input: outside, minimalistMode: true
+add 'git-branch hidden outside a repository', [[branch(metadata: { hide: 'no-git' }), sep, version]], input: outside
+add 'git-branch with an icon', [[branch(character: "\uE0A0"), sep, version]], input: in_main
+add 'git-branch without a symbol', [[branch(character: '')]], input: in_main
+add 'git-branch styled', [[branch(color: 'red', bold: true), sep, branch]], input: in_main, defaultPadding: ' '
+add 'git-branch without caching', [[branch]], input: in_main, gitCacheTtlSeconds: 0
+add 'workspace directories', [[branch]], input: { cwd: ' ', workspace: { current_dir: '{root}/detached', project_dir: '{root}/main' } }
+add 'workspace project directory', [[branch]], input: { workspace: { project_dir: '{root}/main' } }
+add 'workspace null', [[branch, version]], input: { cwd: '{root}/main', workspace: nil }
+add 'cwd null', BASIC, input: { model: 'A', cwd: nil }
+add 'workspace directory null', BASIC, input: { model: 'A', workspace: { current_dir: nil } }
+add 'workspace array', BASIC, input: { model: 'A', workspace: [] }
+add 'model array', BASIC, input: { model: [], version: '1' }
+
 version = Open3.capture2('node', DIST, '--version', stdin_data: '').first.strip
-cases = Dir.mktmpdir do |home|
-  env = { 'HOME' => home, 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil }
-  config = File.join(home, 'settings.json')
-  CASES.map do |c|
+cases = Dir.mktmpdir do |directory|
+  root = File.join(directory, 'root')
+  Dir.mkdir(root)
+  env = { 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
+  system(env, 'sh', REPOSITORIES, root, exception: true)
+  config = File.join(directory, 'settings.json')
+  CASES.each_with_index.map do |c, i|
+    # A home per case, so that none reads what another cached
+    home = File.join(directory, "home#{i}")
+    Dir.mkdir(home)
+    path = c[:jj] ? "#{root}/bin:#{ENV['PATH']}" : ENV['PATH']
     File.write(config, JSON.generate(c[:settings]))
-    stdout, _stderr, status = Open3.capture3(env, 'node', DIST, '--config', config, stdin_data: c[:input])
+    stdout, _stderr, status = Open3.capture3(env.merge('HOME' => home, 'PATH' => path), 'node', DIST, '--config', config,
+                                             stdin_data: c[:input].gsub('{root}', root))
     { **c, stdout: stdout.force_encoding('UTF-8'), success: status.success? }
   end
 end

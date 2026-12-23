@@ -1,7 +1,8 @@
 use super::{Widget, raw_or_labeled};
+use crate::context::Context;
 use crate::js;
 use crate::settings::WidgetItem;
-use crate::status::{self, StatusJson};
+use crate::status;
 
 pub struct Model;
 
@@ -10,8 +11,8 @@ impl Widget for Model {
         "cyan"
     }
 
-    fn render(&self, item: &WidgetItem, status: &StatusJson) -> Option<String> {
-        let name = match status.model.as_ref()? {
+    fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        let name = match context.status.model.as_ref()? {
             status::Model::Name(name) => name,
             status::Model::Details { id, display_name } => display_name.as_ref().or(id.as_ref())?,
         };
@@ -41,6 +42,11 @@ fn strip_parenthetical(name: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{FakeSystem, render_widget};
+
+    fn render_item(item: &WidgetItem, status: &str) -> Option<String> {
+        render_widget(&Model, item, status, &FakeSystem::new([]))
+    }
 
     fn render(raw_value: bool, status: &str) -> Option<String> {
         let item = WidgetItem {
@@ -48,7 +54,7 @@ mod tests {
             raw_value,
             ..Default::default()
         };
-        Model.render(&item, &StatusJson::parse(status).unwrap())
+        render_item(&item, status)
     }
 
     #[test]
@@ -98,8 +104,8 @@ mod tests {
             metadata: [("label".into(), "M ".into())].into(),
             ..Default::default()
         };
-        let status = StatusJson::parse(r#"{"model":{"display_name":"Opus 4.6"}}"#).unwrap();
-        assert_eq!(Model.render(&item, &status).as_deref(), Some("M Opus 4.6"));
+        let status = r#"{"model":{"display_name":"Opus 4.6"}}"#;
+        assert_eq!(render_item(&item, status).as_deref(), Some("M Opus 4.6"));
     }
 
     #[test]
