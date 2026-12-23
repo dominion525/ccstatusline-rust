@@ -561,6 +561,57 @@ worktree = ->(**options) { { type: 'git-worktree', **options } }
 end
 add 'git-worktree beside git-branch', [[branch, sep, worktree.()]], input: { cwd: '{root}/worktree' }
 
+# Powerline
+flex = { type: 'flex-separator' }.freeze
+gap = { type: 'renders-nothing', merge: true }.freeze
+colored = [model(backgroundColor: 'bgBlue'), version(color: 'black', backgroundColor: 'bgBrightYellow'), model(rawValue: true, backgroundColor: 'hex:5F87af'), version(rawValue: true, backgroundColor: 'ansi256:88')].freeze
+add_power = lambda do |name, lines, columns: nil, settings: {}, input: STATUS, **powerline|
+  add "powerline #{name}", lines, input:, env: ({ 'COLUMNS' => columns.to_s } if columns), powerline: { enabled: true, **powerline }, **settings
+end
+add_power.('defaults', [colored, [], colored])
+add_power.('disabled', [colored], enabled: false, theme: 'nord')
+add_power.('without backgrounds', [[model, version], [model(backgroundColor: 'bgRed'), version, model(backgroundColor: 'bgRed')], [model(backgroundColor: ''), version(color: '')]], startCaps: ['<'], endCaps: ['>'])
+add_power.('of one background', [[model(backgroundColor: 'bgRed'), version(backgroundColor: 'bgRed')]] * 2, separators: %w[1 2], separatorInvertBackground: [false, true])
+add_power.('inverted', [colored, [model, *colored, model]], separators: ["\uE0B2"], separatorInvertBackground: [true])
+add_power.('without separators', [colored], separators: [], separatorInvertBackground: [])
+add_power.('in turn', [colored, [model, flex, version, model], [empty], colored.rotate], separators: ["\uE0B0", "\uE0B1", 'x'], separatorInvertBackground: [false, true], startCaps: ["\uE0B2", '', "\uE0B6"], endCaps: ["\uE0B0", "\uE0B4"])
+add_power.('with separators and empty widgets', [[sep, colored[0], sep, sep('-'), empty, colored[1], empty, sep], [empty, sep, empty], [flex], [flex, empty]], theme: 'nord')
+add_power.('with an unknown theme', [colored], theme: 'other')
+add_power.('with the custom theme', [colored], theme: 'custom')
+add_power.('with a theme and unknown colors', [[model(color: 'x', backgroundColor: 'bgx'), version(color: 'bgRed', backgroundColor: 'red'), model(backgroundColor: 'bgBrightRED')]], endCaps: ['>'])
+%w[nord nord-aurora monokai solarized minimal dracula catppuccin gruvbox onedark tokyonight].each do |theme|
+  (0..3).each { |level| add_power.("theme #{theme} at level #{level}", [colored + colored[0, 2]], settings: { colorLevel: level }, theme:) }
+end
+(0..3).each { |level| add_power.("at level #{level}", [(COLORS + BACKGROUNDS).map { model(rawValue: true, color: _1, backgroundColor: _1) }, colored], settings: { colorLevel: level }, startCaps: ['<'], endCaps: ['>']) }
+add_power.('theme over lines', [colored[0, 3], [empty], [model(merge: true), version, model], [colored[0]]], theme: 'dracula', continueThemeAcrossLines: true)
+[true, false].each { |on| add_power.("theme after an invisible line #{on}", [[model(rawValue: true)], [version]], input: { model: ' ', version: '1' }, theme: 'dracula', continueThemeAcrossLines: on, startCaps: %w[1 2]) }
+[{ bold: true }, { dim: true }, { bold: true, dim: true }, { dim: 'parens' }, { bold: true, dim: 'parens' }].each do |style|
+  lines = [[model(**style, metadata: { label: '(a) (b' }), version, model(**style)], [model(**style), flex, version(**style), flex], [model(**style, merge: true), version(**style)]]
+  [[], ['>']].each { |endCaps| add_power.("style #{style} with #{endCaps.size} caps", lines, columns: 80, endCaps:) }
+end
+add_power.('with global bold', [colored, [colored[0], flex, colored[1]]], columns: 60, settings: { globalBold: true }, startCaps: ['<'])
+%w[both left right].each do |side|
+  [true, 'no-padding'].each do |merge|
+    add_power.("padding #{side} with merge #{merge}", [[model(merge:), version, model], [model(merge:), gap, version(merge:), model(merge:)], [model(merge:), empty, version], [model(merge:), sep, version], [model(merge:), flex, version(merge:), empty]],
+               columns: 90, settings: { defaultPadding: ' ', defaultPaddingSide: side }, theme: 'nord', autoAlign: true)
+  end
+end
+add_power.('overrides', [colored], settings: { overrideForegroundColor: 'green', overrideBackgroundColor: 'bgBlack', defaultSeparator: '|', inheritSeparatorColors: true })
+add_power.('override over a theme', [colored], settings: { overrideForegroundColor: 'hex:123456' }, theme: 'nord')
+add_power.('override none', [colored], settings: { overrideForegroundColor: 'none' })
+add_power.('minimalist', [colored], settings: { minimalistMode: true })
+[true, false].each { |exclude| add_power.("aligned, exclude #{exclude}", [[model, version(excludeFromAutoAlign: exclude), model], [version(merge: true), model(excludeFromAutoAlign: exclude), version], [version, version, version], [model(merge: true, excludeFromAutoAlign: exclude), version]], autoAlign: true, endCaps: ['>'], settings: { defaultPadding: ' ' }) }
+add_power.('aligned beside a flex separator', [[model(merge: true), flex, version], [version, model]], columns: 70, autoAlign: true)
+names = ['日本語モデル 🚀', "e\u0301 ⚠ ⚠\uFE0F ❤ ❤\uFE0F", "👩‍💻👍🏽 🇯🇵🇦🇦 1\uFE0F\u20E3", "\uF167 \u{F167A} \uE0B0", "\e[31mred\e[0m \e]8;;https://example.com/\e\\link\e]8;;\e\\ tail", "\u0915\u094D\u0937\u093F \u1000\u102B \uFF76\uFF9E \u304B\u3099", 'plain']
+names.each do |name|
+  lines = [[model(rawValue: true, backgroundColor: 'bgBlue'), flex, version(backgroundColor: 'bgRed')], [version, model]]
+  [1, 5, 6, 8, 9, 12, 14, 17, 22, 40].each { |columns| add_power.("#{name.inspect} in #{columns} columns", lines, columns:, input: { model: name, version: '1.2' }, autoAlign: true, endCaps: ["\uE0B0"]) }
+end
+add_power.('aligned with wide padding', [[model, version], [version, model]], settings: { defaultPadding: "\u3000" }, autoAlign: true)
+{ 'an explicit width' => { 'CCSTATUSLINE_WIDTH' => '40', 'COLUMNS' => '60' }, 'a malformed width' => { 'CCSTATUSLINE_WIDTH' => 'x', 'COLUMNS' => '60x' } }.each do |name, env|
+  add "powerline in #{name}", [[model, flex, version]], env:, powerline: { enabled: true }
+end
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

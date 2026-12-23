@@ -269,6 +269,9 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let mut child = isolated(&mut Command::new(env!("CARGO_BIN_EXE_ccstatusline-rust")))
         .arg("--config")
         .arg(&config)
+        // The width of the terminal the tests run in must not matter
+        .env("COLUMNS", "500")
+        .env_remove("CCSTATUSLINE_WIDTH")
         .env_remove("CCSTATUSLINE_CONTEXT_WINDOW_SIZE")
         .env_remove("CCSTATUSLINE_CONTEXT_SIZE_FALLBACK")
         .env_remove("CLAUDE_CONFIG_DIR")

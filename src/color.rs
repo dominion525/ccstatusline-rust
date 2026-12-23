@@ -169,6 +169,26 @@ pub fn apply(text: &str, style: Style, level: ColorLevel) -> String {
     result
 }
 
+/// Dims each part in parentheses. The code that ends dim ends bold as well, so bold
+/// text turns it on again.
+pub fn dim_parentheses(text: &str, bold: bool) -> String {
+    let end = if bold { "\x1b[22;1m" } else { "\x1b[22m" };
+    let mut result = String::with_capacity(text.len() + 16);
+    let mut rest = text;
+    while let Some(close) = rest.find(')') {
+        let (before, after) = rest.split_at(close + 1);
+        // The innermost pair
+        if let Some(open) = before.rfind('(') {
+            let (before, span) = before.split_at(open);
+            result.extend([before, "\x1b[2m", span, end]);
+        } else {
+            result.push_str(before);
+        }
+        rest = after;
+    }
+    result + rest
+}
+
 /// chalk.reset: a full reset on both sides, unless colors are off or there is
 /// nothing to wrap.
 pub fn reset(text: &str, level: ColorLevel) -> String {
@@ -182,6 +202,21 @@ pub fn reset(text: &str, level: ColorLevel) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Ported from src/utils/__tests__/renderer-dim.test.ts.
+    #[test]
+    fn dims_parentheses() {
+        for (text, expected) in [
+            ("plain", "plain"),
+            ("42k (21%)", "42k \x1b[2m(21%)\x1b[22m"),
+            ("(a) b (c)", "\x1b[2m(a)\x1b[22m b \x1b[2m(c)\x1b[22m"),
+            ("(a (b) c)", "(a \x1b[2m(b)\x1b[22m c)"),
+            ("a) (b", "a) (b"),
+        ] {
+            assert_eq!(dim_parentheses(text, false), expected, "{text}");
+        }
+        assert_eq!(dim_parentheses("(a) b", true), "\x1b[2m(a)\x1b[22;1m b");
+    }
 
     #[test]
     fn rejects_a_color_level_out_of_range() {
