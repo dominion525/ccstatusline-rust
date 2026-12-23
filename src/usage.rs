@@ -4,11 +4,12 @@ use std::path::Path;
 
 use crate::Error;
 use crate::number_format::Currency;
+use crate::session_forecast::{self, Forecast};
 use crate::settings::{Settings, WidgetItem};
 use crate::status::{RateLimit, StatusJson};
 use crate::system::System;
 use crate::transcript;
-use crate::usage_cache;
+use crate::usage_cache::{self, Answer};
 use crate::widgets::is_hidden;
 
 /// How long a session's limit lasts, which the original calls a block.
@@ -28,6 +29,8 @@ pub struct Usage {
     /// status's is from the session's last response, so it can stop short of a
     /// limit that other sessions reached.
     pub api_session_percent: Option<f64>,
+    /// Where the session's usage is heading, if a widget shows it.
+    pub forecast: Option<Forecast>,
     /// Why something needed is missing.
     pub error: Option<UsageError>,
 }
@@ -207,6 +210,10 @@ fn needs(item: &WidgetItem, reported: &Limits) -> Vec<Need> {
             needs
         }
         "weekly-reset-timer" => vec![need(Field::Reset(Window::Weekly), false)],
+        "block-forecast" | "block-limit-timer" => vec![
+            need(Field::Percent(Window::Session), false),
+            need(Field::Reset(Window::Session), false),
+        ],
         "block-timer" | "reset-timer" => vec![need(Field::Reset(Window::Session), false)],
         "extra-usage-utilization" => vec![
             need(Field::ExtraEnabled, true),
@@ -292,23 +299,32 @@ pub fn load(
         fields.extend(supplied);
     }
     let follows_session_limit = items().any(follows_session_limit);
+    let shows_forecast =
+        items().any(|item| matches!(item.kind.as_str(), "block-forecast" | "block-limit-timer"));
     if follows_session_limit {
         fields.push(Field::Percent(Window::Session));
     }
     if fields.is_empty() {
-        return Ok(Some(Usage {
+        let mut usage = Usage {
             limits: reported,
             ..Usage::default()
-        }));
+        };
+        if shows_forecast {
+            usage.forecast = forecast(status, system, &usage, None)?;
+        }
+        return Ok(Some(usage));
     }
 
     let answer = usage_cache::read(system, &fields)?;
     let is_answer_newer = answer.error.is_none()
         && idle_since_ms
             .is_some_and(|idle_since_ms| answer.fetched_at_ms.is_some_and(|ms| ms > idle_since_ms));
+    let is_newer = |window| {
+        is_answer_newer && says_more(&reported.get(window), &answer.limits.get(window), now_ms)
+    };
     let mut limits = Limits::from_fn(|window| {
         let (reported, answered) = (reported.get(window), answer.limits.get(window));
-        if is_answer_newer && says_more(&reported, &answered, now_ms) {
+        if is_newer(window) {
             return answered;
         }
         Limit {
@@ -327,13 +343,59 @@ pub fn load(
     let is_usable = is_session_current
         && !answer.has_outlived_refresh
         && (answer.error.is_none() || is_error_shown);
-    Ok(Some(Usage {
+    let mut usage = Usage {
         limits,
         api_session_percent: session
             .used_percent
             .filter(|_| follows_session_limit && is_usable),
+        forecast: None,
         error: answer.error.filter(|_| is_error_shown),
-    }))
+    };
+    if shows_forecast {
+        let is_percent_answered =
+            reported.session.used_percent.is_none() || is_newer(Window::Session);
+        let source = (&answer, is_percent_answered);
+        usage.forecast = forecast(status, system, &usage, Some(source))?;
+    }
+    Ok(Some(usage))
+}
+
+/// Forecasts the session's usage. `answer` is the API's, if it was asked, and
+/// whether the session's percent is from it.
+fn forecast(
+    status: &StatusJson,
+    system: &dyn System,
+    usage: &Usage,
+    answer: Option<(&Answer, bool)>,
+) -> Result<Option<Forecast>, Error> {
+    let session = usage.limits.session;
+    let (Some(percent), Some(resets_at_ms)) = (session.used_percent, session.resets_at_ms) else {
+        return Ok(None);
+    };
+    if resets_at_ms.is_nan() || resets_at_ms <= system.now_ms() {
+        return Ok(None);
+    }
+    let login = match answer {
+        // Looking for it can take several programs
+        Some((answer, _)) => answer.login.clone(),
+        None => usage_cache::login(system)?,
+    };
+    let seen_at_ms = || match answer {
+        Some((answer, true)) => answer.fetched_at_ms,
+        _ => transcript::last_response_at_ms(Path::new(status.transcript_path.as_deref()?)),
+    };
+    let forecast = session_forecast::record_and_forecast(
+        system,
+        login.as_deref(),
+        percent,
+        resets_at_ms,
+        seen_at_ms,
+    );
+    // The API can know that the limit is reached before this session does
+    let is_at_limit = usage
+        .api_session_percent
+        .is_some_and(|percent| percent >= 100.0);
+    Ok(forecast.filter(|_| !is_at_limit))
 }
 
 /// Whether the API's limit says more than what the status reported before the

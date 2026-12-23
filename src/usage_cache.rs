@@ -25,7 +25,7 @@ const BACKOFF: f64 = 30.0;
 /// A lock further ahead was written by a wrong clock.
 const MAX_LOCK_HORIZON: f64 = 24.0 * 60.0 * 60.0;
 
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Answer {
     pub limits: Limits,
     /// Why something needed is missing.
@@ -34,6 +34,23 @@ pub struct Answer {
     pub fetched_at_ms: Option<f64>,
     /// Whether it is so old that a refresh must have failed.
     pub has_outlived_refresh: bool,
+    /// Tells logins apart, if there is one.
+    pub login: Option<String>,
+}
+
+/// Tells the current login from others, and stays the same while it lasts.
+pub fn login(system: &dyn System) -> Result<Option<String>, Error> {
+    let now = (system.now_ms() / 1000.0).floor();
+    let store = Store::locate(system)?;
+    let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
+    let credentials = find_credentials(system, &store, &files, now);
+    Ok(credentials.as_ref().map(login_hash))
+}
+
+fn login_hash(credentials: &Credentials) -> String {
+    let refresh_token = credentials.refresh_token.as_ref();
+    let token = refresh_token.unwrap_or(&credentials.access_token);
+    node::sha256_hex(token, 16)
 }
 
 /// The cached answer or a new one, or why there is none.
@@ -42,28 +59,41 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     let store = Store::locate(system)?;
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
     let credentials = find_credentials(system, &store, &files, now);
+    Ok(Answer {
+        login: credentials.as_ref().map(login_hash),
+        ..find_answer(system, &files, credentials.as_ref(), needs, now)
+    })
+}
 
-    let cached = files.read_answer(credentials.as_ref());
+/// Without the login.
+fn find_answer(
+    system: &dyn System,
+    files: &Files,
+    credentials: Option<&Credentials>,
+    needs: &[Field],
+    now: f64,
+) -> Answer {
+    let cached = files.read_answer(credentials);
     if let Some(cached) = &cached
         && (now - (cached.fetched_at_ms / 1000.0).floor()).abs() < MAX_AGE
         && settles_all(&cached.limits, needs)
     {
-        return Ok(cached.answer(None));
+        return cached.answer(None);
     }
 
-    let error = match &credentials {
+    let error = match credentials {
         None => UsageError::NoCredentials,
         Some(credentials) => match files.active_lock(now) {
             Some(error) => error,
             None => match files.refresh(system, credentials, needs, now) {
-                Ok(answer) => return Ok(answer),
+                Ok(answer) => return answer,
                 Err(error) => error,
             },
         },
     };
     // Another render may have written one meanwhile. One that is refreshing it
     // holds the lock for a while.
-    let cached = files.read_answer(credentials.as_ref());
+    let cached = files.read_answer(credentials);
     let mut answer = match cached.map(|cached| cached.without_ended_windows(now)) {
         Some(stale) if settles_all(&stale.limits, needs) => stale.answer(None),
         Some(stale) if needs.iter().any(|&field| settles(&stale.limits, field)) => {
@@ -77,7 +107,7 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     answer.has_outlived_refresh = answer
         .fetched_at_ms
         .is_some_and(|ms| (now - (ms / 1000.0).floor()).abs() >= MAX_AGE + BACKOFF);
-    Ok(answer)
+    answer
 }
 
 /// Whether the limits say all the API has to say about the field.
@@ -225,9 +255,7 @@ impl Files {
             return Err(UsageError::ParseError);
         };
 
-        let refresh_token = credentials.refresh_token.as_ref();
-        let token = refresh_token.unwrap_or(&credentials.access_token);
-        answer.insert("tokenHash".into(), node::sha256_hex(token, 16).into());
+        answer.insert("tokenHash".into(), login_hash(credentials).into());
         let _ = fs::write(self.path("json"), Value::Object(answer).to_string());
         // Another render may have been told to wait meanwhile
         let lock = self.path("lock");
@@ -238,7 +266,7 @@ impl Files {
             limits,
             error: None,
             fetched_at_ms: Some(system.now_ms()),
-            has_outlived_refresh: false,
+            ..Answer::default()
         })
     }
 
@@ -273,7 +301,7 @@ impl CachedAnswer {
             limits: self.limits,
             error,
             fetched_at_ms: Some(self.fetched_at_ms),
-            has_outlived_refresh: false,
+            ..Answer::default()
         }
     }
 
@@ -506,8 +534,10 @@ mod tests {
     }
 
     fn failure(error: UsageError) -> Result<Answer, Error> {
+        let is_logged_in = error != UsageError::NoCredentials;
         Ok(Answer {
             error: Some(error),
+            login: is_logged_in.then(|| node::sha256_hex("refresh", 16)),
             ..Answer::default()
         })
     }

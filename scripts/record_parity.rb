@@ -624,6 +624,43 @@ add_usage 'spend limit with a session reset out of range', spend_lines, input: s
 add_usage 'spend limit beside extra usage without a login', [[spent.(), sep, spending.(), sep, extra.('used')]], input: spend_status.(full_spend)
 add_usage 'no spend limit beside extra usage without a login', [[spent.(), sep, spending.(), sep, extra.('used')]]
 
+# Where the usage of the session's block is heading. Percents are such that a few
+# seconds don't change how they are rounded.
+heading = ->(**metadata) { { type: 'block-forecast', metadata: } }
+until_session = ->(**metadata) { { type: 'block-limit-timer', metadata: } }
+forecast_lines = [[heading.(), sep, until_session.(), sep, version], [heading.(invert: on)], [heading.(label: 'H ')], [heading.().merge(rawValue: true)], [heading.().merge(numberFormat: { style: 'whole' })], [until_session.(compact: on)], [until_session.(label: 'L ')], [until_session.().merge(rawValue: true)]]
+# Times in a history are in milliseconds
+ms = ->(offset) { %("{now#{format('%+d', offset)}}"000) }
+login_key = '{home}/.claude#{sha16:refresh}'
+history = lambda do |readings, reset: 6180, key: login_key, version: 1|
+  readings = readings.map { |first, last, percent| "[#{ms.(first)},#{ms.(last)},#{percent}]" }.join(',')
+  { '.cache/ccstatusline/session-usage-history.json' => file(%({"version":#{version},"profiles":{"#{key}":[{"resetAt":#{ms.(reset)},"readings":[#{readings}]}]}})) }
+end
+climb = [[-3420, -1500, 30], [-1440, -60, 42]]
+session_at = ->(percent, reset = 6180) { five_hours.("{now#{format('%+d', reset)}}", percent) }
+[42, 35, 61, 99, 100, 120, 0, nil, '42'].each { |percent| add_usage "forecast at #{percent.inspect}", forecast_lines, input: session_at.(percent), files: { **LOGIN, **history.(climb) } }
+[[-3420, -1500, 45], [-1440, -60, 61]].then { |steep| add_usage 'forecast of reaching the limit', forecast_lines, input: session_at.(61), files: { **LOGIN, **history.(steep) } }
+{ 'over a gap' => [[-5820, -4020, 30], [-420, -60, 42]], 'without a rise' => [[-3420, -60, 42]], 'from a wrong clock' => [*climb, [780, 840, 99]], 'without readings' => [] }.each do |name, readings|
+  add_usage "forecast #{name}", forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(readings) }
+end
+add_usage 'forecast without a history', forecast_lines, input: session_at.(42), files: LOGIN
+add_usage 'forecast without a login', forecast_lines, input: session_at.(42), files: history.(climb, key: '{home}/.claude')
+add_usage 'forecast with the history of another login', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, key: '{home}/.claude#other') }
+add_usage 'forecast with the history of another version', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, version: 2) }
+add_usage 'forecast with the history of another window', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, reset: 6780) }
+add_usage 'forecast with a broken history', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, '.cache/ccstatusline/session-usage-history.json' => file('{') }
+[17_700, 17_300, 60, 0, -60].each { |reset| add_usage "forecast with #{reset} seconds left", forecast_lines.first(1), input: session_at.(5, reset), files: LOGIN }
+[0, 60].each { |age| add_usage "forecast with a lock of #{age} seconds", forecast_lines.first(1), input: session_at.(47), files: { **LOGIN, **history.(climb), '.cache/ccstatusline/session-usage-history.json.lock' => file('', age) } }
+add_usage 'forecast from a cache', forecast_lines, files: { **LOGIN, **history.(climb), **cached(120, sessionUsage: 47, sessionResetAt: '{iso+6180}') }
+add_usage 'forecast from a cache without a login', forecast_lines, files: { **history.(climb, key: '{home}/.claude'), **cached(120, sessionUsage: 47, sessionResetAt: '{iso+6180}') }
+add_usage 'forecast with the API out of reach', forecast_lines, files: LOGIN
+add_usage 'forecast with the limit reached by the API', [[*forecast_lines[0], sep, { type: 'session-usage', metadata: { hide: 'at-limit' } }]], input: session_at.(99), files: { **LOGIN, **history.(climb), **cached(60, sessionUsage: 100, sessionResetAt: '{iso+6180}') }
+add_usage 'forecast after a response', forecast_lines.first(1), input: { **session_at.(42), transcript_path: '{home}/transcript.jsonl' }, transcript: '{"type":"assistant","timestamp":"{iso-120}"}', files: { **LOGIN, **history.([[-3420, -1500, 30]]) }
+[['more', 47], ['less', 20], ['as much', 42]].each do |name, percent|
+  add_usage "forecast idle, with a cache that has #{name}", forecast_lines.first(1), input: { **session_at.(42), transcript_path: '{home}/transcript.jsonl' }, transcript: '{"type":"assistant","timestamp":"{iso-1200}"}',
+                                                                  files: { **LOGIN, **history.([[-3420, -1500, 30]]), **cached(60, sessionUsage: percent, sessionResetAt: '{iso+6180}') }
+end
+
 # The usage of the session's block and the time until its reset
 used = ->(display = nil, **metadata) { { type: 'session-usage', metadata: { display:, **metadata }.compact } }
 until_reset = ->(display = nil, **metadata) { { type: 'reset-timer', metadata: { display:, **metadata }.compact } }

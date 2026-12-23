@@ -1,5 +1,6 @@
 //! The widgets a status line is made of.
 
+mod block_forecast;
 mod block_timer;
 mod context_usage;
 mod extra_usage;
@@ -44,6 +45,8 @@ pub trait Widget {
 
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
+        "block-forecast" => Some(&block_forecast::BlockForecast),
+        "block-limit-timer" => Some(&limit_timer::SESSION),
         "block-timer" => Some(&block_timer::BlockTimer),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
@@ -136,8 +139,6 @@ const UNPORTED: &[&str] = &[
     "sandbox-status",
     "session-name",
     "free-memory",
-    "block-forecast",
-    "block-limit-timer",
     "extra-usage-today",
     "skills",
     "thinking-effort",
@@ -272,6 +273,8 @@ mod tests {
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
         let ported = [
+            "block-forecast",
+            "block-limit-timer",
             "block-timer",
             "context-bar",
             "context-length",

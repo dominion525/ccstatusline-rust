@@ -17,6 +17,7 @@ pub mod node;
 pub mod number_format;
 mod powerline;
 pub mod renderer;
+mod session_forecast;
 pub mod settings;
 pub mod status;
 pub mod system;

@@ -16,6 +16,11 @@ pub struct LimitTimer {
     window: Window,
 }
 
+pub static SESSION: LimitTimer = LimitTimer {
+    label: "Limit in: ",
+    window: Window::Session,
+};
+
 pub static WEEKLY: LimitTimer = LimitTimer {
     label: "Weekly limit in: ",
     window: Window::Weekly,
@@ -32,12 +37,15 @@ impl Widget for LimitTimer {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let limits = context.usage?.limits;
-        let limit_in_ms = ms_until_weekly_limit(
-            limits.get(self.window).used_percent?,
-            context.system.now_ms(),
-            limits.resets_at_ms(self.window)?,
-        )?;
+        let usage = context.usage?;
+        let limit_in_ms = match self.window {
+            Window::Session => usage.forecast?.limit_in_ms?,
+            _ => ms_until_weekly_limit(
+                usage.limits.get(self.window).used_percent?,
+                context.system.now_ms(),
+                usage.limits.resets_at_ms(self.window)?,
+            )?,
+        };
         let is_compact = is_flag_enabled(item, "compact");
         let time = usage_time::format_duration(limit_in_ms.max(MIN_SHOWN_MS), is_compact, true);
         Some(raw_or_labeled(item, self.label, &time))

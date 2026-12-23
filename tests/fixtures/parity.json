@@ -46166,6 +46166,2799 @@
       ]
     },
     {
+      "name": "forecast at 42",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→16.8%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m→83%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast at 35",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":35,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→16.8%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m→83%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast at 61",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":61,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 37m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m→100%\u001b[39m\n\u001b[0m\u001b[38;5;160mLimit in: 37m\u001b[39m\n\u001b[0m\u001b[38;5;160mL 37m\u001b[39m\n\u001b[0m\u001b[38;5;160m37m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast at 99",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":99,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 1m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m→100%\u001b[39m\n\u001b[0m\u001b[38;5;160mLimit in: 1m\u001b[39m\n\u001b[0m\u001b[38;5;160mL 1m\u001b[39m\n\u001b[0m\u001b[38;5;160m1m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast at 100",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":100,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast at 120",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":120,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast at 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":0,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→16.8%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m→83%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast at nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":null,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "forecast at \"42\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":\"42\",\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→16.8%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m→83%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast of reaching the limit",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":61,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,45],[\"{now-1440}\"000,\"{now-60}\"000,61]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 1hr 13m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m→100%\u001b[39m\n\u001b[0m\u001b[38;5;160mLimit in: 1h13m\u001b[39m\n\u001b[0m\u001b[38;5;160mL 1hr 13m\u001b[39m\n\u001b[0m\u001b[38;5;160m1hr 13m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast over a gap",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-5820}\"000,\"{now-4020}\"000,30],[\"{now-420}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→57.8%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast without a rise",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast from a wrong clock",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42],[\"{now+780}\"000,\"{now+840}\"000,99]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast without readings",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→64.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast without a history",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→64.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→36.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 64.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m64.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m→64%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast without a login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→16.8%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m83.2%\u001b[39m\n\u001b[0m\u001b[38;5;111m→83%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "forecast with the history of another login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#other\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→64.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast with the history of another version",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":2,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→64.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast with the history of another window",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6780}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→64.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast with a broken history",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→64.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast with 17700 seconds left",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":\"{now+17700}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast with 17300 seconds left",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":\"{now+17300}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 3hr 41m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast with 60 seconds left",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":\"{now+60}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast with 0 seconds left",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":\"{now+0}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "forecast with -60 seconds left",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":\"{now-60}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "forecast with a lock of 0 seconds",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":47,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json.lock": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 1hr 33m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "json.lock",
+          ""
+        ]
+      ]
+    },
+    {
+      "name": "forecast with a lock of 60 seconds",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":47,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json.lock": {
+          "content": "",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 1hr 33m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast from a cache",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":47,\"sessionResetAt\":\"{iso+6180}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 120
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 1hr 33m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m→100%\u001b[39m\n\u001b[0m\u001b[38;5;160mLimit in: 1h33m\u001b[39m\n\u001b[0m\u001b[38;5;160mL 1hr 33m\u001b[39m\n\u001b[0m\u001b[38;5;160m1hr 33m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain",
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast from a cache without a login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":47,\"sessionResetAt\":\"{iso+6180}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 120
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 1hr 33m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;111m→0.0%\u001b[39m\n\u001b[0m\u001b[38;5;111mH 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;111m→100%\u001b[39m\n\u001b[0m\u001b[38;5;160mLimit in: 1h33m\u001b[39m\n\u001b[0m\u001b[38;5;160mL 1hr 33m\u001b[39m\n\u001b[0m\u001b[38;5;160m1hr 33m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "forecast with the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "invert": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {
+                "label": "H "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "block-limit-timer",
+              "metadata": {},
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"error\":\"timeout\"}"
+        ]
+      ]
+    },
+    {
+      "name": "forecast with the limit reached by the API",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "session-usage",
+              "metadata": {
+                "hide": "at-limit"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":99,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30],[\"{now-1440}\"000,\"{now-60}\"000,42]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":100,\"sessionResetAt\":\"{iso+6180}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain",
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast after a response",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-120}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30]]}]}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast idle, with a cache that has more",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":47,\"sessionResetAt\":\"{iso+6180}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 1hr 33m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain",
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast idle, with a cache that has less",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":20,\"sessionResetAt\":\"{iso+6180}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain",
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "forecast idle, with a cache that has as much",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "block-forecast",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "block-limit-timer",
+              "metadata": {}
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":42,\"resets_at\":\"{now+6180}\"}},\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"assistant\",\"timestamp\":\"{iso-1200}\"}",
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/session-usage-history.json": {
+          "content": "{\"version\":1,\"profiles\":{\"{home}/.claude#{sha16:refresh}\":[{\"resetAt\":\"{now+6180}\"000,\"readings\":[[\"{now-3420}\"000,\"{now-1500}\"000,30]]}]}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"sessionUsage\":42,\"sessionResetAt\":\"{iso+6180}\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 60
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111m→83.2%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain",
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
       "name": "session displays resetting at {now+4530}",
       "settings": {
         "version": 4,
