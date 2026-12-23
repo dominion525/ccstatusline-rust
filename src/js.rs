@@ -59,6 +59,126 @@ pub fn parse_number(text: &str) -> Option<f64> {
     }
 }
 
+/// `Math.round(value)` for a value from 0.
+pub fn round(value: f64) -> f64 {
+    value.round()
+}
+
+/// `Date.parse(text)` for ISO 8601 dates, and times with an offset, which are
+/// what Claude Code and its API write, and for the dates of HTTP headers.
+/// JavaScript reads other forms too.
+pub fn parse_date(text: &str) -> Option<f64> {
+    parse_iso_date(text).or_else(|| parse_iso_date(&http_date_to_iso(text)?))
+}
+
+/// Rewrites a date such as `Wed, 21 Oct 2015 07:28:00 GMT`.
+fn http_date_to_iso(text: &str) -> Option<String> {
+    const MONTHS: &str = "JanFebMarAprMayJunJulAugSepOctNovDec";
+    let (_, date) = text.strip_suffix(" GMT")?.split_once(", ")?;
+    let mut parts = date.split(' ');
+    let (day, month, year, time) = (parts.next()?, parts.next()?, parts.next()?, parts.next()?);
+    let month = MONTHS.find(month).filter(|_| month.len() == 3)? / 3 + 1;
+    Some(format!("{year}-{month:02}-{day}T{time}Z"))
+}
+
+fn parse_iso_date(text: &str) -> Option<f64> {
+    let mut rest = text;
+    let year = match rest.strip_prefix(['+', '-']) {
+        Some(digits) => {
+            let is_negative = rest.starts_with('-');
+            rest = digits;
+            let year = take_digits(&mut rest, 6)?;
+            match (is_negative, year) {
+                (true, 0) => return None,
+                (true, year) => -year,
+                (false, year) => year,
+            }
+        }
+        None => take_digits(&mut rest, 4)?,
+    };
+    let mut date_part = || match rest.strip_prefix('-') {
+        Some(digits) => {
+            rest = digits;
+            take_digits(&mut rest, 2)
+        }
+        None => Some(1),
+    };
+    let month = date_part().filter(|month| (1..=12).contains(month))?;
+    let day = date_part().filter(|day| (1..=31).contains(day))?;
+    let days = days_before_month(year, month) + day - 1;
+
+    let time_ms = match rest.strip_prefix('T') {
+        Some(time) => parse_time(time)?,
+        None if rest.is_empty() => 0,
+        None => return None,
+    };
+    let ms = (days * 86_400_000 + time_ms) as f64;
+    (ms.abs() <= 8.64e15).then_some(ms)
+}
+
+/// Milliseconds since midnight UTC of a time such as `03:04:05.678+09:00`.
+fn parse_time(text: &str) -> Option<i64> {
+    let mut rest = text;
+    let hour = take_digits(&mut rest, 2)?;
+    rest = rest.strip_prefix(':')?;
+    let minute = take_digits(&mut rest, 2)?;
+    let mut second = 0;
+    let mut ms = 0;
+    if let Some(digits) = rest.strip_prefix(':') {
+        rest = digits;
+        second = take_digits(&mut rest, 2)?;
+        if let Some(fraction) = rest.strip_prefix('.') {
+            rest = fraction.trim_start_matches(|c: char| c.is_ascii_digit());
+            let digits = &fraction[..fraction.len() - rest.len()];
+            if digits.is_empty() {
+                return None;
+            }
+            ms = format!("{digits:0<3}")[..3].parse().ok()?;
+        }
+    }
+    let is_midnight_after = hour == 24 && minute == 0 && second == 0 && ms == 0;
+    if (hour > 23 && !is_midnight_after) || minute > 59 || second > 59 {
+        return None;
+    }
+
+    let offset_minutes = if rest == "Z" {
+        0
+    } else {
+        let sign = if rest.starts_with('-') { -1 } else { 1 };
+        rest = rest.strip_prefix(['+', '-'])?;
+        let hours = take_digits(&mut rest, 2)?;
+        rest = rest.strip_prefix(':').unwrap_or(rest);
+        let minutes = take_digits(&mut rest, 2)?;
+        if hours > 23 || minutes > 59 || !rest.is_empty() {
+            return None;
+        }
+        sign * (hours * 60 + minutes)
+    };
+    Some((((hour * 60 + minute - offset_minutes) * 60) + second) * 1000 + ms)
+}
+
+fn take_digits(text: &mut &str, count: usize) -> Option<i64> {
+    let digits = text.get(..count)?;
+    if !digits.bytes().all(|byte| byte.is_ascii_digit()) {
+        return None;
+    }
+    *text = &text[count..];
+    digits.parse().ok()
+}
+
+/// Days from the Unix epoch to the first of the month, in the Gregorian
+/// calendar.
+fn days_before_month(year: i64, month: i64) -> i64 {
+    // Years from March, so that a leap day is the last of its year
+    let (year, month) = if month > 2 {
+        (year, month - 3)
+    } else {
+        (year - 1, month + 9)
+    };
+    let leap_days = year.div_euclid(4) - year.div_euclid(100) + year.div_euclid(400);
+    year * 365 + leap_days + (month * 153 + 2) / 5 - 719_468
+}
+
 /// `String(value)` for a finite value from 0 up to 1e21.
 pub fn number_to_string(value: f64) -> String {
     if value > 0.0 && value < 1e-6 {
@@ -120,6 +240,53 @@ mod tests {
             (0.00000015, "1.5e-7"),
         ] {
             assert_eq!(number_to_string(value), expected);
+        }
+    }
+
+    /// The expected values are what Node 26 returns.
+    #[test]
+    fn parses_iso_dates() {
+        for (text, expected) in [
+            ("2026-01-02T03:04:05.678Z", 1_767_323_045_678.0),
+            ("2026-01-02T03:04Z", 1_767_323_040_000.0),
+            ("2026-01-02", 1_767_312_000_000.0),
+            ("2026-01", 1_767_225_600_000.0),
+            ("2026", 1_767_225_600_000.0),
+            ("2026T03:04Z", 1_767_236_640_000.0),
+            ("2026-01-02T03:04:05.6789999+00:00", 1_767_323_045_678.0),
+            ("2026-01-02T03:04:05.6Z", 1_767_323_045_600.0),
+            ("2026-01-02T03:04:05+09:00", 1_767_290_645_000.0),
+            ("2026-01-02T03:04:05+0900", 1_767_290_645_000.0),
+            ("2026-01-02T03:04:05-01:30", 1_767_328_445_000.0),
+            ("2026-01-02T03:04:05+23:59", 1_767_236_705_000.0),
+            ("2026-02-30T00:00:00Z", 1_772_409_600_000.0),
+            ("2026-01-02T24:00:00Z", 1_767_398_400_000.0),
+            ("+002026-01-02T00:00:00Z", 1_767_312_000_000.0),
+            ("-000001-01-01T00:00:00Z", -62_198_755_200_000.0),
+            ("0001-01-01", -62_135_596_800_000.0),
+            ("+275760-09-13T00:00:00Z", 8_640_000_000_000_000.0),
+        ] {
+            assert_eq!(parse_date(text), Some(expected), "{text}");
+        }
+        for text in [
+            "2026-02-32T00:00:00Z",
+            "2026-13-01",
+            "2026-00-01",
+            "2026-01-00",
+            "2026-01-02T24:00:01Z",
+            "2026-01-02T25:00Z",
+            "2026-01-02T03:60Z",
+            "2026-01-02T03:04:60Z",
+            "2026-01-02T03:04:05+24:00",
+            "2026-01-02T03:04:05+09",
+            "2026-01-02T03:04:05.Z",
+            "-000000-01-01T00:00:00Z",
+            "+275760-09-13T00:00:00.001Z",
+            "",
+            "x",
+            "２０２６",
+        ] {
+            assert_eq!(parse_date(text), None, "{text}");
         }
     }
 

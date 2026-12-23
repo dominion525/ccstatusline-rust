@@ -21,6 +21,31 @@ pub struct StatusJson {
     pub transcript_path: Option<String>,
     #[serde(default, deserialize_with = "nullable_object")]
     context_window: Option<ContextWindow>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    rate_limits: Option<RateLimits>,
+}
+
+#[derive(Debug, Deserialize)]
+struct RateLimits {
+    #[serde(default, deserialize_with = "non_null_object")]
+    seven_day: Option<RateLimit>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RateLimit {
+    used_percentage: Option<CoercedNumber>,
+    resets_at: Option<CoercedNumber>,
+}
+
+impl RateLimit {
+    pub fn used_percentage(&self) -> Option<f64> {
+        self.used_percentage.map(|CoercedNumber(percent)| percent)
+    }
+
+    /// In seconds since the Unix epoch.
+    pub fn resets_at(&self) -> Option<f64> {
+        self.resets_at.map(|CoercedNumber(seconds)| seconds)
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -73,6 +98,14 @@ where
     T::deserialize(deserializer).map(Some)
 }
 
+fn non_null_object<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    json::object(deserializer).map(Some)
+}
+
 /// An object or `null`. Serde alone would also read a struct from an array.
 fn nullable_object<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
@@ -103,6 +136,10 @@ impl StatusJson {
     pub fn total_input_tokens(&self) -> Option<f64> {
         let CoercedNumber(tokens) = self.context_window.as_ref()?.total_input_tokens?;
         Some(tokens.max(0.0))
+    }
+
+    pub fn weekly_limit(&self) -> Option<&RateLimit> {
+        self.rate_limits.as_ref()?.seven_day.as_ref()
     }
 
     pub fn parse(input: &str) -> Result<Self, Error> {

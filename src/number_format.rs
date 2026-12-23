@@ -39,16 +39,20 @@ fn decimals<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<usize>,
 #[derive(Debug, Default, Deserialize)]
 pub struct GlobalNumberFormat {
     pub token: Option<NumberFormat>,
+    pub percent: Option<NumberFormat>,
 }
 
 impl NumberFormat {
     /// The format for a token count: the global one, else the item's.
     pub fn for_tokens(item: &WidgetItem, settings: &Settings) -> Self {
-        settings
-            .number_format
-            .token
-            .or(item.number_format)
-            .unwrap_or_default()
+        let global = settings.number_format.token;
+        global.or(item.number_format).unwrap_or_default()
+    }
+
+    /// The format for a percentage: the global one, else the item's.
+    pub fn for_percents(item: &WidgetItem, settings: &Settings) -> Self {
+        let global = settings.number_format.percent;
+        global.or(item.number_format).unwrap_or_default()
     }
 
     fn effective_decimals(self, baseline: usize) -> usize {
@@ -78,6 +82,11 @@ pub fn format_tokens(count: f64, format: NumberFormat) -> String {
     } else {
         js::number_to_string(count)
     }
+}
+
+/// A percentage such as `84.5%`.
+pub fn format_percent(percent: f64, format: NumberFormat) -> String {
+    format!("{}%", format.render(percent, 1))
 }
 
 /// Ported from src/utils/__tests__/number-format.test.ts, without the cases for
@@ -154,6 +163,20 @@ mod tests {
                 expected,
                 "{count} {json}"
             );
+        }
+    }
+
+    #[test]
+    fn formats_percentages() {
+        for (percent, json, expected) in [
+            (84.5, "{}", "84.5%"),
+            (100.0, "{}", "100.0%"),
+            (100.0, r#"{"style":"compact"}"#, "100%"),
+            (84.5, r#"{"style":"compact"}"#, "84.5%"),
+            (84.4, r#"{"style":"whole"}"#, "84%"),
+            (99.9, r#"{"style":"whole"}"#, "100%"),
+        ] {
+            assert_eq!(format_percent(percent, format(json)), expected);
         }
     }
 

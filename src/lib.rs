@@ -2,10 +2,13 @@
 
 pub mod color;
 pub mod context;
+pub mod credentials;
 pub mod git;
+pub mod http;
 pub mod jj;
 pub mod js;
 pub mod json;
+pub mod node;
 pub mod number_format;
 pub mod renderer;
 pub mod settings;
@@ -15,6 +18,9 @@ pub mod terminal;
 #[cfg(test)]
 mod test_support;
 pub mod transcript;
+pub mod usage;
+pub mod usage_api;
+pub mod usage_cache;
 pub mod widgets;
 
 use std::fmt;
@@ -33,6 +39,7 @@ pub enum Error {
     UnsupportedSetting(&'static str),
     UnsupportedWidgets(Vec<String>),
     UnsupportedOption { kind: String, option: &'static str },
+    UnsupportedConfigDir,
 }
 
 impl fmt::Display for Error {
@@ -45,6 +52,12 @@ impl fmt::Display for Error {
             Error::UnsupportedSetting(name) => write!(f, "Unsupported setting: {name}"),
             Error::UnsupportedOption { kind, option } => {
                 write!(f, "Unsupported option: {kind} {option}")
+            }
+            Error::UnsupportedConfigDir => {
+                write!(
+                    f,
+                    "Unsupported: this path of Claude Code's config directory"
+                )
             }
             Error::UnsupportedWidgets(kinds) => {
                 write!(f, "Unsupported widgets: {}", kinds.join(", "))
@@ -61,7 +74,7 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
     }
     let status = StatusJson::parse(input)?;
     let settings = Settings::parse(settings)?;
-    let context = Context::new(&status, &settings, &RealSystem);
+    let context = Context::new(&status, &settings, &RealSystem)?;
 
     let mut output = String::new();
     for line in &settings.lines {
