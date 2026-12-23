@@ -10,13 +10,16 @@ use std::path::Path;
 
 use crate::node::resolve;
 
-/// For every command. They turn off fsmonitor and stop git from using a bare
-/// repository it found by searching upward.
-pub const ARGS: [&str; 4] = [
+/// For every command. They turn off fsmonitor, stop git from using a bare
+/// repository it found by searching upward, and keep `diff` from writing the index.
+/// Writing it takes .git/index.lock, even without optional locks, and runs a hook.
+pub const ARGS: [&str; 6] = [
     "-c",
     "core.fsmonitor=",
     "-c",
     "safe.bareRepository=explicit",
+    "-c",
+    "diff.autoRefreshIndex=false",
 ];
 
 /// The options that keep a command that reads the work tree from running external

@@ -575,7 +575,7 @@ mod tests {
         assert_eq!(calls.len(), 1);
         assert_eq!(
             calls[0].command,
-            "git -c core.fsmonitor= -c safe.bareRepository=explicit symbolic-ref --short HEAD"
+            format!("{HARDENED} symbolic-ref --short HEAD")
         );
         assert_eq!(calls[0].cwd.as_deref(), Some(root.str()));
         assert_eq!(
@@ -1006,7 +1006,8 @@ mod tests {
         }
     }
 
-    const HARDENED: &str = "git -c core.fsmonitor= -c safe.bareRepository=explicit";
+    const HARDENED: &str =
+        "git -c core.fsmonitor= -c safe.bareRepository=explicit -c diff.autoRefreshIndex=false";
 
     #[test]
     fn asks_for_filters_only_when_a_config_could_have_them() {
@@ -1230,6 +1231,24 @@ mod tests {
                 plain_git(&root, &repo, &["diff"]);
                 assert!(root.join("ran").exists(), "{config:?}");
             }
+        }
+
+        #[test]
+        fn does_not_run_the_hook_for_a_written_index() {
+            use std::os::unix::fs::PermissionsExt;
+
+            let (root, repo) = create("", &[]);
+            let ran = root.join("ran");
+            let hook = repo.join(".git/hooks/post-index-change");
+            fs::create_dir_all(hook.parent().unwrap()).unwrap();
+            fs::write(&hook, format!("#!/bin/sh\ntouch '{}'\n", ran.display())).unwrap();
+            fs::set_permissions(&hook, fs::Permissions::from_mode(0o755)).unwrap();
+            for command in [&STATUS[..], &["diff", "--shortstat"]] {
+                assert_eq!(execute(&root, &repo, command).as_deref(), Some(""));
+                assert!(!ran.exists(), "{command:?}");
+            }
+            plain_git(&root, &repo, &["diff", "--shortstat"]);
+            assert!(ran.exists());
         }
 
         #[test]

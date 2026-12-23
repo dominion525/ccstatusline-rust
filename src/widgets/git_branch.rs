@@ -77,7 +77,8 @@ mod tests {
     use super::*;
     use crate::test_support::{FakeSystem, TempDir, render_widget};
 
-    const GIT: &str = "git -c core.fsmonitor= -c safe.bareRepository=explicit";
+    const GIT: &str =
+        "git -c core.fsmonitor= -c safe.bareRepository=explicit -c diff.autoRefreshIndex=false";
 
     fn item(json: &str) -> WidgetItem {
         serde_json::from_str(json).unwrap()

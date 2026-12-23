@@ -1,9 +1,9 @@
 //! What rendering needs from the machine, behind a trait so tests can stand in
 //! for it.
 
-use std::io::Read;
+use std::io::{self, Read};
 use std::path::PathBuf;
-use std::process::{Child, Command, Stdio};
+use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -13,6 +13,9 @@ use crate::http::{self, Request, Response};
 /// A program that blocks (a slow network filesystem, a held lock) must not hold
 /// up the status line.
 const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
+
+/// How long a program that is told to stop may take to clean up.
+const STOP_TIMEOUT: Duration = Duration::from_secs(1);
 
 /// The output size at which Node's execFileSync, and so the original, gives up
 /// unless told otherwise.
@@ -145,7 +148,7 @@ fn run_with_timeout(
     let output = match receiver.recv_timeout(timeout) {
         Ok(Ok(output)) if output.len() <= max_output_bytes => output,
         result => {
-            kill(&mut child);
+            stop(&mut child);
             return Err(match result {
                 Err(mpsc::RecvTimeoutError::Timeout) => RunError::TimedOut,
                 _ => RunError::Failed,
@@ -153,23 +156,45 @@ fn run_with_timeout(
         }
     };
     // A program can close its output and keep running
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) if status.success() => return Ok(output),
-            Ok(Some(_)) => return Err(RunError::Failed),
-            Ok(None) if Instant::now() < deadline => thread::sleep(Duration::from_micros(100)),
-            result => {
-                kill(&mut child);
-                return Err(match result {
-                    Ok(_) => RunError::TimedOut,
-                    Err(_) => RunError::Failed,
-                });
-            }
+    match wait_until(&mut child, deadline) {
+        Ok(Some(status)) if status.success() => Ok(output),
+        Ok(Some(_)) => Err(RunError::Failed),
+        result => {
+            stop(&mut child);
+            Err(match result {
+                Ok(_) => RunError::TimedOut,
+                Err(_) => RunError::Failed,
+            })
         }
     }
 }
 
-fn kill(child: &mut Child) {
+/// `None` when the program still runs at the deadline.
+fn wait_until(child: &mut Child, deadline: Instant) -> io::Result<Option<ExitStatus>> {
+    loop {
+        let status = child.try_wait()?;
+        if status.is_some() || Instant::now() >= deadline {
+            return Ok(status);
+        }
+        thread::sleep(Duration::from_micros(100));
+    }
+}
+
+/// Ends the program. Killed right away, git would leave its lock files behind, so
+/// it's asked to stop first.
+fn stop(child: &mut Child) {
+    // The standard library can only kill
+    let asked = Command::new("kill")
+        .arg(child.id().to_string())
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status();
+    if asked.is_ok_and(|status| status.success())
+        && let Ok(Some(_)) = wait_until(child, Instant::now() + STOP_TIMEOUT)
+    {
+        return;
+    }
     let _ = child.kill();
     let _ = child.wait();
 }
@@ -203,6 +228,24 @@ mod tests {
             assert_eq!(result, Err(RunError::TimedOut), "{script}");
             assert!(started.elapsed() < Duration::from_secs(4), "{script}");
         }
+    }
+
+    #[test]
+    fn lets_a_program_clean_up_but_does_not_wait_for_it_forever() {
+        let root = crate::test_support::TempDir::new();
+        let cleaned = root.join("cleaned");
+        let cleans_up = format!(
+            "trap \"touch '{}'; exit\" TERM; while :; do sleep 0.05; done",
+            cleaned.display()
+        );
+        let ignores = "trap '' TERM; while :; do sleep 0.05; done";
+        for script in [&cleans_up, ignores] {
+            let started = Instant::now();
+            let result = sh(script, Duration::from_millis(500));
+            assert_eq!(result, Err(RunError::TimedOut), "{script}");
+            assert!(started.elapsed() < Duration::from_secs(4), "{script}");
+        }
+        assert!(cleaned.exists());
     }
 
     #[test]
