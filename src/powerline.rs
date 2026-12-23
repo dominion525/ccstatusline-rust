@@ -3,16 +3,15 @@
 
 mod themes;
 
+use std::borrow::Cow;
 use std::ops::RangeInclusive;
 
-use crate::color::{self, ansi_code};
+use crate::color::{self, ColorLevel, ansi_code};
+use crate::gradient::{Gradient, is_gradient};
 use crate::renderer::{active_override, default_color, non_empty, padding_sides};
 use crate::settings::{Dim, Merge, PowerlineConfig, Settings, WidgetItem};
+use crate::terminal_width;
 use crate::width;
-
-/// Columns left free at the right edge for the padding Claude Code puts around
-/// the status line.
-const RESERVED_COLUMNS: usize = 5;
 
 const BOLD: &str = "\x1b[1m";
 const DIM: &str = "\x1b[2m";
@@ -77,7 +76,7 @@ impl<'a> Powerline<'a> {
             config,
             theme: theme.and_then(|name| themes::get(name, settings.color_level)),
             lines,
-            columns: terminal_columns.map(|columns| columns.saturating_sub(RESERVED_COLUMNS)),
+            columns: terminal_columns.map(terminal_width::usable),
         }
     }
 
@@ -93,6 +92,8 @@ impl<'a> Powerline<'a> {
             .iter()
             .map(|block| self.block_colors(block, &mut position))
             .collect();
+
+        let mut gradient = self.text_gradient(line);
 
         // The text between flex separators
         let mut parts = vec![String::new()];
@@ -112,7 +113,7 @@ impl<'a> Powerline<'a> {
 
             let bold = self.settings.global_bold || block.item.bold;
             let dim = block.item.dim == Dim::All;
-            self.push_block(result, block, colors[i]);
+            self.push_block(result, block, colors[i], gradient.as_mut());
             // Bold goes on through what follows, dim doesn't
             let bold_goes_on = has_separator || has_end_cap;
             if dim && bold && bold_goes_on {
@@ -145,10 +146,9 @@ impl<'a> Powerline<'a> {
             parts.extend((0..line.flex_after).map(|_| String::new()));
         }
 
-        let result = self.join(&parts);
         let result = match self.columns {
-            Some(columns) => width::truncate(&result, columns),
-            None => result,
+            Some(columns) => width::truncate(&width::spread(&parts, columns), columns),
+            None => parts.join(" "),
         };
         (result, position)
     }
@@ -167,9 +167,24 @@ impl<'a> Powerline<'a> {
         if !block.merges_with_next {
             position.colors += 1;
         }
+        // Separators keep their colors under a gradient
         let overriding = active_override(&self.settings.override_foreground_color);
+        let overriding = overriding.filter(|color| !is_gradient(color));
         colors.foreground = overriding.or(colors.foreground);
         colors
+    }
+
+    /// The gradient over the text of all blocks, if the settings have one.
+    fn text_gradient(&self, line: &Line) -> Option<TextGradient> {
+        let color = active_override(&self.settings.override_foreground_color)?;
+        let gradient = Gradient::parse(color)?;
+        let widths = line.blocks.iter().map(|block| width::of(&block.content));
+        let total = widths.sum();
+        (total > 1 && !self.settings.color_level.is_basic()).then_some(TextGradient {
+            gradient,
+            column: 0,
+            total,
+        })
     }
 
     fn code(&self, color: Option<&str>, background: bool) -> String {
@@ -178,7 +193,13 @@ impl<'a> Powerline<'a> {
         })
     }
 
-    fn push_block(&self, result: &mut String, block: &Block, colors: BlockColors) {
+    fn push_block(
+        &self,
+        result: &mut String,
+        block: &Block,
+        colors: BlockColors,
+        gradient: Option<&mut TextGradient>,
+    ) {
         let bold = self.settings.global_bold || block.item.bold;
         if bold {
             result.push_str(BOLD);
@@ -186,12 +207,17 @@ impl<'a> Powerline<'a> {
         if block.item.dim == Dim::All {
             result.push_str(DIM);
         }
-        result.push_str(&self.code(colors.foreground, false));
+        if gradient.is_none() {
+            result.push_str(&self.code(colors.foreground, false));
+        }
         result.push_str(&self.code(colors.background, true));
+        let mut content = Cow::Borrowed(&block.content);
         if block.item.dim == Dim::Parentheses {
-            result.push_str(&color::dim_parentheses(&block.content, bold));
-        } else {
-            result.push_str(&block.content);
+            content = Cow::Owned(color::dim_parentheses(&content, bold));
+        }
+        match gradient {
+            Some(gradient) => result.push_str(&gradient.paint(&content, self.settings.color_level)),
+            None => result.push_str(&content),
         }
         result.push_str(END_BACKGROUND);
         result.push_str(END_FOREGROUND);
@@ -249,22 +275,22 @@ impl<'a> Powerline<'a> {
             (None, None) => result.push_str(separator),
         }
     }
+}
 
-    /// Joins the parts by gaps that together fill the terminal.
-    fn join(&self, parts: &[String]) -> String {
-        let gaps = parts.len() - 1;
-        let Some(columns) = self.columns.filter(|_| gaps > 0) else {
-            return parts.join(" ");
-        };
-        let taken: usize = parts.iter().map(|part| width::of(part)).sum();
-        let free = columns.saturating_sub(taken);
-        let mut result = parts[0].clone();
-        for (gap, part) in parts[1..].iter().enumerate() {
-            let size = free / gaps + usize::from(gap < free % gaps);
-            result.push_str(&" ".repeat(size));
-            result.push_str(part);
-        }
-        result
+struct TextGradient {
+    gradient: Gradient,
+    /// Where the next block's text starts.
+    column: usize,
+    total: usize,
+}
+
+impl TextGradient {
+    fn paint(&mut self, text: &str, level: ColorLevel) -> String {
+        let painted = self
+            .gradient
+            .paint_columns(text, level, self.column, self.total);
+        self.column = painted.1;
+        painted.0
     }
 }
 

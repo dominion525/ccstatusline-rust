@@ -51,7 +51,7 @@ fn extends(c: char) -> bool {
 
 /// The characters that are drawn as one at the start of text without escape
 /// sequences, and the text after them.
-fn split_cluster(text: &str) -> (&str, &str) {
+pub fn split_cluster(text: &str) -> (&str, &str) {
     let mut chars = text.chars();
     let Some(first) = chars.next() else {
         return ("", "");
@@ -72,7 +72,7 @@ fn split_cluster(text: &str) -> (&str, &str) {
     text.split_at(text.len() - rest.len())
 }
 
-fn cluster_width(cluster: &str) -> usize {
+pub fn cluster_width(cluster: &str) -> usize {
     if let [b' '..=b'~'] = cluster.as_bytes() {
         return 1;
     }
@@ -211,6 +211,23 @@ pub fn of(text: &str) -> usize {
         rest = after;
     }
     width
+}
+
+/// Joins parts by gaps that together fill a number of columns.
+pub fn spread(parts: &[String], columns: usize) -> String {
+    let gaps = parts.len().saturating_sub(1);
+    if gaps == 0 {
+        return parts.concat();
+    }
+    let taken: usize = parts.iter().map(|part| of(part)).sum();
+    let free = columns.saturating_sub(taken);
+    let mut result = parts[0].clone();
+    for (gap, part) in parts[1..].iter().enumerate() {
+        let size = free / gaps + usize::from(gap < free % gaps);
+        result.push_str(&" ".repeat(size));
+        result.push_str(part);
+    }
+    result
 }
 
 /// The text cut to a number of columns, dots included. A hyperlink that the cut

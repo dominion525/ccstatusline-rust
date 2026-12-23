@@ -4,14 +4,25 @@ use std::borrow::Cow;
 
 use crate::color::{self, Style};
 use crate::context::Context;
+use crate::gradient::{Gradient, is_gradient};
 use crate::js;
-use crate::settings::{Dim, PaddingSide, Settings, WidgetItem};
+use crate::settings::{Merge, PaddingSide, Settings, WidgetItem};
 use crate::terminal;
+use crate::terminal_width;
 use crate::widgets;
+use crate::width;
 
 struct Element<'a> {
+    /// Nothing for a flex separator.
     content: String,
     item: &'a WidgetItem,
+    merges_with_next: bool,
+}
+
+impl Element<'_> {
+    fn is_widget(&self) -> bool {
+        !self.item.is_separator() && !self.item.is_flex_separator()
+    }
 }
 
 /// The text of each item.
@@ -26,9 +37,29 @@ pub fn widget_texts(
         .collect()
 }
 
-pub fn render_line(items: &[WidgetItem], texts: &[Option<String>], settings: &Settings) -> String {
-    let elements = build_elements(items, texts, settings);
-    join_elements(&elements, settings)
+pub fn render_line(
+    items: &[WidgetItem],
+    texts: &[Option<String>],
+    settings: &Settings,
+    terminal_columns: Option<usize>,
+) -> String {
+    let mut elements = build_elements(items, texts, settings);
+    let line = match terminal_columns.map(terminal_width::usable) {
+        Some(columns) => {
+            let parts = join_elements(&elements, settings);
+            width::truncate(&width::spread(&parts, columns), columns)
+        }
+        None => {
+            drop_spacing_beside_flex(&mut elements, settings);
+            let gap = color::gray(" | ", settings.color_level);
+            join_elements(&elements, settings).join(&gap)
+        }
+    };
+    // After the cut, which would take the end of the color away
+    match active_override(&settings.override_foreground_color).and_then(Gradient::parse) {
+        Some(gradient) => gradient.paint_line(&line, settings.color_level),
+        None => line,
+    }
 }
 
 /// The widget's text; `None` for separators, unknown widgets and widgets with
@@ -67,17 +98,28 @@ fn build_elements<'a>(
                 }
             }
             let content = render_separator(item, &items[boundary.content_index], settings);
-            elements.push(Element { content, item });
+            elements.push(Element {
+                content,
+                item,
+                merges_with_next: false,
+            });
+        } else if item.is_flex_separator() {
+            elements.push(Element {
+                content: String::new(),
+                item,
+                merges_with_next: false,
+            });
         } else if let Some(text) = &texts[index] {
             let style = Style {
                 foreground: item.color.as_deref().or(default_color(item)),
                 background: item.background_color.as_deref(),
                 bold: item.bold,
-                dim: item.dim == Dim::All,
+                dim: item.dim,
             };
             elements.push(Element {
                 content: apply_style(text, style, settings),
                 item,
+                merges_with_next: merge_goes_on(items, texts, index),
             });
         }
     }
@@ -90,6 +132,34 @@ fn build_elements<'a>(
     elements
 }
 
+/// Whether the item is merged with what follows. Merging ends at a widget that
+/// renders nothing, unless that is merged onward too.
+fn merge_goes_on(items: &[WidgetItem], texts: &[Option<String>], index: usize) -> bool {
+    let ends_at = |(item, text): (&WidgetItem, &Option<String>)| {
+        if item.is_separator() || item.is_flex_separator() || text.is_some() {
+            Some(false)
+        } else {
+            (item.merge == Merge::No).then_some(true)
+        }
+    };
+    let mut following = items.iter().zip(texts).skip(index + 1);
+    items[index].merge != Merge::No && following.find_map(ends_at) != Some(true)
+}
+
+/// Without a width, a flex separator becomes a visible one, which needs no space
+/// beside it.
+fn drop_spacing_beside_flex(elements: &mut Vec<Element>, settings: &Settings) {
+    let is_flex = |element: Option<&Element>| element.is_some_and(|e| e.item.is_flex_separator());
+    for index in (0..elements.len()).rev() {
+        let previous = index.checked_sub(1).and_then(|index| elements.get(index));
+        if is_spacing_separator(elements[index].item, settings)
+            && (is_flex(previous) || is_flex(elements.get(index + 1)))
+        {
+            elements.remove(index);
+        }
+    }
+}
+
 struct Boundary {
     /// The widget with content that the separator follows.
     content_index: usize,
@@ -100,7 +170,8 @@ struct Boundary {
 /// render nothing don't break its tie to the content before them, but a visible
 /// separator in between owns that boundary, and a spacing-only one gives it up.
 /// Separators next to each other form one run and all render; only the first of
-/// a run replaces the spacing before it.
+/// a run replaces the spacing before it. Widgets that are merged across the empty
+/// ones leave no place for a separator.
 fn find_boundary(
     items: &[WidgetItem],
     texts: &[Option<String>],
@@ -110,6 +181,7 @@ fn find_boundary(
     let mut found_spacing = false;
     let mut follows_separator_in_run = false;
     let mut crossed_empty_widget = false;
+    let mut crossed_unmerged_widget = false;
     for (previous_index, previous) in items[..index].iter().enumerate().rev() {
         if previous.is_separator() {
             if !crossed_empty_widget {
@@ -119,13 +191,18 @@ fn find_boundary(
             } else {
                 return None;
             }
+        } else if previous.is_flex_separator() {
+            return None;
         } else if texts[previous_index].is_some() {
-            return Some(Boundary {
+            let merges_across =
+                previous.merge != Merge::No && crossed_empty_widget && !crossed_unmerged_widget;
+            return (!merges_across).then_some(Boundary {
                 content_index: previous_index,
                 replaces_spacing_separator: found_spacing && !follows_separator_in_run,
             });
         } else {
             crossed_empty_widget = true;
+            crossed_unmerged_widget |= previous.merge == Merge::No;
         }
     }
     None
@@ -152,7 +229,7 @@ fn render_separator(item: &WidgetItem, previous: &WidgetItem, settings: &Setting
             foreground: item.color.as_deref().or(Some("brightBlack")),
             background: item.background_color.as_deref(),
             bold: item.bold,
-            dim: item.dim == Dim::All,
+            dim: item.dim,
         }
     };
     apply_style(
@@ -168,7 +245,7 @@ fn inherited_style(previous: &WidgetItem) -> Style<'_> {
         foreground: non_empty(&previous.color).or(default_color(previous)),
         background: previous.background_color.as_deref(),
         bold: previous.bold,
-        dim: previous.dim == Dim::All,
+        dim: previous.dim,
     }
 }
 
@@ -191,17 +268,25 @@ pub fn padding_sides(settings: &Settings) -> (&str, &str) {
     }
 }
 
-fn join_elements(elements: &[Element], settings: &Settings) -> String {
+/// The padded text between flex separators.
+fn join_elements(elements: &[Element], settings: &Settings) -> Vec<String> {
     let separator = non_empty(&settings.default_separator).map(format_separator);
     let has_override = active_override(&settings.override_background_color).is_some()
         || active_override(&settings.override_foreground_color).is_some();
     let (leading, trailing) = padding_sides(settings);
 
+    let mut parts = Vec::new();
     let mut line = String::new();
     for (index, element) in elements.iter().enumerate() {
-        if let (Some(separator), Some(previous)) = (separator, index.checked_sub(1)) {
+        if element.item.is_flex_separator() {
+            parts.push(std::mem::take(&mut line));
+            continue;
+        }
+        let previous = index.checked_sub(1).map(|index| &elements[index]);
+        let beside = previous.filter(|e| !e.item.is_flex_separator() && !e.merges_with_next);
+        if let (Some(separator), Some(previous)) = (separator, beside) {
             if settings.inherit_separator_colors {
-                let style = inherited_style(elements[previous].item);
+                let style = inherited_style(previous.item);
                 line.push_str(&apply_style(separator, style, settings));
             } else if has_override {
                 line.push_str(&apply_style(separator, Style::default(), settings));
@@ -232,17 +317,31 @@ fn join_elements(elements: &[Element], settings: &Settings) -> String {
                 color::reset(side, settings.color_level)
             }
         };
-        line.push_str(&pad(leading));
+        let is_tight = |e: &Element| e.merges_with_next && e.item.merge == Merge::WithoutPadding;
+        if !previous.is_some_and(is_tight) {
+            line.push_str(&pad(leading));
+        }
         line.push_str(&element.content);
-        line.push_str(&pad(trailing));
+        if !(is_tight(element) && elements.get(index + 1).is_some_and(Element::is_widget)) {
+            line.push_str(&pad(trailing));
+        }
     }
-    line
+    parts.push(line);
+    parts
 }
 
 /// Applies a style with the global overrides on top.
 fn apply_style(text: &str, style: Style, settings: &Settings) -> String {
+    let foreground = match active_override(&settings.override_foreground_color) {
+        // Colors the finished line instead
+        Some(color) if is_gradient(color) => {
+            let is_basic = settings.color_level.is_basic();
+            style.foreground.filter(|_| is_basic)
+        }
+        overriding => overriding.or(style.foreground),
+    };
     let style = Style {
-        foreground: active_override(&settings.override_foreground_color).or(style.foreground),
+        foreground,
         background: active_override(&settings.override_background_color).or(style.background),
         bold: settings.global_bold || style.bold,
         dim: style.dim,
@@ -261,4 +360,45 @@ pub fn non_empty(value: &Option<String>) -> Option<&str> {
 
 pub fn active_override(color: &Option<String>) -> Option<&str> {
     non_empty(color).filter(|color| *color != "none")
+}
+
+/// Ported from src/utils/__tests__/renderer-separator-collapse.test.ts and
+/// renderer-flex-width.test.ts, as far as they need an unknown width. The rest is
+/// compared with the original in tests/parity.rs.
+#[cfg(test)]
+mod tests {
+    use serde_json::{Value, json};
+
+    use super::*;
+
+    /// Renders a line in which `texts` holds the text of each item, if it has one.
+    fn render(items: Value, texts: &[&str], color_level: u8) -> String {
+        let settings = json!({"version": 4, "colorLevel": color_level, "lines": [items]});
+        let settings = Settings::parse(&settings.to_string()).unwrap();
+        let texts: Vec<_> = texts
+            .iter()
+            .map(|text| (!text.is_empty()).then(|| text.to_string()))
+            .collect();
+        render_line(&settings.lines[0], &texts, &settings, None)
+    }
+
+    #[test]
+    fn shows_a_flex_separator_as_a_visible_one_without_a_width() {
+        let items =
+            json!([{"type": "x"}, {"type": "flex-separator"}, {"type": "x"}, {"type": "x"}]);
+        let texts = ["left", "", "FLEX", "right"];
+        assert_eq!(render(items.clone(), &texts, 0), "left | FLEXright");
+        assert_eq!(render(items, &texts, 2), "left\x1b[90m | \x1b[39mFLEXright");
+    }
+
+    #[test]
+    fn drops_spacing_beside_a_flex_separator_without_a_width() {
+        let space = json!({"type": "separator", "character": " "});
+        let flex = json!({"type": "flex-separator"});
+        let x = json!({"type": "x"});
+        assert_eq!(
+            render(json!([x, space, x, flex, x]), &["A", "", "", "", "C"], 0),
+            "A | C"
+        );
+    }
 }

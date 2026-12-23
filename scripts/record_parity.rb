@@ -612,6 +612,39 @@ add_power.('aligned with wide padding', [[model, version], [version, model]], se
   add "powerline in #{name}", [[model, flex, version]], env:, powerline: { enabled: true }
 end
 
+# Merging, flex separators and the width of the terminal, without Powerline
+add_wide = ->(name, lines, columns: 60, input: STATUS, **settings) { add name, lines, input:, env: { 'COLUMNS' => columns.to_s }, **settings }
+[true, 'no-padding'].each do |merge|
+  joined = [[model(merge:), version, model], [model(merge:), empty, version], [model(merge:), gap, sep, version], [model(merge:), empty, sep, version], [model(merge:), sep, version], [model(merge:), flex, version], [model(merge:), empty], [model(merge:), gap]]
+  %w[both left right].each { |side| add_wide.("merge #{merge} with padding #{side}", joined, defaultPadding: ' ', defaultPaddingSide: side) }
+  add_wide.("merge #{merge} with a default separator", joined, defaultPadding: ' ', defaultSeparator: '|', inheritSeparatorColors: true)
+  add_wide.("merge #{merge} with backgrounds", joined.map { |line| line.map { _1.key?(:type) && _1[:type] == 'model' ? _1.merge(backgroundColor: 'bgBlue') : _1 } }, defaultPadding: ' ')
+end
+flexed = [[model, flex, version], [flex, model], [model, flex], [model, flex, flex, version, flex, model], [model, sep, flex, sep, version], [model, sep(' '), empty, flex, version], [model, flex, empty, sep, version], [flex], [model, version]]
+[5, 6, 9, 20, 41, 60].each { |columns| add_wide.("flex separators in #{columns} columns", flexed, columns:) }
+add_wide.('flex separators with default separators and padding', flexed, defaultPadding: ' ', defaultSeparator: ',')
+add_wide.('flex separators with overrides', flexed, defaultPadding: ' ', defaultSeparator: ',', overrideForegroundColor: 'red', overrideBackgroundColor: 'bgWhite')
+names.each { |name| [6, 9, 14, 22].each { |columns| add_wide.("#{name.inspect} cut to #{columns} columns", [[model(rawValue: true, bold: true), flex, version]], columns:, input: { model: name, version: '1.2' }) } }
+parens = [[model(dim: 'parens', metadata: { label: '(a) (b' }), sep, version(dim: 'parens'), sep, model(dim: 'parens', bold: true, metadata: { label: '((x)' })]]
+add_wide.('dim parentheses', parens, input: { model: 'A (b) c', version: '(1)' }, inheritSeparatorColors: true)
+add_wide.('dim parentheses in separators', [[model, sep('(', dim: 'parens'), sep('(-)', dim: 'parens'), version]])
+
+# Gradients
+presets = %w[atlas cristal teen mind morning vice passion fruit instagram retro summer rainbow pastel ATLAS]
+specs = ['FF0000-0000FF', 'hex:112233,#ABCDEF , 00ff00', 'FF0000', 'x,y', '', '000000-ffffff', '808080-818181', 'hex:FF0000-hex:0000FF', 'zz-FF0000-00FF00'].map { "gradient:#{_1}" }
+(0..3).each do |level|
+  add_wide.("gradient presets at level #{level}", presets.map { |name| [model(color: "gradient:#{name}")] }, colorLevel: level)
+  add_wide.("gradients at level #{level}", specs.map { |spec| [model(color: spec), sep, version(backgroundColor: spec), sep(color: spec), version(color: spec, bold: true, dim: 'parens')] }, columns: 90, colorLevel: level)
+  specs.each { |spec| add_wide.("gradient #{spec} over lines at level #{level}", [*flexed, *parens], columns: 40, colorLevel: level, overrideForegroundColor: spec, defaultPadding: ' ', defaultSeparator: '|') }
+  [specs[0], specs[2], 'gradient:retro'].each do |spec|
+    add_power.("gradient #{spec} at level #{level}", [colored, [model(dim: 'parens'), flex, version(merge: true), model], [model]], columns: 80, settings: { colorLevel: level, overrideForegroundColor: spec }, startCaps: ['<'], endCaps: ['>'], autoAlign: true)
+  end
+  add_power.("gradient colors at level #{level}", [specs.first(4).flat_map { [model(color: _1), version(backgroundColor: _1)] }], settings: { colorLevel: level }, endCaps: ['>'])
+end
+add_wide.('gradient background override', [[model, sep, version]], overrideBackgroundColor: specs[0], defaultPadding: ' ')
+add_wide.('gradient inherited by separators', [[model(color: specs[0]), sep, version]], inheritSeparatorColors: true)
+names.each { |name| add_wide.("gradient over #{name.inspect}", [[model(color: specs[0])], [model, sep, version]], input: { model: name, version: '1.2' }, colorLevel: 3); add_wide.("gradient line over #{name.inspect}", [[model, sep, version]], input: { model: name, version: '1.2' }, overrideForegroundColor: specs[0]) }
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

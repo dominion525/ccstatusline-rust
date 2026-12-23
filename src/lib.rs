@@ -6,6 +6,7 @@ pub mod context;
 mod context_window;
 pub mod credentials;
 pub mod git;
+mod gradient;
 pub mod http;
 pub mod jj;
 pub mod js;
@@ -86,10 +87,11 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
     let texts: Vec<_> = lines
         .map(|items| renderer::widget_texts(items, &settings, &context))
         .collect();
-    let powerline = settings.powerline.enabled.then(|| {
-        let columns = terminal_width::detect(&RealSystem, std::process::id());
-        Powerline::new(&settings, &texts, columns)
-    });
+    let columns = terminal_width::detect(&RealSystem, std::process::id());
+    let powerline = settings
+        .powerline
+        .enabled
+        .then(|| Powerline::new(&settings, &texts, columns));
 
     let mut output = String::new();
     let mut position = Position::default();
@@ -97,7 +99,7 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
         let (rendered, next_position) = match &powerline {
             Some(powerline) => powerline.render_line(index, position),
             None => (
-                renderer::render_line(items, &texts[index], &settings),
+                renderer::render_line(items, &texts[index], &settings, columns),
                 position,
             ),
         };
