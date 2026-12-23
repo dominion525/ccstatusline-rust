@@ -3,6 +3,7 @@
 mod block_timer;
 mod context_usage;
 mod git_branch;
+mod git_changes;
 mod git_status;
 mod git_worktree;
 mod model;
@@ -39,7 +40,10 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-percentage" => Some(&context_usage::ContextPercentage),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-branch" => Some(&git_branch::GitBranch),
+        "git-changes" => Some(&git_changes::GitChanges::Both),
         "git-clean-status" => Some(&git_status::GitCleanStatus),
+        "git-deletions" => Some(&git_changes::GitChanges::Deletions),
+        "git-insertions" => Some(&git_changes::GitChanges::Insertions),
         "git-staged" => Some(&git_status::STAGED),
         "git-staged-files" => Some(&git_status::STAGED_FILES),
         "git-status" => Some(&git_status::GitStatus),
@@ -70,9 +74,6 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 /// old name for `git-review`. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
     "output-style",
-    "git-changes",
-    "git-insertions",
-    "git-deletions",
     "git-root-dir",
     "git-review",
     "git-ci-status",

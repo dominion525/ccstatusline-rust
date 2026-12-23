@@ -101,6 +101,28 @@ impl FileStatus {
     }
 }
 
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct LineChanges {
+    pub insertions: u64,
+    pub deletions: u64,
+}
+
+impl LineChanges {
+    /// Reads what `git diff --shortstat` prints, such as
+    /// ` 2 files changed, 1 insertion(+), 3 deletions(-)`. It leaves out zeros.
+    fn parse(output: &str) -> Self {
+        let count = |unit| {
+            let mut parts = output.split(", ").filter_map(|part| part.split_once(' '));
+            let (count, _) = parts.find(|(_, rest)| rest.starts_with(unit))?;
+            count.parse().ok()
+        };
+        LineChanges {
+            insertions: count("insertion").unwrap_or(0),
+            deletions: count("deletion").unwrap_or(0),
+        }
+    }
+}
+
 impl<'a> Git<'a> {
     pub fn new(system: &'a dyn System, cwd: Option<&'a str>, cache_ttl_seconds: f64) -> Self {
         Git {
@@ -120,6 +142,17 @@ impl<'a> Git<'a> {
     pub fn file_status(&self) -> FileStatus {
         let output = self.run("status --porcelain -z");
         FileStatus::parse(&output.unwrap_or_default())
+    }
+
+    /// The staged and unstaged changes together. None where git fails.
+    pub fn line_changes(&self) -> LineChanges {
+        let read = |command| LineChanges::parse(&self.run(command).unwrap_or_default());
+        let unstaged = read("diff --shortstat");
+        let staged = read("diff --cached --shortstat");
+        LineChanges {
+            insertions: unstaged.insertions + staged.insertions,
+            deletions: unstaged.deletions + staged.deletions,
+        }
     }
 
     pub fn short_sha(&self) -> Option<String> {
@@ -437,7 +470,8 @@ fn read_git_file(path: &Path, directory: &Path) -> Option<PathBuf> {
 }
 
 /// Ported from src/utils/__tests__/git.test.ts and git-hardening-exec.test.ts. The
-/// tests for reading diff belong to widgets this port doesn't have yet, and those for finding git.exe to Windows.
+/// tests for counting conflicts belong to a widget this port doesn't have yet, and
+/// those for finding git.exe to Windows.
 #[cfg(test)]
 mod tests {
     use std::time::Duration;
@@ -833,6 +867,39 @@ mod tests {
             };
             assert_eq!(FileStatus::parse(output), expected, "{output:?}");
         }
+    }
+
+    #[test]
+    fn reads_changed_lines() {
+        for (output, insertions, deletions) in [
+            ("", 0, 0),
+            (" 1 file changed, 1 insertion(+), 1 deletion(-)", 1, 1),
+            (
+                " 3 files changed, 20 insertions(+), 14 deletions(-)",
+                20,
+                14,
+            ),
+            (" 1 file changed, 3 deletions(-)", 0, 3),
+            (" 1 file changed, 2 insertions(+)", 2, 0),
+            (" 1 file changed, 0 insertions(+), 0 deletions(-)", 0, 0),
+        ] {
+            let expected = LineChanges {
+                insertions,
+                deletions,
+            };
+            assert_eq!(LineChanges::parse(output), expected, "{output:?}");
+        }
+    }
+
+    #[test]
+    fn adds_changed_lines_and_counts_none_where_git_fails() {
+        let system = FakeSystem::new([Some(" 1 file changed, 2 insertions(+)"), None]);
+        let expected = LineChanges {
+            insertions: 2,
+            deletions: 0,
+        };
+        assert_eq!(Git::new(&system, None, 5.0).line_changes(), expected);
+        assert_eq!(system.calls().len(), 2);
     }
 
     const HARDENED: &str = "git -c core.fsmonitor= -c safe.bareRepository=explicit";

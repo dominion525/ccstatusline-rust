@@ -68067,6 +68067,1732 @@
       "locks": []
     },
     {
+      "name": "git diff in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(▲7,24)\u001b[39m\n\u001b[0m\u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m▲7\u001b[39m\n\u001b[0m\u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m24\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in changes/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/changes/sub\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(+7,-24)\u001b[39m | \u001b[38;5;178m(▲7,24)\u001b[39m\n\u001b[0m\u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m+7\u001b[39m | \u001b[38;5;70m▲7\u001b[39m\n\u001b[0m\u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m-24\u001b[39m | \u001b[38;5;160m24\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+8,-0)\u001b[39m | \u001b[38;5;178m(+8,-0)\u001b[39m | \u001b[38;5;178m(+8,-0)\u001b[39m | \u001b[38;5;178m(+8,-0)\u001b[39m | \u001b[38;5;178m(▲8,0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+8\u001b[39m | \u001b[38;5;70m+8\u001b[39m | \u001b[38;5;70m+8\u001b[39m | \u001b[38;5;70m+8\u001b[39m | \u001b[38;5;70m▲8\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in filter-upper",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-upper\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(▲0,0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m▲0\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in filter-a=b",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/filter-a=b\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(▲0,0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m▲0\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(▲0,0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m▲0\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(▲0,0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m▲0\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in unborn",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/unborn\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(▲0,0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m▲0\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(+0,-0)\u001b[39m | \u001b[38;5;178m(▲0,0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m+0\u001b[39m | \u001b[38;5;70m▲0\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m-0\u001b[39m | \u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/missing\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in main/malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/malformed\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in main/.git",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main/.git\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff in planted/repo.git/refs",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            },
+            {
+              "id": "1",
+              "type": "git-changes",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-changes",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            },
+            {
+              "id": "1",
+              "type": "git-insertions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-insertions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            },
+            {
+              "id": "1",
+              "type": "git-deletions",
+              "rawValue": true,
+              "character": "x"
+            },
+            {
+              "id": "2",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-deletions",
+              "metadata": {
+                "hide": "zero"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/planted/repo.git/refs\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m | \u001b[38;5;178m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m | \u001b[38;5;70m(no git)\u001b[39m\n\u001b[0m\u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m | \u001b[38;5;160m(no git)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff beside git status in changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/changes\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+7,-24)\u001b[39m\n\u001b[0m\u001b[38;5;70m+7\u001b[39m\n\u001b[0m\u001b[38;5;160m-24\u001b[39m\n\u001b[0m\u001b[38;5;178m+*?\u001b[39m\n\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git diff beside git status in conflict",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-changes"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-insertions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/conflict\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(+8,-0)\u001b[39m\n\u001b[0m\u001b[38;5;70m+8\u001b[39m\n\u001b[0m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m!+*\u001b[39m\n\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "weekly-usage in a profile without a login",
       "settings": {
         "version": 4,
