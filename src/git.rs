@@ -5,8 +5,8 @@ mod hardening;
 use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ffi::OsStr;
-use std::fs;
-use std::io;
+use std::fs::{self, File};
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
@@ -32,6 +32,9 @@ const ENV: [(&str, &str); 3] = [
 /// `git config` would read the file this names, and nothing else does. Filters found
 /// that way aren't those that `status` and `diff` run.
 const REMOVED_ENV: [&str; 1] = ["GIT_CONFIG"];
+
+/// Far more than any file that git keeps its settings in.
+const MAX_FILE_BYTES: u64 = 10 * 1024 * 1024;
 
 const CACHE_VERSION: u8 = 1;
 
@@ -410,7 +413,7 @@ fn config_directories(start: &Path) -> Option<Vec<PathBuf>> {
         let git_dir = match fs::metadata(&git_path) {
             Ok(metadata) if metadata.is_dir() => Some(git_path),
             Ok(_) => {
-                let content = String::from_utf8(fs::read(&git_path).ok()?).ok()?;
+                let content = String::from_utf8(read_file(&git_path).ok()?).ok()?;
                 let target = content.strip_prefix("gitdir: ")?;
                 Some(ancestor.join(target.trim_end_matches(['\r', '\n'])))
             }
@@ -421,7 +424,7 @@ fn config_directories(start: &Path) -> Option<Vec<PathBuf>> {
         let is_git_dir = fs::symlink_metadata(ancestor.join("HEAD")).is_ok();
         let own = is_git_dir.then(|| ancestor.to_path_buf());
         for git_dir in git_dir.into_iter().chain(own) {
-            match fs::read(git_dir.join("commondir")) {
+            match read_file(&git_dir.join("commondir")) {
                 Ok(content) => {
                     let common = String::from_utf8(content).ok()?;
                     directories.push(git_dir.join(common.trim_end_matches(['\r', '\n'])));
@@ -433,6 +436,22 @@ fn config_directories(start: &Path) -> Option<Vec<PathBuf>> {
         }
     }
     Some(directories)
+}
+
+/// Reads a file that the repository may have brought. Unlike git, this has no
+/// timeout, so it must not wait for a pipe or read without end.
+fn read_file(path: &Path) -> io::Result<Vec<u8>> {
+    if !fs::metadata(path)?.is_file() {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    let mut content = Vec::new();
+    File::open(path)?
+        .take(MAX_FILE_BYTES + 1)
+        .read_to_end(&mut content)?;
+    if content.len() as u64 > MAX_FILE_BYTES {
+        return Err(io::ErrorKind::FileTooLarge.into());
+    }
+    Ok(content)
 }
 
 fn is_missing(error: &io::Error) -> bool {
@@ -448,7 +467,7 @@ fn is_missing(error: &io::Error) -> bool {
 fn may_define_filters(directory: &Path) -> bool {
     ["config", "config.worktree"]
         .iter()
-        .any(|name| match fs::read(directory.join(name)) {
+        .any(|name| match read_file(&directory.join(name)) {
             Ok(config) => {
                 let config = String::from_utf8_lossy(&config).to_ascii_lowercase();
                 ["filter", "include", "lfs", "\\"]
@@ -524,7 +543,7 @@ fn discover_git_dir(start: &Path) -> Option<PathBuf> {
 /// Follows a worktree's or submodule's `gitdir: <path>` file.
 fn read_git_file(path: &Path, directory: &Path) -> Option<PathBuf> {
     const PREFIX: &str = "gitdir:";
-    let content = fs::read(path).ok()?;
+    let content = read_file(path).ok()?;
     let content = String::from_utf8_lossy(&content);
     let content = js::trim(&content);
     let prefix = content.get(..PREFIX.len())?;
@@ -1089,6 +1108,16 @@ mod tests {
     }
 
     #[test]
+    fn asks_git_about_a_config_too_long_to_read() {
+        let root = create_repository();
+        let config = File::create(root.join(".git/config")).unwrap();
+        for (length, expected) in [(MAX_FILE_BYTES, false), (MAX_FILE_BYTES + 1, true)] {
+            config.set_len(length).unwrap();
+            assert_eq!(may_define_filters(&root.join(".git")), expected);
+        }
+    }
+
+    #[test]
     fn turns_filters_off_with_versions_of_git_that_have_no_scopes() {
         let root = create_repository();
         fs::write(root.join(".git/config"), "[filter \"x\"]\n").unwrap();
@@ -1339,6 +1368,27 @@ mod tests {
                 assert!(!ran.exists());
                 plain_git(&root, &repo, &STATUS);
                 assert!(ran.exists());
+            }
+        }
+
+        #[test]
+        fn does_not_wait_for_pipes() {
+            for pipe in [".git", "repo/a/.git/config", "repo/a/.git/commondir"] {
+                let (root, repo) = create("", &[]);
+                fs::write(repo.join("f"), "changed\n").unwrap();
+                // Git passes over the .git here, which isn't valid
+                let directory = repo.join("a");
+                fs::create_dir_all(directory.join(".git")).unwrap();
+                let made = Command::new("mkfifo").arg(root.join(pipe)).status();
+                assert!(made.unwrap().success());
+
+                // On a thread, so that waiting fails the test
+                let (sender, receiver) = std::sync::mpsc::channel();
+                std::thread::spawn(move || {
+                    let _ = sender.send(execute(&root, &directory, &STATUS));
+                });
+                let output = receiver.recv_timeout(Duration::from_secs(20));
+                assert_eq!(output.unwrap().as_deref(), Some(" M f\0"), "{pipe}");
             }
         }
 
