@@ -477,6 +477,31 @@ flags = [{}, { compact: on }, { hour12: on }, { weekday: on }, { compact: on, ho
 dates = flags.map { |m| [timer.(absolute: on, **m)] }
 [1_709_251_140, 1_793_455_200, 1_793_448_300, 1_893_456_000, 951_868_800, -3600, -62_198_755_200].each { |at| add_usage "timer date at #{at}", dates, input: limit(5, at) }
 
+# The week's usage of one model
+one = ->(model, display = nil, **metadata) { { type: "weekly-#{model}-usage", metadata: { display:, **metadata }.compact } }
+models = %w[sonnet opus]
+model_lines = [[one.('sonnet'), sep, one.('opus')], *models.map { |m| [one.(m, 'slider', cursor: on)] }, [one.('sonnet', hide: 'no-data'), sep, version]]
+model_limits = ->(**limits) { { rate_limits: limits, version: '1' } }
+sonnet = { used_percentage: 8, resets_at: '{now+302448}' }
+opus = { used_percentage: 42.06, resets_at: '{now+90000}' }
+week = { used_percentage: 5, resets_at: '{now+217728}' }
+add_usage 'model displays', models.flat_map { |m| displays.flat_map { |d| [[one.(m, d)], [one.(m, d, invert: on, cursor: on)]] } }, input: model_limits.(seven_day_sonnet: sonnet, seven_day_opus: opus)
+add_usage 'model labels', models.flat_map { |m| [[one.(m, label: 'M ')], [one.(m).merge(rawValue: true)], [one.(m).merge(numberFormat: { style: 'whole' })]] }, input: model_limits.(seven_day_sonnet: sonnet, seven_day_opus: opus)
+add_usage 'models with the reset of the week', model_lines, input: model_limits.(seven_day: week, seven_day_sonnet: { used_percentage: 8 }, seven_day_opus: { used_percentage: 0, resets_at: nil })
+[nil, {}, [], 1, { used_percentage: 'x' }, { used_percentage: 5, resets_at: 1e20 }].each { |l| add_usage "models with a limit of #{JSON.generate(l)}", model_lines, input: model_limits.(seven_day_sonnet: l, seven_day_opus: opus) }
+add_usage 'models from a cache', model_lines, files: { **LOGIN, **cached(**reset, weeklySonnetUsage: 8, weeklySonnetResetAt: '{iso+302448}', weeklyOpusUsage: 0) }
+add_usage 'models null in the status, from a cache', model_lines, input: model_limits.(seven_day_sonnet: nil, seven_day_opus: nil), files: { **LOGIN, **cached(weeklySonnetUsage: 8, weeklyOpusUsage: 9) }
+add_usage 'models locked, with a cache without them', model_lines, files: { **LOGIN, **locked, **cached }
+add_usage 'models locked, with a cache of one', model_lines, files: { **LOGIN, **locked, **cached(weeklySonnetUsage: 8) }
+add_usage 'models locked, with an ended window', model_lines, files: { **LOGIN, **locked, **cached(9999, **reset, weeklySonnetUsage: 8, weeklySonnetResetAt: '{iso-60}', weeklyOpusUsage: 9) }
+add_usage 'models without a login', model_lines
+add_usage 'models with the API out of reach', model_lines, files: LOGIN
+[['more', 9, '{iso+302448}'], ['less', 7, '{iso+302448}'], ['another window', 9, '{iso+999}']].each do |name, percent, at|
+  input = { rate_limits: { seven_day: week, seven_day_sonnet: sonnet, seven_day_opus: opus }, transcript_path: '{home}/transcript.jsonl' }
+  add_usage "models idle, with a cache that has #{name}", [[one.('sonnet'), sep, one.('opus'), sep, weekly]], input:, transcript: '{"type":"assistant","timestamp":"{iso-1200}"}',
+                                                      files: { **LOGIN, **cached(60, weeklyUsage: 6, **reset, weeklySonnetUsage: percent, weeklySonnetResetAt: at, weeklyOpusUsage: 99, weeklyOpusResetAt: '{iso+90000}') }
+end
+
 # The status's percent, with a reset time only the API knows
 add_cached 'taking only the reset time from a cache', input: limit(50, nil), files: { **LOGIN, **cached(weeklyResetAt: '{iso+217728}') }
 add_cached 'taking no reset time without a login', input: limit(50, nil)

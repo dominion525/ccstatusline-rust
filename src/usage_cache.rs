@@ -12,7 +12,7 @@ use crate::js;
 use crate::json;
 use crate::node;
 use crate::system::System;
-use crate::usage::{Field, Limit, UsageError};
+use crate::usage::{Field, Limit, Limits, UsageError, Window};
 use crate::usage_api::{self, Reply};
 
 // In seconds, as the original counts in its files
@@ -23,13 +23,6 @@ const MAX_AGE: f64 = 180.0;
 const BACKOFF: f64 = 30.0;
 /// A lock further ahead was written by a wrong clock.
 const MAX_LOCK_HORIZON: f64 = 24.0 * 60.0 * 60.0;
-
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub struct Limits {
-    pub session: Limit,
-    pub weekly: Limit,
-    pub fable: Limit,
-}
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Answer {
@@ -50,7 +43,7 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     let cached = files.read_answer(credentials.as_ref());
     if let Some(cached) = &cached
         && (now - (cached.fetched_at_ms / 1000.0).floor()).abs() < MAX_AGE
-        && cached.limits.settles_all(needs)
+        && settles_all(&cached.limits, needs)
     {
         return Ok(cached.answer(None));
     }
@@ -69,8 +62,8 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     let cached = files.read_answer(credentials.as_ref());
     Ok(
         match cached.map(|cached| cached.without_ended_windows(now)) {
-            Some(stale) if stale.limits.settles_all(needs) => stale.answer(None),
-            Some(stale) if needs.iter().any(|&field| stale.limits.settles(field)) => {
+            Some(stale) if settles_all(&stale.limits, needs) => stale.answer(None),
+            Some(stale) if needs.iter().any(|&field| settles(&stale.limits, field)) => {
                 stale.answer(Some(error))
             }
             _ => Answer {
@@ -81,29 +74,24 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     )
 }
 
-impl Limits {
-    /// Whether it says all the API has to say about the field.
-    fn settles(&self, field: Field) -> bool {
+/// Whether the limits say all the API has to say about the field.
+fn settles(limits: &Limits, field: Field) -> bool {
+    // Not every plan has a limit for Fable, and the API leaves it out then
+    let is_without_fable =
+        || (limits.session.used_percent.or(limits.weekly.used_percent)).is_some();
+    match field {
+        Field::Percent(Window::Fable) | Field::Reset(Window::Fable) if is_without_fable() => true,
+        Field::Percent(window) => limits.get(window).used_percent.is_some(),
         // An API that sent a percent without a reset time has none to send
-        let has_reset = |limit: Limit| limit.resets_at_ms.or(limit.used_percent).is_some();
-        // Nor does every plan have a limit for this model
-        let has_answered = self
-            .session
-            .used_percent
-            .or(self.weekly.used_percent)
-            .is_some();
-        match field {
-            Field::SessionReset => has_reset(self.session),
-            Field::WeeklyPercent => self.weekly.used_percent.is_some(),
-            Field::WeeklyReset => has_reset(self.weekly),
-            Field::FablePercent => self.fable.used_percent.is_some() || has_answered,
-            Field::FableReset => has_reset(self.fable) || has_answered,
+        Field::Reset(window) => {
+            let limit = limits.get(window);
+            limit.resets_at_ms.or(limit.used_percent).is_some()
         }
     }
+}
 
-    fn settles_all(&self, fields: &[Field]) -> bool {
-        fields.iter().all(|&field| self.settles(field))
-    }
+fn settles_all(limits: &Limits, fields: &[Field]) -> bool {
+    fields.iter().all(|&field| settles(limits, field))
 }
 
 /// The files for one config directory.
@@ -231,7 +219,7 @@ impl Files {
         let _ = fs::write(self.path("json"), Value::Object(answer).to_string());
         // Another render may have been told to wait meanwhile
         let lock = self.path("lock");
-        if limits.settles_all(needs) && node::read_text(&lock).as_ref() == Some(&own_lock) {
+        if settles_all(&limits, needs) && node::read_text(&lock).as_ref() == Some(&own_lock) {
             let _ = fs::remove_file(lock);
         }
         Ok(Answer {
@@ -277,12 +265,11 @@ impl CachedAnswer {
 
     /// Once a window has ended, its usage says nothing about the next one.
     fn without_ended_windows(mut self, now: f64) -> Self {
-        let limits = &mut self.limits;
-        for limit in [&mut limits.session, &mut limits.weekly, &mut limits.fable] {
-            if limit.resets_at_ms.is_some_and(|ms| ms <= now * 1000.0) {
-                *limit = Limit::default();
-            }
-        }
+        self.limits = Limits::from_fn(|window| {
+            let limit = self.limits.get(window);
+            let has_ended = limit.resets_at_ms.is_some_and(|ms| ms <= now * 1000.0);
+            if has_ended { Limit::default() } else { limit }
+        });
         self
     }
 }
@@ -354,6 +341,8 @@ fn parse_limits(cache: &Map<String, Value>) -> Option<Limits> {
     Some(Limits {
         session: limit("sessionUsage", "sessionResetAt"),
         weekly: limit("weeklyUsage", "weeklyResetAt"),
+        sonnet: limit("weeklySonnetUsage", "weeklySonnetResetAt"),
+        opus: limit("weeklyOpusUsage", "weeklyOpusResetAt"),
         fable: limit("fableUsage", "fableResetAt"),
     })
 }
@@ -370,8 +359,8 @@ mod tests {
     const NOW_MS: f64 = 1_793_196_000_500.0;
     const NOW: i64 = 1_793_196_000;
 
-    const PERCENT: &[Field] = &[Field::WeeklyPercent];
-    const BOTH: &[Field] = &[Field::WeeklyPercent, Field::WeeklyReset];
+    const PERCENT: &[Field] = &[Field::Percent(Window::Weekly)];
+    const BOTH: &[Field] = &[Field::Percent(Window::Weekly), Field::Reset(Window::Weekly)];
 
     /// A machine logged in with the tokens `access` and `refresh`.
     fn logged_in() -> FakeSystem {
@@ -563,7 +552,11 @@ mod tests {
             let system = logged_in();
             cache(&system, answer, "refresh", 1);
             system.fail_request();
-            read(&system, &[Field::FablePercent, Field::FableReset]).unwrap();
+            read(
+                &system,
+                &[Field::Percent(Window::Fable), Field::Reset(Window::Fable)],
+            )
+            .unwrap();
             assert_eq!(system.requests().is_empty(), is_settled, "{answer}");
         }
     }

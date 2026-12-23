@@ -24,8 +24,8 @@ impl Widget for WeeklyResetTimer {
         };
         let usage = context.usage?;
         let now_ms = context.system.now_ms();
-        let resets_at_ms = usage.weekly.resets_at_ms.unwrap_or(f64::NAN);
-        let Some(elapsed_percent) = usage.weekly.elapsed_percent_of_week(now_ms) else {
+        let resets_at_ms = usage.limits.weekly.resets_at_ms.unwrap_or(f64::NAN);
+        let Some(elapsed_percent) = usage.limits.weekly.elapsed_percent_of_week(now_ms) else {
             return match usage.error {
                 _ if is_hidden(item, "no-data") => None,
                 Some(error) => Some(error.message().to_owned()),

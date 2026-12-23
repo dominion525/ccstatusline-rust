@@ -2,26 +2,32 @@ use super::{Widget, is_flag_enabled, is_hidden, raw_or_labeled, usage_bar};
 use crate::context::Context;
 use crate::number_format::NumberFormat;
 use crate::settings::WidgetItem;
-use crate::usage::{self, Limit, Usage};
+use crate::usage::{self, Limit, Window};
 
 /// The used share of one usage limit.
 pub struct UsagePercent {
     label: &'static str,
-    limit: fn(&Usage) -> Limit,
+    window: Window,
 }
 
 pub static WEEKLY: UsagePercent = UsagePercent {
     label: "Weekly: ",
-    limit: |usage| usage.weekly,
+    window: Window::Weekly,
+};
+
+pub static WEEKLY_SONNET: UsagePercent = UsagePercent {
+    label: "Weekly Sonnet: ",
+    window: Window::Sonnet,
+};
+
+pub static WEEKLY_OPUS: UsagePercent = UsagePercent {
+    label: "Weekly Opus: ",
+    window: Window::Opus,
 };
 
 pub static FABLE_WEEKLY: UsagePercent = UsagePercent {
     label: "Weekly Fable: ",
-    // Without a reset time of its own, it resets with the limit for all models
-    limit: |usage| Limit {
-        resets_at_ms: usage.fable.resets_at_ms.or(usage.weekly.resets_at_ms),
-        ..usage.fable
-    },
+    window: Window::Fable,
 };
 
 impl Widget for UsagePercent {
@@ -31,7 +37,10 @@ impl Widget for UsagePercent {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let usage = context.usage?;
-        let limit = (self.limit)(&usage);
+        let limit = Limit {
+            resets_at_ms: usage.limits.resets_at_ms(self.window),
+            ..usage.limits.get(self.window)
+        };
         let Some(used_percent) = limit.used_percent else {
             let error = usage.error.filter(|_| !is_hidden(item, "no-data"));
             return error.map(|error| error.message().to_owned());

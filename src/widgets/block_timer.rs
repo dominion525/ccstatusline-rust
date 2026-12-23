@@ -42,7 +42,7 @@ impl Widget for BlockTimer {
 }
 
 fn elapsed_ms(context: &Context) -> Option<f64> {
-    let resets_at_ms = context.usage?.session.resets_at_ms;
+    let resets_at_ms = context.usage?.limits.session.resets_at_ms;
     let start_ms = match resets_at_ms.filter(|ms| !ms.is_nan()) {
         Some(ms) => ms - SESSION_MS,
         None => blocks::current_start_ms(context.system)?,

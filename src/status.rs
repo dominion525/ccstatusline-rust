@@ -68,6 +68,10 @@ struct RateLimits {
     five_hour: Option<RateLimit>,
     #[serde(default, deserialize_with = "non_null_object")]
     seven_day: Option<RateLimit>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    seven_day_sonnet: Option<RateLimit>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    seven_day_opus: Option<RateLimit>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -271,6 +275,14 @@ impl StatusJson {
 
     pub fn weekly_limit(&self) -> Option<&RateLimit> {
         self.rate_limits.as_ref()?.seven_day.as_ref()
+    }
+
+    pub fn sonnet_limit(&self) -> Option<&RateLimit> {
+        self.rate_limits.as_ref()?.seven_day_sonnet.as_ref()
+    }
+
+    pub fn opus_limit(&self) -> Option<&RateLimit> {
+        self.rate_limits.as_ref()?.seven_day_opus.as_ref()
     }
 
     pub fn parse(input: &str) -> Result<Self, Error> {
