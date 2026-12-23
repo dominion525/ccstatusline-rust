@@ -12,6 +12,7 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 use crate::js;
+use crate::json;
 use crate::system::{Invocation, System};
 
 /// The status line runs git wherever the session is, including inside a project
@@ -193,7 +194,7 @@ fn cache_path(cache_dir: &Path, git_dir: &Path, cwd: &str) -> PathBuf {
 /// The entries cached for `cwd`, or `None` when the file is missing, malformed
 /// or for another directory.
 fn read_entries(path: &Path, cwd: &str) -> Option<BTreeMap<String, CacheEntry>> {
-    let mut cache: Value = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
+    let mut cache = json::parse(&String::from_utf8_lossy(&fs::read(path).ok()?)).ok()?;
     if cache["version"].as_f64() != Some(f64::from(CACHE_VERSION)) || cache["cwd"] != cwd {
         return None;
     }
@@ -532,6 +533,20 @@ mod tests {
             fs::write(nested.join(".git"), content).unwrap();
             assert_eq!(discover_git_dir(&nested), None);
         }
+    }
+
+    #[test]
+    fn reads_a_cache_file_with_half_of_a_surrogate_pair() {
+        let root = create_repository();
+        let system = FakeSystem::new([Some("cached")]);
+        run_fresh(&system, root.str(), 5.0, COMMAND);
+        let path = &cache_files(&system)[0];
+        let content = fs::read_to_string(path).unwrap();
+        fs::write(path, content.replace("cached", "\\ud83d")).unwrap();
+        assert_eq!(
+            run_fresh(&system, root.str(), 5.0, COMMAND).as_deref(),
+            Some("\u{fffd}")
+        );
     }
 
     #[test]
