@@ -453,6 +453,7 @@ tool = ->(skill, **other) { { session_id: 's', hook_event_name: 'PreToolUse', to
 [tool.('commit'), tool.("plugin:修正 \"q\"\n\u2028\u007f"), tool.(''), tool.(nil), tool.('x', tool_name: 'Bash'), tool.('x', tool_input: nil), *['/x', '/a_b:c-1 more', "/x\ny", "/x\u3000", '/x/y', '/', ' /x', 'x', '/é', '', nil].map(&prompt), prompt.('/x', session_id: '../x'), prompt.('/x', session_id: ''), prompt.('/x', session_id: nil), prompt.('/x', hook_event_name: 'Stop'), prompt.('/x', version: '1'), { session_id: 's', version: '1' }, '{ x', 'null', '[]', ''].each do |input|
   [['--hook'], nil].each { |args| add "hook#{' without the option' unless args} of #{input.inspect}", [[version]], input:, args: }
 end
+[%w[--version], %w[--hook --version], %w[--version --config], %w[-v], %w[--version=1]].each { |args| add "options #{args.join(' ')}", [[version]], args: }
 add 'hook of a session with a log', [[version]], input: prompt.('/x'), args: ['--hook'], files: skill_log.(used.('a'), '')
 
 # The current directory and the terminal's width
