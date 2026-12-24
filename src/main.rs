@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use ccstatusline_rust::git_review;
+use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
 
@@ -46,13 +47,14 @@ fn run() -> Result<(), String> {
         return Ok(());
     }
 
-    let settings = std::fs::read_to_string(&settings_path)
-        .map_err(|error| format!("Failed to read {}: {error}", settings_path.display()))?;
-
-    let output = ccstatusline_rust::render(&input, &settings).map_err(|error| error.to_string())?;
+    let rendered =
+        ccstatusline_rust::render(&input, &settings_path).map_err(|error| error.to_string())?;
     std::io::stdout()
-        .write_all(output.as_bytes())
-        .map_err(|error| format!("Failed to write output: {error}"))
+        .write_all(rendered.text.as_bytes())
+        .map_err(|error| format!("Failed to write output: {error}"))?;
+    rendered
+        .finish(&settings_path)
+        .map_err(|error| format!("Failed to save settings: {error}"))
 }
 
 /// `--config <path>`, or the settings file ccstatusline uses by default.
@@ -69,5 +71,5 @@ fn settings_path() -> Result<PathBuf, String> {
         }
     }
     let home = std::env::home_dir().ok_or("Could not determine the home directory")?;
-    Ok(home.join(".config/ccstatusline/settings.json"))
+    Ok(settings_file::default_path(&home))
 }

@@ -31,6 +31,24 @@ pub fn number(value: f64) -> Value {
     }
 }
 
+/// The JSON as JSON.stringify writes it with an indent of 2.
+pub fn stringify_pretty(value: &Value) -> String {
+    fn with_plain_numbers(value: &Value) -> Value {
+        match value {
+            Value::Number(number) => number.as_f64().map_or(value.clone(), self::number),
+            Value::Array(items) => items.iter().map(with_plain_numbers).collect(),
+            Value::Object(members) => {
+                let members = members.iter();
+                members
+                    .map(|(key, value)| (key.clone(), with_plain_numbers(value)))
+                    .collect()
+            }
+            _ => value.clone(),
+        }
+    }
+    format!("{:#}", with_plain_numbers(value))
+}
+
 /// The JSON as JSON.stringify writes what JSON.parse read: its members in their
 /// order, without whitespace. A member can be given another value, or is added at
 /// the end.

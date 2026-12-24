@@ -20,7 +20,13 @@ struct Recording {
 #[derive(Deserialize)]
 struct Case {
     name: String,
+    /// As text when a string. Without any, there is no file.
+    #[serde(default)]
     settings: Value,
+    /// The names and contents of the file, unless it is as it was, and its backups.
+    /// Also those of Claude Code's settings.
+    #[serde(default)]
+    saved: Vec<[String; 2]>,
     input: String,
     /// Whether there is a stand-in for jj, or "installed" for jj itself.
     jj: Value,
@@ -74,6 +80,7 @@ type Outcome = (
     Vec<[String; 2]>,
     Vec<[String; 2]>,
     Review,
+    Vec<[String; 2]>,
 );
 
 #[test]
@@ -125,6 +132,7 @@ fn matches_the_original() {
                     .collect(),
                 files: case.review.files.clone(),
             },
+            case.saved.clone(),
         );
         // The original asks ssh twice in a row
         original.5.calls.dedup();
@@ -357,9 +365,61 @@ fn review(case: &Case, home: &Path) -> Review {
     }
 }
 
+fn saved(
+    files_before: &BTreeMap<String, File>,
+    settings: Option<&str>,
+    root: &Path,
+    home: &Path,
+) -> Vec<[String; 2]> {
+    let files = fs::read_dir(home).unwrap().map(|entry| entry.unwrap());
+    let mut saved: Vec<_> = files
+        .filter(|file| file.file_type().unwrap().is_file())
+        .map(|file| (file.file_name().into_string().unwrap(), file.path()))
+        .filter(|(name, _)| name.starts_with("settings.json"))
+        .map(|(name, path)| [name, fs::read_to_string(path).unwrap()])
+        .filter(|[name, content]| name != "settings.json" || Some(content.as_str()) != settings)
+        .collect();
+    for [_, content] in &mut saved {
+        // Converting version 1 makes up IDs
+        *content = fill(content, "\"id\": \"", "\"", |id| {
+            let id = if is_uuid(id) { "{uuid}" } else { id };
+            format!("\"id\": \"{id}\"")
+        });
+    }
+    saved.sort();
+    // Claude Code's settings, which saving ours changes too
+    let before = files_before.get(".claude/settings.json");
+    let before = before.map(|file| at_run_time(&file.content, root, home));
+    for name in [".claude/settings.json", ".claude/settings.json.bak"] {
+        let path = home.join(name);
+        if !path.is_file() {
+            continue;
+        }
+        let content = fs::read_to_string(path).unwrap();
+        if Some(&content) != before.as_ref() || name.ends_with(".bak") {
+            let content = content.replace(home.to_str().unwrap(), "{home}");
+            saved.push([name.to_owned(), content]);
+        }
+    }
+    saved
+}
+
+fn is_uuid(id: &str) -> bool {
+    let groups = id.split('-').map(str::len);
+    let is_hex = |c: char| c == '-' || c.is_ascii_digit() || ('a'..='f').contains(&c);
+    groups.eq([8, 4, 4, 4, 12]) && id.chars().all(is_hex) && id.as_bytes()[14] == b'4'
+}
+
 fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let config = home.join("settings.json");
-    fs::write(&config, case.settings.to_string()).unwrap();
+    let settings = match &case.settings {
+        Value::Null => None,
+        Value::String(text) => Some(text.clone()),
+        settings => Some(settings.to_string()),
+    };
+    if let Some(settings) = &settings {
+        fs::write(&config, settings).unwrap();
+    }
     if let Some(transcript) = &case.transcript {
         fs::write(
             home.join("transcript.jsonl"),
@@ -441,5 +501,6 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         locks(home),
         skills(home),
         review(case, home),
+        saved(&case.files, settings.as_deref(), root, home),
     )
 }

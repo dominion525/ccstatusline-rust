@@ -1244,6 +1244,120 @@ branch_options = [
 add_git.('git-branch options', %w[git-branch], %w[branch-slash branch-detached branch-emoji main outside remotes-both], branch_options, defaultSeparator: '|')
 add_git.('git-branch link', %w[git-branch], (1..remote_urls).map { "remote-url-#{_1}" }, [{ metadata: link }])
 
+# The settings file: missing, unreadable or with one value that may be wrong
+add_file = lambda do |name, content, files: nil|
+  CASES << { name: "settings file #{name}", settings: content, input: JSON.generate(STATUS.merge(cwd: '{root}/main')), jj: false, files: }.compact
+end
+add_file.('missing', nil)
+add_file.('that is a directory', nil, files: { 'settings.json/x' => file('') })
+['', '{', '[]', '1', 'null', '"x"', "\uFEFF{}", '{"version":"4"}', '{"version":null}', '{"version":4}', '{"version":5}', ' {"version":4.0}'].each { |text| add_file.("of #{text.inspect}", text) }
+SOME_VALID = {
+  'colorLevel' => [0, 3, 4], 'defaultPaddingSide' => ['left'], 'numberFormat' => [{ token: nil }], 'dim' => ['parens'], 'merge' => ['no-padding'], 'metadata' => [{ a: 'x' }],
+  'gitCacheTtlSeconds' => [60, 60.5], 'terminalWidthCacheTtlSeconds' => [300, 301], 'customCommandCacheTtlSeconds' => [60, 61],
+  'style' => ['compact'], 'decimals' => [6, 7], 'lines' => [[[]], [[], [1]]], 'separatorInvertBackground' => [[true]], 'updatemessage' => [{ message: ' ', remaining: 1 }]
+}.freeze
+one_item = { version: 4, lines: [[{ id: '1', type: 'model' }]] }
+values = [nil, true, 2.0, 0.5, -1, 'x', '', [], [1], ['x'], {}, { a: 1 }]
+add_values = ->(name, &change) { (values + SOME_VALID.fetch(name[/\w+\z/], [])).each { |value| add_file.("with #{name} #{value.inspect}", JSON.generate(change.(value))) } }
+%i[lines colorLevel defaultSeparator defaultPaddingSide globalBold numberFormat gitCacheTtlSeconds terminalWidthCacheTtlSeconds customCommandCacheTtlSeconds powerline updatemessage installation].each do |key|
+  add_values.(key.to_s) { |value| { **one_item, key => value } }
+end
+%i[id type color bold dim numberFormat maxWidth timeout merge metadata].each do |key|
+  add_values.("a widget's #{key}") { |value| { version: 4, lines: [[{ id: '1', type: 'model', key => value }]] } }
+end
+%i[style decimals].each { |key| add_values.("numberFormat.token.#{key}") { |value| { **one_item, numberFormat: { token: { key => value } } } } }
+%i[enabled separators separatorInvertBackground theme].each { |key| add_values.("powerline.#{key}") { |value| { **one_item, powerline: { key => value } } } }
+%i[message remaining].each { |key| add_values.("updatemessage.#{key}") { |value| { **one_item, updatemessage: { key => value } } } }
+[{ method: 'pinned' }, { method: 'pinned', installedVersion: '1' }, { method: 'pinned', installedVersion: 1 }, { method: 'x' },
+ *%w[auto-update self-managed unknown].flat_map { |method| [{ method: }, *['npm', 'bun', 'unknown', 'x', nil].map { { method:, packageManager: _1 } }] }].each do |installation|
+  add_file.("with installation #{installation}", JSON.generate({ **one_item, installation: }))
+end
+
+# Older formats, and settings without a version that aren't of the first
+hide_flags = %w[hideNoGit hideNoJj hideNoRemote hideZero hideWhenEmpty hideIfDisabled hideStatus hideTitle hideWhenNotFork]
+hide_kinds = %w[git-branch git-changes git-insertions git-deletions git-staged-files git-unstaged-files git-untracked-files git-clean-status git-root-dir git-worktree git-status git-staged git-unstaged git-untracked git-conflicts git-sha git-ci-status git-ahead-behind git-review git-pr git-origin-owner git-origin-repo git-origin-owner-repo git-upstream-owner git-upstream-repo git-upstream-owner-repo git-is-fork jj-bookmarks jj-workspace jj-root-dir jj-changes jj-insertions jj-deletions jj-description jj-revision compaction-counter skills cache-read cache-write cache-hit-rate cache-timer extra-usage-utilization extra-usage-remaining extra-usage-used model toString __proto__]
+old_metadata = [
+  *hide_flags.map { { _1 => 'true' } }, *hide_flags.map { { _1 => 'false', 'z' => 'x' } }, hide_flags.to_h { [_1, 'true'] },
+  { hide: '', hideNoGit: 'false' }, { hideTitle: 'x', hide: ' zero,,no-git , other,no-data', a: 'b' }, { hide: 'zero' }, { zeroDisplay: 'hidden' }, { zeroDisplay: 'clean', hideNoGit: 'true' }, { zeroDisplay: 'hidden', hide: 'no-git', a: 'b' }, {}
+]
+hide_kinds.each do |type|
+  # Written but not shown, as the lines go on after what fits
+  items = old_metadata.each_with_index.map { |metadata, i| { type:, id: i.to_s, metadata:, color: 'red' } }
+  add_file.("of version 3 with #{type}", JSON.generate({ lines: [items], version: 3, unknown: { b: 1, a: 2.0 } }))
+end
+old_line = [[{ id: '1', type: 'git-branch', metadata: { hideNoGit: 'true' } }, { id: '2', type: 'separator' }, { id: '3', type: 'model' }]]
+[3, 3.0, 3.5, 0, -1].each { |version| add_file.("of version #{version}", JSON.generate({ version:, lines: old_line, colorLevel: 3, defaultPadding: ' ' })) }
+add_file.('of version 3 that is formatted', JSON.pretty_generate({ version: 3, lines: [[], *old_line], numberFormat: {}, installation: { method: 'pinned' } }))
+add_file.('of version 3 without lines', '{"version":3}')
+add_file.('of version 3 with an invalid value', JSON.generate({ version: 3, lines: old_line, colorLevel: 9 }))
+add_file.('of version 3 with strange widgets', JSON.generate({ version: 3, lines: [[{ id: '1', type: 'git-branch', metadata: { hideNoGit: 'true', hide: 1 } }]] }))
+add_file.('of version 3 with metadata that is a list', JSON.generate({ version: 3, lines: [[{ id: '1', type: 'git-branch', metadata: ['hideNoGit'] }]] }))
+add_file.('of version 3 without a backup', JSON.generate({ version: 3, lines: old_line }), files: { 'settings.json.v3.bak/x' => file('') })
+add_file.('of version 3 with an older backup', JSON.generate({ version: 3, lines: old_line }), files: { 'settings.json.v3.bak' => file('x') })
+{ defaultPaddingSide: 'left', numberFormat: {}, gitCacheTtlSeconds: 5, terminalWidthCacheTtlSeconds: 5, customCommandCacheTtlSeconds: 0, minimalistMode: false, powerline: {}, updatemessage: {}, installation: { method: 'pinned' } }.each do |key, value|
+  add_file.("without a version but with #{key}", JSON.generate({ lines: old_line, key => value }))
+end
+add_file.('without a version but with a later setting that is invalid', JSON.generate({ lines: old_line, minimalistMode: 1 }))
+
+# The message about an update, whose count goes down in the file. Saving adds the
+# defaults and drops what isn't known
+update = { message: 'updated', remaining: 12 }
+[12, 2, 1.5, 1, 0.5, 0, -1].each { |remaining| add_file.("with an update shown #{remaining} times", JSON.generate({ **one_item, updatemessage: { x: 1, remaining:, message: 'updated' } })) }
+["a\nb", "\ttab  spaces ", "\e[31mred\e[0m \e[2Jgone", '日本🎉', "\u3000"].each { |message| add_file.("with the update #{message.inspect}", JSON.generate({ **one_item, updatemessage: { message:, remaining: 3 } })) }
+all_settings = {
+  installation: { packageManager: 'npm', method: 'pinned', installedVersion: '1' }, powerline: { continueThemeAcrossLines: true, theme: 'nord', x: 1 }, updatemessage: update, minimalistMode: false, x: { y: 1 },
+  numberFormat: { cost: { decimals: 1.0, x: 1 }, x: 1, token: { decimals: 2, style: 'compact' } }, globalBold: true, defaultPaddingSide: 'left', defaultPadding: ' ', defaultSeparator: '|', colorLevel: 3.0,
+  lines: [[{ metadata: { z: '1', a: '2' }, numberFormat: { x: 1, style: 'whole' }, merge: 'no-padding', dim: 'parens', bold: true, x: 1, color: 'red', type: 'model', id: '1' }, { type: 'git-pr', id: '2', maxWidth: 5.0 }], []], version: 5
+}
+add_file.('with an update and all kinds of settings', JSON.generate(all_settings))
+add_file.('of version 3 with an update', JSON.generate({ **all_settings, version: 3 }))
+add_file.('of version 3 with an update, without a backup', JSON.generate({ **all_settings, version: 3 }), files: { 'settings.json.v3.bak/x' => file('') })
+add_file.('without a version but with an update', JSON.generate({ lines: old_line, updatemessage: update }))
+add_file.('with only an update', JSON.generate({ updatemessage: update }))
+add_file.('with an update and nothing to show', JSON.generate({ version: 4, lines: [[]], updatemessage: update }))
+add_file.('with an update and an invalid value', JSON.generate({ **one_item, updatemessage: update, colorLevel: 9 }))
+[{ method: 'self-managed' }, { method: 'unknown', packageManager: 'bun', x: 1 }, { packageManager: 'npm', installedVersion: '1', method: 'auto-update' }].each { |installation| add_file.("with an update and installation #{installation}", JSON.generate({ **one_item, updatemessage: update, installation: })) }
+%w[enabled separators separatorInvertBackground startCaps endCaps autoAlign].zip([true, ['x'], [true], ['a'], [], true]) { |key, value| add_file.("with an update and powerline.#{key}", JSON.generate({ **one_item, updatemessage: update, powerline: { key => value } })) }
+
+# Each save also brings the hooks in Claude Code's settings up to date
+add_hooks = lambda do |name, claude, lines: [[{ id: '1', type: 'skills' }, { id: '2', type: 'skills' }]], files: {}|
+  add_file.("with an update and Claude settings #{name}", JSON.generate({ version: 4, lines:, updatemessage: update }), files: { '.claude/settings.json' => file(claude), **files })
+end
+ours = { _tag: 'ccstatusline-managed', matcher: 'Skill', hooks: [{ type: 'command', command: 'old --hook' }] }
+older = ->(*commands, **entry) { { **entry, hooks: commands.map { { type: 'command', command: _1 } } } }
+used = 'ccstatusline --config {home}/settings.json'
+status_line = ->(command) { { statusLine: { type: 'command', command:, padding: 0 } } }
+mixed = {
+  PreToolUse: [ours, older.('keep'), older.('npx ccstatusline --hook'), older.('npx ccstatusline --hook', 'keep', matcher: 'Skill')], Stop: [ours], Empty: [],
+  UserPromptSubmit: [older.('ccstatusline --hooks'), older.("ccstatusline --hook\tx"), older.(), { matcher: 'x' }, 'x', nil, [], { hooks: 'x' }, { hooks: [nil, 5, { command: 5 }] }], Odd: 'x', Nothing: nil
+}
+[used, 'ccstatusline', 'bash ~/.claude/statusline.sh', "npx -y ccstatusline@latest --config '{home}/settings.json'", 'ccstatusline --config ~/settings.json', 'ccstatusline --config "$HOME/x/../settings.json"', 'ccstatusline --config ${HOME}/other.json', 'ccstatusline --config', 'ccstatusline --config --x',
+ "bash -c 'head -1 | ccstatusline --config {home}/settings.json'", nil, 5, ''].each do |command|
+  add_hooks.("with the command #{command.inspect}", { a: 1, **status_line.(command), hooks: mixed, z: 2.0 })
+  add_hooks.("with the command #{command.inspect} and no hooks", status_line.(command))
+end
+add_hooks.('without skills', { hooks: mixed, **status_line.(used) }, lines: [[{ id: '1', type: 'model' }]])
+add_hooks.('with only our hooks, without skills', { hooks: { Stop: [ours] }, **status_line.(used) }, lines: [[{ id: '1', type: 'model' }]])
+add_hooks.('with an older backup', status_line.(used), files: { '.claude/settings.json.bak' => file('x') })
+add_hooks.('whose backup fails', status_line.(used), files: { '.claude/settings.json.bak/x' => file('') })
+['{', '', 'null', '{}', '{"statusLine":null}', '{"statusLine":"x"}', '{"hooks":null}', "\uFEFF{}"].each { |text| add_hooks.("of #{text.inspect}", text) }
+[nil, {}, { PreToolUse: nil }, { PreToolUse: [] }, { PreToolUse: 'x' }, { PreToolUse: {} }].each { |hooks| add_hooks.("with hooks #{hooks.inspect}", { hooks:, **status_line.(used) }) }
+add_file.('of version 3 with an update, without a backup, and skills', JSON.generate({ version: 3, lines: [[{ id: '1', type: 'skills' }]], updatemessage: update }), files: { 'settings.json.v3.bak/x' => file(''), '.claude/settings.json' => file(status_line.(used)) })
+
+# The first two versions, which get a message about an update. The first has no version
+first = { lines: [[{ type: 'model', color: 'cyan', id: 'a', x: 1 }, { type: 'separator', id: 'b' }, { type: 'git-branch', id: 'c', metadata: { hideNoGit: 'true' } }, { type: 'skills', id: 'd' }], []], flexMode: 'full', items: [], globalBold: true, defaultPadding: ' ', colorLevel: 3.0 }
+[{}, { version: 1 }, { version: 1.0 }, { version: 2 }].each do |version|
+  label = version.empty? ? '1 without its number' : version[:version]
+  [{}, { defaultSeparator: '|' }, { defaultSeparator: '' }, { defaultSeparator: 5 }, { colorLevel: 'x' }, { colorLevel: 9 }, { globalBold: 1, defaultPadding: nil }, { lines: [] }, { lines: 42 }, { lines: nil }, { lines: [5, [5, nil, [], { type: 5 }, { type: 'model' }]] },
+   { lines: [[{ type: 'model', id: 'a', color: 5 }]] }, { inheritSeparatorColors: true, overrideForegroundColor: 'red', overrideBackgroundColor: 'blue' }].each do |change|
+    add_file.("of version #{label} with #{change}", JSON.generate({ **first, **change, **version }), files: { '.claude/settings.json' => file(status_line.(used)) })
+  end
+  add_file.("of version #{label} without lines", JSON.generate({ colorLevel: 1, **version }))
+  add_file.("of version #{label} without a backup", JSON.generate({ **first, **version }), files: { 'settings.json.v1.bak/x' => file(''), 'settings.json.v2.bak/x' => file('') })
+end
+[1, 2].each { |version| add_file.("of version #{version} with later settings", JSON.generate({ **all_settings, version: })) }
+[{}, { items: [], colors: {} }].each { |settings| add_file.("of only #{settings}", JSON.generate(settings)) }
+
 # The email address of the account, of the login or else of the last one
 email = { type: 'claude-account-email' }
 email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]
@@ -1496,7 +1610,8 @@ cases = Dir.mktmpdir do |directory|
           'CLAUDE_CONFIG_DIR' => nil, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => nil,
           'HTTPS_PROXY' => 'http://127.0.0.1:1', 'NO_PROXY' => nil, 'no_proxy' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
   system(env, 'sh', REPOSITORIES, root, exception: true)
-  record = lambda do |c, i|
+  # Its own variables, as several threads run it
+  record = lambda do |c, i; settings, saved|
     # A home per case, so that none reads what another cached
     home = File.join(directory, "home#{i}")
     stubs = File.join(home, 'stubs')
@@ -1516,10 +1631,20 @@ cases = Dir.mktmpdir do |directory|
     File.write("#{stubs}/jj", "#!/bin/sh\nexit 1\n", perm: 0o755) unless c[:jj] == 'installed'
     case_env = (c[:env] || {}).transform_values { at_run_time(_1, root, home) }
     config = File.join(home, 'settings.json')
-    File.write(config, JSON.generate(c[:settings]))
+    settings = c[:settings].is_a?(Hash) ? JSON.generate(c[:settings]) : c[:settings]
+    File.write(config, settings) if settings
     File.write("#{home}/transcript.jsonl", at_run_time(c[:transcript], root, home)) if c[:transcript]
     stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path, 'JJ_CONFIG' => "#{root}/jj.toml"), 'node', DIST, '--config', config, *c[:args],
                                              stdin_data: at_run_time(c[:input], root, home))
+    saved = Dir["#{config}*"].select { File.file?(_1) }.sort.map { [File.basename(_1), File.read(_1)] }
+    saved.delete(['settings.json', settings])
+    # Converting version 1 makes up IDs
+    saved.each { _1[1] = _1[1].gsub(/"id": "\h{8}-\h{4}-4\h{3}-\h{4}-\h{12}"/, '"id": "{uuid}"') }
+    before = c.dig(:files, '.claude/settings.json')&.then { at_run_time(_1[:content], root, home) }
+    Dir["#{home}/.claude/settings.json*"].select { File.file?(_1) }.sort.each do |path|
+      content = File.read(path)
+      saved << [".claude/#{File.basename(path)}", content.gsub(home, '{home}')] if content != before || path.end_with?('.bak')
+    end
     log = "#{home}/security.log"
     security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
     security_calls.map! { _1.sub(" -a #{Etc.getpwuid.name} ", ' -a {user} ').sub(SERVICE_HASH, 'H') }
@@ -1538,7 +1663,7 @@ cases = Dir.mktmpdir do |directory|
       calls.map! { _1.gsub(root, '{root}') }
       review = { calls:, files: Dir["#{home}/.cache/ccstatusline/git-review/*"].map { [File.basename(_1).split('.', 2).last, File.read(_1)] }.sort }
     end
-    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?), review: }.compact
+    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?), review:, saved: (saved if saved.any?) }.compact
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close

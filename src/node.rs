@@ -44,6 +44,20 @@ pub fn random_hex() -> String {
     format!("{:016x}", RandomState::new().build_hasher().finish())
 }
 
+/// A UUID of version 4.
+pub fn random_uuid() -> String {
+    let digits = random_hex() + &random_hex();
+    let variant = ["8", "9", "a", "b"][usize::from(digits.as_bytes()[16] % 4)];
+    format!(
+        "{}-{}-4{}-{variant}{}-{}",
+        &digits[..8],
+        &digits[8..12],
+        &digits[13..16],
+        &digits[17..20],
+        &digits[20..]
+    )
+}
+
 /// The first digits of the text's SHA-256 in hexadecimal.
 pub fn sha256_hex(text: &str, digits: usize) -> String {
     let digest = Sha256::digest(text);
@@ -95,5 +109,15 @@ mod tests {
             let parsed: Value = serde_json::from_str(printed).unwrap();
             assert_eq!(parsed.as_f64(), Some(expected), "{line}");
         }
+    }
+
+    #[test]
+    fn makes_a_uuid() {
+        let id = random_uuid();
+        let lengths: Vec<_> = id.split('-').map(str::len).collect();
+        assert_eq!(lengths, [8, 4, 4, 4, 12]);
+        let bytes = id.as_bytes();
+        assert!(bytes[14] == b'4' && b"89ab".contains(&bytes[19]), "{id}");
+        assert_ne!(id, random_uuid());
     }
 }

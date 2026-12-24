@@ -7,16 +7,12 @@ use serde_json::Value;
 
 use crate::Error;
 use crate::color::ColorLevel;
-use crate::json;
 use crate::number_format::{GlobalNumberFormat, NumberFormat};
 use crate::widgets;
-
-const CURRENT_VERSION: f64 = 4.0;
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Settings {
-    version: Option<f64>,
     pub lines: Vec<Vec<WidgetItem>>,
     #[serde(default)]
     pub color_level: ColorLevel,
@@ -40,7 +36,6 @@ pub struct Settings {
     pub number_format: GlobalNumberFormat,
     #[serde(default)]
     pub powerline: PowerlineConfig,
-    updatemessage: Option<Value>,
 }
 
 pub fn default_git_cache_ttl_seconds() -> f64 {
@@ -168,26 +163,10 @@ impl WidgetItem {
 }
 
 impl Settings {
-    pub fn parse(content: &str) -> Result<Self, Error> {
-        let value: Value =
-            json::parse(content).map_err(|error| Error::InvalidSettings(error.to_string()))?;
-        let settings: Settings = serde_json::from_value(value)
+    /// For settings that passed the checks in settings_file.rs.
+    pub fn from_value(settings: Value) -> Result<Self, Error> {
+        let settings: Settings = serde_json::from_value(settings)
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
-        for (name, seconds) in [
-            ("gitCacheTtlSeconds", settings.git_cache_ttl_seconds),
-            (
-                "customCommandCacheTtlSeconds",
-                settings.custom_command_cache_ttl_seconds,
-            ),
-        ] {
-            if !(0.0..=60.0).contains(&seconds) {
-                let reason = format!("{name} must be between 0 and 60");
-                return Err(Error::InvalidSettings(reason));
-            }
-        }
-        if let Some(name) = settings.unsupported() {
-            return Err(Error::UnsupportedSetting(name));
-        }
         let option = settings.lines.iter().flatten().find_map(|item| {
             let option = widgets::get(&item.kind)?.unsupported_option(item)?;
             Some((item.kind.clone(), option))
@@ -198,16 +177,11 @@ impl Settings {
         Ok(settings)
     }
 
-    /// A setting that changes the output in a way this port doesn't implement.
-    /// Failing on it beats rendering something the original wouldn't.
-    fn unsupported(&self) -> Option<&'static str> {
-        if self.version != Some(CURRENT_VERSION) {
-            Some("version other than 4")
-        } else if self.updatemessage.is_some() {
-            Some("updatemessage")
-        } else {
-            None
-        }
+    /// Reads settings that may leave out what the original demands, such as IDs.
+    #[cfg(test)]
+    pub fn parse(content: &str) -> Result<Self, Error> {
+        let settings = crate::json::parse(content);
+        Self::from_value(settings.map_err(|error| Error::InvalidSettings(error.to_string()))?)
     }
 }
 
@@ -217,25 +191,6 @@ mod tests {
 
     fn error(settings: &str) -> Error {
         Settings::parse(settings).expect_err(settings)
-    }
-
-    #[test]
-    fn rejects_settings_that_would_change_the_output() {
-        let cases = [
-            (r#"{"lines":[]}"#, "version other than 4"),
-            (r#"{"version":3,"lines":[]}"#, "version other than 4"),
-            (
-                r#"{"version":4,"lines":[],"updatemessage":{}}"#,
-                "updatemessage",
-            ),
-        ];
-        for (settings, name) in cases {
-            assert_eq!(
-                error(settings),
-                Error::UnsupportedSetting(name),
-                "{settings}"
-            );
-        }
     }
 
     #[test]
@@ -254,24 +209,5 @@ mod tests {
         let content = r#"{"version":4,"lines":[[{"type":"model","character":"\ud83d"}]]}"#;
         let settings = Settings::parse(content).unwrap();
         assert_eq!(settings.lines[0][0].character.as_deref(), Some("\u{fffd}"));
-    }
-
-    #[test]
-    fn rejects_malformed_settings() {
-        for settings in [
-            "{",
-            "[]",
-            r#"{"version":4}"#,
-            r#"{"version":4,"lines":[],"gitCacheTtlSeconds":61}"#,
-            r#"{"version":4,"lines":[[{"type":"model","merge":"x"}]]}"#,
-            r#"{"version":4,"lines":[[{"type":"model","dim":1}]]}"#,
-            r#"{"version":4,"lines":[],"powerline":{"separators":[1]}}"#,
-            r#"{"version":4,"lines":[],"gitCacheTtlSeconds":-1}"#,
-        ] {
-            assert!(
-                matches!(error(settings), Error::InvalidSettings(_)),
-                "{settings}"
-            );
-        }
     }
 }
