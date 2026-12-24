@@ -849,6 +849,21 @@ all_zones = File.read(File.join(__dir__, '../src/time-zones.txt')).split("\n\n")
 end
 add_usage 'timer date in unknown zones', ['Not/A_Real_Zone', '', ' UTC', '+9:00', '+24:00', '+09:60', 'Factory', 'asia/tokyo', 'LOCAL'].flat_map { |zone| flags.take(4).map { in_zone.(zone, **_1) } }, input: limit(5, summer)
 ['Asia/Tokyo', ':Asia/Tokyo', 'UTC', 'US/Eastern', 'Etc/GMT+5'].each { |zone| add_usage "timer date in the system's zone #{zone}", flags.take(4).map { in_zone.('local', **_1) }, input: limit(5, summer), env: { 'TZ' => zone } }
+offered, _, zone_lines = File.read(File.join(__dir__, '../src/time-zones.txt')).split("\n\n")
+# One zone of those with the same abbreviations
+kinds = zone_lines.lines(chomp: true).uniq { _1.split(' ', 2)[1] }.map { _1[/[^ =]+/] } - changed_zones
+offered.lines.map { _1[/\S+/] }.each do |locale|
+  # At midnight and noon
+  [summer, summer + 43_200].each do |at|
+    add_usage "timer date in #{locale} at #{at}", %w[UTC Asia/Tokyo America/St_Johns +00:00].flat_map { |zone| flags.take(8).map { in_zone.(zone, locale:, **_1) } }, input: limit(5, at)
+  end
+  [1_798_000_500, summer].each { |at| add_usage "timer date in #{locale} in kinds of zones at #{at}", kinds.map { in_zone.(_1, locale:) }, input: limit(5, at) }
+end
+# On every weekday
+(0..6).each { |day| add_usage "timer weekday #{day}", offered.lines.map { in_zone.('UTC', locale: _1[/\S+/], weekday: on) }, input: limit(5, summer + (day * 86_400)) }
+add_usage 'timer date in odd locales', ['de_DE', 'JA-jp', '', ' ', 'e', 'engl', 'en-'].flat_map { |locale| ['Asia/Tokyo', 'UTC', 'Not/Real'].flat_map { |zone| flags.take(4).map { in_zone.(zone, locale:, **_1) } } }, input: limit(5, summer)
+add_usage 'timer date in unknown zones and a locale', ['Not/Real', '+9:00', ''].flat_map { |zone| flags.take(8).flat_map { |m| %w[ja-JP ar-SA].map { |locale| in_zone.(zone, locale:, **m) } } }, input: limit(5, summer)
+add_usage 'timer date without a zone in a locale', %w[ja-JP ar-SA sv-SE].flat_map { |locale| flags.take(8).map { [timer.(absolute: on, locale:, **_1)] } }, input: limit(5, summer)
 add_usage 'reset date in zones', ['Asia/Tokyo', 'America/New_York', 'x'].flat_map { |zone| flags.take(4).map { [{ type: 'reset-timer', metadata: { absolute: on, timezone: zone, **_1 } }] } }, input: { rate_limits: { five_hour: { used_percentage: 5, resets_at: summer } }, version: '1' }
 
 # The week's usage of one model

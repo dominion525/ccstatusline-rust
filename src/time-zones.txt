@@ -1,50 +1,87 @@
-en-US
-AKST
-AKDT
-GMT
-HAST
-HADT
-AST
-EST
-CST
-MST
-MDT
-CDT
-EDT
-PST
-PDT
-ADT
-UTC
-HST
+en-US	0	Sun	Mon	Tue	Wed	Thu	Fri	Sat	AM	PM	12	GMT+	GMT-	GMT
+en-CA	0	Sun	Mon	Tue	Wed	Thu	Fri	Sat	AM	PM	12	GMT+	GMT-	GMT
+en-GB	0	Sun	Mon	Tue	Wed	Thu	Fri	Sat	AM	PM	12	GMT+	GMT-	GMT
+fr-FR	0	dim.	lun.	mar.	mer.	jeu.	ven.	sam.	AM	PM	12	UTC+	UTC−	UTC+0
+fr-CA	0	dim.	lun.	mar.	mer.	jeu.	ven.	sam.	AM	PM	12	UTC+	UTC−	UTC+0
+de-DE	0	So	Mo	Di	Mi	Do	Fr	Sa	AM	PM	12	GMT+	GMT-	GMT+0
+es-ES	0	dom	lun	mar	mié	jue	vie	sáb	AM	PM	12	GMT+	GMT-	GMT
+es-MX	0	dom	lun	mar	mié	jue	vie	sáb	AM	PM	12	GMT+	GMT-	GMT+0
+ja-JP	0	日	月	火	水	木	金	土	午前	午後	0	GMT+	GMT-	GMT+0
+ko-KR	0	일	월	화	수	목	금	토	오전	오후	12	GMT+	GMT-	GMT+0
+zh-CN	0	周日	周一	周二	周三	周四	周五	周六	上午	下午	12	GMT+	GMT-	GMT+0
+zh-TW	0	週日	週一	週二	週三	週四	週五	週六	上午	下午	12	GMT+	GMT-	GMT
+pt-BR	0	dom.	seg.	ter.	qua.	qui.	sex.	sáb.	AM	PM	12	GMT+	GMT-	GMT+0
+it-IT	0	dom	lun	mar	mer	gio	ven	sab	AM	PM	12	GMT+	GMT-	GMT+0
+nl-NL	0	zo	ma	di	wo	do	vr	za	AM	PM	12	GMT+	GMT-	GMT
+sv-SE	0	sön	mån	tis	ons	tors	fre	lör	FM	EM	12	GMT+	GMT−	GMT
+pl-PL	0	niedz.	pon.	wt.	śr.	czw.	pt.	sob.	AM	PM	12	GMT+	GMT-	GMT+0
+ru-RU	0	вс	пн	вт	ср	чт	пт	сб	AM	PM	12	GMT+	GMT-	GMT+0
+hi-IN	0	रवि	सोम	मंगल	बुध	गुरु	शुक्र	शनि	AM	PM	12	GMT+	GMT-	GMT+0
+ar-SA	٠	الأحد	الاثنين	الثلاثاء	الأربعاء	الخميس	الجمعة	السبت	ص	م	12	غرينتش+	غرينتش-	غرينتش+0
+
+||EET|||OEZ|EET|||||||EET|EET|EET|EET|||
+||EEST|||OESZ|EEST|||||||EEST|EEST|EEST|EEST|||
+AKST|AKST||||||||||AKST|||AKST|||||
+AKDT|AKDT||||||||||AKDT|||AKDT|||||
+GMT|GMT|GMT||||GMT|||||GMT|||GMT|GMT||||
+||CET|||MEZ|CET|||||||CET|CET|CET|CET|||
+||WET|||WEZ|WET|||||||WET|WET|WET|WET|||
+||CEST|||MESZ|CEST|||||||CEST|CEST|CEST|CEST|||
+HAST|HAST||||||||||HAST|||HAST|||||
+HADT|HADT||||||||||HADT|||HADT|||||
+AST|AST|||HNA|||||||AST|||AST|||||
+||||||||||||BRT|||||||
+EST|EST|||HNE|||||||EST|||EST|||||
+CST|CST|||HNC|||||||CST|||CST|||||
+||||||||||||AMT|||||||
+MST|MST|||HNR|||||||MST|||MST|||||
+MDT|MDT|||HAR|||||||MDT|||MDT|||||
+CDT|CDT|||HAC|||||||CDT|||CDT|||||
+EDT|EDT|||HAE|||||||EDT|||EDT|||||
+||||||||||||ACT|||||||
+PST|PST|||HNP|||||||PST|||PST|||||
+PDT|PDT|||HAP|||||||PDT|||PDT|||||
+ADT|ADT|||HAA|||||||ADT|||ADT|||||
+|PMST|||HNPM|||||||||||||||
+|PMDT|||HAPM|||||||||||||||
+|NST|||HNT|||||||||||||||
+|NDT|||HAT|||||||||||||||
+||||||||||||||||||IST|
+||GST|||||||||||||||||
+||||||||JST|||||||||||
+||WEST|||WESZ|WEST|||||||WEST|WEST|WEST|WEST|||
+UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC|UTC
+||BST|||||||||||||||||
+HST|HST||||||||||HAST|||HAST|||||
 
 ACT=Australia/Darwin
 AET=Australia/Sydney
 AGT=America/Buenos_Aires
-ART=Africa/Cairo
-AST=America/Anchorage -540:0 -480:1
-Africa/Abidjan 0:2
-Africa/Accra 0:2
+ART=Africa/Cairo 120:0 180:1
+AST=America/Anchorage -540:2 -480:3
+Africa/Abidjan 0:4
+Africa/Accra 0:4
 Africa/Addis_Ababa
-Africa/Algiers
+Africa/Algiers 60:5
 Africa/Asmara
 Africa/Asmera
-Africa/Bamako 0:2
+Africa/Bamako 0:4
 Africa/Bangui
-Africa/Banjul 0:2
-Africa/Bissau 0:2
+Africa/Banjul 0:4
+Africa/Bissau 0:4
 Africa/Blantyre
 Africa/Brazzaville
 Africa/Bujumbura
-Africa/Cairo
-Africa/Casablanca
-Africa/Ceuta
-Africa/Conakry 0:2
-Africa/Dakar 0:2
+Africa/Cairo 120:0 180:1
+Africa/Casablanca 0:6
+Africa/Ceuta 60:5 120:7
+Africa/Conakry 0:4
+Africa/Dakar 0:4
 Africa/Dar_es_Salaam
 Africa/Djibouti
 Africa/Douala
-Africa/El_Aaiun
-Africa/Freetown 0:2
+Africa/El_Aaiun 0:6
+Africa/Freetown 0:4
 Africa/Gaborone
 Africa/Harare
 Africa/Johannesburg
@@ -55,7 +92,7 @@ Africa/Kigali
 Africa/Kinshasa
 Africa/Lagos
 Africa/Libreville
-Africa/Lome 0:2
+Africa/Lome 0:4
 Africa/Luanda
 Africa/Lubumbashi
 Africa/Lusaka
@@ -64,23 +101,23 @@ Africa/Maputo
 Africa/Maseru
 Africa/Mbabane
 Africa/Mogadishu
-Africa/Monrovia 0:2
+Africa/Monrovia 0:4
 Africa/Nairobi
 Africa/Ndjamena
 Africa/Niamey
-Africa/Nouakchott 0:2
-Africa/Ouagadougou 0:2
+Africa/Nouakchott 0:4
+Africa/Ouagadougou 0:4
 Africa/Porto-Novo
-Africa/Sao_Tome 0:2
-Africa/Timbuktu 0:2
-Africa/Tripoli
-Africa/Tunis
+Africa/Sao_Tome 0:4
+Africa/Timbuktu 0:4
+Africa/Tripoli 120:0
+Africa/Tunis 60:5
 Africa/Windhoek
-America/Adak -600:3 -540:4
-America/Anchorage -540:0 -480:1
-America/Anguilla -240:5
-America/Antigua -240:5
-America/Araguaina
+America/Adak -600:8 -540:9
+America/Anchorage -540:2 -480:3
+America/Anguilla -240:10
+America/Antigua -240:10
+America/Araguaina -180:11
 America/Argentina/Buenos_Aires
 America/Argentina/Catamarca
 America/Argentina/ComodRivadavia
@@ -94,157 +131,157 @@ America/Argentina/San_Juan
 America/Argentina/San_Luis
 America/Argentina/Tucuman
 America/Argentina/Ushuaia
-America/Aruba -240:5
+America/Aruba -240:10
 America/Asuncion
-America/Atikokan -300:6
-America/Atka -600:3 -540:4
-America/Bahia
-America/Bahia_Banderas -360:7
-America/Barbados -240:5
-America/Belem
-America/Belize -360:7
-America/Blanc-Sablon -240:5
-America/Boa_Vista
+America/Atikokan -300:12
+America/Atka -600:8 -540:9
+America/Bahia -180:11
+America/Bahia_Banderas -360:13
+America/Barbados -240:10
+America/Belem -180:11
+America/Belize -360:13
+America/Blanc-Sablon -240:10
+America/Boa_Vista -240:14
 America/Bogota
-America/Boise -420:8 -360:9
+America/Boise -420:15 -360:16
 America/Buenos_Aires
-America/Cambridge_Bay -420:8 -360:9
-America/Campo_Grande
-America/Cancun -300:6
+America/Cambridge_Bay -420:15 -360:16
+America/Campo_Grande -240:14
+America/Cancun -300:12
 America/Caracas
 America/Catamarca
 America/Cayenne
-America/Cayman -300:6
-America/Chicago -360:7 -300:10
-America/Chihuahua -360:7
-America/Ciudad_Juarez -420:8 -360:9
-America/Coral_Harbour -300:6
+America/Cayman -300:12
+America/Chicago -360:13 -300:17
+America/Chihuahua -360:13
+America/Ciudad_Juarez -420:15 -360:16
+America/Coral_Harbour -300:12
 America/Cordoba
-America/Costa_Rica -360:7
+America/Costa_Rica -360:13
 America/Coyhaique
-America/Creston -420:8
-America/Cuiaba
-America/Curacao -240:5
-America/Danmarkshavn 0:2
+America/Creston -420:15
+America/Cuiaba -240:14
+America/Curacao -240:10
+America/Danmarkshavn 0:4
 America/Dawson
-America/Dawson_Creek -420:8
-America/Denver -420:8 -360:9
-America/Detroit -300:6 -240:11
-America/Dominica -240:5
-America/Edmonton -420:8 -360:9
-America/Eirunepe
-America/El_Salvador -360:7
-America/Ensenada -480:12 -420:13
-America/Fort_Nelson -420:8
-America/Fort_Wayne -300:6 -240:11
-America/Fortaleza
-America/Glace_Bay -240:5 -180:14
+America/Dawson_Creek -420:15
+America/Denver -420:15 -360:16
+America/Detroit -300:12 -240:18
+America/Dominica -240:10
+America/Edmonton -420:15 -360:16
+America/Eirunepe -300:19
+America/El_Salvador -360:13
+America/Ensenada -480:20 -420:21
+America/Fort_Nelson -420:15
+America/Fort_Wayne -300:12 -240:18
+America/Fortaleza -180:11
+America/Glace_Bay -240:10 -180:22
 America/Godthab
-America/Goose_Bay -240:5 -180:14
-America/Grand_Turk -300:6 -240:11
-America/Grenada -240:5
-America/Guadeloupe -240:5
-America/Guatemala -360:7
+America/Goose_Bay -240:10 -180:22
+America/Grand_Turk -300:12 -240:18
+America/Grenada -240:10
+America/Guadeloupe -240:10
+America/Guatemala -360:13
 America/Guayaquil
 America/Guyana
-America/Halifax -240:5 -180:14
+America/Halifax -240:10 -180:22
 America/Havana
 America/Hermosillo
-America/Indiana/Indianapolis -300:6 -240:11
-America/Indiana/Knox -360:7 -300:10
-America/Indiana/Marengo -300:6 -240:11
-America/Indiana/Petersburg -300:6 -240:11
-America/Indiana/Tell_City -360:7 -300:10
-America/Indiana/Vevay -300:6 -240:11
-America/Indiana/Vincennes -300:6 -240:11
-America/Indiana/Winamac -300:6 -240:11
-America/Indianapolis -300:6 -240:11
-America/Inuvik -420:8 -360:9
-America/Iqaluit -300:6 -240:11
-America/Jamaica -300:6
+America/Indiana/Indianapolis -300:12 -240:18
+America/Indiana/Knox -360:13 -300:17
+America/Indiana/Marengo -300:12 -240:18
+America/Indiana/Petersburg -300:12 -240:18
+America/Indiana/Tell_City -360:13 -300:17
+America/Indiana/Vevay -300:12 -240:18
+America/Indiana/Vincennes -300:12 -240:18
+America/Indiana/Winamac -300:12 -240:18
+America/Indianapolis -300:12 -240:18
+America/Inuvik -420:15 -360:16
+America/Iqaluit -300:12 -240:18
+America/Jamaica -300:12
 America/Jujuy
-America/Juneau -540:0 -480:1
-America/Kentucky/Louisville -300:6 -240:11
-America/Kentucky/Monticello -300:6 -240:11
-America/Knox_IN -360:7 -300:10
-America/Kralendijk -240:5
+America/Juneau -540:2 -480:3
+America/Kentucky/Louisville -300:12 -240:18
+America/Kentucky/Monticello -300:12 -240:18
+America/Knox_IN -360:13 -300:17
+America/Kralendijk -240:10
 America/La_Paz
 America/Lima
-America/Los_Angeles -480:12 -420:13
-America/Louisville -300:6 -240:11
-America/Lower_Princes -240:5
-America/Maceio
-America/Managua -360:7
-America/Manaus
-America/Marigot -240:5
-America/Martinique -240:5
-America/Matamoros -360:7 -300:10
+America/Los_Angeles -480:20 -420:21
+America/Louisville -300:12 -240:18
+America/Lower_Princes -240:10
+America/Maceio -180:11
+America/Managua -360:13
+America/Manaus -240:14
+America/Marigot -240:10
+America/Martinique -240:10
+America/Matamoros -360:13 -300:17
 America/Mazatlan
 America/Mendoza
-America/Menominee -360:7 -300:10
-America/Merida -360:7
-America/Metlakatla -540:0 -480:1
-America/Mexico_City -360:7
-America/Miquelon
-America/Moncton -240:5 -180:14
-America/Monterrey -360:7
+America/Menominee -360:13 -300:17
+America/Merida -360:13
+America/Metlakatla -540:2 -480:3
+America/Mexico_City -360:13
+America/Miquelon -180:23 -120:24
+America/Moncton -240:10 -180:22
+America/Monterrey -360:13
 America/Montevideo
-America/Montreal -300:6 -240:11
-America/Montserrat -240:5
-America/Nassau -300:6 -240:11
-America/New_York -300:6 -240:11
-America/Nipigon -300:6 -240:11
-America/Nome -540:0 -480:1
+America/Montreal -300:12 -240:18
+America/Montserrat -240:10
+America/Nassau -300:12 -240:18
+America/New_York -300:12 -240:18
+America/Nipigon -300:12 -240:18
+America/Nome -540:2 -480:3
 America/Noronha
-America/North_Dakota/Beulah -360:7 -300:10
-America/North_Dakota/Center -360:7 -300:10
-America/North_Dakota/New_Salem -360:7 -300:10
+America/North_Dakota/Beulah -360:13 -300:17
+America/North_Dakota/Center -360:13 -300:17
+America/North_Dakota/New_Salem -360:13 -300:17
 America/Nuuk
-America/Ojinaga -360:7 -300:10
-America/Panama -300:6
-America/Pangnirtung -300:6 -240:11
+America/Ojinaga -360:13 -300:17
+America/Panama -300:12
+America/Pangnirtung -300:12 -240:18
 America/Paramaribo
-America/Phoenix -420:8
-America/Port-au-Prince -300:6 -240:11
-America/Port_of_Spain -240:5
-America/Porto_Acre
-America/Porto_Velho
-America/Puerto_Rico -240:5
+America/Phoenix -420:15
+America/Port-au-Prince -300:12 -240:18
+America/Port_of_Spain -240:10
+America/Porto_Acre -300:19
+America/Porto_Velho -240:14
+America/Puerto_Rico -240:10
 America/Punta_Arenas
-America/Rainy_River -360:7 -300:10
-America/Rankin_Inlet -360:7 -300:10
-America/Recife
-America/Regina -360:7
-America/Resolute -360:7 -300:10
-America/Rio_Branco
+America/Rainy_River -360:13 -300:17
+America/Rankin_Inlet -360:13 -300:17
+America/Recife -180:11
+America/Regina -360:13
+America/Resolute -360:13 -300:17
+America/Rio_Branco -300:19
 America/Rosario
-America/Santa_Isabel -480:12 -420:13
-America/Santarem
+America/Santa_Isabel -480:20 -420:21
+America/Santarem -180:11
 America/Santiago
-America/Santo_Domingo -240:5
-America/Sao_Paulo
+America/Santo_Domingo -240:10
+America/Sao_Paulo -180:11
 America/Scoresbysund
-America/Shiprock -420:8 -360:9
-America/Sitka -540:0 -480:1
-America/St_Barthelemy -240:5
-America/St_Johns
-America/St_Kitts -240:5
-America/St_Lucia -240:5
-America/St_Thomas -240:5
-America/St_Vincent -240:5
-America/Swift_Current -360:7
-America/Tegucigalpa -360:7
-America/Thule -240:5 -180:14
-America/Thunder_Bay -300:6 -240:11
-America/Tijuana -480:12 -420:13
-America/Toronto -300:6 -240:11
-America/Tortola -240:5
-America/Vancouver -480:12 -420:13
-America/Virgin -240:5
+America/Shiprock -420:15 -360:16
+America/Sitka -540:2 -480:3
+America/St_Barthelemy -240:10
+America/St_Johns -210:25 -150:26
+America/St_Kitts -240:10
+America/St_Lucia -240:10
+America/St_Thomas -240:10
+America/St_Vincent -240:10
+America/Swift_Current -360:13
+America/Tegucigalpa -360:13
+America/Thule -240:10 -180:22
+America/Thunder_Bay -300:12 -240:18
+America/Tijuana -480:20 -420:21
+America/Toronto -300:12 -240:18
+America/Tortola -240:10
+America/Vancouver -480:20 -420:21
+America/Virgin -240:10
 America/Whitehorse
-America/Winnipeg -360:7 -300:10
-America/Yakutat -540:0 -480:1
-America/Yellowknife -420:8 -360:9
+America/Winnipeg -360:13 -300:17
+America/Yakutat -540:2 -480:3
+America/Yellowknife -420:15 -360:16
 Antarctica/Casey
 Antarctica/Davis
 Antarctica/DumontDUrville
@@ -255,9 +292,9 @@ Antarctica/Palmer
 Antarctica/Rothera
 Antarctica/South_Pole
 Antarctica/Syowa
-Antarctica/Troll 0:2
+Antarctica/Troll 0:4
 Antarctica/Vostok
-Arctic/Longyearbyen
+Arctic/Longyearbyen 60:5 120:7
 Asia/Aden
 Asia/Almaty
 Asia/Amman
@@ -272,25 +309,25 @@ Asia/Bahrain
 Asia/Baku
 Asia/Bangkok
 Asia/Barnaul
-Asia/Beirut
+Asia/Beirut 120:0 180:1
 Asia/Bishkek
 Asia/Brunei
-Asia/Calcutta
+Asia/Calcutta 330:27
 Asia/Chita
 Asia/Choibalsan
 Asia/Chongqing
 Asia/Chungking
-Asia/Colombo
+Asia/Colombo 330:27
 Asia/Dacca
 Asia/Damascus
 Asia/Dhaka
 Asia/Dili
-Asia/Dubai
+Asia/Dubai 240:28
 Asia/Dushanbe
-Asia/Famagusta
-Asia/Gaza
+Asia/Famagusta 120:0 180:1
+Asia/Gaza 120:0 180:1
 Asia/Harbin
-Asia/Hebron
+Asia/Hebron 120:0 180:1
 Asia/Ho_Chi_Minh
 Asia/Hong_Kong
 Asia/Hovd
@@ -306,7 +343,7 @@ Asia/Kashgar
 Asia/Kathmandu
 Asia/Katmandu
 Asia/Khandyga
-Asia/Kolkata
+Asia/Kolkata 330:27
 Asia/Krasnoyarsk
 Asia/Kuala_Lumpur
 Asia/Kuching
@@ -316,8 +353,8 @@ Asia/Macau
 Asia/Magadan
 Asia/Makassar
 Asia/Manila
-Asia/Muscat
-Asia/Nicosia
+Asia/Muscat 240:28
+Asia/Nicosia 120:0 180:1
 Asia/Novokuznetsk
 Asia/Novosibirsk
 Asia/Omsk
@@ -344,7 +381,7 @@ Asia/Tehran
 Asia/Tel_Aviv
 Asia/Thimbu
 Asia/Thimphu
-Asia/Tokyo
+Asia/Tokyo 540:29
 Asia/Tomsk
 Asia/Ujung_Pandang
 Asia/Ulaanbaatar
@@ -358,16 +395,16 @@ Asia/Yangon
 Asia/Yekaterinburg
 Asia/Yerevan
 Atlantic/Azores
-Atlantic/Bermuda -240:5 -180:14
-Atlantic/Canary
+Atlantic/Bermuda -240:10 -180:22
+Atlantic/Canary 0:6 60:30
 Atlantic/Cape_Verde
-Atlantic/Faeroe
-Atlantic/Faroe
-Atlantic/Jan_Mayen
-Atlantic/Madeira
-Atlantic/Reykjavik 0:2
+Atlantic/Faeroe 0:6 60:30
+Atlantic/Faroe 0:6 60:30
+Atlantic/Jan_Mayen 60:5 120:7
+Atlantic/Madeira 0:6 60:30
+Atlantic/Reykjavik 0:4
 Atlantic/South_Georgia
-Atlantic/St_Helena 0:2
+Atlantic/St_Helena 0:4
 Atlantic/Stanley
 Australia/ACT
 Australia/Adelaide
@@ -392,38 +429,38 @@ Australia/Tasmania
 Australia/Victoria
 Australia/West
 Australia/Yancowinna
-BET=America/Sao_Paulo
+BET=America/Sao_Paulo -180:11
 BST=Asia/Dhaka
-Brazil/Acre
+Brazil/Acre -300:19
 Brazil/DeNoronha
-Brazil/East
-Brazil/West
+Brazil/East -180:11
+Brazil/West -240:14
 CAT=Africa/Maputo
-CET
-CNT=America/St_Johns
-CST=America/Chicago -360:7 -300:10
+CET 60:5 120:7
+CNT=America/St_Johns -210:25 -150:26
+CST=America/Chicago -360:13 -300:17
 CST6CDT
 CTT=Asia/Shanghai
-Canada/Atlantic -240:5 -180:14
-Canada/Central -360:7 -300:10
-Canada/Eastern -300:6 -240:11
-Canada/Mountain -420:8 -360:9
-Canada/Newfoundland
-Canada/Pacific -480:12 -420:13
-Canada/Saskatchewan -360:7
+Canada/Atlantic -240:10 -180:22
+Canada/Central -360:13 -300:17
+Canada/Eastern -300:12 -240:18
+Canada/Mountain -420:15 -360:16
+Canada/Newfoundland -210:25 -150:26
+Canada/Pacific -480:20 -420:21
+Canada/Saskatchewan -360:13
 Canada/Yukon
 Chile/Continental
 Chile/EasterIsland
 Cuba
 EAT=Africa/Nairobi
-ECT=Europe/Paris
-EET
-EST -300:6
+ECT=Europe/Paris 60:5 120:7
+EET 120:0 180:1
+EST -300:12
 EST5EDT
-Egypt
-Eire 0:2
-Etc/GMT 0:15
-Etc/GMT+0 0:2
+Egypt 120:0 180:1
+Eire 0:4
+Etc/GMT 0:31
+Etc/GMT+0 0:4
 Etc/GMT+1
 Etc/GMT+10
 Etc/GMT+11
@@ -436,7 +473,7 @@ Etc/GMT+6
 Etc/GMT+7
 Etc/GMT+8
 Etc/GMT+9
-Etc/GMT-0 0:2
+Etc/GMT-0 0:4
 Etc/GMT-1
 Etc/GMT-10
 Etc/GMT-11
@@ -451,88 +488,88 @@ Etc/GMT-6
 Etc/GMT-7
 Etc/GMT-8
 Etc/GMT-9
-Etc/GMT0 0:2
-Etc/Greenwich 0:2
-Etc/UCT 0:15
-Etc/UTC 0:15
-Etc/Universal 0:15
-Etc/Zulu 0:15
-Europe/Amsterdam
-Europe/Andorra
+Etc/GMT0 0:4
+Etc/Greenwich 0:4
+Etc/UCT 0:31
+Etc/UTC 0:31
+Etc/Universal 0:31
+Etc/Zulu 0:31
+Europe/Amsterdam 60:5 120:7
+Europe/Andorra 60:5 120:7
 Europe/Astrakhan
-Europe/Athens
-Europe/Belfast 0:2
-Europe/Belgrade
-Europe/Berlin
-Europe/Bratislava
-Europe/Brussels
-Europe/Bucharest
-Europe/Budapest
-Europe/Busingen
-Europe/Chisinau
-Europe/Copenhagen
-Europe/Dublin 0:2
-Europe/Gibraltar
-Europe/Guernsey 0:2
-Europe/Helsinki
-Europe/Isle_of_Man 0:2
+Europe/Athens 120:0 180:1
+Europe/Belfast 0:4 60:32
+Europe/Belgrade 60:5 120:7
+Europe/Berlin 60:5 120:7
+Europe/Bratislava 60:5 120:7
+Europe/Brussels 60:5 120:7
+Europe/Bucharest 120:0 180:1
+Europe/Budapest 60:5 120:7
+Europe/Busingen 60:5 120:7
+Europe/Chisinau 120:0 180:1
+Europe/Copenhagen 60:5 120:7
+Europe/Dublin 0:4
+Europe/Gibraltar 60:5 120:7
+Europe/Guernsey 0:4
+Europe/Helsinki 120:0 180:1
+Europe/Isle_of_Man 0:4
 Europe/Istanbul
-Europe/Jersey 0:2
-Europe/Kaliningrad
-Europe/Kiev
+Europe/Jersey 0:4
+Europe/Kaliningrad 120:0
+Europe/Kiev 120:0 180:1
 Europe/Kirov
-Europe/Kyiv
-Europe/Lisbon
-Europe/Ljubljana
-Europe/London 0:2
-Europe/Luxembourg
-Europe/Madrid
-Europe/Malta
-Europe/Mariehamn
+Europe/Kyiv 120:0 180:1
+Europe/Lisbon 0:6 60:30
+Europe/Ljubljana 60:5 120:7
+Europe/London 0:4 60:32
+Europe/Luxembourg 60:5 120:7
+Europe/Madrid 60:5 120:7
+Europe/Malta 60:5 120:7
+Europe/Mariehamn 120:0 180:1
 Europe/Minsk
-Europe/Monaco
+Europe/Monaco 60:5 120:7
 Europe/Moscow
-Europe/Nicosia
-Europe/Oslo
-Europe/Paris
-Europe/Podgorica
-Europe/Prague
-Europe/Riga
-Europe/Rome
+Europe/Nicosia 120:0 180:1
+Europe/Oslo 60:5 120:7
+Europe/Paris 60:5 120:7
+Europe/Podgorica 60:5 120:7
+Europe/Prague 60:5 120:7
+Europe/Riga 120:0 180:1
+Europe/Rome 60:5 120:7
 Europe/Samara
-Europe/San_Marino
-Europe/Sarajevo
+Europe/San_Marino 60:5 120:7
+Europe/Sarajevo 60:5 120:7
 Europe/Saratov
 Europe/Simferopol
-Europe/Skopje
-Europe/Sofia
-Europe/Stockholm
-Europe/Tallinn
-Europe/Tirane
-Europe/Tiraspol
+Europe/Skopje 60:5 120:7
+Europe/Sofia 120:0 180:1
+Europe/Stockholm 60:5 120:7
+Europe/Tallinn 120:0 180:1
+Europe/Tirane 60:5 120:7
+Europe/Tiraspol 120:0 180:1
 Europe/Ulyanovsk
-Europe/Uzhgorod
-Europe/Vaduz
-Europe/Vatican
-Europe/Vienna
-Europe/Vilnius
+Europe/Uzhgorod 120:0 180:1
+Europe/Vaduz 60:5 120:7
+Europe/Vatican 60:5 120:7
+Europe/Vienna 60:5 120:7
+Europe/Vilnius 120:0 180:1
 Europe/Volgograd
-Europe/Warsaw
-Europe/Zagreb
-Europe/Zaporozhye
-Europe/Zurich
-GB 0:2
-GB-Eire 0:2
-GMT 0:15
-GMT+0 0:15
-GMT-0 0:15
-GMT0 0:15
-Greenwich 0:2
-HST -600:16
+Europe/Warsaw 60:5 120:7
+Europe/Zagreb 60:5 120:7
+Europe/Zaporozhye 120:0 180:1
+Europe/Zurich 60:5 120:7
+GB 0:4 60:32
+GB-Eire 0:4 60:32
+GMT 0:31
+GMT+0 0:31
+GMT-0 0:31
+GMT0 0:31
+Greenwich 0:4
+HST -600:33
 Hongkong
-IET=America/Indianapolis -300:6 -240:11
-IST=Asia/Calcutta
-Iceland 0:2
+IET=America/Indianapolis -300:12 -240:18
+IST=Asia/Calcutta 330:27
+Iceland 0:4
 Indian/Antananarivo
 Indian/Chagos
 Indian/Christmas
@@ -546,28 +583,28 @@ Indian/Mayotte
 Indian/Reunion
 Iran
 Israel
-JST=Asia/Tokyo
-Jamaica -300:6
-Japan
+JST=Asia/Tokyo 540:29
+Jamaica -300:12
+Japan 540:29
 Kwajalein
-Libya
-MET
+Libya 120:0
+MET 60:5 120:7
 MIT=Pacific/Apia
-MST -420:8
+MST -420:15
 MST7MDT
-Mexico/BajaNorte -480:12 -420:13
+Mexico/BajaNorte -480:20 -420:21
 Mexico/BajaSur
-Mexico/General -360:7
+Mexico/General -360:13
 NET=Asia/Yerevan
 NST=Pacific/Auckland
 NZ
 NZ-CHAT
-Navajo -420:8 -360:9
+Navajo -420:15 -360:16
 PLT=Asia/Karachi
-PNT=America/Phoenix -420:8
+PNT=America/Phoenix -420:15
 PRC
-PRT=America/Puerto_Rico -240:5
-PST=America/Los_Angeles -480:12 -420:13
+PRT=America/Puerto_Rico -240:10
+PST=America/Los_Angeles -480:20 -420:21
 PST8PDT
 Pacific/Apia
 Pacific/Auckland
@@ -584,8 +621,8 @@ Pacific/Galapagos
 Pacific/Gambier
 Pacific/Guadalcanal
 Pacific/Guam
-Pacific/Honolulu -600:16
-Pacific/Johnston -600:16
+Pacific/Honolulu -600:33
+Pacific/Johnston -600:33
 Pacific/Kanton
 Pacific/Kiritimati
 Pacific/Kosrae
@@ -613,29 +650,29 @@ Pacific/Truk
 Pacific/Wake
 Pacific/Wallis
 Pacific/Yap
-Poland
-Portugal
+Poland 60:5 120:7
+Portugal 0:6 60:30
 ROC
 ROK
 SST=Pacific/Guadalcanal
 Singapore
 Turkey
-UCT 0:15
-US/Alaska -540:0 -480:1
-US/Aleutian -600:3 -540:4
-US/Arizona -420:8
-US/Central -360:7 -300:10
-US/East-Indiana -300:6 -240:11
-US/Eastern -300:6 -240:11
-US/Hawaii -600:16
-US/Indiana-Starke -360:7 -300:10
-US/Michigan -300:6 -240:11
-US/Mountain -420:8 -360:9
-US/Pacific -480:12 -420:13
+UCT 0:31
+US/Alaska -540:2 -480:3
+US/Aleutian -600:8 -540:9
+US/Arizona -420:15
+US/Central -360:13 -300:17
+US/East-Indiana -300:12 -240:18
+US/Eastern -300:12 -240:18
+US/Hawaii -600:33
+US/Indiana-Starke -360:13 -300:17
+US/Michigan -300:12 -240:18
+US/Mountain -420:15 -360:16
+US/Pacific -480:20 -420:21
 US/Samoa
-UTC 0:15
-Universal 0:15
+UTC 0:31
+Universal 0:31
 VST=Asia/Saigon
 W-SU
-WET
-Zulu 0:15
+WET 0:6 60:30
+Zulu 0:31

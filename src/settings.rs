@@ -196,7 +196,7 @@ mod tests {
     #[test]
     fn names_an_unsupported_option_with_its_widget() {
         let error = error(
-            r#"{"version":4,"lines":[[{"type":"reset-timer","metadata":{"absolute":"true","locale":"ja-JP"}}]]}"#,
+            r#"{"version":4,"lines":[[{"type":"reset-timer","metadata":{"absolute":"true","locale":"th-TH"}}]]}"#,
         );
         assert_eq!(error.to_string(), "Unsupported option: reset-timer locale");
     }

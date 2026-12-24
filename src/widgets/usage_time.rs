@@ -5,7 +5,7 @@ use crate::blocks;
 use crate::context::Context;
 use crate::js;
 use crate::settings::WidgetItem;
-use crate::time_zone::local_time;
+use crate::time_zone::{Locale, local_time};
 use crate::usage::{SESSION_MS, WEEK_MS, Window};
 
 /// How far a window has run.
@@ -67,20 +67,27 @@ pub fn format_duration(ms: f64, is_compact: bool, has_days: bool) -> String {
 
 /// The option of `format_date` on the item that this port can't follow yet.
 pub fn unsupported_date_option(item: &WidgetItem) -> Option<&'static str> {
-    let locale = item.metadata.get("locale");
-    locale
-        .is_some_and(|locale| !locale.is_empty())
-        .then_some("locale")
+    locale(item).is_none().then_some("locale")
+}
+
+fn locale(item: &WidgetItem) -> Option<Locale> {
+    Locale::find(item.metadata.get("locale").map_or("", String::as_str))
 }
 
 /// The date and time in the item's time zone, in the form its flags ask for.
 pub fn format_date(item: &WidgetItem, ms: f64, can_name_weekday: bool) -> String {
-    const WEEKDAYS: [&str; 7] = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
     let is_compact = is_flag_enabled(item, "compact");
     let zone = item.metadata.get("timezone").map_or("", String::as_str);
-    // UTC also stands in for a zone that doesn't exist
+    let default = || Locale::find("en-US").expect("known locale");
+    let locale = locale(item).unwrap_or_else(default);
     let is_utc = matches!(zone, "" | "UTC");
-    let local = (!is_utc).then(|| local_time(ms, zone)).flatten();
+    let local = (!is_utc).then(|| local_time(ms, zone, &locale)).flatten();
+    // UTC in the default locale stands in for a zone that doesn't exist
+    let locale = if is_utc || local.is_some() {
+        locale
+    } else {
+        default()
+    };
     let (ms, suffix) = match local {
         Some(local) if is_compact => (local.ms, String::new()),
         Some(local) => (local.ms, format!(" {}", local.zone_name)),
@@ -91,21 +98,21 @@ pub fn format_date(item: &WidgetItem, ms: f64, can_name_weekday: bool) -> String
     let (hour, minute) = (minutes.rem_euclid(24 * 60) / 60, minutes.rem_euclid(60));
 
     let time = if is_flag_enabled(item, "hour12") {
-        let period = if hour >= 12 { "PM" } else { "AM" };
-        format!("{}:{minute:02} {period}", (hour + 11) % 12 + 1)
+        let (hour, period) = locale.half_day_hour(hour);
+        format!("{hour}{} {period}", locale.digits(&format!(":{minute:02}")))
     } else {
-        format!("{hour:02}:{minute:02}")
+        locale.digits(&format!("{hour:02}:{minute:02}"))
     };
     let date = if can_name_weekday && is_flag_enabled(item, "weekday") {
         // The epoch was a Thursday
-        WEEKDAYS[days.rem_euclid(7) as usize].to_owned()
+        locale.weekday((days + 4).rem_euclid(7) as usize).to_owned()
     } else {
         let (year, month, day) = js::civil_date(days);
-        if is_compact {
+        locale.digits(&if is_compact {
             format!("{month:02}-{day:02}")
         } else {
             format!("{year}-{month:02}-{day:02}")
-        }
+        })
     };
     format!("{date} {time}{suffix}")
 }
