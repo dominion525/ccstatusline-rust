@@ -9515,6 +9515,2886 @@
       "locks": []
     },
     {
+      "name": "cache tokens of [500, 2000, 8000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_read_input_tokens\":8000,\"cache_creation_input_tokens\":2000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (19.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (19.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (19.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (19.0%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [0, 0, 0]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":0,\"output_tokens\":9,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0,\"output_tokens\":9,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":0}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [500, 0, 0]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":0}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0 (0.0%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [500, 2000, 0]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":0}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (80.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (80.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (80.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (80.0%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [0, 0, 7]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":0,\"output_tokens\":9,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":7}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":0,\"output_tokens\":9,\"cache_read_input_tokens\":7,\"cache_creation_input_tokens\":0}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 7 (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 7 (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 7 (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 7 (100.0%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [1, 1, 99999]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":1,\"output_tokens\":9,\"cache_creation_input_tokens\":1,\"cache_read_input_tokens\":99999}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1,\"output_tokens\":9,\"cache_read_input_tokens\":99999,\"cache_creation_input_tokens\":1}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 100.0k (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 100.0k (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 1 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 1 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 100.0k (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 100.0k (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 1 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 1 (0.0%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [12345, 678901, 23456789]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":12345,\"output_tokens\":9,\"cache_creation_input_tokens\":678901,\"cache_read_input_tokens\":23456789}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":12345,\"output_tokens\":9,\"cache_read_input_tokens\":23456789,\"cache_creation_input_tokens\":678901}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 97.2%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 97.2%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 23.5M (97.1%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 23.5M (97.1%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 678.9k (2.8%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 678.9k (2.8%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 97.2%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 97.2%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 23.5M (97.1%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 23.5M (97.1%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 678.9k (2.8%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 678.9k (2.8%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [1.5, 2.5, 0.5]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":1.5,\"output_tokens\":9,\"cache_creation_input_tokens\":2.5,\"cache_read_input_tokens\":0.5}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1.5,\"output_tokens\":9,\"cache_read_input_tokens\":0.5,\"cache_creation_input_tokens\":2.5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 16.7%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 16.7%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0.5 (11.1%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0.5 (11.1%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.5 (55.6%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.5 (55.6%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 16.7%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 16.7%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0.5 (11.1%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0.5 (11.1%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.5 (55.6%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.5 (55.6%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [-5, -5, 10]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":-5,\"output_tokens\":9,\"cache_creation_input_tokens\":-5,\"cache_read_input_tokens\":10}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":-5,\"output_tokens\":9,\"cache_read_input_tokens\":10,\"cache_creation_input_tokens\":-5}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 10 (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 10 (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0 (0.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 10 (100.0%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 10 (100.0%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of [\"500\", \"2e3\", \" 8000 \"]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":\"500\",\"output_tokens\":9,\"cache_creation_input_tokens\":\"2e3\",\"cache_read_input_tokens\":\" 8000 \"}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":\"500\",\"output_tokens\":9,\"cache_read_input_tokens\":\" 8000 \",\"cache_creation_input_tokens\":\"2e3\"}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (19.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.0k (19.0%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens with {\"rawValue\":true}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":9,\"cache_read_input_tokens\":6000,\"cache_creation_input_tokens\":4000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70m80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70m60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70m8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;70m6.0k (54.5%)\u001b[39m\n\u001b[0m\u001b[38;5;178m2.0k (19.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178m4.0k (36.4%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens with {\"numberFormat\":{\"style\":\"compact\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {},
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":9,\"cache_read_input_tokens\":6000,\"cache_creation_input_tokens\":4000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 80%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 60%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 6k (54.5%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2k (19%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 4k (36.4%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens with {\"numberFormat\":{\"style\":\"whole\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {},
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":9,\"cache_read_input_tokens\":6000,\"cache_creation_input_tokens\":4000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 80%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 60%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8k (76%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 6k (55%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2k (19%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 4k (36%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens with {\"numberFormat\":{\"decimals\":3}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {},
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              },
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":9,\"cache_read_input_tokens\":6000,\"cache_creation_input_tokens\":4000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 80.000%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 60.000%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8.000k (76.190%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 6.000k (54.545%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2.000k (19.048%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 4.000k (36.364%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens with a label",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "label": "C "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "label": "C ",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "label": "C "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "label": "C ",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "label": "C "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "label": "C ",
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":9,\"cache_read_input_tokens\":6000,\"cache_creation_input_tokens\":4000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mC 80.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mC 60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mC 8.0k (76.2%)\u001b[39m\n\u001b[0m\u001b[38;5;70mC 6.0k (54.5%)\u001b[39m\n\u001b[0m\u001b[38;5;178mC 2.0k (19.0%)\u001b[39m\n\u001b[0m\u001b[38;5;178mC 4.0k (36.4%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens in the global formats",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ],
+        "numberFormat": {
+          "token": {
+            "style": "compact"
+          },
+          "percent": {
+            "style": "whole"
+          }
+        }
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}}}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 80%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 8k (76%)\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 2k (19%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens with other values of the scope",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "false"
+              }
+            },
+            {
+              "id": "1",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "TRUE"
+              }
+            },
+            {
+              "id": "2",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{\"input_tokens\":500,\"output_tokens\":9,\"cache_creation_input_tokens\":2000,\"cache_read_input_tokens\":8000}},\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":9,\"cache_read_input_tokens\":6000,\"cache_creation_input_tokens\":4000}}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\u001b[38;5;70mCache Read: 8.0k (76.2%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of several responses",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":5,\"output_tokens\":10,\"cache_read_input_tokens\":20,\"cache_creation_input_tokens\":30},\"id\":\"a\",\"stop_reason\":\"end_turn\"}}\n{\"message\":{\"usage\":{\"input_tokens\":100,\"output_tokens\":1,\"cache_read_input_tokens\":2000,\"cache_creation_input_tokens\":3},\"id\":\"b\",\"stop_reason\":\"end_turn\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 98.4%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 2.0k (93.6%)\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 33 (1.5%)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"context_window\":null}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"context_window\":{}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"context_window\":{\"current_usage\":5000}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":5000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"context_window\":{\"current_usage\":null}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"context_window\":{\"current_usage\":{}}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":{}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"context_window\":{\"current_usage\":[]}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"current_usage\":[]},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"transcript_path\":\"/nonexistent\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"/nonexistent\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: 0\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: 0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache tokens of the status {\"transcript_path\":\"\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-hit-rate",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-read",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-write",
+              "metadata": {
+                "hide": "empty",
+                "cacheScopeSession": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Hit: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;70mCache Read: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;178mCache Write: n/a\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "context displays of 0",
       "settings": {
         "version": 4,

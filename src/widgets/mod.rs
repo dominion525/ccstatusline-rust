@@ -2,6 +2,7 @@
 
 mod block_forecast;
 mod block_timer;
+mod cache_tokens;
 mod context_usage;
 mod extra_usage;
 mod git_branch;
@@ -26,6 +27,7 @@ mod usage_time;
 mod version;
 mod worktree_name;
 
+use cache_tokens::CacheTokens;
 use extra_usage::ExtraUsageWidget;
 
 use crate::context::Context;
@@ -48,6 +50,9 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "block-forecast" => Some(&block_forecast::BlockForecast),
         "block-limit-timer" => Some(&limit_timer::SESSION),
         "block-timer" => Some(&block_timer::BlockTimer),
+        "cache-hit-rate" => Some(&CacheTokens::HitRate),
+        "cache-read" => Some(&CacheTokens::Read),
+        "cache-write" => Some(&CacheTokens::Write),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
@@ -123,9 +128,6 @@ const UNPORTED: &[&str] = &[
     "jj-description",
     "jj-revision",
     "current-working-dir",
-    "cache-hit-rate",
-    "cache-read",
-    "cache-write",
     "context-window",
     "context-percentage-usable",
     "session-cost-rate",
@@ -276,6 +278,9 @@ mod tests {
             "block-forecast",
             "block-limit-timer",
             "block-timer",
+            "cache-hit-rate",
+            "cache-read",
+            "cache-write",
             "context-bar",
             "context-length",
             "context-percentage",

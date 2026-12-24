@@ -249,6 +249,26 @@ end
 end
 add 'every token count of a missing transcript', all_tokens.(), input: { **both_totals, transcript_path: '/nonexistent' }
 
+# How much of the prompt came from the cache
+caches = lambda do |options = {}, **metadata|
+  %w[hit-rate read write].flat_map { |kind| [{}, { cacheScopeSession: 'true' }].map { |scope| [{ type: "cache-#{kind}", metadata: { **metadata, **scope }, **options }] } }
+end
+turn = ->(input, creation, read) { { context_window: { current_usage: { input_tokens: input, output_tokens: 9, cache_creation_input_tokens: creation, cache_read_input_tokens: read } } } }
+in_transcript = { transcript_path: '{home}/transcript.jsonl' }
+[[500, 2000, 8000], [0, 0, 0], [500, 0, 0], [500, 2000, 0], [0, 0, 7], [1, 1, 99_999], [12_345, 678_901, 23_456_789], [1.5, 2.5, 0.5], [-5, -5, 10], ['500', '2e3', ' 8000 ']].each do |counts|
+  add "cache tokens of #{counts.inspect}", caches.() + caches.(hide: 'empty'), input: { **turn.(*counts), **in_transcript }, transcript: use.(counts[0], 9, counts[2], counts[1])
+end
+[{ rawValue: true }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 3 } }].each do |options|
+  add "cache tokens with #{JSON.generate(options)}", caches.(options), input: { **turn.(500, 2000, 8000), **in_transcript }, transcript: use.(1000, 9, 6000, 4000)
+end
+add 'cache tokens with a label', caches.(label: 'C '), input: { **turn.(500, 2000, 8000), **in_transcript }, transcript: use.(1000, 9, 6000, 4000)
+add 'cache tokens in the global formats', caches.(), input: turn.(500, 2000, 8000), numberFormat: { token: { style: 'compact' }, percent: { style: 'whole' } }
+add 'cache tokens with other values of the scope', [['false', 'TRUE', ''].map { |scope| { type: 'cache-read', metadata: { cacheScopeSession: scope } } }], input: { **turn.(500, 2000, 8000), **in_transcript }, transcript: use.(1000, 9, 6000, 4000)
+add 'cache tokens of several responses', caches.(), input: in_transcript, transcript: [use.(5, 10, 20, 30, id: 'a', stop_reason: 'end_turn'), use.(5, 10, 20, 30, id: 'a', stop_reason: 'end_turn'), use.(100, 1, 2000, 3, id: 'b', stop_reason: 'end_turn')].join("\n")
+[{}, { context_window: nil }, { context_window: {} }, { context_window: { current_usage: 5000 } }, { context_window: { current_usage: nil } }, { context_window: { current_usage: {} } }, { context_window: { current_usage: [] } }, { transcript_path: '/nonexistent' }, { transcript_path: '' }].each do |status|
+  add "cache tokens of the status #{JSON.generate(status)}", [*caches.(), *caches.(hide: 'empty'), [version]], input: { **status, version: '1' }
+end
+
 # The context
 context = %w[bar length percentage].map { |kind| ->(**metadata) { { type: "context-#{kind}", metadata: } } }
 plain = context.map { |widget| [widget.()] }

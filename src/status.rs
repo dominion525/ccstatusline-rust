@@ -147,29 +147,48 @@ enum CurrentUsage {
     },
 }
 
+/// The tokens of a prompt, by how the cache served them.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PromptTokens {
+    /// Neither read from the cache nor written to it.
+    pub input: f64,
+    pub cache_read: f64,
+    pub cache_creation: f64,
+}
+
 impl ContextWindow {
     pub fn size(&self) -> Option<f64> {
         let CoercedNumber(size) = self.context_window_size?;
         (size > 0.0).then_some(size)
     }
 
-    /// The tokens in the context. Output only gets there with the next request.
-    pub fn used_tokens(&self) -> Option<f64> {
+    fn prompt_tokens(&self) -> Option<PromptTokens> {
+        let Some(CurrentUsage::Counts {
+            input_tokens,
+            cache_creation_input_tokens,
+            cache_read_input_tokens,
+            ..
+        }) = &self.current_usage
+        else {
+            return None;
+        };
         let count =
             |tokens: &Option<CoercedNumber>| tokens.map_or(0.0, CoercedNumber::at_least_zero);
+        Some(PromptTokens {
+            input: count(input_tokens),
+            cache_read: count(cache_read_input_tokens),
+            cache_creation: count(cache_creation_input_tokens),
+        })
+    }
+
+    /// The tokens in the context. Output only gets there with the next request.
+    pub fn used_tokens(&self) -> Option<f64> {
+        if let Some(tokens) = self.prompt_tokens() {
+            return Some(tokens.input + tokens.cache_creation + tokens.cache_read);
+        }
         match &self.current_usage {
             Some(CurrentUsage::Total(tokens)) => Some(tokens.at_least_zero()),
-            Some(CurrentUsage::Counts {
-                input_tokens,
-                cache_creation_input_tokens,
-                cache_read_input_tokens,
-                ..
-            }) => Some(
-                count(input_tokens)
-                    + count(cache_creation_input_tokens)
-                    + count(cache_read_input_tokens),
-            ),
-            None => Some(self.used_percentage?.at_least_zero() / 100.0 * self.size()?),
+            _ => Some(self.used_percentage?.at_least_zero() / 100.0 * self.size()?),
         }
     }
 
@@ -256,6 +275,11 @@ where
 }
 
 impl StatusJson {
+    /// The tokens of the last response's prompt.
+    pub fn prompt_tokens(&self) -> Option<PromptTokens> {
+        self.context_window.as_ref()?.prompt_tokens()
+    }
+
     /// The directory the session is in.
     pub fn working_directory(&self) -> Option<&str> {
         let workspace = self.workspace.as_ref();
