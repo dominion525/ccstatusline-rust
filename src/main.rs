@@ -7,6 +7,9 @@ use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
 
+/// The release of ccstatusline that this one is equivalent to.
+const VERSION: &str = "2.2.34";
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
@@ -25,9 +28,14 @@ fn run() -> Result<(), String> {
         return Ok(());
     }
 
-    let settings_path = settings_path()?;
+    let has_option = |option| std::env::args_os().skip(1).any(|arg| arg == option);
+    if has_option("--version") {
+        return writeln!(std::io::stdout(), "{VERSION}")
+            .map_err(|error| format!("Failed to write output: {error}"));
+    }
 
-    let is_hook = std::env::args_os().skip(1).any(|arg| arg == "--hook");
+    let settings_path = settings_path()?;
+    let is_hook = has_option("--hook");
 
     let mut stdin = std::io::stdin();
     if stdin.is_terminal() {
