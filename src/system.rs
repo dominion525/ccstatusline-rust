@@ -17,6 +17,9 @@ pub const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
 /// How long a program that is told to stop may take to clean up.
 const STOP_TIMEOUT: Duration = Duration::from_secs(1);
 
+/// How long to wait for the rest of a message from a program that has ended.
+const MESSAGE_TIMEOUT: Duration = Duration::from_millis(100);
+
 /// The output size at which Node's execFileSync, and so the original, gives up
 /// unless told otherwise.
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
@@ -82,6 +85,11 @@ pub trait System: Sync {
         Ok(String::from_utf8_lossy(&output).into_owned())
     }
 
+    /// The same, with what a program that fails says about it.
+    fn run_explained(&self, invocation: &Invocation) -> Result<String, (RunError, String)> {
+        self.run(invocation).map_err(|error| (error, String::new()))
+    }
+
     fn has_env(&self, name: &str) -> bool {
         self.env(name).is_some()
     }
@@ -96,17 +104,32 @@ pub struct RealSystem;
 
 impl System for RealSystem {
     fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
-        let mut command = Command::new(invocation.program);
-        command
-            .args(invocation.args)
-            .envs(invocation.env.iter().copied());
-        for name in invocation.removed_env {
-            command.env_remove(name);
-        }
-        if let Some(cwd) = invocation.cwd {
-            command.current_dir(cwd);
-        }
+        let command = command(invocation);
         run_with_timeout(command, invocation.timeout, invocation.max_output_bytes)
+    }
+
+    fn run_explained(&self, invocation: &Invocation) -> Result<String, (RunError, String)> {
+        let (mut errors, writer) = io::pipe().map_err(|_| (RunError::Failed, String::new()))?;
+        let mut command = command(invocation);
+        command.stderr(writer);
+        let (sender, receiver) = mpsc::channel();
+        thread::spawn(move || {
+            let mut message = Vec::new();
+            let _ = (&mut errors)
+                .take(MAX_OUTPUT_BYTES as u64)
+                .read_to_end(&mut message);
+            let _ = sender.send(message);
+            // So that the program can go on printing
+            let _ = io::copy(&mut errors, &mut io::sink());
+        });
+        match run_with_timeout(command, invocation.timeout, invocation.max_output_bytes) {
+            Ok(output) => Ok(String::from_utf8_lossy(&output).into_owned()),
+            Err(error) => {
+                // Something it started can keep it open
+                let message = receiver.recv_timeout(MESSAGE_TIMEOUT).unwrap_or_default();
+                Err((error, String::from_utf8_lossy(&message).into_owned()))
+            }
+        }
     }
 
     fn start_self(&self, args: &[&str]) -> bool {
@@ -166,6 +189,21 @@ impl System for RealSystem {
     }
 }
 
+fn command(invocation: &Invocation) -> Command {
+    let mut command = Command::new(invocation.program);
+    command
+        .args(invocation.args)
+        .envs(invocation.env.iter().copied())
+        .stderr(Stdio::null());
+    for name in invocation.removed_env {
+        command.env_remove(name);
+    }
+    if let Some(cwd) = invocation.cwd {
+        command.current_dir(cwd);
+    }
+    command
+}
+
 fn run_with_timeout(
     mut command: Command,
     timeout: Duration,
@@ -175,9 +213,10 @@ fn run_with_timeout(
     let mut child = command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
         .spawn()
         .map_err(|_| RunError::Failed)?;
+    // It can hold the other end of a pipe for errors
+    drop(command);
     let stdout = child.stdout.take().ok_or(RunError::Failed)?;
 
     // Read on a thread, which is left behind if the pipe never closes: the
@@ -301,5 +340,24 @@ mod tests {
         assert_eq!(at_limit.map(|output| output.len()), Ok(MAX_OUTPUT_BYTES));
         let over_limit = sh("head -c 1048577 /dev/zero", timeout);
         assert_eq!(over_limit, Err(RunError::Failed));
+    }
+
+    #[test]
+    fn explains_why_a_program_failed() {
+        let run = |script: &str| {
+            RealSystem.run_explained(&Invocation {
+                timeout: Duration::from_millis(500),
+                ..Invocation::new("sh", &["-c", script])
+            })
+        };
+        let failed = |message: &str| Err((RunError::Failed, message.to_owned()));
+        assert_eq!(run("echo why >&2; printf ok"), Ok("ok".into()));
+        assert_eq!(run("echo why >&2; exit 1"), failed("why\n"));
+        // More than a pipe holds
+        let script = "head -c 2000000 /dev/zero >&2; exit 1";
+        assert_eq!(run(script).unwrap_err().1.len(), MAX_OUTPUT_BYTES);
+        assert_eq!(run("sleep 0.3 & exit 1").unwrap_err().1, "");
+        let slow = run("echo why >&2; exec sleep 5");
+        assert_eq!(slow, Err((RunError::TimedOut, "why\n".into())));
     }
 }

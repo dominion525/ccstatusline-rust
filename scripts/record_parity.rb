@@ -1577,7 +1577,7 @@ run = ->(status, conclusion = nil) { { __typename: 'CheckRun', status:, conclusi
   add_ci.call name, gh: answering.call({ **gh_pull, statusCheckRollup: rollup })
 end
 add_ci.call 'without a git-review', lines: [[ci]], gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
-add_ci.call 'when gh fails', gh: "#{INSTALLED}\nexit 1"
+# Not when gh fails otherwise: the original then asks again without checks
 add_ci.call 'when gh may not read checks', gh: "#{INSTALLED}\ncase \"$*\" in *statusCheckRollup*) echo 'Resource not accessible by integration' >&2; exit 1 ;; esac\necho '#{JSON.generate(gh_pull)}'"
 add_ci.call 'when gh prints no JSON', gh: answering.call('{')
 add_ci.call 'over a current answer that lacks them', known: stored.call(PULL, checks: false), age: 0, gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })

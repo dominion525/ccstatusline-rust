@@ -36,6 +36,9 @@ const REMOVED_ENV: [&str; 1] = ["GIT_CONFIG"];
 
 const CACHE_VERSION: u8 = 1;
 
+/// How long a failure is kept where entries have no end. It can be over by then.
+const FAILURE_TTL_MS: f64 = 5000.0;
+
 /// What the keys of cached remote URLs start with.
 const REMOTE_URL_KEY: &str = "remote get-url -- ";
 
@@ -231,6 +234,19 @@ impl<'a> Git<'a> {
         })
     }
 
+    /// Whether the repository has a file with that name in its .git, or that can't be
+    /// told.
+    pub fn may_have_file(&self, name: &str) -> bool {
+        let overrides = ["GIT_DIR", "GIT_COMMON_DIR"];
+        let start = self.cwd.and_then(|cwd| fs::canonicalize(cwd).ok());
+        let directories = start.and_then(|start| config_directories(&start));
+        overrides.iter().any(|name| self.system.has_env(name))
+            || directories.is_none_or(|all| {
+                all.iter()
+                    .any(|directory| fs::symlink_metadata(directory.join(name)).is_ok())
+            })
+    }
+
     /// The output of a space-separated git command, without trailing
     /// whitespace. `None` when it fails or prints nothing.
     pub fn run(&self, command: &str) -> Option<String> {
@@ -277,7 +293,12 @@ impl<'a> Git<'a> {
             return Some(output.unwrap_or_default());
         }
         let failure = format!("failed\0{key}");
-        if self.find(&failure, repository.as_ref()).is_some() {
+        let ttl_ms = match self.cache_ttl_ms {
+            0.0 => FAILURE_TTL_MS,
+            ttl_ms => ttl_ms,
+        };
+        let known = self.find_within(ttl_ms, &failure, repository.as_ref());
+        if known.is_some() {
             return None;
         }
         let output = run();
@@ -300,13 +321,25 @@ impl<'a> Git<'a> {
 
     /// The output cached under the key, if there is an entry that is still good.
     fn find(&self, key: &str, repository: Option<&Repository>) -> Option<Option<String>> {
+        self.find_within(self.cache_ttl_ms, key, repository)
+    }
+
+    fn find_within(
+        &self,
+        ttl_ms: f64,
+        key: &str,
+        repository: Option<&Repository>,
+    ) -> Option<Option<String>> {
         let now = self.system.now_ms();
         if let Some(entry) = self.memory.borrow().get(key)
-            && self.is_fresh(entry, repository, now)
+            && is_fresh(entry, repository, ttl_ms, now)
         {
             return Some(entry.output.clone());
         }
-        let entry = self.read_cached(repository, key, now)?;
+        let entry = read_entries(&repository?.cache_path, self.cwd?)?.remove(key)?;
+        if !is_fresh(&entry, repository, ttl_ms, now) {
+            return None;
+        }
         let output = entry.output.clone();
         self.memory.borrow_mut().insert(key.to_owned(), entry);
         Some(output)
@@ -437,24 +470,14 @@ impl<'a> Git<'a> {
                     .any(|marker| fs::symlink_metadata(ancestor.join(marker)).is_ok())
             })
     }
+}
 
-    fn is_fresh(&self, entry: &CacheEntry, repository: Option<&Repository>, now: f64) -> bool {
-        repository.is_none_or(|repository| {
-            entry.head_mtime_ms == repository.head_mtime_ms
-                && entry.index_mtime_ms == repository.index_mtime_ms
-        }) && (self.cache_ttl_ms == 0.0 || now - entry.created_at <= self.cache_ttl_ms)
-    }
-
-    fn read_cached(
-        &self,
-        repository: Option<&Repository>,
-        command: &str,
-        now: f64,
-    ) -> Option<CacheEntry> {
-        read_entries(&repository?.cache_path, self.cwd?)?
-            .remove(command)
-            .filter(|entry| self.is_fresh(entry, repository, now))
-    }
+/// Whether the output still holds. A TTL of 0 has no end.
+fn is_fresh(entry: &CacheEntry, repository: Option<&Repository>, ttl_ms: f64, now: f64) -> bool {
+    repository.is_none_or(|repository| {
+        entry.head_mtime_ms == repository.head_mtime_ms
+            && entry.index_mtime_ms == repository.index_mtime_ms
+    }) && (ttl_ms == 0.0 || now - entry.created_at <= ttl_ms)
 }
 
 /// Every directory whose config git could use from `start`, a physical path, or
@@ -1055,6 +1078,23 @@ mod tests {
             let key = "status --porcelain -z";
             assert_eq!(entries.contains_key(key), expected.is_some());
         }
+    }
+
+    #[test]
+    fn tries_again_after_a_failure_without_a_ttl() {
+        let root = create_repository();
+        let system = FakeSystem::new([None, Some("")]);
+        for (now, expected) in [
+            (0.0, None),
+            (5000.0, None),
+            (5001.0, Some(0)),
+            (1e9, Some(0)),
+        ] {
+            system.set_now(now);
+            let git = Git::new(&system, Some(root.str()), 0.0);
+            assert_eq!(git.conflict_count(), expected, "{now}");
+        }
+        assert_eq!(system.calls().len(), 2);
     }
 
     #[test]

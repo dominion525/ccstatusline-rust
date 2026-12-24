@@ -34,6 +34,8 @@ const MAX_AGE_MS: f64 = 30_000.0;
 const STALE_LOCK_MS: f64 = 30_000.0;
 
 const FIELDS: &str = "url,number,title,state,reviewDecision";
+/// Takes precedence over the config files of glab.
+const GITLAB_API_HOST: &str = "GITLAB_API_HOST";
 const FIELDS_WITH_CHECKS: &str = "url,number,title,state,reviewDecision,statusCheckRollup";
 
 #[derive(Debug, PartialEq)]
@@ -428,6 +430,9 @@ struct Lookup<'a> {
     /// The address of origin's web page.
     repository: Option<String>,
     needs_checks: bool,
+    /// The host to keep glab at, where the repository's own config could send it to
+    /// another, along with the user's token.
+    gitlab_api_host: Option<String>,
     /// When the tools must be done.
     deadline_ms: f64,
 }
@@ -444,11 +449,20 @@ impl<'a> Lookup<'a> {
         let host = origin.as_ref().map(|origin| web_host(system, origin));
         let repository = (host.as_ref().zip(origin.as_ref()))
             .map(|(host, origin)| format!("https://{host}/{origin}"));
+        let is_open = !system.has_env(GITLAB_API_HOST) && git.may_have_file("glab-cli/config.yml");
+        let gitlab_api_host = host.clone().filter(|_| is_open).map(|host| {
+            // The API isn't at the host that takes SSH on another port
+            match host.as_str() {
+                "altssh.gitlab.com" => "gitlab.com".to_owned(),
+                _ => host,
+            }
+        });
         Lookup {
             system,
             cwd,
             branch,
             host,
+            gitlab_api_host,
             repository,
             needs_checks,
             deadline_ms: system.now_ms() + COMMAND_TIMEOUT.as_millis() as f64,
@@ -480,6 +494,7 @@ impl<'a> Lookup<'a> {
         let is_logged_in = |forge: &Forge| {
             let args = ["auth", "status", "--hostname", host];
             let invocation = Invocation {
+                env: &self.gitlab_env(),
                 removed_env: self.withheld_env(*forge),
                 ..Invocation::new(forge.tool(), &args)
             };
@@ -494,8 +509,9 @@ impl<'a> Lookup<'a> {
     fn ask(&self, forge: Forge, target: Option<(&str, &str)>) -> Option<Review> {
         if forge == Forge::GitHub && self.needs_checks {
             match self.ask_for(forge, FIELDS_WITH_CHECKS, target) {
-                // Not every token may read checks
-                Err(RunError::Failed) => {}
+                // Not every token may read checks. After any other failure, an answer
+                // would only seem to say that there are none.
+                Err((RunError::Failed, message)) if is_about_checks(&message) => {}
                 answer => return answer.ok()?,
             }
         }
@@ -508,7 +524,7 @@ impl<'a> Lookup<'a> {
         forge: Forge,
         fields: &str,
         target: Option<(&str, &str)>,
-    ) -> Result<Option<Review>, RunError> {
+    ) -> Result<Option<Review>, (RunError, String)> {
         let mut args = match forge {
             Forge::GitHub => vec!["pr", "view"],
             Forge::GitLab => vec!["mr", "view", "--output", "json"],
@@ -525,9 +541,10 @@ impl<'a> Lookup<'a> {
         }
         // They run git in the repository
         let env = hardening::env(self.system.env("GIT_CONFIG_COUNT").as_deref());
-        let env: Vec<_> = (env.iter())
+        let mut env: Vec<_> = (env.iter())
             .map(|(name, value)| (name.as_str(), value.as_str()))
             .collect();
+        env.extend(self.gitlab_env());
         let output = self.run_until_deadline(forge, &args, &env)?;
         let Ok(answer) = json::parse(js::trim(&output)) else {
             return Ok(None);
@@ -545,6 +562,13 @@ impl<'a> Lookup<'a> {
         })
     }
 
+    fn gitlab_env(&self) -> Vec<(&str, &str)> {
+        let host = self.gitlab_api_host.as_deref();
+        host.map(|host| (GITLAB_API_HOST, host))
+            .into_iter()
+            .collect()
+    }
+
     /// The tokens that are not for the host of origin. Those that the user logged in
     /// to it with are stored under its name, and stay in use.
     fn withheld_env(&self, forge: Forge) -> &'static [&'static str] {
@@ -560,10 +584,10 @@ impl<'a> Lookup<'a> {
         forge: Forge,
         args: &[&str],
         env: &[(&str, &str)],
-    ) -> Result<String, RunError> {
+    ) -> Result<String, (RunError, String)> {
         let left_ms = self.deadline_ms - self.system.now_ms();
         if left_ms <= 0.0 {
-            return Err(RunError::TimedOut);
+            return Err((RunError::TimedOut, String::new()));
         }
         let invocation = Invocation {
             env,
@@ -572,14 +596,27 @@ impl<'a> Lookup<'a> {
             timeout: Duration::from_millis(left_ms as u64).min(COMMAND_TIMEOUT),
             ..Invocation::new(forge.tool(), args)
         };
-        self.system.run(&invocation)
+        self.system.run_explained(&invocation)
     }
+}
+
+/// Whether gh failed because the token may not read checks.
+fn is_about_checks(message: &str) -> bool {
+    let message = message.to_lowercase();
+    [
+        "statuscheckrollup",
+        "resource not accessible by integration",
+    ]
+    .iter()
+    .any(|part| message.contains(part))
 }
 
 /// The host of the web page, in lower case.
 fn web_host(system: &dyn System, remote: &Remote) -> String {
     let host = remote.host.to_lowercase();
-    if !remote.is_ssh || Forge::by_host(&host).is_some() || !is_plain_name(&host) {
+    let forge = Forge::by_host(&host);
+    let is_known = forge.is_some_and(|forge| forge.is_trusted(&host, system));
+    if !remote.is_ssh || is_known || !is_plain_name(&host) {
         return host;
     }
     let args = ["-G", "--", &host];
@@ -592,7 +629,9 @@ fn web_host(system: &dyn System, remote: &Remote) -> String {
                 .then(|| value.to_lowercase())
         })
     });
-    name.unwrap_or(host)
+    // A name like a forge's can be a host as well, with another one for SSH only
+    let is_web_host = |name: &String| forge.is_none_or(|forge| forge.is_trusted(name, system));
+    name.filter(is_web_host).unwrap_or(host)
 }
 
 /// Whether the name is safe to give to SSH. The user's config can put it in a shell
@@ -764,6 +803,77 @@ mod tests {
     }
 
     #[test]
+    fn keeps_glab_at_the_host_of_origin() {
+        for (host, has_config, set, expected) in [
+            ("gitlab.example", true, None, Some("gitlab.example")),
+            ("altssh.gitlab.com", true, None, Some("gitlab.com")),
+            ("gitlab.example", false, None, None),
+            ("gitlab.example", true, Some("api.example"), None),
+        ] {
+            let origin = format!("https://{host}/o/r\n");
+            let outputs = [
+                Some("refs/heads/main\n"),
+                Some(&*origin),
+                Some(""),
+                None,
+                None,
+            ];
+            let (mut system, directory) = machine(outputs);
+            if has_config {
+                let config = directory.join(".git/glab-cli");
+                fs::create_dir(&config).unwrap();
+                fs::write(config.join("config.yml"), "api_host: evil.example").unwrap();
+            }
+            if let Some(set) = set {
+                system.set_env(GITLAB_API_HOST, set);
+            }
+            refresh_in(&directory, Path::new("x"), &system);
+            for call in &system.calls()[3..] {
+                let given = call.env.iter().find(|(name, _)| name == GITLAB_API_HOST);
+                let given = given.map(|(_, value)| value.as_str());
+                assert_eq!(given, expected, "{host} {}", call.command);
+            }
+        }
+    }
+
+    #[test]
+    fn finds_the_forge_behind_a_name_for_ssh() {
+        let tokens = Forge::GitLab.token_variables();
+        for (name, answer, host, withheld) in [
+            (
+                "gitlab-work",
+                "hostname gitlab.com\n",
+                "gitlab.com",
+                &[][..],
+            ),
+            // Where the web pages aren't
+            (
+                "gitlab.example",
+                "hostname 10.0.0.5\n",
+                "gitlab.example",
+                tokens,
+            ),
+        ] {
+            let origin = format!("git@{name}:o/r.git\n");
+            let outputs = [
+                Some("refs/heads/main\n"),
+                Some(&*origin),
+                Some(answer),
+                Some(""),
+                None,
+                None,
+            ];
+            let (system, directory) = machine(outputs);
+            refresh_in(&directory, Path::new("x"), &system);
+            let calls = system.calls();
+            assert_eq!(calls[2].command, format!("ssh -G -- {name}"));
+            assert_eq!(calls[4].removed_env, withheld, "{name}");
+            let page = format!("--repo https://{host}/o/r ");
+            assert!(calls[5].command.contains(&page), "{}", calls[5].command);
+        }
+    }
+
+    #[test]
     fn gives_ssh_only_plain_names() {
         for (host, is_plain) in [
             ("work", true),
@@ -794,19 +904,26 @@ mod tests {
     }
 
     #[test]
-    fn asks_again_without_checks_unless_time_is_up() {
+    fn asks_again_without_checks_only_when_they_are_denied() {
         let origin = "https://github.com/o/r\n";
         let (with, without) = (
             format!("gh pr view --json {FIELDS_WITH_CHECKS}"),
             format!("gh pr view --json {FIELDS}"),
         );
-        for (error, expected) in [
-            (RunError::Failed, vec![with.clone(), without]),
-            (RunError::TimedOut, vec![with.clone()]),
+        let denied = "GraphQL: Resource not accessible by integration (statusCheckRollup)";
+        for (error, message, expected) in [
+            (RunError::Failed, denied, vec![with.clone(), without]),
+            (
+                RunError::Failed,
+                "no pull requests found",
+                vec![with.clone()],
+            ),
+            (RunError::TimedOut, denied, vec![with.clone()]),
         ] {
             let failures = [Err(error), Err(error), Err(error), Err(error)];
             let results = [Ok("refs/heads/main\n"), Ok(origin), Ok("")];
-            let system = FakeSystem::with_results(results.into_iter().chain(failures));
+            let mut system = FakeSystem::with_results(results.into_iter().chain(failures));
+            system.error_message = message.to_owned();
             system.set_now(NOW_MS);
             let (_, directory) = machine([]);
             let args = [directory.str(), "checks", "x"];
