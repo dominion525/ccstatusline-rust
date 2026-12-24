@@ -256,12 +256,12 @@ mod tests {
     #[test]
     fn names_every_unported_widget_once() {
         let error = error(
-            r#"{"version":4,"lines":[[{"type":"jj-revision"},{"type":"model"}],
-                [{"type":"jj-changes"},{"type":"jj-revision"},{"type":"not-a-widget"}]]}"#,
+            r#"{"version":4,"lines":[[{"type":"jj-deletions"},{"type":"model"}],
+                [{"type":"jj-changes"},{"type":"jj-deletions"},{"type":"not-a-widget"}]]}"#,
         );
         assert_eq!(
             error.to_string(),
-            "Unsupported widgets: jj-revision, jj-changes"
+            "Unsupported widgets: jj-deletions, jj-changes"
         );
     }
 

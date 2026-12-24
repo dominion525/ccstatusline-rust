@@ -187,3 +187,61 @@ review branch https://github.com/o/r.git
 # A name that looks like an option, which git branch refuses
 git -C review-branch update-ref refs/heads/--web HEAD
 git -C review-branch symbolic-ref HEAD refs/heads/--web
+
+# What follows needs jj itself. Cases that use it are skipped without it
+command -v jj > /dev/null || exit 0
+export JJ_CONFIG="$PWD/jj.toml" JJ_TIMESTAMP=2025-01-01T00:00:00Z JJ_OP_TIMESTAMP=2025-01-01T00:00:00Z
+printf 'ui.color = "always"\nuser.name = "t"\nuser.email = "t@example.com"\n' > jj.toml
+count=0
+# Another seed for each command, so that IDs are fixed but differ
+run_jj() {
+    count=$((count + 1))
+    JJ_RANDOMNESS_SEED=$count jj --quiet "$@"
+}
+jj_in() {
+    directory=$1
+    shift
+    run_jj -R "$directory" "$@"
+}
+jj_repository() {
+    run_jj git init --no-colocate "$1"
+}
+
+jj_repository jj-plain
+mkdir jj-plain/sub
+echo a > jj-plain/sub/file
+jj_in jj-plain describe -m '日本語 first line
+second line'
+
+jj_repository jj-empty
+
+# A merge of two changes with bookmarks, one with two of them
+jj_repository jj-merge
+jj_in jj-merge describe -m left
+jj_in jj-merge bookmark create -r @ left another
+jj_in jj-merge new 'root()' -m right
+jj_in jj-merge bookmark create -r @ right
+jj_in jj-merge new left right -m merge
+jj_in jj-merge new
+
+# A bookmark that is ahead of its remote, and one that is only there
+git clone -q --bare main jj-origin.git
+git -C jj-origin.git branch -q theirs
+run_jj git clone --no-colocate "$PWD/jj-origin.git" jj-remote
+jj_in jj-remote describe -m ahead
+jj_in jj-remote bookmark set main -r @
+
+cd jj-plain
+run_jj workspace add --name 'second one' ../jj-second
+cd ..
+jj_in jj-second describe -m second
+
+run_jj git init --colocate jj-colocated
+echo a > jj-colocated/file
+jj_in jj-colocated commit -m committed
+jj_in jj-colocated bookmark create -r @- main
+
+# Names that jj quotes
+jj_repository jj-names
+jj_in jj-names bookmark create -r @ '日本語' '"with space"' 'a+b'
+jj_in jj-names describe -m '"quoted"	tab \ and `code`  '

@@ -26,6 +26,7 @@ mod git_review;
 mod git_root_dir;
 mod git_status;
 mod git_worktree;
+mod jj;
 mod limit_timer;
 mod model;
 mod reset_timer;
@@ -48,6 +49,7 @@ use claude_worktree::{ClaudeWorktree, WorktreeMode};
 use context_usage::ContextPercentage;
 use custom::Custom;
 use extra_usage::ExtraUsageWidget;
+use jj::JjWidget;
 
 use crate::context::Context;
 use crate::js;
@@ -139,6 +141,11 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-upstream-repo" => Some(&git_remote::UPSTREAM_REPO),
         "git-worktree" => Some(&git_worktree::GitWorktree),
         "input-speed" => Some(&speed::INPUT),
+        "jj-bookmarks" => Some(&JjWidget::Bookmarks),
+        "jj-description" => Some(&JjWidget::Description),
+        "jj-revision" => Some(&JjWidget::Revision),
+        "jj-root-dir" => Some(&JjWidget::RootDir),
+        "jj-workspace" => Some(&JjWidget::Workspace),
         "last-cache-miss" => Some(&CacheMisses::Last),
         "model" => Some(&model::Model),
         "output-speed" => Some(&speed::OUTPUT),
@@ -180,16 +187,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 }
 
 /// The original's widgets that this port doesn't have yet. Porting a widget moves it from here to `get`.
-const UNPORTED: &[&str] = &[
-    "jj-bookmarks",
-    "jj-workspace",
-    "jj-root-dir",
-    "jj-changes",
-    "jj-insertions",
-    "jj-deletions",
-    "jj-description",
-    "jj-revision",
-];
+const UNPORTED: &[&str] = &["jj-changes", "jj-insertions", "jj-deletions"];
 
 /// Whether the original would render this widget and this port can't. Kinds
 /// that the original doesn't know either render nothing in both.
@@ -246,6 +244,12 @@ fn render_in_work_tree(
 /// Shown when git fails to say what changed, which must not pass for no changes.
 fn git_error() -> Option<String> {
     Some("(git error)".to_owned())
+}
+
+/// The last name in a path. One of separators alone stays as it is.
+fn last_name(path: &str) -> &str {
+    let mut names = path.rsplit(['/', '\\']).filter(|name| !name.is_empty());
+    names.next().unwrap_or(path)
 }
 
 /// The text cut to the item's width limit, if it has one.
@@ -365,6 +369,11 @@ mod tests {
             "git-upstream-repo",
             "git-worktree",
             "input-speed",
+            "jj-bookmarks",
+            "jj-description",
+            "jj-revision",
+            "jj-root-dir",
+            "jj-workspace",
             "model",
             "output-speed",
             "reset-timer",
