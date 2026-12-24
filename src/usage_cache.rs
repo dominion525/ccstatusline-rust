@@ -8,6 +8,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::Error;
+use crate::cache_file;
 use crate::credentials::{Credentials, Store};
 use crate::js;
 use crate::json;
@@ -269,7 +270,8 @@ impl Files {
         let body = match usage_api::ask(system, usage_api::USAGE_URL, &login.access_token) {
             Reply::Body(body) => body,
             Reply::RateLimited(seconds) => {
-                self.write_lock(now + seconds, "rate-limited");
+                // One further off would count as an error of the clock
+                self.write_lock(now + seconds.min(MAX_LOCK_HORIZON), "rate-limited");
                 return Err(UsageError::RateLimited);
             }
             Reply::Failed => return Err(UsageError::ApiError),
@@ -286,7 +288,8 @@ impl Files {
         };
 
         answer.insert("tokenHash".into(), login.hash.as_str().into());
-        let _ = fs::write(self.path("json"), Value::Object(answer).to_string());
+        let content = Value::Object(answer).to_string();
+        cache_file::replace(&self.path("json"), &content, system.now_ms());
         // Another render may have been told to wait meanwhile
         let lock = self.path("lock");
         if settles_all(&limits, needs) && node::read_text(&lock).as_ref() == Some(&own_lock) {
@@ -536,6 +539,20 @@ mod tests {
         assert_eq!(read(&system, PERCENT).unwrap().error, None);
         assert_eq!(read_file(&system, "lock"), lock_text(NOW + 30, "timeout"));
         assert!(read_file(&system, "json").is_some());
+    }
+
+    #[test]
+    fn holds_off_for_a_day_at_most() {
+        let system = logged_in();
+        system.reply(429, Some("172800"), "");
+        let limited = failure(UsageError::RateLimited);
+        assert_eq!(read(&system, PERCENT), limited);
+        assert_eq!(
+            read_file(&system, "lock"),
+            lock_text(NOW + 86_400, "rate-limited")
+        );
+        assert_eq!(read(&system, PERCENT), limited);
+        assert_eq!(system.requests().len(), 1);
     }
 
     #[test]

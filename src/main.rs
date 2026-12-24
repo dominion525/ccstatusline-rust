@@ -61,9 +61,11 @@ fn run() -> Result<(), String> {
     std::io::stdout()
         .write_all(rendered.text.as_bytes())
         .map_err(|error| format!("Failed to write output: {error}"))?;
-    rendered
-        .finish(&settings_path)
-        .map_err(|error| format!("Failed to save settings: {error}"))
+    // Claude Code shows nothing when this fails, though the status line is fine
+    if let Err(error) = rendered.finish(&settings_path) {
+        eprintln!("Failed to save settings: {error}");
+    }
+    Ok(())
 }
 
 /// `--config <path>`, or the settings file ccstatusline uses by default.

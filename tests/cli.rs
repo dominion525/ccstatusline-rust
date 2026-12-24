@@ -51,6 +51,24 @@ fn keeps_the_settings_behind_a_missing_directory() {
     assert_eq!(output.stdout, b"\x1b[0m\x1b[38;5;59mv1\x1b[39m\n");
 }
 
+#[cfg(unix)]
+#[test]
+fn shows_the_status_line_though_it_cannot_save() {
+    use std::os::unix::fs::PermissionsExt;
+    let home = std::env::temp_dir().join(format!("ccstatusline-rust-ro-{}", std::process::id()));
+    fs::create_dir_all(&home).unwrap();
+    let path = home.join("settings.json");
+    let settings = r#"{"version":4,"lines":[[{"id":"1","type":"version"}]],"updatemessage":{"message":"new","remaining":2}}"#;
+    fs::write(&path, settings).unwrap();
+    fs::set_permissions(&home, fs::Permissions::from_mode(0o500)).unwrap();
+
+    let output = run(&["--config", path.to_str().unwrap()], &home);
+    fs::set_permissions(&home, fs::Permissions::from_mode(0o700)).unwrap();
+    fs::remove_dir_all(&home).unwrap();
+    assert!(output.status.success());
+    assert_eq!(output.stdout, b"\x1b[0m\x1b[38;5;59mv1\x1b[39m\nnew\n");
+}
+
 #[test]
 fn reports_errors_on_stderr_only() {
     let missing = Path::new("/nonexistent");

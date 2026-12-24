@@ -37,10 +37,12 @@ pub struct Update {
     pub message: String,
     /// The settings to save once it was shown.
     counted_down: Value,
+    /// What the file had when it was read.
+    saved: Vec<u8>,
 }
 
 impl Update {
-    fn of(settings: &Value) -> Option<Self> {
+    fn of(settings: &Value, saved: Vec<u8>) -> Option<Self> {
         let update = settings.get("updatemessage")?;
         let message = update.get("message")?.as_str()?.to_owned();
         let remaining = update.get("remaining")?.as_f64()? - 1.0;
@@ -56,6 +58,7 @@ impl Update {
         Some(Update {
             message,
             counted_down,
+            saved,
         })
     }
 
@@ -63,8 +66,14 @@ impl Update {
         &self.counted_down
     }
 
-    pub fn count_down(&self, path: &Path) -> io::Result<()> {
-        replace(path, &json::stringify_pretty(&self.counted_down))
+    /// Whether it saved them. It doesn't once the file has changed, not to undo
+    /// what the user saved during the render.
+    pub fn count_down(&self, path: &Path) -> io::Result<bool> {
+        if fs::read(path)? != self.saved {
+            return Ok(false);
+        }
+        replace(path, &json::stringify_pretty(&self.counted_down))?;
+        Ok(true)
     }
 }
 
@@ -102,13 +111,13 @@ fn read(path: &Path) -> Result<Loaded, Error> {
         return Err(invalid("not in a valid format"));
     }
     let content = replaced_version.map(|_| json::stringify_pretty(&value));
-    let mut update = Update::of(&value);
+    let saved = content.as_ref().map(|content| content.clone().into_bytes());
+    let mut update = Update::of(&value, saved.unwrap_or_else(|| original.clone()));
     let settings = from_valid(value)?;
     if let (Some(version), Some(content)) = (replaced_version, content) {
         let backup = cache_file::with_suffix(path, &format!(".v{}.bak", json::number(version)));
-        if back_up(path, &backup, &original).is_ok() {
-            replace(path, &content).map_err(invalid)?;
-        } else {
+        let replaced = back_up(path, &backup, &original).and_then(|()| replace(path, &content));
+        if replaced.is_err() {
             // The converted settings are for this render only, so nothing is saved
             update = None;
         }
@@ -528,7 +537,7 @@ mod tests {
     }
 
     fn update_of(update: Value) -> Option<Update> {
-        Update::of(&json!({"updatemessage": update, "lines": [[]]}))
+        Update::of(&json!({"updatemessage": update, "lines": [[]]}), Vec::new())
     }
 
     #[test]
@@ -586,9 +595,47 @@ mod tests {
         fs::remove_dir(&backup).unwrap();
         let update = load(&path).unwrap().update.unwrap();
         assert_eq!(update.message, "new");
-        update.count_down(&path).unwrap();
+        assert!(update.count_down(&path).unwrap());
         assert!(load(&path).unwrap().update.is_some());
         assert_eq!(fs::read_to_string(&backup).unwrap(), content);
+    }
+
+    #[test]
+    fn keeps_what_was_saved_during_the_render() {
+        let directory = TempDir::new();
+        let path = directory.join("settings.json");
+        let content = r#"{"version":4,"updatemessage":{"message":"new","remaining":2}}"#;
+        fs::write(&path, content).unwrap();
+        let update = load(&path).unwrap().update.unwrap();
+        let edited = content.replace("4,", r#"4,"colorLevel":3,"#);
+        fs::write(&path, &edited).unwrap();
+        assert!(!update.count_down(&path).unwrap());
+        assert_eq!(fs::read_to_string(&path).unwrap(), edited);
+        fs::remove_file(&path).unwrap();
+        assert!(update.count_down(&path).is_err());
+        assert!(!path.exists());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn uses_an_older_file_that_cannot_be_replaced() {
+        use std::os::unix::fs::{PermissionsExt, symlink};
+        let directory = TempDir::new();
+        let store = directory.join("store");
+        fs::create_dir(&store).unwrap();
+        fs::write(store.join("real.json"), OLD).unwrap();
+        let path = directory.join("settings.json");
+        symlink("store/real.json", &path).unwrap();
+        let set_mode = |mode| fs::set_permissions(&store, fs::Permissions::from_mode(mode));
+        set_mode(0o500).unwrap();
+        // The superuser can write there all the same
+        let is_replaceable = fs::write(store.join("probe"), "").is_ok();
+        let loaded = load(&path).unwrap();
+        set_mode(0o700).unwrap();
+        assert!(!loaded.is_fallback);
+        assert_eq!(loaded.settings.lines[0][0].metadata["hide"], "no-git");
+        let left = fs::read_to_string(&path).unwrap();
+        assert!(is_replaceable || left == OLD);
     }
 
     #[cfg(unix)]

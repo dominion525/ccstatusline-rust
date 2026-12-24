@@ -99,8 +99,9 @@ impl Rendered {
     pub fn finish(&self, settings_path: &Path) -> io::Result<()> {
         match &self.update {
             Some(update) => {
-                update.count_down(settings_path)?;
-                claude_hooks::sync(update.settings(), settings_path, &RealSystem);
+                if update.count_down(settings_path)? {
+                    claude_hooks::sync(update.settings(), settings_path, &RealSystem);
+                }
                 Ok(())
             }
             None => Ok(()),

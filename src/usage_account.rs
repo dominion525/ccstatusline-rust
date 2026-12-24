@@ -237,9 +237,9 @@ impl<'a> Lookup<'a> {
             };
             entries.insert(0, own);
             entries.truncate(MAX_LOGINS);
-            let _ = serde_json::to_string(&entries)
-                .map_err(Into::into)
-                .and_then(|content| fs::write(&path, content));
+            if let Ok(content) = serde_json::to_string(&entries) {
+                cache_file::replace(&path, &content, self.system.now_ms());
+            }
         });
     }
 
