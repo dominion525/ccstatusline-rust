@@ -245,3 +245,19 @@ jj_in jj-colocated bookmark create -r @- main
 jj_repository jj-names
 jj_in jj-names bookmark create -r @ '日本語' '"with space"' 'a+b'
 jj_in jj-names describe -m '"quoted"	tab \ and `code`  '
+
+# Every kind of change, not known to jj yet
+jj_repository jj-changes
+(
+    cd jj-changes
+    for name in modified deleted renamed; do printf '%s\n' "$name" 2 3 4 5 6 7 8 > "$name"; done
+)
+jj_in jj-changes commit -m files
+(
+    cd jj-changes
+    printf 'x\ny\n' >> modified
+    rm deleted
+    mv renamed '9 insertions(+), 8 deletions(-)'
+    printf 'a\nb\nc' > '日本語 added'
+    printf '\0\1\2' > binary
+)

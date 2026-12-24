@@ -1310,6 +1310,11 @@ add_jj.call 'jj texts without jj', JJ_TEXTS, JJ_OPTIONS, directory: 'main', jj: 
 add_jj.call 'jj texts minimalist', JJ_TEXTS, [{}], directory: 'jj-plain'
 CASES.last[:settings][:minimalistMode] = true
 add_jj.call 'jj texts styled', JJ_TEXTS, [{ color: 'red', bold: true }], directory: 'jj-merge'
+JJ_COUNTS = %w[jj-changes jj-insertions jj-deletions].freeze
+count_options = [{}, { rawValue: true }, { metadata: { hide: 'no-jj' } }, { metadata: { symbolInsertions: '▲', symbolDeletions: '' } }]
+%w[jj-changes jj-plain jj-empty jj-merge outside].each { |directory| add_jj.call "jj counts in #{directory}", JJ_COUNTS, count_options, directory: }
+add_jj.call 'jj counts without jj', JJ_COUNTS, count_options, directory: 'main', jj: false
+add_jj.call 'every jj widget at once', JJ_TEXTS + JJ_COUNTS, [{}], directory: 'jj-changes'
 %w[jj-colocated jj-plain].each { |directory| add "git-branch in #{directory}", [[branch, sep, branch]], input: { cwd: "{root}/#{directory}" }, jj: 'installed' }
 
 # Pull and merge requests

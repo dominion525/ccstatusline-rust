@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
 
+use crate::git::LineChanges;
 use crate::js;
 use crate::system::{Invocation, System};
 
@@ -58,6 +59,13 @@ impl<'a> Jj<'a> {
         let output = self.run(&["workspace", "list", "--template", template])?;
         let mut names = output.split('\n').map(js::trim);
         names.find(|name| !name.is_empty()).map(str::to_owned)
+    }
+
+    /// None when jj fails, as in the original.
+    pub fn line_changes(&self) -> LineChanges {
+        let stat = self.run(&["diff", "--stat"]).unwrap_or_default();
+        // After a line for each file, whose name can look like the last one
+        LineChanges::parse(stat.lines().next_back().unwrap_or_default())
     }
 
     fn show(&self, revisions: &str, template: &str) -> Option<String> {

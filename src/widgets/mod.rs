@@ -27,6 +27,7 @@ mod git_root_dir;
 mod git_status;
 mod git_worktree;
 mod jj;
+mod jj_changes;
 mod limit_timer;
 mod model;
 mod reset_timer;
@@ -50,6 +51,7 @@ use context_usage::ContextPercentage;
 use custom::Custom;
 use extra_usage::ExtraUsageWidget;
 use jj::JjWidget;
+use jj_changes::JjChanges;
 
 use crate::context::Context;
 use crate::js;
@@ -79,6 +81,7 @@ pub trait Widget {
     }
 }
 
+/// `None` for what isn't a widget of the original either. That renders nothing.
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
         "block-forecast" => Some(&block_forecast::BlockForecast),
@@ -142,6 +145,9 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-worktree" => Some(&git_worktree::GitWorktree),
         "input-speed" => Some(&speed::INPUT),
         "jj-bookmarks" => Some(&JjWidget::Bookmarks),
+        "jj-changes" => Some(&JjChanges::Both),
+        "jj-deletions" => Some(&JjChanges::Deletions),
+        "jj-insertions" => Some(&JjChanges::Insertions),
         "jj-description" => Some(&JjWidget::Description),
         "jj-revision" => Some(&JjWidget::Revision),
         "jj-root-dir" => Some(&JjWidget::RootDir),
@@ -184,15 +190,6 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "worktree-original-branch" => Some(&ClaudeWorktree::OriginalBranch),
         _ => None,
     }
-}
-
-/// The original's widgets that this port doesn't have yet. Porting a widget moves it from here to `get`.
-const UNPORTED: &[&str] = &["jj-changes", "jj-insertions", "jj-deletions"];
-
-/// Whether the original would render this widget and this port can't. Kinds
-/// that the original doesn't know either render nothing in both.
-pub fn is_unported(kind: &str) -> bool {
-    UNPORTED.contains(&kind)
 }
 
 /// The value alone in raw mode, otherwise after the item's label override or
@@ -316,9 +313,9 @@ mod tests {
     }
 
     #[test]
-    fn every_original_widget_is_either_ported_or_listed_as_unported() {
+    fn has_every_widget_of_the_original() {
         // 103 widgets, and the old name git-pr
-        let ported = [
+        let kinds = [
             "block-forecast",
             "block-limit-timer",
             "block-timer",
@@ -370,7 +367,10 @@ mod tests {
             "git-worktree",
             "input-speed",
             "jj-bookmarks",
+            "jj-changes",
+            "jj-deletions",
             "jj-description",
+            "jj-insertions",
             "jj-revision",
             "jj-root-dir",
             "jj-workspace",
@@ -421,9 +421,8 @@ mod tests {
             "worktree-name",
             "worktree-original-branch",
         ];
-        assert_eq!(ported.len() + UNPORTED.len(), 104);
-        assert!(ported.iter().all(|kind| get(kind).is_some()));
-        assert!(UNPORTED.iter().all(|kind| get(kind).is_none()));
+        assert_eq!(kinds.len(), 104);
+        assert!(kinds.iter().all(|kind| get(kind).is_some()));
     }
 
     #[test]

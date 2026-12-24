@@ -226771,6 +226771,838 @@
       "locks": []
     },
     {
+      "name": "jj counts in jj-changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-changes\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n\u001b[0m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n\u001b[0m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲5,8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m8\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in jj-plain",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-plain\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+1,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+1,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+1,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲1,0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in jj-empty",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-empty\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲0,0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in jj-merge",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-merge\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲0,0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts without jj",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every jj widget at once",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            },
+            {
+              "id": "9",
+              "type": "separator"
+            },
+            {
+              "id": "10",
+              "type": "jj-changes"
+            },
+            {
+              "id": "11",
+              "type": "separator"
+            },
+            {
+              "id": "12",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "13",
+              "type": "separator"
+            },
+            {
+              "id": "14",
+              "type": "jj-deletions"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-changes\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m n\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-changes\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "git-branch in jj-colocated",
       "settings": {
         "version": 4,

@@ -118,7 +118,7 @@ pub struct LineChanges {
 impl LineChanges {
     /// Reads what `git diff --shortstat` prints, such as
     /// ` 2 files changed, 1 insertion(+), 3 deletions(-)`. It leaves out zeros.
-    fn parse(output: &str) -> Self {
+    pub fn parse(output: &str) -> Self {
         let count = |unit| {
             let mut parts = output.split(", ").filter_map(|part| part.split_once(' '));
             let (count, _) = parts.find(|(_, rest)| rest.starts_with(unit))?;
