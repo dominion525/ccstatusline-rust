@@ -16,6 +16,7 @@ mod hyperlink;
 pub mod jj;
 pub mod js;
 pub mod json;
+mod memory;
 pub mod node;
 pub mod number_format;
 mod powerline;
@@ -96,7 +97,7 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
     let texts: Vec<_> = lines
         .map(|items| renderer::widget_texts(items, &settings, &context))
         .collect();
-    let columns = terminal_width::detect(&RealSystem, std::process::id());
+    let columns = context.terminal_columns();
     let powerline = settings
         .powerline
         .enabled

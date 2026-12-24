@@ -110,26 +110,67 @@ pub fn cluster_width(cluster: &str) -> usize {
 /// by Unicode's rules, which join less than `split_cluster`.
 fn graphemes_width(cluster: &str) -> usize {
     let mut width = 0;
-    let mut start = 0;
-    let mut previous = None;
-    let mut is_pictograph = false;
-    for (index, c) in cluster.char_indices() {
-        let joins = match previous {
-            None => true,
-            Some(_) if c == ZERO_WIDTH_JOINER || extends(c) => flags(c) & SEPARATE == 0,
-            Some(ZERO_WIDTH_JOINER) => is_pictograph && flags(c) & PICTOGRAPHIC != 0,
-            Some(previous) => is_regional_indicator(previous) && is_regional_indicator(c),
+    let mut rest = cluster;
+    while !rest.is_empty() {
+        let (grapheme, after) = split_grapheme(rest);
+        width += grapheme_width(grapheme);
+        rest = after;
+    }
+    width
+}
+
+/// The first grapheme by Unicode's rules, and the text after it. Of the rules
+/// for scripts, only those for Korean are here: the consonants that Indic scripts
+/// write as one are split.
+pub fn split_grapheme(text: &str) -> (&str, &str) {
+    let mut chars = text.char_indices();
+    let Some((_, first)) = chars.next() else {
+        return ("", "");
+    };
+    let mut previous = first;
+    let mut is_pictograph = flags(first) & PICTOGRAPHIC != 0;
+    let mut is_half_flag = is_regional_indicator(first);
+    for (index, c) in chars {
+        let is_flag = is_half_flag && is_regional_indicator(c);
+        let joins = if c == ZERO_WIDTH_JOINER || extends(c) {
+            flags(c) & SEPARATE == 0
+        } else if is_flag || is_joined_by_width(c) || joins_syllable(previous, c) {
+            true
+        } else {
+            previous == ZERO_WIDTH_JOINER && is_pictograph && flags(c) & PICTOGRAPHIC != 0
         };
         if !joins {
-            width += grapheme_width(&cluster[start..index]);
-            start = index;
+            return text.split_at(index);
         }
+        is_half_flag = false;
         if c != ZERO_WIDTH_JOINER && !extends(c) {
             is_pictograph = flags(c) & PICTOGRAPHIC != 0;
         }
-        previous = Some(c);
+        previous = c;
     }
-    width + grapheme_width(&cluster[start..])
+    (text, "")
+}
+
+/// Characters that belong to the one before them without being marks: the zero
+/// width non-joiner, the voiced marks of half-width kana, and the vowel am of Thai
+/// and Lao.
+fn is_joined_by_width(c: char) -> bool {
+    matches!(
+        c,
+        '\u{200c}' | '\u{e33}' | '\u{eb3}' | '\u{ff9e}' | '\u{ff9f}'
+    )
+}
+
+/// Whether both are parts of one Korean syllable.
+fn joins_syllable(previous: char, c: char) -> bool {
+    let is_lead = |c| matches!(c, '\u{1100}'..='\u{115f}' | '\u{a960}'..='\u{a97c}');
+    let is_vowel = |c| matches!(c, '\u{1160}'..='\u{11a7}' | '\u{d7b0}'..='\u{d7c6}');
+    let is_tail = |c| matches!(c, '\u{11a8}'..='\u{11ff}' | '\u{d7cb}'..='\u{d7fb}');
+    let is_syllable = |c| matches!(c, '\u{ac00}'..='\u{d7a3}');
+    let is_open = |c| is_syllable(c) && (c as u32 - 0xac00).is_multiple_of(28);
+    (is_lead(previous) && (is_lead(c) || is_vowel(c) || is_syllable(c)))
+        || ((is_vowel(previous) || is_open(previous)) && (is_vowel(c) || is_tail(c)))
+        || ((is_tail(previous) || is_syllable(previous)) && is_tail(c))
 }
 
 fn grapheme_width(grapheme: &str) -> usize {

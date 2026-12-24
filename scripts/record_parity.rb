@@ -453,6 +453,23 @@ tool = ->(skill, **other) { { session_id: 's', hook_event_name: 'PreToolUse', to
 end
 add 'hook of a session with a log', [[version]], input: prompt.('/x'), args: ['--hook'], files: skill_log.(used.('a'), '')
 
+# The current directory and the terminal's width
+cwd_items = [{}, { rawValue: true }, { character: '📁' }, { character: '' }, { character: 'D', rawValue: true }].map { |o| [{ type: 'current-working-dir', **o }] }
+cwd_items += [{ label: 'L ' }, { abbreviateHome: 'true' }, { fishStyle: 'true' }, { fishStyle: 'true', segments: '1', abbreviateHome: 'true' }, *%w[1 2 3 0 -1 2x x].flat_map { |segments| [{ segments: }, { segments:, abbreviateHome: 'true' }] }, *%w[file vscode cursor zed other].flat_map { |linkTo| [{ linkTo: }, { linkTo:, segments: '1' }] }].map { |metadata| [{ type: 'current-working-dir', metadata: }] }
+['/', '//', '/a', '/a/', '/a//b///c/', '/var/.config/.x/./..a/app', 'relative/path/to', '~/a/b/c', '~', '.', ' ', '', 'C:', 'c:\\', 'C:\\Users\\bob\\my app', 'C:/Users/bob/app', '\\\\Server\\share\\dir\\app', '\\\\server', '\\\\', '\\\\\\x\\y', '//server/share/dir/app', '///x/y/z', '//a\\b/c', '\\\\server#fragment\\share', '\\\\localhost\\a', '\\\\user@host\\a', '\\\\host:80\\a', '\\\\ホスト\\a', '\\\\[::1]\\a', '\\\\C:\\a', '\\\\127.1\\a', '\\\\a b\\c', '/a\\b/c\\d/e',
+ "/x/y #?%&=+;:@!'()*~[]{}|^`\"<>/z", "/x/a\e[31mb\e]8;;http://x\a/z\tq", '/x/日本語/修正 🎉/z', "/a/e\u0301te\u0301/👩‍💻x/🇯🇵🇺🇸x/🇯x/カ\u3099ス/\uff76\uff9e\uff7d/\u1100\u1161\u11a8\u1103\u1169/각\u11a8x/👍🏽x/✏️x/1️⃣x/\u0e01\u0e34\u0e19/x\u200cy/\u0e19\u0e49\u0e33x/x\u200dy/\u0301x/z"].each do |cwd|
+  add "current-working-dir of #{cwd.inspect}", [*cwd_items, [version]], input: { version: '1', cwd: }
+end
+# Only with what hides the home directory, which is another one in every run
+in_home = cwd_items.select { |(item)| item[:metadata]&.values_at(:abbreviateHome, :fishStyle)&.any? }
+['{home}', '{home}/', '{home}/Documents/Projects/app', '{home}\\Documents\\app'].each do |cwd|
+  add "current-working-dir of #{cwd.inspect}", [*in_home, [version]], input: { version: '1', cwd: }
+end
+add 'current-working-dir without one', [*cwd_items.first(1), [version]], input: { version: '1', workspace: { current_dir: '/x' } }
+add 'current-working-dir cut', [[{ type: 'current-working-dir', metadata: { linkTo: 'file' } }, version]], input: { version: '1', cwd: '/var/www/site/of/mine' }, env: { 'COLUMNS' => '20' }
+widths = [[{ type: 'terminal-width' }], [{ type: 'terminal-width', rawValue: true }], [{ type: 'terminal-width', metadata: { label: 'W ' } }]]
+[{ 'COLUMNS' => '80' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => '100' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => '0' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => 'x' }, { 'COLUMNS' => '90.5 x' }].each { |env| add "terminal-width with #{env.inspect}", widths, env: }
+
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
 timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }

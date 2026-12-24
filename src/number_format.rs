@@ -41,6 +41,7 @@ pub struct GlobalNumberFormat {
     pub token: Option<NumberFormat>,
     pub speed: Option<NumberFormat>,
     pub percent: Option<NumberFormat>,
+    pub memory: Option<NumberFormat>,
     pub cost: Option<NumberFormat>,
 }
 
@@ -60,6 +61,12 @@ impl NumberFormat {
     /// The format for a percentage: the global one, else the item's.
     pub fn for_percents(item: &WidgetItem, settings: &Settings) -> Self {
         let global = settings.number_format.percent;
+        global.or(item.number_format).unwrap_or_default()
+    }
+
+    /// The format for a size in memory: the global one, else the item's.
+    pub fn for_memory(item: &WidgetItem, settings: &Settings) -> Self {
+        let global = settings.number_format.memory;
         global.or(item.number_format).unwrap_or_default()
     }
 
@@ -127,6 +134,24 @@ pub fn format_percent(percent: f64, format: NumberFormat) -> String {
 /// A percentage such as `85%`.
 pub fn format_whole_percent(percent: f64, format: NumberFormat) -> String {
     format!("{}%", format.render(percent, 0))
+}
+
+/// A size in memory such as `512M` or `1.5G`.
+pub fn format_bytes(bytes: f64, format: NumberFormat) -> String {
+    const KB: f64 = 1024.0;
+    const MB: f64 = KB * 1024.0;
+    const GB: f64 = MB * 1024.0;
+    // What would round up to 1024 is shown in the next unit
+    let limit = 1024.0 - 0.5 / 10f64.powi(format.effective_decimals(0) as i32);
+    if bytes >= MB * limit {
+        format!("{}G", format.render(bytes / GB, 1))
+    } else if bytes >= KB * limit {
+        format!("{}M", format.render(bytes / MB, 0))
+    } else if bytes >= KB {
+        format!("{}K", format.render(bytes / KB, 0))
+    } else {
+        format!("{}B", js::number_to_string(bytes))
+    }
 }
 
 /// A cost in US dollars such as `$1.20`.
@@ -241,6 +266,29 @@ fn round_decimal(value: f64, decimals: usize) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The sizes of src/widgets/__tests__/FreeMemory.test.ts.
+    #[test]
+    fn formats_sizes_in_memory() {
+        const MB: f64 = 1024.0 * 1024.0;
+        for (bytes, expected) in [
+            (27.5 * 1024.0 * MB, "27.5G"),
+            (512.0 * MB, "512M"),
+            (1023.6 * MB, "1.0G"),
+            (1023.4 * MB, "1023M"),
+            (1023.6 * 1024.0, "1M"),
+            (2048.0, "2K"),
+            (1023.0, "1023B"),
+        ] {
+            assert_eq!(format_bytes(bytes, NumberFormat::default()), expected);
+        }
+        let compact = NumberFormat {
+            style: NumberStyle::Compact,
+            decimals: Some(2),
+        };
+        assert_eq!(format_bytes(1023.99 * MB, compact), "1023.99M");
+        assert_eq!(format_bytes(1023.999 * MB, compact), "1G");
+    }
 
     fn format(json: &str) -> NumberFormat {
         serde_json::from_str(json).unwrap()

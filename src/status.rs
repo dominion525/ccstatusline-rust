@@ -14,7 +14,7 @@ pub struct StatusJson {
     pub model: Option<Model>,
     pub version: Option<String>,
     #[serde(default, deserialize_with = "non_null")]
-    cwd: Option<String>,
+    pub cwd: Option<String>,
     #[serde(default, deserialize_with = "nullable_object")]
     workspace: Option<Workspace>,
     #[serde(default, deserialize_with = "non_null")]

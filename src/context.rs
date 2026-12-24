@@ -8,6 +8,7 @@ use crate::git::Git;
 use crate::settings::Settings;
 use crate::status::StatusJson;
 use crate::system::System;
+use crate::terminal_width;
 use crate::transcript::{self, Compactions, SpeedLog, TokenMetrics, Transcript, Wanted};
 use crate::usage::{self, Usage};
 use crate::widgets::speed;
@@ -22,6 +23,7 @@ pub struct Context<'a> {
     /// The usage limits, if a widget shows them.
     pub usage: Option<Usage>,
     transcript: OnceCell<Option<Transcript>>,
+    terminal_columns: OnceCell<Option<usize>>,
 }
 
 impl<'a> Context<'a> {
@@ -39,7 +41,14 @@ impl<'a> Context<'a> {
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
             usage: usage::load(settings, status, system)?,
             transcript: OnceCell::new(),
+            terminal_columns: OnceCell::new(),
         })
+    }
+
+    /// The width of the terminal, if one is found. Looked for on first use.
+    pub fn terminal_columns(&self) -> Option<usize> {
+        let detect = || terminal_width::detect(self.system, std::process::id());
+        *self.terminal_columns.get_or_init(detect)
     }
 
     /// The session's transcript, if the status names one. Read on first use, as

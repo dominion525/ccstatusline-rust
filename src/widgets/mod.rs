@@ -10,6 +10,8 @@ mod claude_session;
 mod claude_worktree;
 mod compaction_counter;
 mod context_usage;
+mod current_dir;
+mod environment;
 mod extra_usage;
 mod git_branch;
 mod git_changes;
@@ -80,6 +82,9 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "context-percentage" => Some(&ContextPercentage::Total),
         "context-percentage-usable" => Some(&ContextPercentage::Usable),
         "context-window" => Some(&context_usage::ContextWindow),
+        "current-working-dir" => Some(&current_dir::CurrentWorkingDir),
+        "free-memory" => Some(&environment::FreeMemory),
+        "terminal-width" => Some(&environment::TerminalWidth),
         "extra-usage-daily-budget" => Some(&ExtraUsageWidget::DailyBudget),
         "extra-usage-limit" => Some(&ExtraUsageWidget::Limit),
         "extra-usage-remaining" => Some(&ExtraUsageWidget::Remaining),
@@ -164,15 +169,12 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "current-working-dir",
-    "terminal-width",
     "custom-text",
     "custom-symbol",
     "custom-command",
     "link",
     "claude-account-email",
     "claude-status",
-    "free-memory",
     "git-pr",
 ];
 
@@ -376,6 +378,9 @@ mod tests {
             "thinking-effort",
             "compaction-counter",
             "session-name",
+            "current-working-dir",
+            "free-memory",
+            "terminal-width",
             "skills",
             "voice-status",
             "session-cost-rate",
