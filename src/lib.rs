@@ -19,6 +19,7 @@ pub mod jj;
 pub mod js;
 pub mod json;
 mod memory;
+mod migrations;
 pub mod node;
 pub mod number_format;
 mod powerline;

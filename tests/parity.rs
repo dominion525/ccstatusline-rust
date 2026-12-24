@@ -23,8 +23,9 @@ struct Case {
     /// As text when a string. Without any, there is no file.
     #[serde(default)]
     settings: Value,
-    /// The file afterwards, unless it is as it was.
-    saved: Option<String>,
+    /// The names and contents of the file, unless it is as it was, and its backups.
+    #[serde(default)]
+    saved: Vec<[String; 2]>,
     input: String,
     /// Whether there is a stand-in for jj, or "installed" for jj itself.
     jj: Value,
@@ -78,7 +79,7 @@ type Outcome = (
     Vec<[String; 2]>,
     Vec<[String; 2]>,
     Review,
-    Option<String>,
+    Vec<[String; 2]>,
 );
 
 #[test]
@@ -363,6 +364,19 @@ fn review(case: &Case, home: &Path) -> Review {
     }
 }
 
+fn saved(home: &Path, settings: Option<&str>) -> Vec<[String; 2]> {
+    let files = fs::read_dir(home).unwrap().map(|entry| entry.unwrap());
+    let mut saved: Vec<_> = files
+        .filter(|file| file.file_type().unwrap().is_file())
+        .map(|file| (file.file_name().into_string().unwrap(), file.path()))
+        .filter(|(name, _)| name.starts_with("settings.json"))
+        .map(|(name, path)| [name, fs::read_to_string(path).unwrap()])
+        .filter(|[name, content]| name != "settings.json" || Some(content.as_str()) != settings)
+        .collect();
+    saved.sort();
+    saved
+}
+
 fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let config = home.join("settings.json");
     let settings = match &case.settings {
@@ -454,8 +468,6 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         locks(home),
         skills(home),
         review(case, home),
-        fs::read_to_string(&config)
-            .ok()
-            .filter(|content| Some(content) != settings.as_ref()),
+        saved(home, settings.as_deref()),
     )
 }

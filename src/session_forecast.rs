@@ -597,7 +597,7 @@ mod tests {
         fixture.record(42.5, Some(NOW - 0.25));
         let content = fs::read_to_string(&fixture.history.path).unwrap();
         let expected = format!(
-            r#"{{"profiles":{{"/p":[{{"readings":[[{0}.75,{0}.75,42.5]],"resetAt":{RESET}}}]}},"version":1}}"#,
+            r#"{{"version":1,"profiles":{{"/p":[{{"resetAt":{RESET},"readings":[[{0}.75,{0}.75,42.5]]}}]}}}}"#,
             NOW - 1.0
         );
         assert_eq!(content, expected);

@@ -1,14 +1,14 @@
 //! Reads settings.json, or stands in for it when it is missing or invalid.
 
 use std::fs;
-use std::io;
+use std::io::{self, Write};
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde_json::Value;
 
 use crate::settings::Settings;
-use crate::{Error, cache_file, json};
+use crate::{Error, cache_file, json, migrations};
 
 /// What the original writes on its first run, byte for byte.
 const DEFAULTS: &str = include_str!("default-settings.json");
@@ -20,10 +20,11 @@ pub struct Loaded {
     pub is_fallback: bool,
 }
 
-/// Never changes a file that exists. When there is none, writes the defaults.
+/// Writes the defaults when there is no file. One of an older format is replaced,
+/// once there is a backup. Never changes one that is invalid.
 pub fn load(path: &Path) -> Result<Loaded, Error> {
     if !path.exists() {
-        match write_defaults(path) {
+        match replace(path, DEFAULTS) {
             Ok(()) => eprintln!("Default settings written to {}", path.display()),
             Err(error) => eprintln!("Failed to write default settings: {error}"),
         }
@@ -32,17 +33,13 @@ pub fn load(path: &Path) -> Result<Loaded, Error> {
             is_fallback: false,
         });
     }
-    let settings = match fs::read(path) {
-        Ok(content) => parse(&String::from_utf8_lossy(&content)),
-        Err(error) => Err(Error::InvalidSettings(error.to_string())),
-    };
-    match settings {
+    match read(path) {
         Ok(settings) => Ok(Loaded {
             settings,
             is_fallback: false,
         }),
         Err(error @ Error::InvalidSettings(_)) => {
-            eprintln!("{error}, using defaults (file left unchanged)");
+            eprintln!("{error}, using defaults");
             Ok(Loaded {
                 settings: defaults(),
                 is_fallback: true,
@@ -52,40 +49,85 @@ pub fn load(path: &Path) -> Result<Loaded, Error> {
     }
 }
 
-fn defaults() -> Settings {
-    parse(DEFAULTS).expect("valid defaults")
+fn read(path: &Path) -> Result<Settings, Error> {
+    let original = fs::read(path).map_err(invalid)?;
+    let mut value = json::parse(&String::from_utf8_lossy(&original)).map_err(invalid)?;
+    let replaced_version = migrations::migrate(&mut value)?;
+    if !is_valid(&value) {
+        return Err(invalid("not in a valid format"));
+    }
+    let content = replaced_version.map(|_| json::stringify_pretty(&value));
+    let settings = from_valid(value)?;
+    if let (Some(version), Some(content)) = (replaced_version, content) {
+        let backup = cache_file::with_suffix(path, &format!(".v{}.bak", json::number(version)));
+        // Without a backup, the converted settings are for this render only
+        if back_up(path, &backup, &original).is_ok() {
+            replace(path, &content).map_err(invalid)?;
+        }
+    }
+    Ok(settings)
 }
 
-fn parse(content: &str) -> Result<Settings, Error> {
-    let mut settings =
-        json::parse(content).map_err(|error| Error::InvalidSettings(error.to_string()))?;
-    Settings::check_version(&settings)?;
-    if !is_valid(&settings) {
-        let reason = "not in a valid format".to_owned();
-        return Err(Error::InvalidSettings(reason));
-    }
+fn invalid(reason: impl ToString) -> Error {
+    Error::InvalidSettings(reason.to_string())
+}
+
+fn defaults() -> Settings {
+    from_valid(default_values()).expect("valid defaults")
+}
+
+fn default_values() -> Value {
+    serde_json::from_str(DEFAULTS).expect("valid defaults")
+}
+
+fn from_valid(mut settings: Value) -> Result<Settings, Error> {
     if settings.get("lines").is_none() {
-        settings["lines"] =
-            serde_json::from_str::<Value>(DEFAULTS).expect("valid defaults")["lines"].take();
+        settings["lines"] = default_values()["lines"].take();
     }
     Settings::from_value(settings)
 }
 
+/// Copies the settings byte for byte, readable by no more users than they are.
+fn back_up(path: &Path, backup: &Path, original: &[u8]) -> io::Result<()> {
+    // A file that exists would keep its own permissions
+    match fs::remove_file(backup) {
+        Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
+        _ => write_with_permissions_of(path, backup, original),
+    }
+}
+
 /// Goes through a temporary file, so that no other render reads half of it.
-fn write_defaults(path: &Path) -> io::Result<()> {
+fn replace(path: &Path, content: &str) -> io::Result<()> {
     let directory = path.parent().unwrap_or(path);
     fs::create_dir_all(directory)?;
-    // A link that leads nowhere yet stays a link
-    let target = fs::read_link(path).map_or(path.to_owned(), |link| directory.join(link));
+    // A link stays a link, also one that leads nowhere yet
+    let target = match fs::read_link(path) {
+        Ok(link) => fs::canonicalize(path).unwrap_or_else(|_| directory.join(link)),
+        Err(_) => path.to_owned(),
+    };
     let now = SystemTime::now().duration_since(UNIX_EPOCH);
     let now_ms = now.unwrap_or_default().as_millis();
     let suffix = format!(".{}.{now_ms}.tmp", std::process::id());
     let temporary = cache_file::with_suffix(&target, &suffix);
-    let written = fs::write(&temporary, DEFAULTS).and_then(|()| fs::rename(&temporary, &target));
+    let written = write_with_permissions_of(&target, &temporary, content.as_bytes())
+        .and_then(|()| fs::rename(&temporary, &target));
     if written.is_err() {
         let _ = fs::remove_file(&temporary);
     }
     written
+}
+
+/// Custom commands can hold credentials, so a private file must stay private.
+fn write_with_permissions_of(like: &Path, path: &Path, content: &[u8]) -> io::Result<()> {
+    let mut options = fs::File::options();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+        let mode = fs::metadata(like).map_or(0o666, |file| file.permissions().mode() & 0o777);
+        options.mode(mode);
+    }
+    options.open(path)?.write_all(content)
 }
 
 type Check = fn(&Value) -> bool;
@@ -237,8 +279,8 @@ fn is_up_to(value: &Value, max: f64) -> bool {
     (value.as_f64()).is_some_and(|number| (0.0..=max).contains(&number))
 }
 
-/// Ported from src/utils/__tests__/config.test.ts, except what the TUI and
-/// migrations need. More values are compared with the original in tests/parity.rs.
+/// Ported from src/utils/__tests__/config.test.ts, except what the TUI
+/// needs. More values are compared with the original in tests/parity.rs.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -305,13 +347,91 @@ mod tests {
         assert!(load(&TempDir::new()).unwrap().is_fallback);
     }
 
+    const OLD: &str = r#"{"version":3,"lines":[[{"type":"git-branch","id":"b","metadata":{"hideNoGit":"true"}}]],"colorLevel":3.0,"x":[]}"#;
+
     #[test]
-    fn reports_settings_that_would_change_the_output() {
+    fn converts_an_older_file_and_keeps_the_original() {
         let directory = TempDir::new();
         let path = directory.join("settings.json");
-        fs::write(&path, r#"{"version":3,"lines":[[]]}"#).unwrap();
-        let error = load(&path).unwrap_err();
-        assert_eq!(error, Error::UnsupportedSetting("version other than 4"));
+        // Not all UTF-8, as an editor with another encoding leaves it
+        let original = [OLD.as_bytes(), b"\n"].concat();
+        let original = [&original[..OLD.len() - 1], b",\"y\":\"\xe9\"}\n"].concat();
+        fs::write(&path, &original).unwrap();
+        fs::write(directory.join("settings.json.v3.bak"), "older").unwrap();
+        let loaded = load(&path).unwrap();
+        assert!(!loaded.is_fallback);
+        assert_eq!(loaded.settings.lines[0][0].metadata["hide"], "no-git");
+        assert_eq!(names(&directory), ["settings.json", "settings.json.v3.bak"]);
+        let backup = fs::read(directory.join("settings.json.v3.bak")).unwrap();
+        assert_eq!(backup, original);
+        let saved = fs::read_to_string(&path).unwrap();
+        // In the order of the original
+        let expected = [
+            "{",
+            "  \"version\": 4,",
+            "  \"lines\": [",
+            "    [",
+            "      {",
+            "        \"type\": \"git-branch\",",
+            "        \"id\": \"b\",",
+            "        \"metadata\": {",
+            "          \"hide\": \"no-git\"",
+            "        }",
+            "      }",
+            "    ]",
+            "  ],",
+            "  \"colorLevel\": 3,",
+            "  \"x\": [],",
+            "  \"y\": \"\u{fffd}\"",
+            "}",
+        ];
+        assert_eq!(saved.lines().collect::<Vec<_>>(), expected);
+    }
+
+    #[test]
+    fn leaves_an_older_file_as_it_is_without_a_backup() {
+        let directory = TempDir::new();
+        let path = directory.join("settings.json");
+        fs::write(&path, OLD).unwrap();
+        fs::create_dir(directory.join("settings.json.v3.bak")).unwrap();
+        let loaded = load(&path).unwrap();
+        assert!(!loaded.is_fallback);
+        assert_eq!(loaded.settings.lines[0][0].metadata["hide"], "no-git");
+        assert_eq!(fs::read_to_string(&path).unwrap(), OLD);
+        assert_eq!(names(&directory), ["settings.json", "settings.json.v3.bak"]);
+    }
+
+    #[test]
+    fn leaves_an_older_file_as_it_is_when_it_stays_invalid() {
+        let directory = TempDir::new();
+        let path = directory.join("settings.json");
+        let content = r#"{"version":3,"lines":42}"#;
+        fs::write(&path, content).unwrap();
+        assert!(load(&path).unwrap().is_fallback);
+        assert_eq!(fs::read_to_string(&path).unwrap(), content);
         assert_eq!(names(&directory), ["settings.json"]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keeps_a_link_and_private_permissions() {
+        use std::os::unix::fs::{PermissionsExt, symlink};
+        let directory = TempDir::new();
+        fs::create_dir(directory.join("dotfiles")).unwrap();
+        let target = directory.join("dotfiles/real.json");
+        fs::write(&target, OLD).unwrap();
+        fs::set_permissions(&target, fs::Permissions::from_mode(0o600)).unwrap();
+        let path = directory.join("settings.json");
+        symlink("dotfiles/real.json", &path).unwrap();
+        let backup = directory.join("settings.json.v3.bak");
+        fs::write(&backup, "").unwrap();
+        load(&path).unwrap();
+        assert!(path.is_symlink());
+        assert_ne!(fs::read_to_string(&target).unwrap(), OLD);
+        assert_eq!(names(&directory.join("dotfiles")), ["real.json"]);
+        for file in [target, backup] {
+            let mode = fs::metadata(&file).unwrap().permissions().mode();
+            assert_eq!(mode & 0o777, 0o600, "{}", file.display());
+        }
     }
 }

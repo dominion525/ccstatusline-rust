@@ -11,8 +11,6 @@ use crate::js;
 use crate::number_format::{GlobalNumberFormat, NumberFormat};
 use crate::widgets;
 
-const CURRENT_VERSION: f64 = 4.0;
-
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Settings {
@@ -191,19 +189,6 @@ impl Settings {
         Self::from_value(settings.map_err(|error| Error::InvalidSettings(error.to_string()))?)
     }
 
-    /// Fails for an older version, which this port can't convert. Failing beats
-    /// rendering something the original wouldn't.
-    pub fn check_version(settings: &Value) -> Result<(), Error> {
-        let is_older = settings.as_object().is_some_and(|members| {
-            let version = members.get("version");
-            version.is_none_or(|version| version.as_f64().is_some_and(|v| v < CURRENT_VERSION))
-        });
-        if is_older {
-            return Err(Error::UnsupportedSetting("version other than 4"));
-        }
-        Ok(())
-    }
-
     /// Whether the original would show a message below the status line.
     fn has_update_message(&self) -> bool {
         self.updatemessage.as_ref().is_some_and(|update| {
@@ -223,24 +208,6 @@ mod tests {
 
     fn error(settings: &str) -> Error {
         Settings::parse(settings).expect_err(settings)
-    }
-
-    #[test]
-    fn rejects_older_versions() {
-        let check =
-            |settings: &str| Settings::check_version(&serde_json::from_str(settings).unwrap());
-        for settings in [r#"{"lines":[]}"#, r#"{"version":3,"lines":[]}"#] {
-            let error = Error::UnsupportedSetting("version other than 4");
-            assert_eq!(check(settings), Err(error), "{settings}");
-        }
-        for settings in [
-            r#"{"version":4}"#,
-            r#"{"version":5}"#,
-            r#"{"version":"3"}"#,
-            "[]",
-        ] {
-            assert_eq!(check(settings), Ok(()), "{settings}");
-        }
     }
 
     #[test]

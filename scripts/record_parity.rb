@@ -1273,6 +1273,32 @@ end
   add_file.("with installation #{installation}", JSON.generate({ **one_item, installation: }))
 end
 
+# Older formats, and settings without a version that aren't of the first
+hide_flags = %w[hideNoGit hideNoJj hideNoRemote hideZero hideWhenEmpty hideIfDisabled hideStatus hideTitle hideWhenNotFork]
+hide_kinds = %w[git-branch git-changes git-insertions git-deletions git-staged-files git-unstaged-files git-untracked-files git-clean-status git-root-dir git-worktree git-status git-staged git-unstaged git-untracked git-conflicts git-sha git-ci-status git-ahead-behind git-review git-pr git-origin-owner git-origin-repo git-origin-owner-repo git-upstream-owner git-upstream-repo git-upstream-owner-repo git-is-fork jj-bookmarks jj-workspace jj-root-dir jj-changes jj-insertions jj-deletions jj-description jj-revision compaction-counter skills cache-read cache-write cache-hit-rate cache-timer extra-usage-utilization extra-usage-remaining extra-usage-used model toString __proto__]
+old_metadata = [
+  *hide_flags.map { { _1 => 'true' } }, *hide_flags.map { { _1 => 'false', 'z' => 'x' } }, hide_flags.to_h { [_1, 'true'] },
+  { hide: '', hideNoGit: 'false' }, { hideTitle: 'x', hide: ' zero,,no-git , other,no-data', a: 'b' }, { hide: 'zero' }, { zeroDisplay: 'hidden' }, { zeroDisplay: 'clean', hideNoGit: 'true' }, { zeroDisplay: 'hidden', hide: 'no-git', a: 'b' }, {}
+]
+hide_kinds.each do |type|
+  # Written but not shown, as the lines go on after what fits
+  items = old_metadata.each_with_index.map { |metadata, i| { type:, id: i.to_s, metadata:, color: 'red' } }
+  add_file.("of version 3 with #{type}", JSON.generate({ lines: [items], version: 3, unknown: { b: 1, a: 2.0 } }))
+end
+old_line = [[{ id: '1', type: 'git-branch', metadata: { hideNoGit: 'true' } }, { id: '2', type: 'separator' }, { id: '3', type: 'model' }]]
+[3, 3.0, 3.5, 0, -1].each { |version| add_file.("of version #{version}", JSON.generate({ version:, lines: old_line, colorLevel: 3, defaultPadding: ' ' })) }
+add_file.('of version 3 that is formatted', JSON.pretty_generate({ version: 3, lines: [[], *old_line], numberFormat: {}, installation: { method: 'pinned' } }))
+add_file.('of version 3 without lines', '{"version":3}')
+add_file.('of version 3 with an invalid value', JSON.generate({ version: 3, lines: old_line, colorLevel: 9 }))
+add_file.('of version 3 with strange widgets', JSON.generate({ version: 3, lines: [[{ id: '1', type: 'git-branch', metadata: { hideNoGit: 'true', hide: 1 } }]] }))
+add_file.('of version 3 with metadata that is a list', JSON.generate({ version: 3, lines: [[{ id: '1', type: 'git-branch', metadata: ['hideNoGit'] }]] }))
+add_file.('of version 3 without a backup', JSON.generate({ version: 3, lines: old_line }), files: { 'settings.json.v3.bak/x' => file('') })
+add_file.('of version 3 with an older backup', JSON.generate({ version: 3, lines: old_line }), files: { 'settings.json.v3.bak' => file('x') })
+{ defaultPaddingSide: 'left', numberFormat: {}, gitCacheTtlSeconds: 5, terminalWidthCacheTtlSeconds: 5, customCommandCacheTtlSeconds: 0, minimalistMode: false, powerline: {}, updatemessage: {}, installation: { method: 'pinned' } }.each do |key, value|
+  add_file.("without a version but with #{key}", JSON.generate({ lines: old_line, key => value }))
+end
+add_file.('without a version but with a later setting that is invalid', JSON.generate({ lines: old_line, minimalistMode: 1 }))
+
 # The email address of the account, of the login or else of the last one
 email = { type: 'claude-account-email' }
 email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]
@@ -1551,7 +1577,8 @@ cases = Dir.mktmpdir do |directory|
     File.write("#{home}/transcript.jsonl", at_run_time(c[:transcript], root, home)) if c[:transcript]
     stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path, 'JJ_CONFIG' => "#{root}/jj.toml"), 'node', DIST, '--config', config, *c[:args],
                                              stdin_data: at_run_time(c[:input], root, home))
-    saved = File.read(config) if File.file?(config) && File.read(config) != settings
+    saved = Dir["#{config}*"].select { File.file?(_1) }.sort.map { [File.basename(_1), File.read(_1)] }
+    saved.delete(['settings.json', settings])
     log = "#{home}/security.log"
     security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
     security_calls.map! { _1.sub(" -a #{Etc.getpwuid.name} ", ' -a {user} ').sub(SERVICE_HASH, 'H') }
@@ -1570,7 +1597,7 @@ cases = Dir.mktmpdir do |directory|
       calls.map! { _1.gsub(root, '{root}') }
       review = { calls:, files: Dir["#{home}/.cache/ccstatusline/git-review/*"].map { [File.basename(_1).split('.', 2).last, File.read(_1)] }.sort }
     end
-    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?), review:, saved: }.compact
+    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?), review:, saved: (saved if saved.any?) }.compact
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close
