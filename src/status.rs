@@ -26,7 +26,15 @@ pub struct StatusJson {
     #[serde(default, deserialize_with = "nullable_object")]
     cost: Option<Cost>,
     #[serde(default, deserialize_with = "nullable_object")]
-    worktree: Option<Worktree>,
+    pub worktree: Option<Worktree>,
+    #[serde(default, deserialize_with = "non_null")]
+    pub session_id: Option<String>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    output_style: Option<OutputStyle>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    vim: Option<Vim>,
+    #[serde(default, deserialize_with = "tolerant")]
+    pub fast_mode: Option<bool>,
     #[serde(default, deserialize_with = "tolerant_object")]
     pub prompt_cache: Option<PromptCache>,
 }
@@ -83,31 +91,40 @@ struct Cost {
     total_cost_usd: Option<CoercedNumber>,
     #[serde(default, deserialize_with = "non_null")]
     total_duration_ms: Option<CoercedNumber>,
-    #[serde(
-        default,
-        deserialize_with = "non_null",
-        rename = "total_api_duration_ms"
-    )]
-    _total_api_duration_ms: Option<CoercedNumber>,
+    #[serde(default, deserialize_with = "non_null")]
+    total_api_duration_ms: Option<CoercedNumber>,
     #[serde(default, deserialize_with = "non_null", rename = "total_lines_added")]
     _total_lines_added: Option<CoercedNumber>,
     #[serde(default, deserialize_with = "non_null", rename = "total_lines_removed")]
     _total_lines_removed: Option<CoercedNumber>,
 }
 
-/// The worktree Claude Code made for the session.
 #[derive(Debug, Deserialize)]
-struct Worktree {
+struct OutputStyle {
     #[serde(default, deserialize_with = "non_null")]
     name: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct Vim {
+    #[serde(default, deserialize_with = "non_null")]
+    mode: Option<String>,
+}
+
+/// The worktree Claude Code made for the session.
+#[derive(Debug, Deserialize)]
+pub struct Worktree {
+    #[serde(default, deserialize_with = "non_null")]
+    pub name: Option<String>,
     #[serde(default, deserialize_with = "non_null", rename = "path")]
     _path: Option<String>,
-    #[serde(default, deserialize_with = "non_null", rename = "branch")]
-    _branch: Option<String>,
+    #[serde(default, deserialize_with = "non_null")]
+    pub branch: Option<String>,
     #[serde(default, deserialize_with = "non_null", rename = "original_cwd")]
     _original_cwd: Option<String>,
-    #[serde(default, deserialize_with = "non_null", rename = "original_branch")]
-    _original_branch: Option<String>,
+    /// The branch the session was on before.
+    #[serde(default, deserialize_with = "non_null")]
+    pub original_branch: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -389,8 +406,20 @@ impl StatusJson {
         (ms >= 0.0).then_some(ms)
     }
 
-    pub fn worktree_name(&self) -> Option<&str> {
-        self.worktree.as_ref()?.name.as_deref()
+    /// How long Claude spent working in the session.
+    pub fn api_duration_ms(&self) -> Option<f64> {
+        let CoercedNumber(ms) = self.cost.as_ref()?.total_api_duration_ms?;
+        Some(ms)
+    }
+
+    /// The name of the output style, unless it is empty.
+    pub fn output_style(&self) -> Option<&str> {
+        let name = self.output_style.as_ref()?.name.as_deref()?;
+        (!name.is_empty()).then_some(name)
+    }
+
+    pub fn vim_mode(&self) -> Option<&str> {
+        self.vim.as_ref()?.mode.as_deref()
     }
 
     pub fn session_limit(&self) -> Option<&RateLimit> {

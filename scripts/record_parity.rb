@@ -293,6 +293,33 @@ add_misses.('without any', { requests: 6, misses: 0, miss_recache_tokens: 0, las
   add_misses.("caused by #{JSON.generate(cause)}", { last_miss_at: '{now-30}', last_miss_cause: cause }, [[{ type: 'last-cache-miss' }]])
 end
 
+# What Claude Code tells of the session and its modes
+told = ->(name, lines, **input) { add name, [*lines, [version]], input: { **input, version: '1' } }
+shown = ->(type, *options) { [{}, { rawValue: true }, { metadata: { label: 'L ' } }, *options].map { |o| [{ type:, **o }] } }
+styles = shown.('output-style', { metadata: { hide: 'default-value' } })
+['Explanatory', 'default', 'Default', '', ' ', "a\e[2Jb", '日本語', nil, 1].each { |name| told.("output-style #{name.inspect}", styles, output_style: { name: }) }
+[nil, {}, [], 'x', { x: 1 }].each { |style| told.("output-style of #{style.inspect}", styles, output_style: style) }
+['abc-123', '', ' ', "a\nb", nil, 1].each { |id| told.("claude-session-id #{id.inspect}", shown.('claude-session-id'), session_id: id) }
+vim = [{}, { nerdFont: 'true' }].flat_map { |font| [nil, 'icon-dash-letter', 'icon-letter', 'icon', 'letter', 'word', 'other', ''].map { |format| [{ type: 'vim-mode', metadata: { format:, **font }.compact }] } }
+['NORMAL', 'INSERT', 'COMMAND', 'normal', 'VISUAL LINE', '', '😀x', 'é', ' '].each { |mode| told.("vim-mode #{mode.inspect}", vim + shown.('vim-mode'), vim: { mode: }) }
+[nil, {}, [], 'NORMAL', { mode: nil }, { mode: 1 }].each { |mode| told.("vim-mode of #{mode.inspect}", vim.first(1), vim: mode) }
+fast = [{}, { rawValue: true }].flat_map { |raw| [{}, { nerdFont: 'true' }].flat_map { |font| [nil, 'icon-text', 'icon', 'text', 'word', 'other'].map { |format| [{ type: 'fast-mode', metadata: { format:, **font }.compact, **raw }] } } }
+[true, false, nil, 'true', 1, {}].each { |mode| told.("fast-mode #{mode.inspect}", [*fast, [{ type: 'fast-mode', metadata: { hide: 'off' } }]], fast_mode: mode) }
+windows = shown.('context-window', { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 2 } })
+[200_000, 1_000_000, 123_456, 1, 0, -5, nil, '300000'].each { |size| told.("context-window of #{size.inspect}", windows, context_window: { context_window_size: size }) }
+['claude-opus-4-1[1m]', 'claude-sonnet-4-5', { id: 'claude-x[500k]' }, { display_name: 'Opus (1M context)' }].each { |name| told.("context-window for #{name.inspect}", windows, model: name) }
+told.('context-window without anything', windows)
+{ 'CCSTATUSLINE_CONTEXT_WINDOW_SIZE' => '1.5M', 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => '64000' }.each { |key, value| add "context-window with #{key}", windows, input: {}, env: { key => value } }
+rates = shown.('session-cost-rate', { metadata: { clockTime: 'true' } }, { metadata: { clockTime: 'false' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 4 } })
+[[2.5, 7_200_000, 1_800_000], [0.1, 59_999, 59_999.9], [0.1, 60_000, 60_000], [0, 90_000, 90_000], [-1, 90_000, 90_000], [1234.5, 90_000_000, 61_000], [2.5, nil, nil], [nil, 90_000, 90_000], [1, -90_000, -90_000], ['1.5', '90000', '1e5']].each do |usd, ms, api_ms|
+  told.("session-cost-rate of #{[usd, ms, api_ms].inspect}", rates, cost: { total_cost_usd: usd, total_duration_ms: ms, total_api_duration_ms: api_ms }.compact)
+end
+[nil, {}, { total_cost_usd: 1, total_api_duration_ms: nil }].each { |c| told.("session-cost-rate with a cost of #{c.inspect}", rates, cost: c) }
+modes = shown.('worktree-mode', { character: 'W' }, { character: '' }, { character: '', rawValue: true })
+in_worktree = [*modes, *%w[worktree-name worktree-branch worktree-original-branch].map { |type| [{ type:, rawValue: true, metadata: { label: 'L ' } }] }]
+[nil, {}, [], 1, { name: 'n', path: '/p', branch: 'b', original_cwd: '/o', original_branch: 'main' }, { branch: '' }, { branch: nil }, { original_branch: "a\e[2Jb" }, { original_branch: 1 }].each { |w| told.("worktree of #{w.inspect}", in_worktree, worktree: w) }
+told.('worktree without one', in_worktree)
+
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
 timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }

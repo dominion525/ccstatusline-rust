@@ -14499,6 +14499,7531 @@
       "locks": []
     },
     {
+      "name": "output-style \"Explanatory\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":\"Explanatory\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mStyle: Explanatory\u001b[39m\n\u001b[0m\u001b[38;5;30mExplanatory\u001b[39m\n\u001b[0m\u001b[38;5;30mL Explanatory\u001b[39m\n\u001b[0m\u001b[38;5;30mStyle: Explanatory\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style \"default\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":\"default\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mStyle: default\u001b[39m\n\u001b[0m\u001b[38;5;30mdefault\u001b[39m\n\u001b[0m\u001b[38;5;30mL default\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style \"Default\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":\"Default\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mStyle: Default\u001b[39m\n\u001b[0m\u001b[38;5;30mDefault\u001b[39m\n\u001b[0m\u001b[38;5;30mL Default\u001b[39m\n\u001b[0m\u001b[38;5;30mStyle: Default\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":\"\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style \" \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":\" \"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mStyle:  \u001b[39m\n\u001b[0m\u001b[38;5;30mL  \u001b[39m\n\u001b[0m\u001b[38;5;30mStyle:  \u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style \"a\\e[2Jb\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":\"a\\u001b[2Jb\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mStyle: ab\u001b[39m\n\u001b[0m\u001b[38;5;30mab\u001b[39m\n\u001b[0m\u001b[38;5;30mL ab\u001b[39m\n\u001b[0m\u001b[38;5;30mStyle: ab\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style \"日本語\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":\"日本語\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mStyle: 日本語\u001b[39m\n\u001b[0m\u001b[38;5;30m日本語\u001b[39m\n\u001b[0m\u001b[38;5;30mL 日本語\u001b[39m\n\u001b[0m\u001b[38;5;30mStyle: 日本語\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"name\":1},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style of nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style of {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style of []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":[],\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style of \"x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":\"x\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "output-style of {x: 1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "output-style"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "output-style",
+              "metadata": {
+                "hide": "default-value"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"output_style\":{\"x\":1},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "claude-session-id \"abc-123\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"abc-123\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mSession ID: abc-123\u001b[39m\n\u001b[0m\u001b[38;5;30mabc-123\u001b[39m\n\u001b[0m\u001b[38;5;30mL abc-123\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "claude-session-id \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "claude-session-id \" \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\" \",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mSession ID:  \u001b[39m\n\u001b[0m\u001b[38;5;30mL  \u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "claude-session-id \"a\\nb\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"a\\nb\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mSession ID: a\nb\u001b[39m\n\u001b[0m\u001b[38;5;30ma\nb\u001b[39m\n\u001b[0m\u001b[38;5;30mL a\nb\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "claude-session-id nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "claude-session-id 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-session-id",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":1,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"NORMAL\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"NORMAL\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-N\u001b[39m\n\u001b[0m\u001b[38;5;70mv-N\u001b[39m\n\u001b[0m\u001b[38;5;70mv N\u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mN\u001b[39m\n\u001b[0m\u001b[38;5;70mNORMAL\u001b[39m\n\u001b[0m\u001b[38;5;70mv-N\u001b[39m\n\u001b[0m\u001b[38;5;70mv-N\u001b[39m\n\u001b[0m\u001b[38;5;70m-N\u001b[39m\n\u001b[0m\u001b[38;5;70m-N\u001b[39m\n\u001b[0m\u001b[38;5;70m N\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mN\u001b[39m\n\u001b[0m\u001b[38;5;70mNORMAL\u001b[39m\n\u001b[0m\u001b[38;5;70m-N\u001b[39m\n\u001b[0m\u001b[38;5;70m-N\u001b[39m\n\u001b[0m\u001b[38;5;70mv-N\u001b[39m\n\u001b[0m\u001b[38;5;70mv-N\u001b[39m\n\u001b[0m\u001b[38;5;70mv-N\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"INSERT\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"INSERT\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-I\u001b[39m\n\u001b[0m\u001b[38;5;70mv-I\u001b[39m\n\u001b[0m\u001b[38;5;70mv I\u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mI\u001b[39m\n\u001b[0m\u001b[38;5;70mINSERT\u001b[39m\n\u001b[0m\u001b[38;5;70mv-I\u001b[39m\n\u001b[0m\u001b[38;5;70mv-I\u001b[39m\n\u001b[0m\u001b[38;5;70m-I\u001b[39m\n\u001b[0m\u001b[38;5;70m-I\u001b[39m\n\u001b[0m\u001b[38;5;70m I\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mI\u001b[39m\n\u001b[0m\u001b[38;5;70mINSERT\u001b[39m\n\u001b[0m\u001b[38;5;70m-I\u001b[39m\n\u001b[0m\u001b[38;5;70m-I\u001b[39m\n\u001b[0m\u001b[38;5;70mv-I\u001b[39m\n\u001b[0m\u001b[38;5;70mv-I\u001b[39m\n\u001b[0m\u001b[38;5;70mv-I\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"COMMAND\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"COMMAND\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-C\u001b[39m\n\u001b[0m\u001b[38;5;70mv-C\u001b[39m\n\u001b[0m\u001b[38;5;70mv C\u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mC\u001b[39m\n\u001b[0m\u001b[38;5;70mCOMMAND\u001b[39m\n\u001b[0m\u001b[38;5;70mv-C\u001b[39m\n\u001b[0m\u001b[38;5;70mv-C\u001b[39m\n\u001b[0m\u001b[38;5;70m-C\u001b[39m\n\u001b[0m\u001b[38;5;70m-C\u001b[39m\n\u001b[0m\u001b[38;5;70m C\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mC\u001b[39m\n\u001b[0m\u001b[38;5;70mCOMMAND\u001b[39m\n\u001b[0m\u001b[38;5;70m-C\u001b[39m\n\u001b[0m\u001b[38;5;70m-C\u001b[39m\n\u001b[0m\u001b[38;5;70mv-C\u001b[39m\n\u001b[0m\u001b[38;5;70mv-C\u001b[39m\n\u001b[0m\u001b[38;5;70mv-C\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"normal\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"normal\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-n\u001b[39m\n\u001b[0m\u001b[38;5;70mv-n\u001b[39m\n\u001b[0m\u001b[38;5;70mv n\u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mn\u001b[39m\n\u001b[0m\u001b[38;5;70mnormal\u001b[39m\n\u001b[0m\u001b[38;5;70mv-n\u001b[39m\n\u001b[0m\u001b[38;5;70mv-n\u001b[39m\n\u001b[0m\u001b[38;5;70m-n\u001b[39m\n\u001b[0m\u001b[38;5;70m-n\u001b[39m\n\u001b[0m\u001b[38;5;70m n\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mn\u001b[39m\n\u001b[0m\u001b[38;5;70mnormal\u001b[39m\n\u001b[0m\u001b[38;5;70m-n\u001b[39m\n\u001b[0m\u001b[38;5;70m-n\u001b[39m\n\u001b[0m\u001b[38;5;70mv-n\u001b[39m\n\u001b[0m\u001b[38;5;70mv-n\u001b[39m\n\u001b[0m\u001b[38;5;70mv-n\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"VISUAL LINE\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"VISUAL LINE\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-V\u001b[39m\n\u001b[0m\u001b[38;5;70mv-V\u001b[39m\n\u001b[0m\u001b[38;5;70mv V\u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mV\u001b[39m\n\u001b[0m\u001b[38;5;70mVISUAL LINE\u001b[39m\n\u001b[0m\u001b[38;5;70mv-V\u001b[39m\n\u001b[0m\u001b[38;5;70mv-V\u001b[39m\n\u001b[0m\u001b[38;5;70m-V\u001b[39m\n\u001b[0m\u001b[38;5;70m-V\u001b[39m\n\u001b[0m\u001b[38;5;70m V\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mV\u001b[39m\n\u001b[0m\u001b[38;5;70mVISUAL LINE\u001b[39m\n\u001b[0m\u001b[38;5;70m-V\u001b[39m\n\u001b[0m\u001b[38;5;70m-V\u001b[39m\n\u001b[0m\u001b[38;5;70mv-V\u001b[39m\n\u001b[0m\u001b[38;5;70mv-V\u001b[39m\n\u001b[0m\u001b[38;5;70mv-V\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-\u001b[39m\n\u001b[0m\u001b[38;5;70mv-\u001b[39m\n\u001b[0m\u001b[38;5;70mv \u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mv-\u001b[39m\n\u001b[0m\u001b[38;5;70mv-\u001b[39m\n\u001b[0m\u001b[38;5;70m-\u001b[39m\n\u001b[0m\u001b[38;5;70m-\u001b[39m\n\u001b[0m\u001b[38;5;70m \u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70m-\u001b[39m\n\u001b[0m\u001b[38;5;70m-\u001b[39m\n\u001b[0m\u001b[38;5;70mv-\u001b[39m\n\u001b[0m\u001b[38;5;70mv-\u001b[39m\n\u001b[0m\u001b[38;5;70mv-\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"😀x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"😀x\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-�\u001b[39m\n\u001b[0m\u001b[38;5;70mv-�\u001b[39m\n\u001b[0m\u001b[38;5;70mv �\u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70m�\u001b[39m\n\u001b[0m\u001b[38;5;70m😀x\u001b[39m\n\u001b[0m\u001b[38;5;70mv-�\u001b[39m\n\u001b[0m\u001b[38;5;70mv-�\u001b[39m\n\u001b[0m\u001b[38;5;70m-�\u001b[39m\n\u001b[0m\u001b[38;5;70m-�\u001b[39m\n\u001b[0m\u001b[38;5;70m �\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70m�\u001b[39m\n\u001b[0m\u001b[38;5;70m😀x\u001b[39m\n\u001b[0m\u001b[38;5;70m-�\u001b[39m\n\u001b[0m\u001b[38;5;70m-�\u001b[39m\n\u001b[0m\u001b[38;5;70mv-�\u001b[39m\n\u001b[0m\u001b[38;5;70mv-�\u001b[39m\n\u001b[0m\u001b[38;5;70mv-�\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \"é\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\"é\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv-é\u001b[39m\n\u001b[0m\u001b[38;5;70mv-é\u001b[39m\n\u001b[0m\u001b[38;5;70mv é\u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mé\u001b[39m\n\u001b[0m\u001b[38;5;70mé\u001b[39m\n\u001b[0m\u001b[38;5;70mv-é\u001b[39m\n\u001b[0m\u001b[38;5;70mv-é\u001b[39m\n\u001b[0m\u001b[38;5;70m-é\u001b[39m\n\u001b[0m\u001b[38;5;70m-é\u001b[39m\n\u001b[0m\u001b[38;5;70m é\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mé\u001b[39m\n\u001b[0m\u001b[38;5;70mé\u001b[39m\n\u001b[0m\u001b[38;5;70m-é\u001b[39m\n\u001b[0m\u001b[38;5;70m-é\u001b[39m\n\u001b[0m\u001b[38;5;70mv-é\u001b[39m\n\u001b[0m\u001b[38;5;70mv-é\u001b[39m\n\u001b[0m\u001b[38;5;70mv-é\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode \" \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-dash-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon-letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "letter",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "format": "",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":\" \"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mv- \u001b[39m\n\u001b[0m\u001b[38;5;70mv- \u001b[39m\n\u001b[0m\u001b[38;5;70mv  \u001b[39m\n\u001b[0m\u001b[38;5;70mv\u001b[39m\n\u001b[0m\u001b[38;5;70mv- \u001b[39m\n\u001b[0m\u001b[38;5;70mv- \u001b[39m\n\u001b[0m\u001b[38;5;70m- \u001b[39m\n\u001b[0m\u001b[38;5;70m- \u001b[39m\n\u001b[0m\u001b[38;5;70m  \u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70m- \u001b[39m\n\u001b[0m\u001b[38;5;70m- \u001b[39m\n\u001b[0m\u001b[38;5;70mv- \u001b[39m\n\u001b[0m\u001b[38;5;70mv- \u001b[39m\n\u001b[0m\u001b[38;5;70mv- \u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode of nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode of {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode of []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":[],\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode of \"NORMAL\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":\"NORMAL\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode of {mode: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "vim-mode of {mode: 1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "vim-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"vim\":{\"mode\":1},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "fast-mode true",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "hide": "off"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"fast_mode\":true,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m⚡ on\u001b[39m\n\u001b[0m\u001b[38;5;178m⚡ on\u001b[39m\n\u001b[0m\u001b[38;5;178m⚡ ◉\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mfast on\u001b[39m\n\u001b[0m\u001b[38;5;178m⚡ on\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉁 on\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉁 on\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉁\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mfast on\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉁 on\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178m◉\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉁\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178mon\u001b[39m\n\u001b[0m\u001b[38;5;178m⚡ on\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "fast-mode false",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "hide": "off"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"fast_mode\":false,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m⚡ off\u001b[39m\n\u001b[0m\u001b[38;5;178m⚡ off\u001b[39m\n\u001b[0m\u001b[38;5;178m⚡ ○\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178mfast off\u001b[39m\n\u001b[0m\u001b[38;5;178m⚡ off\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉃 off\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉃 off\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉃\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178mfast off\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉃 off\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178m○\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178m󰉃\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;178moff\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "fast-mode nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "hide": "off"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"fast_mode\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "fast-mode \"true\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "hide": "off"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"fast_mode\":\"true\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "fast-mode 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "hide": "off"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"fast_mode\":1,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "fast-mode {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "fast-mode",
+              "metadata": {
+                "hide": "off"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"fast_mode\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of 200000",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":200000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of 1000000",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59m1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59mL 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1.00M\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of 123456",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":123456},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 123.5k\u001b[39m\n\u001b[0m\u001b[38;5;59m123.5k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 123.5k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 123.5k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 123k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 123.46k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 1\u001b[39m\n\u001b[0m\u001b[38;5;59m1\u001b[39m\n\u001b[0m\u001b[38;5;59mL 1\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":0},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of -5",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":-5},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window of \"300000\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":\"300000\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 300.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m300.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 300.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 300k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 300k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 300.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window for \"claude-opus-4-1[1m]\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"claude-opus-4-1[1m]\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59m1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59mL 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1.00M\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window for \"claude-sonnet-4-5\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":\"claude-sonnet-4-5\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window for {id: \"claude-x[500k]\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"id\":\"claude-x[500k]\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 500.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m500.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 500.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 500k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 500k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 500.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window for {display_name: \"Opus (1M context)\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"model\":{\"display_name\":\"Opus (1M context)\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59m1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59mL 1.0M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1.00M\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window without anything",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 200.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 200.00k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window with CCSTATUSLINE_CONTEXT_WINDOW_SIZE",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{}",
+      "jj": false,
+      "env": {
+        "CCSTATUSLINE_CONTEXT_WINDOW_SIZE": "1.5M"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 1.5M\u001b[39m\n\u001b[0m\u001b[38;5;59m1.5M\u001b[39m\n\u001b[0m\u001b[38;5;59mL 1.5M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1.5M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 2M\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 1.50M\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-window with CCSTATUSLINE_CONTEXT_SIZE_FALLBACK",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-window"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-window",
+              "numberFormat": {
+                "decimals": 2
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{}",
+      "jj": false,
+      "env": {
+        "CCSTATUSLINE_CONTEXT_SIZE_FALLBACK": "64000"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mWin: 64.0k\u001b[39m\n\u001b[0m\u001b[38;5;59m64.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mL 64.0k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 64k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 64k\u001b[39m\n\u001b[0m\u001b[38;5;59mWin: 64.00k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [2.5, 7200000, 1800000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":2.5,\"total_duration_ms\":7200000,\"total_api_duration_ms\":1800000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mRate: $5.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70m$5.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mL $5.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $1.25/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $5.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $5/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $5/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $5.0000/hr\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [0.1, 59999, 59999.9]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":0.1,\"total_duration_ms\":59999,\"total_api_duration_ms\":59999.9},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [0.1, 60000, 60000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":0.1,\"total_duration_ms\":60000,\"total_api_duration_ms\":60000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mRate: $6.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70m$6.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mL $6.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $6.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $6.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $6/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $6/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $6.0000/hr\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [0, 90000, 90000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":0,\"total_duration_ms\":90000,\"total_api_duration_ms\":90000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mRate: $0.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70m$0.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mL $0.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $0.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $0.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $0/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $0/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $0.0000/hr\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [-1, 90000, 90000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":-1,\"total_duration_ms\":90000,\"total_api_duration_ms\":90000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mRate: $-40.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70m$-40.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mL $-40.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $-40.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $-40.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $-40/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $-40/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $-40.0000/hr\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [1234.5, 90000000, 61000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":1234.5,\"total_duration_ms\":90000000,\"total_api_duration_ms\":61000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mRate: $72855.74/hr\u001b[39m\n\u001b[0m\u001b[38;5;70m$72855.74/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mL $72855.74/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $49.38/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $72855.74/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $72855.74/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $72856/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $72855.7377/hr\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [2.5, nil, nil]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":2.5},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [nil, 90000, 90000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_duration_ms\":90000,\"total_api_duration_ms\":90000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [1, -90000, -90000]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":1,\"total_duration_ms\":-90000,\"total_api_duration_ms\":-90000},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate of [\"1.5\", \"90000\", \"1e5\"]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":\"1.5\",\"total_duration_ms\":\"90000\",\"total_api_duration_ms\":\"1e5\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mRate: $54.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70m$54.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mL $54.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $60.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $54.00/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $54/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $54/hr\u001b[39m\n\u001b[0m\u001b[38;5;70mRate: $54.0000/hr\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate with a cost of nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate with a cost of {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-cost-rate with a cost of {total_cost_usd: 1, total_api_duration_ms: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "metadata": {
+                "clockTime": "false"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-cost-rate",
+              "numberFormat": {
+                "decimals": 4
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cost\":{\"total_cost_usd\":1,\"total_api_duration_ms\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mfalse\u001b[39m\n\u001b[0m\u001b[38;5;178mfalse\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mW\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":[],\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of 1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":1,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of {name: \"n\", path: \"/p\", branch: \"b\", original_cwd: \"/o\", original_branch: \"main\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":{\"name\":\"n\",\"path\":\"/p\",\"branch\":\"b\",\"original_cwd\":\"/o\",\"original_branch\":\"main\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mW\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178mn\u001b[39m\n\u001b[0m\u001b[38;5;178mb\u001b[39m\n\u001b[0m\u001b[38;5;178mmain\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of {branch: \"\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":{\"branch\":\"\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mW\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of {branch: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":{\"branch\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of {original_branch: \"a\\e[2Jb\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":{\"original_branch\":\"a\\u001b[2Jb\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178m⎇\u001b[39m\n\u001b[0m\u001b[38;5;178mW\u001b[39m\n\u001b[0m\u001b[38;5;178mtrue\u001b[39m\n\u001b[0m\u001b[38;5;178mab\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree of {original_branch: 1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"worktree\":{\"original_branch\":1},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "worktree without one",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "W"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": ""
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-mode",
+              "character": "",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-name",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "worktree-original-branch",
+              "rawValue": true,
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mfalse\u001b[39m\n\u001b[0m\u001b[38;5;178mfalse\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "cache timer with -60 seconds left",
       "settings": {
         "version": 4,

@@ -5,6 +5,8 @@ mod block_timer;
 mod cache_expiry;
 mod cache_misses;
 mod cache_tokens;
+mod claude_session;
+mod claude_worktree;
 mod context_usage;
 mod extra_usage;
 mod git_branch;
@@ -27,11 +29,11 @@ mod usage_bar;
 mod usage_percent;
 mod usage_time;
 mod version;
-mod worktree_name;
 
 use cache_expiry::{CacheIfCold, CacheTimer};
 use cache_misses::CacheMisses;
 use cache_tokens::CacheTokens;
+use claude_worktree::{ClaudeWorktree, WorktreeMode};
 use extra_usage::ExtraUsageWidget;
 
 use crate::context::Context;
@@ -61,9 +63,11 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "cache-read" => Some(&CacheTokens::Read),
         "cache-timer" => Some(&CacheTimer),
         "cache-write" => Some(&CacheTokens::Write),
+        "claude-session-id" => Some(&claude_session::SessionId),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
+        "context-window" => Some(&context_usage::ContextWindow),
         "extra-usage-daily-budget" => Some(&ExtraUsageWidget::DailyBudget),
         "extra-usage-limit" => Some(&ExtraUsageWidget::Limit),
         "extra-usage-remaining" => Some(&ExtraUsageWidget::Remaining),
@@ -102,7 +106,9 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "output-speed" => Some(&speed::OUTPUT),
         "reset-timer" => Some(&reset_timer::SESSION),
         "session-clock" => Some(&session_clock::SessionClock),
+        "output-style" => Some(&claude_session::OutputStyle),
         "session-cost" => Some(&session_cost::SessionCost),
+        "session-cost-rate" => Some(&session_cost::SessionCostRate),
         "session-usage" => Some(&usage_percent::SESSION),
         "spend-limit-amount" => Some(&spend_limit::SpendLimit::Amount),
         "spend-limit-usage" => Some(&spend_limit::SpendLimit::Usage),
@@ -117,7 +123,12 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "weekly-reset-timer" => Some(&reset_timer::WEEKLY),
         "weekly-sonnet-usage" => Some(&usage_percent::WEEKLY_SONNET),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
-        "worktree-name" => Some(&worktree_name::WorktreeName),
+        "fast-mode" => Some(&claude_session::FastMode),
+        "vim-mode" => Some(&claude_session::VimMode),
+        "worktree-branch" => Some(&ClaudeWorktree::Branch),
+        "worktree-mode" => Some(&WorktreeMode),
+        "worktree-name" => Some(&ClaudeWorktree::Name),
+        "worktree-original-branch" => Some(&ClaudeWorktree::OriginalBranch),
         _ => None,
     }
 }
@@ -125,7 +136,6 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 /// The original's widgets that this port doesn't have yet, with `git-pr`, its
 /// old name for `git-review`. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
-    "output-style",
     "git-review",
     "git-ci-status",
     "jj-bookmarks",
@@ -137,15 +147,12 @@ const UNPORTED: &[&str] = &[
     "jj-description",
     "jj-revision",
     "current-working-dir",
-    "context-window",
     "context-percentage-usable",
-    "session-cost-rate",
     "terminal-width",
     "custom-text",
     "custom-symbol",
     "custom-command",
     "link",
-    "claude-session-id",
     "claude-account-email",
     "claude-status",
     "sandbox-status",
@@ -153,13 +160,8 @@ const UNPORTED: &[&str] = &[
     "free-memory",
     "skills",
     "thinking-effort",
-    "vim-mode",
     "voice-status",
-    "fast-mode",
     "remote-control-status",
-    "worktree-mode",
-    "worktree-branch",
-    "worktree-original-branch",
     "compaction-counter",
     "git-pr",
 ];
@@ -187,6 +189,15 @@ fn symbol_prefix(item: &WidgetItem, symbol: &str) -> String {
         "" => String::new(),
         symbol => format!("{symbol} "),
     }
+}
+
+/// The item's display format, or the first when it has none of the widget's.
+fn display_format<'a>(item: &WidgetItem, formats: &[&'a str]) -> &'a str {
+    let format = item.metadata.get("format");
+    let known = formats
+        .iter()
+        .find(|known| format.is_some_and(|f| f == *known));
+    known.unwrap_or(&formats[0])
 }
 
 /// One of several symbols of a widget: the item's override or the widget's own.
@@ -345,7 +356,16 @@ mod tests {
             "weekly-reset-timer",
             "weekly-sonnet-usage",
             "weekly-usage",
+            "claude-session-id",
+            "context-window",
+            "fast-mode",
+            "output-style",
+            "session-cost-rate",
+            "vim-mode",
+            "worktree-branch",
+            "worktree-mode",
             "worktree-name",
+            "worktree-original-branch",
         ];
         assert_eq!(ported.len() + UNPORTED.len(), 104);
         assert!(ported.iter().all(|kind| get(kind).is_some()));

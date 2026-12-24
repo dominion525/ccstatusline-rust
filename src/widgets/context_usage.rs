@@ -52,6 +52,21 @@ impl Widget for ContextLength {
     }
 }
 
+/// How many tokens fit in the context.
+pub struct ContextWindow;
+
+impl Widget for ContextWindow {
+    fn default_color(&self) -> &'static str {
+        "brightBlack"
+    }
+
+    fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        let size = context_window::size(context);
+        let format = NumberFormat::for_tokens(item, context.settings);
+        (size > 0.0).then(|| raw_or_labeled(item, "Win: ", &format_tokens(size, format)))
+    }
+}
+
 pub struct ContextPercentage;
 
 impl Widget for ContextPercentage {
