@@ -433,10 +433,9 @@ impl<'a> Lookup<'a> {
 /// The host of the web page, in lower case.
 fn web_host(system: &dyn System, remote: &Remote) -> String {
     let host = remote.host.to_lowercase();
-    if !remote.is_ssh || Forge::by_host(&host).is_some() {
+    if !remote.is_ssh || Forge::by_host(&host).is_some() || !is_plain_name(&host) {
         return host;
     }
-    // After the --, a host named like an option stays a host
     let args = ["-G", "--", &host];
     let config = system.run(&Invocation::new("ssh", &args));
     let name = config.ok().and_then(|config| {
@@ -448,6 +447,13 @@ fn web_host(system: &dyn System, remote: &Remote) -> String {
         })
     });
     name.unwrap_or(host)
+}
+
+/// Whether the name is safe to give to SSH. The user's config can put it in a shell
+/// command, and old versions don't check it.
+fn is_plain_name(host: &str) -> bool {
+    let is_plain = |c: char| c.is_ascii_alphanumeric() || "._-".contains(c);
+    !host.starts_with('-') && host.chars().all(is_plain)
 }
 
 /// In GitHub's words.
@@ -608,6 +614,36 @@ mod tests {
                     call.command
                 );
             }
+        }
+    }
+
+    #[test]
+    fn gives_ssh_only_plain_names() {
+        for (host, is_plain) in [
+            ("work", true),
+            ("my_work-2.example", true),
+            ("-oproxycommand=x", false),
+            ("-x", false),
+            ("a$(x)", false),
+            ("a`x`", false),
+            ("a;x", false),
+            ("a b", false),
+            ("日本", false),
+        ] {
+            let origin = format!("git@{host}:o/r.git\n");
+            let outputs = [
+                Some("refs/heads/main\n"),
+                Some(origin.as_str()),
+                None,
+                None,
+                None,
+            ];
+            let (system, directory) = machine(outputs);
+            refresh_in(&directory, Path::new("x"), &system);
+            let commands = system.commands();
+            let asks_ssh = commands.contains(&format!("ssh -G -- {host}"));
+            assert_eq!(asks_ssh, is_plain, "{commands:?}");
+            assert_eq!(commands.len(), 4 + usize::from(is_plain));
         }
     }
 

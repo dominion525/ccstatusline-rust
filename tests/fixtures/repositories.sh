@@ -183,7 +183,6 @@ review() {
 review gitlab https://gitlab.com/group/sub/repo.git
 review port https://Code.Example:8443/o/r.git
 review ssh git@Work:o/r.git
-review option 'git@-oProxyCommand=x:o/r.git'
 review branch https://github.com/o/r.git
 # A name that looks like an option, which git branch refuses
 git -C review-branch update-ref refs/heads/--web HEAD

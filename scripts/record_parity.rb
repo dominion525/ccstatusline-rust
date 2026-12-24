@@ -1377,7 +1377,6 @@ end
 { 'github' => "echo user git\necho 'HostName  SSH.GitHub.com '", 'gitlab' => "printf 'hostname gitlab.example\\r\\nhostname github.com\\r\\n'", 'itself' => 'echo hostname work', 'nothing' => 'exit 1' }.each do |name, ssh|
   add_lookup.call "through an SSH name for #{name}", directory: 'review-ssh', ssh:, gh: pinned, glab: "#{INSTALLED}\nexit 1"
 end
-add_lookup.call 'through an SSH name like an option', directory: 'review-option', ssh: 'echo hostname github.com', gh: pinned
 add_lookup.call 'with config in the environment', gh: answering.call(gh_pull)
 CASES.last[:env] = { 'GIT_CONFIG_COUNT' => '1', 'GIT_CONFIG_KEY_0' => 'x.y', 'GIT_CONFIG_VALUE_0' => 'z' }
 add 'powerline git-review', [[review, version]], input: in_main, files: review_file('main', 'branch:main', stored.call(PULL)), env: { 'COLUMNS' => '60' }, powerline: { enabled: true, separators: ["\uE0B0"] }
