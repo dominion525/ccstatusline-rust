@@ -249,6 +249,17 @@ fn last_name(path: &str) -> &str {
     names.next().unwrap_or(path)
 }
 
+/// Shortens all names but the last to a letter, as the fish shell does with
+/// directories, and a name without slashes too.
+fn shorten_ref(name: &str) -> String {
+    let first = |name| width::split_grapheme(name).0;
+    let Some((start, last)) = name.rsplit_once('/') else {
+        return first(name).to_owned();
+    };
+    let start: Vec<_> = start.split('/').map(first).collect();
+    format!("{}/{last}", start.join("/"))
+}
+
 /// The text cut to the item's width limit, if it has one.
 fn apply_max_width(item: &WidgetItem, text: &str) -> String {
     match item.max_width {
@@ -309,6 +320,25 @@ mod tests {
             let system = FakeSystem::new([Some("true\n"), None]);
             let shown = render_widget(get(kind).unwrap(), &item, "{}", &system);
             assert_eq!(shown.as_deref(), Some("(git error)"), "{kind}");
+        }
+    }
+
+    #[test]
+    fn shortens_names_as_fish_does() {
+        for (name, expected) in [
+            ("main", "m"),
+            ("feature/worktree", "f/worktree"),
+            ("fix/np/story", "f/n/story"),
+            ("🇨🇳release", "🇨🇳"),
+            ("👍🏽fix/topic", "👍🏽/topic"),
+            ("❤️health/topic", "❤️/topic"),
+            (
+                "🇨🇳release/👩‍💻tools/e\u{301}quipe/topic",
+                "🇨🇳/👩‍💻/e\u{301}/topic",
+            ),
+            ("feature/👩‍💻tools", "f/👩‍💻tools"),
+        ] {
+            assert_eq!(shorten_ref(name), expected);
         }
     }
 

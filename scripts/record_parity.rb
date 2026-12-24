@@ -1115,6 +1115,9 @@ worktree = ->(**options) { { type: 'git-worktree', **options } }
 %w[main main/sub worktree unborn detached outside missing main/malformed main/.git planted/repo.git/refs].each do |directory|
   add "git-worktree in #{directory}", [[worktree.()], [worktree.(rawValue: true)], [worktree.(metadata: { hide: 'no-git' })], [worktree.(character: 'W')], [worktree.(character: '')]], input: { cwd: "{root}/#{directory}" }
 end
+%w[main worktree 👩‍💻worktree outside].each do |directory|
+  add "git-worktree shortened in #{directory}", [[worktree.(metadata: { fishStyle: 'true' }), sep, worktree.(rawValue: true, metadata: { fishStyle: 'true' }), sep, worktree.(metadata: { fishStyle: 'false' })]], input: { cwd: "{root}/#{directory}" }
+end
 add 'git-worktree beside git-branch', [[branch, sep, worktree.()]], input: { cwd: '{root}/worktree' }
 
 # Powerline
@@ -1232,6 +1235,14 @@ link = { linkToRepo: 'true' }
 remotes = %w[both renamed same inverted not-inverted tracked nested unreadable].map { "remotes-#{_1}" }
 add_git.('git remotes', remote_widgets, [*remotes, *work_trees], [{}, { rawValue: true, character: 'x' }, { character: '' }, { metadata: link }, { metadata: { ownerOnlyWhenFork: 'true' } }, { metadata: { hide: 'no-remote' } }, { metadata: { hide: 'no-upstream,not-fork' } }], defaultSeparator: '|')
 add_git.('git remote', %w[git-origin-owner git-origin-repo], (1..remote_urls).map { "remote-url-#{_1}" }, [{}, { metadata: link }], defaultSeparator: '|')
+
+branch_options = [
+  {}, { metadata: link }, { metadata: { linkToGitHub: 'true' } }, { metadata: { linkToRepo: 'false', linkToGitHub: 'true' } },
+  { metadata: { fishStyle: 'true' } }, { rawValue: true, character: 'x', metadata: { fishStyle: 'true', **link } },
+  *[1, 2, 3, 4, 8, 9.5, 0, -1].map { { maxWidth: _1 } }, { maxWidth: 8, metadata: link }, { maxWidth: 5, metadata: { fishStyle: 'true', hide: 'no-git' } }
+]
+add_git.('git-branch options', %w[git-branch], %w[branch-slash branch-detached branch-emoji main outside remotes-both], branch_options, defaultSeparator: '|')
+add_git.('git-branch link', %w[git-branch], (1..remote_urls).map { "remote-url-#{_1}" }, [{ metadata: link }])
 
 # The email address of the account, of the login or else of the last one
 email = { type: 'claude-account-email' }

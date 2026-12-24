@@ -188,6 +188,18 @@ review branch https://github.com/o/r.git
 git -C review-branch update-ref refs/heads/--web HEAD
 git -C review-branch symbolic-ref HEAD refs/heads/--web
 
+# Branches of a remote
+branch_of_remote() {
+    cp -R "$1" "branch-$2"
+    git -C "branch-$2" config remote.origin.url git@github.com:me/repo.git
+}
+branch_of_remote slash slash
+branch_of_remote detached detached
+branch_of_remote main emoji
+git -C branch-emoji checkout -q -b '👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前'
+
+git -C main worktree add -q -b emoji '../👩‍💻worktree'
+
 # What follows needs jj itself. Cases that use it are skipped without it
 command -v jj > /dev/null || exit 0
 export JJ_CONFIG="$PWD/jj.toml" JJ_TIMESTAMP=2025-01-01T00:00:00Z JJ_OP_TIMESTAMP=2025-01-01T00:00:00Z

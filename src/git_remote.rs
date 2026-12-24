@@ -5,7 +5,7 @@ use std::fmt;
 use url::Url;
 
 use crate::git::Git;
-use crate::js;
+use crate::{hyperlink, js};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Remote {
@@ -60,6 +60,11 @@ impl Remote {
     pub fn web_url(&self) -> String {
         let scheme = if self.is_plain_http { "http" } else { "https" };
         format!("{scheme}://{}/{self}", self.host)
+    }
+
+    /// The page with the files of a branch or commit. GitLab redirects it to its own.
+    pub fn tree_url(&self, name: &str) -> String {
+        format!("{}/tree/{}", self.web_url(), hyperlink::encode_path(name))
     }
 }
 

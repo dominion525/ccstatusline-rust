@@ -83,7 +83,7 @@ fn server(name: &str) -> Option<String> {
 
 /// Encodes what has a meaning in URLs, except the slashes, as JavaScript's
 /// encodeURIComponent does.
-fn encode_path(path: &str) -> String {
+pub fn encode_path(path: &str) -> String {
     let mut result = String::with_capacity(path.len());
     for byte in path.bytes() {
         if byte.is_ascii_alphanumeric() || b"/-_.!~*'()".contains(&byte) {
@@ -95,8 +95,7 @@ fn encode_path(path: &str) -> String {
     result
 }
 
-/// Ported from src/utils/__tests__/hyperlink.test.ts. The tests for branches in
-/// URLs belong to options this port doesn't have yet.
+/// Ported from src/utils/__tests__/hyperlink.test.ts.
 #[cfg(test)]
 mod tests {
     use super::*;
