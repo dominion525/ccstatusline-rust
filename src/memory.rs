@@ -61,7 +61,9 @@ fn parse_meminfo(text: &str) -> Option<Memory> {
         Some(kilobytes * 1024.0)
     };
     let total = bytes("MemTotal:")?;
-    let used = total - bytes("MemAvailable:")?;
+    // Linux before 3.14 doesn't say what is available
+    let free = bytes("MemAvailable:").or_else(|| bytes("MemFree:"))?;
+    let used = total - free;
     Some(Memory { used, total })
 }
 
@@ -113,6 +115,8 @@ Pages wired down:                            200000.
         let text = "MemTotal:       16777216 kB\nMemFree:  1 kB\nMemAvailable:    8388608 kB\n";
         let memory = parse_meminfo(text).unwrap();
         assert_eq!((memory.used, memory.total), (8.0 * GB, 16.0 * GB));
+        let memory = parse_meminfo("MemTotal: 5 kB\nMemFree: 2 kB\n").unwrap();
+        assert_eq!(memory.used, 3.0 * 1024.0);
         assert_eq!(parse_meminfo("MemTotal: 5 kB"), None);
     }
 }
