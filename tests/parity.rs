@@ -22,7 +22,8 @@ struct Case {
     name: String,
     settings: Value,
     input: String,
-    jj: bool,
+    /// Whether there is a stand-in for jj, or "installed" for jj itself.
+    jj: Value,
     transcript: Option<String>,
     /// By their paths in the home directory.
     #[serde(default)]
@@ -97,10 +98,16 @@ fn matches_the_original() {
     let real_root = root.canonicalize().unwrap();
 
     let count = recording.cases.len();
+    let has_jj = Command::new("jj").arg("--version").output().is_ok();
+    let mut skipped = 0;
     let mut mismatches = Vec::new();
     for (index, case) in recording.cases.into_iter().enumerate() {
         // Only macOS has the keychain
         if case.security.is_some() && !cfg!(target_os = "macos") {
+            continue;
+        }
+        if case.jj == "installed" && !has_jj {
+            skipped += 1;
             continue;
         }
         // A home per case, so that none reads what another cached
@@ -135,7 +142,10 @@ fn matches_the_original() {
     }
     fs::remove_dir_all(&directory).unwrap();
 
-    println!("{count} cases compared");
+    println!("{} cases compared", count - skipped);
+    if skipped > 0 {
+        println!("{skipped} cases skipped, as they need jj");
+    }
     assert!(
         mismatches.is_empty(),
         "{} of {count} cases differ:\n{}",
@@ -380,7 +390,10 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         write_stub(&stubs, program, &format!("{log}\n{script}"));
     }
     let mut path = format!("{}:{}", stubs.display(), std::env::var("PATH").unwrap());
-    if case.jj {
+    if case.jj != "installed" {
+        write_stub(&stubs, "jj", "exit 1");
+    }
+    if case.jj == true {
         path = format!("{}:{path}", root.join("bin").display());
     }
 
@@ -411,6 +424,7 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         )
         .env("HOME", home)
         .env("PATH", path)
+        .env("JJ_CONFIG", root.join("jj.toml"))
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())

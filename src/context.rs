@@ -8,6 +8,7 @@ use crate::Error;
 use crate::claude_settings;
 use crate::custom_command::{Outcome, Request, Results};
 use crate::git::Git;
+use crate::jj::Jj;
 use crate::service_status::{self, ServiceStatus};
 use crate::settings::Settings;
 use crate::status::StatusJson;
@@ -26,6 +27,7 @@ pub struct Context<'a> {
     /// The directory the session is in, if the status names one.
     pub cwd: Option<&'a str>,
     pub git: Git<'a>,
+    pub jj: Jj<'a>,
     /// The usage limits, if a widget shows them.
     pub usage: Option<Usage>,
     /// The email address of the account, if a widget shows it and it is known.
@@ -51,6 +53,7 @@ impl<'a> Context<'a> {
             system,
             cwd,
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
+            jj: Jj::new(system, cwd),
             usage,
             account_email,
             service_status,

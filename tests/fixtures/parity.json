@@ -224082,6 +224082,3583 @@
       "locks": []
     },
     {
+      "name": "jj texts in jj-plain",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-plain\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m q\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mq\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n\u001b[0m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m q\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m@ (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ q\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ default\u001b[39m\n\u001b[0m\u001b[38;5;96m(none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mq\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in jj-plain/sub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-plain/sub\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m q\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mq\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n\u001b[0m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m q\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m@ (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ q\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ default\u001b[39m\n\u001b[0m\u001b[38;5;96m(none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mq\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in jj-empty",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-empty\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m k\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-empty\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mk\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-empty\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n\u001b[0m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m k\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-empty\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m@ (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ k\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-empty\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ default\u001b[39m\n\u001b[0m\u001b[38;5;96m(none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mk\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-empty\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in jj-merge",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-merge\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 right, another, left\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m zn\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-merge\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96mright, another, left\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mzn\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-merge\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 right, another, left\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m zn\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-merge\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m@ right, another, left\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ zn\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-merge\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ default\u001b[39m\n\u001b[0m\u001b[38;5;96mright, another, left\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mzn\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-merge\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in jj-remote",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-remote\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 main*\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mahead\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m v\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-remote\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96mmain*\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mahead\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mv\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-remote\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 main*\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mahead\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m v\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-remote\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m@ main*\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mahead\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ v\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-remote\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ default\u001b[39m\n\u001b[0m\u001b[38;5;96mmain*\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mahead\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mv\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-remote\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in jj-second",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-second\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188msecond\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m r\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-second\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ \"second one\"\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188msecond\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mr\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-second\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m\"second one\"\u001b[39m\n\u001b[0m\u001b[38;5;188msecond\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m r\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-second\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ \"second one\"\u001b[39m\n\u001b[0m\u001b[38;5;96m@ (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188msecond\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ r\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-second\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ \"second one\"\u001b[39m\n\u001b[0m\u001b[38;5;96m(none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188msecond\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mr\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-second\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m\"second one\"\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in jj-colocated",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-colocated\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m u\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-colocated\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96mmain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mu\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-colocated\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m u\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-colocated\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m@ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ u\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-colocated\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ default\u001b[39m\n\u001b[0m\u001b[38;5;96mmain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mu\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-colocated\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in jj-names",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-names\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 a+b, \"with, space\", 日本語\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m\"quoted\" tab \\ and `code`\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m x\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-names\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96ma+b, \"with, space\", 日本語\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m\"quoted\" tab \\ and `code`\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mx\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-names\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 a+b, \"with, space\", 日本語\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m\"quoted\" tab \\ and `code`\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m x\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-names\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\n\u001b[0m\u001b[38;5;96m@ a+b, \"with, space\", 日本語\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m\"quoted\" tab \\ and `code`\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ x\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-names\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ default\u001b[39m\n\u001b[0m\u001b[38;5;96ma+b, \"with, space\", 日本語\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m\"quoted\" tab \\ and `code`\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mx\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-names\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96m@ no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mno jj\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96m@ no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mno jj\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts without jj",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "rawValue": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "rawValue": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": "@"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": "@"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": "@"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": "@"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": "@"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "character": ""
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "character": ""
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "character": ""
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "character": ""
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "character": ""
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96m🔖 no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96m@ no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m@ no jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m@ no jj\u001b[39m\n\u001b[0m\u001b[38;5;96mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mno jj\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mno jj\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts minimalist",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            }
+          ]
+        ],
+        "minimalistMode": true
+      },
+      "input": "{\"cwd\":\"{root}/jj-plain\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m日本語 first line\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mq\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-plain\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mdefault\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj texts styled",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks",
+              "color": "red",
+              "bold": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description",
+              "color": "red",
+              "bold": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision",
+              "color": "red",
+              "bold": true
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir",
+              "color": "red",
+              "bold": true
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace",
+              "color": "red",
+              "bold": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-merge\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[1m\u001b[38;5;160m🔖 right, another, left\u001b[39m\u001b[22m\u001b[38;5;59m | \u001b[39m\u001b[1m\u001b[38;5;160m(no description)\u001b[39m\u001b[22m\u001b[38;5;59m | \u001b[39m\u001b[1m\u001b[38;5;160m zn\u001b[39m\u001b[22m\u001b[38;5;59m | \u001b[39m\u001b[1m\u001b[38;5;160mjj-merge\u001b[39m\u001b[22m\u001b[38;5;59m | \u001b[39m\u001b[1m\u001b[38;5;160m◆ default\u001b[39m\u001b[22m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in jj-changes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-changes\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n\u001b[0m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n\u001b[0m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲5,8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m8\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in jj-plain",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-plain\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+1,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+1,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+1,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲1,0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲1\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in jj-empty",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-empty\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲0,0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in jj-merge",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-merge\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(+0,-0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-0\u001b[39m\n\u001b[0m\u001b[38;5;178m(▲0,0)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m▲0\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "jj counts without jj",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-changes"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "rawValue": true
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "rawValue": true
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "hide": "no-jj"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "jj-changes",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-insertions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-deletions",
+              "metadata": {
+                "symbolInsertions": "▲",
+                "symbolDeletions": ""
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n\u001b[0m\u001b[38;5;178m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m(no jj)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m(no jj)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "every jj widget at once",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "jj-bookmarks"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "jj-description"
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "jj-revision"
+            },
+            {
+              "id": "5",
+              "type": "separator"
+            },
+            {
+              "id": "6",
+              "type": "jj-root-dir"
+            },
+            {
+              "id": "7",
+              "type": "separator"
+            },
+            {
+              "id": "8",
+              "type": "jj-workspace"
+            },
+            {
+              "id": "9",
+              "type": "separator"
+            },
+            {
+              "id": "10",
+              "type": "jj-changes"
+            },
+            {
+              "id": "11",
+              "type": "separator"
+            },
+            {
+              "id": "12",
+              "type": "jj-insertions"
+            },
+            {
+              "id": "13",
+              "type": "separator"
+            },
+            {
+              "id": "14",
+              "type": "jj-deletions"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-changes\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m🔖 (none)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;188m(no description)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m n\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mjj-changes\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m◆ default\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+5,-8)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70m+5\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160m-8\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch in jj-colocated",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-colocated\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch in jj-plain",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-branch"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/jj-plain\"}",
+      "jj": "installed",
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "git-review open",
       "settings": {
         "version": 4,

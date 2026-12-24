@@ -3,6 +3,8 @@
 #
 # {root} in an input or an output stands for the directory that tests/fixtures/repositories.sh
 # fills. A transcript is written to {home}/transcript.jsonl for its case, and a case with jj: true runs with that script's stand-in for jj.
+# One with jj: 'installed' runs jj itself, of which the script sets fixed IDs, and any
+# other has none.
 #
 # In an input or a transcript, "{now+60}" with its quotes stands for the time a
 # minute from now in seconds since the Unix epoch, and {iso-60} for the time a
@@ -1295,6 +1297,26 @@ add_usage 'claude-status asked for by a file', plain_lines, files: { '.cache/ccs
   add "powerline claude-status #{indicator}, overridden", status_lines, **on_page, powerline: { enabled: true }, overrideForegroundColor: 'gradient:ff0000,0000ff', globalBold: true
 end
 
+# jj
+JJ_TEXTS = %w[jj-bookmarks jj-description jj-revision jj-root-dir jj-workspace].freeze
+add_jj = lambda do |name, types, options, directory:, jj: 'installed'|
+  add name, options.map { |o| types.flat_map { |type| [{ type:, **o }, sep] }[..-2] }, input: { cwd: "{root}/#{directory}" }, jj:
+end
+JJ_OPTIONS = [{}, { rawValue: true }, { metadata: { hide: 'no-jj' } }, { character: '@' }, { character: '' }].freeze
+%w[jj-plain jj-plain/sub jj-empty jj-merge jj-remote jj-second jj-colocated jj-names outside main].each do |directory|
+  add_jj.call "jj texts in #{directory}", JJ_TEXTS, JJ_OPTIONS, directory:
+end
+add_jj.call 'jj texts without jj', JJ_TEXTS, JJ_OPTIONS, directory: 'main', jj: false
+add_jj.call 'jj texts minimalist', JJ_TEXTS, [{}], directory: 'jj-plain'
+CASES.last[:settings][:minimalistMode] = true
+add_jj.call 'jj texts styled', JJ_TEXTS, [{ color: 'red', bold: true }], directory: 'jj-merge'
+JJ_COUNTS = %w[jj-changes jj-insertions jj-deletions].freeze
+count_options = [{}, { rawValue: true }, { metadata: { hide: 'no-jj' } }, { metadata: { symbolInsertions: '▲', symbolDeletions: '' } }]
+%w[jj-changes jj-plain jj-empty jj-merge outside].each { |directory| add_jj.call "jj counts in #{directory}", JJ_COUNTS, count_options, directory: }
+add_jj.call 'jj counts without jj', JJ_COUNTS, count_options, directory: 'main', jj: false
+add_jj.call 'every jj widget at once', JJ_TEXTS + JJ_COUNTS, [{}], directory: 'jj-changes'
+%w[jj-colocated jj-plain].each { |directory| add "git-branch in #{directory}", [[branch, sep, branch]], input: { cwd: "{root}/#{directory}" }, jj: 'installed' }
+
 # Pull and merge requests
 def review(**options) = { type: 'git-review', **options }
 def review_file(directory, checked_out, content, age = 0)
@@ -1479,12 +1501,13 @@ cases = Dir.mktmpdir do |directory|
       File.write(path, at_run_time(file[:content], root, home))
       File.utime(Time.now, Time.now - file[:age], path)
     end
-    path = [("#{root}/bin" if c[:jj]), stubs, ENV['PATH']].compact.join(':')
+    path = [("#{root}/bin" if c[:jj] == true), stubs, ENV['PATH']].compact.join(':')
+    File.write("#{stubs}/jj", "#!/bin/sh\nexit 1\n", perm: 0o755) unless c[:jj] == 'installed'
     case_env = (c[:env] || {}).transform_values { at_run_time(_1, root, home) }
     config = File.join(home, 'settings.json')
     File.write(config, JSON.generate(c[:settings]))
     File.write("#{home}/transcript.jsonl", at_run_time(c[:transcript], root, home)) if c[:transcript]
-    stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path), 'node', DIST, '--config', config, *c[:args],
+    stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path, 'JJ_CONFIG' => "#{root}/jj.toml"), 'node', DIST, '--config', config, *c[:args],
                                              stdin_data: at_run_time(c[:input], root, home))
     log = "#{home}/security.log"
     security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []

@@ -188,10 +188,6 @@ impl Settings {
         if let Some(name) = settings.unsupported() {
             return Err(Error::UnsupportedSetting(name));
         }
-        let unported = settings.unported_widgets();
-        if !unported.is_empty() {
-            return Err(Error::UnsupportedWidgets(unported));
-        }
         let option = settings.lines.iter().flatten().find_map(|item| {
             let option = widgets::get(&item.kind)?.unsupported_option(item)?;
             Some((item.kind.clone(), option))
@@ -200,17 +196,6 @@ impl Settings {
             return Err(Error::UnsupportedOption { kind, option });
         }
         Ok(settings)
-    }
-
-    /// The kinds of widget in use that this port doesn't have yet, each once.
-    fn unported_widgets(&self) -> Vec<String> {
-        let mut kinds: Vec<String> = Vec::new();
-        for item in self.lines.iter().flatten() {
-            if widgets::is_unported(&item.kind) && !kinds.contains(&item.kind) {
-                kinds.push(item.kind.clone());
-            }
-        }
-        kinds
     }
 
     /// A setting that changes the output in a way this port doesn't implement.
@@ -251,18 +236,6 @@ mod tests {
                 "{settings}"
             );
         }
-    }
-
-    #[test]
-    fn names_every_unported_widget_once() {
-        let error = error(
-            r#"{"version":4,"lines":[[{"type":"jj-revision"},{"type":"model"}],
-                [{"type":"jj-changes"},{"type":"jj-revision"},{"type":"not-a-widget"}]]}"#,
-        );
-        assert_eq!(
-            error.to_string(),
-            "Unsupported widgets: jj-revision, jj-changes"
-        );
     }
 
     #[test]

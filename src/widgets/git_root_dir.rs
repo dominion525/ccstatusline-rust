@@ -1,4 +1,4 @@
-use super::{Widget, apply_max_width, is_flag_enabled, is_hidden};
+use super::{Widget, apply_max_width, is_flag_enabled, is_hidden, last_name};
 use crate::context::Context;
 use crate::hyperlink;
 use crate::settings::WidgetItem;
@@ -17,9 +17,7 @@ impl Widget for GitRootDir {
         let Some(root) = root.flatten() else {
             return (!is_hidden(item, "no-git")).then(|| "no git".to_owned());
         };
-        // A path of separators alone shows as it is
-        let mut names = root.rsplit(['/', '\\']).filter(|name| !name.is_empty());
-        let name = apply_max_width(item, names.next().unwrap_or(&root));
+        let name = apply_max_width(item, last_name(&root));
         Some(match editor(item) {
             Some(editor) => hyperlink::render(&hyperlink::editor_url(editor, &root), &name),
             None => name,

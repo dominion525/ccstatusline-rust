@@ -2,7 +2,6 @@ use std::path::Path;
 
 use super::{Widget, is_flag_enabled, is_hidden, symbol_prefix};
 use crate::context::Context;
-use crate::jj;
 use crate::settings::WidgetItem;
 
 pub struct GitBranch;
@@ -56,7 +55,7 @@ fn current_ref(context: &Context) -> Option<String> {
 /// Whether the work tree itself holds the .jj. `jj root` alone also succeeds in
 /// a plain git repository anywhere under a jj workspace.
 fn is_colocated_jj_repository(context: &Context) -> bool {
-    jj::is_inside_repository(context.system, context.cwd)
+    context.jj.root().is_some()
         && context
             .git
             .run("rev-parse --show-toplevel")

@@ -57,7 +57,6 @@ pub enum Error {
     InvalidStatus(String),
     InvalidSettings(String),
     UnsupportedSetting(&'static str),
-    UnsupportedWidgets(Vec<String>),
     UnsupportedOption { kind: String, option: &'static str },
     UnsupportedConfigDir,
 }
@@ -78,9 +77,6 @@ impl fmt::Display for Error {
                     f,
                     "Unsupported: this path of Claude Code's config directory"
                 )
-            }
-            Error::UnsupportedWidgets(kinds) => {
-                write!(f, "Unsupported widgets: {}", kinds.join(", "))
             }
         }
     }
