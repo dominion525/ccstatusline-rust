@@ -21,7 +21,7 @@ use crate::js;
 use crate::json;
 use crate::node;
 use crate::settings::default_git_cache_ttl_seconds;
-use crate::system::{COMMAND_TIMEOUT, Invocation, System};
+use crate::system::{COMMAND_TIMEOUT, Invocation, RunError, System};
 
 /// The argument that starts a refresh. Then come the directory, what to ask for
 /// and the lock to remove.
@@ -34,6 +34,7 @@ const MAX_AGE_MS: f64 = 30_000.0;
 const STALE_LOCK_MS: f64 = 30_000.0;
 
 const FIELDS: &str = "url,number,title,state,reviewDecision";
+const FIELDS_WITH_CHECKS: &str = "url,number,title,state,reviewDecision,statusCheckRollup";
 
 #[derive(Debug, PartialEq)]
 pub struct Review {
@@ -44,6 +45,87 @@ pub struct Review {
     pub review_decision: String,
     /// `None` in files of older versions.
     forge: Option<Forge>,
+    /// `None` without any, or when nobody asked for them.
+    pub checks: Option<Checks>,
+}
+
+/// How many checks of CI have each result.
+#[derive(Debug, PartialEq)]
+pub struct Checks {
+    /// The worst result.
+    pub state: String,
+    pub failing: f64,
+    pub pending: f64,
+    pub success: f64,
+}
+
+impl Checks {
+    /// Reads what a cache file has.
+    fn parse(value: &Value) -> Option<Self> {
+        let count = |key| value.get(key).and_then(Value::as_f64).unwrap_or(0.0);
+        Some(Checks {
+            state: value.get("state")?.as_str()?.to_owned(),
+            failing: count("failing"),
+            pending: count("pending"),
+            success: count("success"),
+        })
+    }
+
+    /// Counts GitHub's list of checks.
+    fn count(rollup: &Value) -> Option<Self> {
+        let is_check = |entry: &&Value| entry.is_object() || entry.is_array();
+        let checks: Vec<_> = rollup.as_array()?.iter().filter(is_check).collect();
+        if checks.is_empty() {
+            return None;
+        }
+        let results: Vec<_> = checks.into_iter().map(CheckResult::parse).collect();
+        let count = |wanted| results.iter().filter(|result| **result == wanted).count() as f64;
+        let failing = count(CheckResult::Failing);
+        let pending = count(CheckResult::Pending);
+        let state = if failing > 0.0 {
+            "failing"
+        } else if pending > 0.0 {
+            "pending"
+        } else {
+            "passing"
+        };
+        Some(Checks {
+            state: state.to_owned(),
+            failing,
+            pending,
+            success: count(CheckResult::Success),
+        })
+    }
+}
+
+#[derive(PartialEq)]
+enum CheckResult {
+    Success,
+    Failing,
+    Pending,
+    Skipped,
+}
+
+impl CheckResult {
+    /// Check runs have a status, and a conclusion once they are done. The older
+    /// commit statuses only have a state.
+    fn parse(check: &Value) -> Self {
+        let text = |key| Some(check.get(key)?.as_str()?.to_uppercase());
+        let result = match text("status") {
+            Some(status) if status != "COMPLETED" => return CheckResult::Pending,
+            Some(_) => text("conclusion"),
+            None => match text("state").as_deref() {
+                Some("SUCCESS") => return CheckResult::Success,
+                Some("PENDING" | "EXPECTED") => return CheckResult::Pending,
+                _ => return CheckResult::Failing,
+            },
+        };
+        match result.as_deref() {
+            Some("SUCCESS") => CheckResult::Success,
+            Some("NEUTRAL" | "SKIPPED") => CheckResult::Skipped,
+            _ => CheckResult::Failing,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -106,7 +188,10 @@ impl Review {
         let forge = [Forge::GitHub, Forge::GitLab]
             .into_iter()
             .find(|forge| provider == Some(forge.tool()));
-        Self::parse_as(value, "number", "url", forge)
+        Some(Review {
+            checks: value.get("checks").and_then(Checks::parse),
+            ..Self::parse_as(value, "number", "url", forge)?
+        })
     }
 
     /// What the forge's tool prints, or a cache file.
@@ -120,6 +205,7 @@ impl Review {
             state: owned("state"),
             review_decision: owned("reviewDecision"),
             forge,
+            checks: answer.get("statusCheckRollup").and_then(Checks::count),
         })
     }
 
@@ -139,7 +225,15 @@ impl Review {
 struct Answer {
     /// `None` when there is no review.
     review: Option<Review>,
-    is_current: bool,
+    /// Whether the lookup asked for checks, too.
+    has_checks: bool,
+    is_young: bool,
+}
+
+impl Answer {
+    fn is_current(&self, needs_checks: bool) -> bool {
+        self.is_young && (self.has_checks || !needs_checks)
+    }
 }
 
 /// The answer as JSON, with its members in the original's order.
@@ -160,6 +254,16 @@ struct StoredReview<'a> {
     state: &'a str,
     review_decision: &'a str,
     provider: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    checks: Option<StoredChecks<'a>>,
+}
+
+#[derive(Serialize)]
+struct StoredChecks<'a> {
+    state: &'a str,
+    failing: Value,
+    pending: Value,
+    success: Value,
 }
 
 /// What an earlier lookup found. `None` when it found nothing, or without one.
@@ -173,9 +277,11 @@ pub fn find(context: &Context) -> Option<Review> {
     let system = context.system;
     let branch = context.git.current_branch();
     let path = cache_path(system, &cwd, &context.git, branch.as_deref())?;
+    let mut items = context.settings.lines.iter().flatten();
+    let needs_checks = items.any(|item| item.kind == "git-ci-status");
     let answer = read(&path, system.now_ms());
-    if !answer.as_ref().is_some_and(|answer| answer.is_current) {
-        start_refresh(system, &cwd, &path);
+    if !(answer.as_ref()).is_some_and(|answer| answer.is_current(needs_checks)) {
+        start_refresh(system, &cwd, needs_checks, &path);
     }
     answer?.review
 }
@@ -198,34 +304,39 @@ fn lock_path(cache_path: &Path) -> PathBuf {
 fn read(path: &Path, now_ms: f64) -> Option<Answer> {
     let age_ms = now_ms - node::mtime_ms(path)?;
     let content = node::read_text(path)?;
+    let (review, has_checks) = parse_cache(js::trim(&content))?;
     Some(Answer {
-        review: parse_cache(js::trim(&content))?,
-        is_current: age_ms <= MAX_AGE_MS,
+        // Without a review, there are no checks either
+        has_checks: has_checks || review.is_none(),
+        review,
+        is_young: age_ms <= MAX_AGE_MS,
     })
 }
 
-/// `None` when the file is malformed, `Some(None)` when it says that there is no
-/// review.
-fn parse_cache(content: &str) -> Option<Option<Review>> {
+/// The review, if there is one, and whether the lookup asked for checks. `None` when
+/// the file is malformed.
+fn parse_cache(content: &str) -> Option<(Option<Review>, bool)> {
     // Up to version 2.2.24, an empty file said so
     if content.is_empty() {
-        return Some(None);
+        return Some((None, true));
     }
     let cache = json::parse(content).ok()?;
-    let is_current = cache["version"].as_f64() == Some(1.0) && cache["checksQueried"].is_boolean();
-    if is_current && let Some(data) = cache.get("data") {
+    if cache["version"].as_f64() == Some(1.0)
+        && let Some(has_checks) = cache["checksQueried"].as_bool()
+        && let Some(data) = cache.get("data")
+    {
         if data.is_null() {
-            return Some(None);
+            return Some((None, has_checks));
         }
         if let Some(review) = Review::parse(data) {
-            return Some(Some(review));
+            return Some((Some(review), has_checks));
         }
     }
     // Then, the review was the whole file
-    Review::parse(&cache).map(Some)
+    Some((Some(Review::parse(&cache)?), cache.get("checks").is_some()))
 }
 
-fn write(path: &Path, review: Option<&Review>, now_ms: f64) {
+fn write(path: &Path, review: Option<&Review>, has_checks: bool, now_ms: f64) {
     let data = review.map(|review| StoredReview {
         number: json::number(review.number),
         url: &review.url,
@@ -233,11 +344,16 @@ fn write(path: &Path, review: Option<&Review>, now_ms: f64) {
         state: &review.state,
         review_decision: &review.review_decision,
         provider: review.forge.map(Forge::tool),
+        checks: review.checks.as_ref().map(|checks| StoredChecks {
+            state: &checks.state,
+            failing: json::number(checks.failing),
+            pending: json::number(checks.pending),
+            success: json::number(checks.success),
+        }),
     });
     let answer = StoredAnswer {
         version: 1,
-        // Without a review, there are no checks either
-        checks_queried: data.is_none(),
+        checks_queried: has_checks || data.is_none(),
         data,
     };
     let directory = path.parent().map_or(Ok(()), fs::create_dir_all);
@@ -249,12 +365,13 @@ fn write(path: &Path, review: Option<&Review>, now_ms: f64) {
 }
 
 /// Starts this program to look the review up, unless it already does.
-fn start_refresh(system: &dyn System, cwd: &str, cache_path: &Path) {
+fn start_refresh(system: &dyn System, cwd: &str, needs_checks: bool, cache_path: &Path) {
     let lock = lock_path(cache_path);
     if !take_lock(&lock, system.now_ms()) {
         return;
     }
-    let args = [REFRESH_FLAG, cwd, "metadata", &lock.to_string_lossy()];
+    let wanted = if needs_checks { "checks" } else { "metadata" };
+    let args = [REFRESH_FLAG, cwd, wanted, &lock.to_string_lossy()];
     if !system.start_self(&args) {
         let _ = fs::remove_file(lock);
     }
@@ -281,18 +398,19 @@ pub fn refresh(args: &[String], system: &dyn System) {
     if cwd.is_empty() || lock.is_empty() || !["metadata", "checks"].contains(&wanted.as_str()) {
         return;
     }
+    let needs_checks = wanted == "checks";
     let git = Git::new(system, Some(cwd), default_git_cache_ttl_seconds());
     let branch = git.current_branch();
     let Some(path) = cache_path(system, cwd, &git, branch.as_deref()) else {
         return;
     };
     let known = read(&path, system.now_ms());
-    if !known.as_ref().is_some_and(|answer| answer.is_current) {
-        let review = Lookup::new(system, cwd, &git, branch).find();
+    if !(known.as_ref()).is_some_and(|answer| answer.is_current(needs_checks)) {
+        let review = Lookup::new(system, cwd, &git, branch, needs_checks).find();
         // Not being able to ask is no reason to forget a review
         let has_review = known.is_some_and(|answer| answer.review.is_some());
         if review.is_some() || !has_review {
-            write(&path, review.as_ref(), system.now_ms());
+            write(&path, review.as_ref(), needs_checks, system.now_ms());
         }
     }
     // Nothing but this lookup's lock, whatever the argument says
@@ -309,12 +427,19 @@ struct Lookup<'a> {
     host: Option<String>,
     /// The address of origin's web page.
     repository: Option<String>,
+    needs_checks: bool,
     /// When the tools must be done.
     deadline_ms: f64,
 }
 
 impl<'a> Lookup<'a> {
-    fn new(system: &'a dyn System, cwd: &'a str, git: &Git, branch: Option<String>) -> Self {
+    fn new(
+        system: &'a dyn System,
+        cwd: &'a str,
+        git: &Git,
+        branch: Option<String>,
+        needs_checks: bool,
+    ) -> Self {
         let origin = Remote::origin(git);
         let host = origin.as_ref().map(|origin| web_host(system, origin));
         let repository = (host.as_ref().zip(origin.as_ref()))
@@ -325,6 +450,7 @@ impl<'a> Lookup<'a> {
             branch,
             host,
             repository,
+            needs_checks,
             deadline_ms: system.now_ms() + COMMAND_TIMEOUT.as_millis() as f64,
         }
     }
@@ -332,7 +458,7 @@ impl<'a> Lookup<'a> {
     fn find(&self) -> Option<Review> {
         let mut forges = self.forges().into_iter();
         forges.find_map(|forge| {
-            self.run_until_deadline(forge, &["--version"], &[])?;
+            self.run_until_deadline(forge, &["--version"], &[]).ok()?;
             // The tool's own idea of the repository first. For a fork, that can be
             // the parent, which may not have the review
             self.ask(forge, None).or_else(|| {
@@ -366,6 +492,23 @@ impl<'a> Lookup<'a> {
 
     /// Asks for the review of the current branch, or of a repository's branch.
     fn ask(&self, forge: Forge, target: Option<(&str, &str)>) -> Option<Review> {
+        if forge == Forge::GitHub && self.needs_checks {
+            match self.ask_for(forge, FIELDS_WITH_CHECKS, target) {
+                // Not every token may read checks
+                Err(RunError::Failed) => {}
+                answer => return answer.ok()?,
+            }
+        }
+        self.ask_for(forge, FIELDS, target).ok()?
+    }
+
+    /// `Ok(None)` when the answer has no review.
+    fn ask_for(
+        &self,
+        forge: Forge,
+        fields: &str,
+        target: Option<(&str, &str)>,
+    ) -> Result<Option<Review>, RunError> {
         let mut args = match forge {
             Forge::GitHub => vec!["pr", "view"],
             Forge::GitLab => vec!["mr", "view", "--output", "json"],
@@ -374,7 +517,7 @@ impl<'a> Lookup<'a> {
             args.extend(["--repo", repository]);
         }
         if forge == Forge::GitHub {
-            args.extend(["--json", FIELDS]);
+            args.extend(["--json", fields]);
         }
         if let Some((_, branch)) = target {
             // Its name can look like an option
@@ -386,17 +529,20 @@ impl<'a> Lookup<'a> {
             .map(|(name, value)| (name.as_str(), value.as_str()))
             .collect();
         let output = self.run_until_deadline(forge, &args, &env)?;
-        let answer = json::parse(js::trim(&output)).ok()?;
-        match forge {
+        let Ok(answer) = json::parse(js::trim(&output)) else {
+            return Ok(None);
+        };
+        Ok(match forge {
             Forge::GitHub => Review::parse_as(&answer, "number", "url", Some(forge)),
             Forge::GitLab => {
                 Review::parse_as(&answer, "iid", "web_url", Some(forge)).map(|review| Review {
                     state: gitlab_state(&review.state),
                     review_decision: String::new(),
+                    checks: None,
                     ..review
                 })
             }
-        }
+        })
     }
 
     /// The tokens that are not for the host of origin. Those that the user logged in
@@ -414,10 +560,10 @@ impl<'a> Lookup<'a> {
         forge: Forge,
         args: &[&str],
         env: &[(&str, &str)],
-    ) -> Option<String> {
+    ) -> Result<String, RunError> {
         let left_ms = self.deadline_ms - self.system.now_ms();
         if left_ms <= 0.0 {
-            return None;
+            return Err(RunError::TimedOut);
         }
         let invocation = Invocation {
             env,
@@ -426,7 +572,7 @@ impl<'a> Lookup<'a> {
             timeout: Duration::from_millis(left_ms as u64).min(COMMAND_TIMEOUT),
             ..Invocation::new(forge.tool(), args)
         };
-        self.system.run(&invocation).ok()
+        self.system.run(&invocation)
     }
 }
 
@@ -648,6 +794,73 @@ mod tests {
     }
 
     #[test]
+    fn asks_again_without_checks_unless_time_is_up() {
+        let origin = "https://github.com/o/r\n";
+        let (with, without) = (
+            format!("gh pr view --json {FIELDS_WITH_CHECKS}"),
+            format!("gh pr view --json {FIELDS}"),
+        );
+        for (error, expected) in [
+            (RunError::Failed, vec![with.clone(), without]),
+            (RunError::TimedOut, vec![with.clone()]),
+        ] {
+            let failures = [Err(error), Err(error), Err(error), Err(error)];
+            let results = [Ok("refs/heads/main\n"), Ok(origin), Ok("")];
+            let system = FakeSystem::with_results(results.into_iter().chain(failures));
+            system.set_now(NOW_MS);
+            let (_, directory) = machine([]);
+            let args = [directory.str(), "checks", "x"];
+            refresh(&args.map(str::to_owned), &system);
+            let commands = system.commands();
+            assert_eq!(commands[3..3 + expected.len()], expected);
+            // And the same for origin
+            assert_eq!(commands.len(), 3 + 2 * expected.len());
+        }
+    }
+
+    /// Ported from src/utils/__tests__/git-ci-rollup.test.ts.
+    #[test]
+    fn counts_checks() {
+        for (rollup, expected) in [
+            (
+                r#"[{"status":"COMPLETED","conclusion":"SUCCESS"}]"#,
+                Some(("passing", 0, 0, 1)),
+            ),
+            (
+                r#"[{"status":"completed","conclusion":"failure"}]"#,
+                Some(("failing", 1, 0, 0)),
+            ),
+            (r#"[{"status":"COMPLETED"}]"#, Some(("failing", 1, 0, 0))),
+            (
+                r#"[{"status":"QUEUED"},{"state":"EXPECTED"}]"#,
+                Some(("pending", 0, 2, 0)),
+            ),
+            (
+                r#"[{"state":"SUCCESS"},{"state":"ERROR"},{}]"#,
+                Some(("failing", 2, 0, 1)),
+            ),
+            (
+                r#"[{"status":"COMPLETED","conclusion":"SKIPPED"}]"#,
+                Some(("passing", 0, 0, 0)),
+            ),
+            (r#"[null,1]"#, None),
+            ("[]", None),
+            ("null", None),
+        ] {
+            let checks = Checks::count(&json::parse(rollup).unwrap());
+            let counts = checks.as_ref().map(|c| {
+                (
+                    c.state.as_str(),
+                    c.failing as i32,
+                    c.pending as i32,
+                    c.success as i32,
+                )
+            });
+            assert_eq!(counts, expected, "{rollup}");
+        }
+    }
+
+    #[test]
     fn replaces_an_old_answer_only_with_what_it_learned() {
         let new = r#"{"number":8,"url":"u"}"#;
         for (old, answer, expected) in [
@@ -662,14 +875,14 @@ mod tests {
             refresh_in(&directory, Path::new("x"), &system);
             let now = read(&path, NOW_MS).unwrap();
             assert_eq!(now.review.unwrap().number, expected);
-            assert_eq!(now.is_current, answer.is_some());
+            assert_eq!(now.is_young, answer.is_some());
         }
     }
 
     #[test]
     fn reads_what_each_version_wrote() {
         let review = r#"{"number":7,"url":"u"}"#;
-        let is_review = |content: &str| parse_cache(content).map(|found| found.is_some());
+        let is_review = |content: &str| parse_cache(content).map(|(review, _)| review.is_some());
         for content in [
             review,
             &format!(r#"{{"version":1,"checksQueried":false,"data":{review}}}"#),

@@ -1379,6 +1379,35 @@ end
 end
 add_lookup.call 'with config in the environment', gh: answering.call(gh_pull)
 CASES.last[:env] = { 'GIT_CONFIG_COUNT' => '1', 'GIT_CONFIG_KEY_0' => 'x.y', 'GIT_CONFIG_VALUE_0' => 'z' }
+# CI
+def ci(**options) = { type: 'git-ci-status', **options }
+checked = ->(state, failing, pending, success) { { **PULL, checks: { state:, failing:, pending:, success: } } }
+CI_LINES = [[ci], [ci(rawValue: true)], [ci(metadata: { hide: 'no-data' }), version], [ci(metadata: { hide: 'no-git' }), version]].freeze
+{ 'failing' => checked.call('failing', 1, 1, 5), 'only failing' => checked.call('failing', 2, 0, 0), 'pending' => checked.call('pending', 0, 3, 1), 'passing' => checked.call('passing', 0, 0, 12),
+  'skipped' => checked.call('passing', 0, 0, 0), 'none' => PULL, 'without a pull request' => nil }.each do |name, data|
+  add_review.call "and CI #{name}", stored.call(data), lines: CI_LINES
+end
+add_review.call 'and CI in an old file', checked.call('failing', 1, 0, 0), lines: CI_LINES
+add 'git-ci-status outside a repository', CI_LINES, input: outside
+add_review.call 'and CI together', stored.call(checked.call('pending', 0, 1, 2)), lines: [[review, sep, ci(color: 'red', bold: true)]]
+add_ci = lambda do |name, known: nil, age: 60, lines: [[review], [ci]], directory: 'remotes-both', **tools|
+  add "git-ci-status looked up #{name}", lines, input: { cwd: "{root}/#{directory}" }, files: (known ? review_file(directory, 'branch:main', known, age) : {}), tools:
+end
+run = ->(status, conclusion = nil) { { __typename: 'CheckRun', status:, conclusion: }.compact }
+{ 'passing' => [run.call('COMPLETED', 'SUCCESS'), { state: 'SUCCESS' }], 'failing' => %w[FAILURE CANCELLED TIMED_OUT ACTION_REQUIRED].map { run.call('COMPLETED', _1) } + [{ state: 'ERROR' }, { state: 'FAILURE' }, run.call('QUEUED')],
+  'pending' => [run.call('IN_PROGRESS', ''), { state: 'PENDING' }, { state: 'EXPECTED' }, run.call('COMPLETED', 'SUCCESS')], 'skipped' => %w[NEUTRAL SKIPPED].map { run.call('COMPLETED', _1) },
+  'in lower case' => [run.call('completed', 'success'), { state: 'pending' }], 'odd' => [nil, 1, 'x', [], {}, { status: 1, state: 'SUCCESS' }, run.call('COMPLETED')], 'of no use' => [nil, 1], 'missing' => [], 'not a list' => {} }.each do |name, rollup|
+  add_ci.call name, gh: answering.call({ **gh_pull, statusCheckRollup: rollup })
+end
+add_ci.call 'without a git-review', lines: [[ci]], gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
+add_ci.call 'when gh fails', gh: "#{INSTALLED}\nexit 1"
+add_ci.call 'when gh may not read checks', gh: "#{INSTALLED}\ncase \"$*\" in *statusCheckRollup*) echo 'Resource not accessible by integration' >&2; exit 1 ;; esac\necho '#{JSON.generate(gh_pull)}'"
+add_ci.call 'when gh prints no JSON', gh: answering.call('{')
+add_ci.call 'over a current answer that lacks them', known: stored.call(PULL, checks: false), age: 0, gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
+add_ci.call 'over a current answer from an older version', known: PULL, age: 0, gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
+add_ci.call 'not at all with a current answer', known: stored.call(PULL), age: 0, gh: answering.call(gh_pull)
+add_ci.call 'not at all without a pull request', known: stored.call(nil, checks: false), age: 0, gh: answering.call(gh_pull)
+add_ci.call 'on GitLab', directory: 'review-gitlab', glab: answering.call({ **gl_merge, statusCheckRollup: [{ state: 'SUCCESS' }] })
 add 'powerline git-review', [[review, version]], input: in_main, files: review_file('main', 'branch:main', stored.call(PULL)), env: { 'COLUMNS' => '60' }, powerline: { enabled: true, separators: ["\uE0B0"] }
 
 # Where the login is

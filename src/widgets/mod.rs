@@ -18,6 +18,7 @@ mod environment;
 mod extra_usage;
 mod git_branch;
 mod git_changes;
+mod git_ci_status;
 mod git_conflicts;
 mod git_history;
 mod git_remote;
@@ -113,6 +114,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-ahead-behind" => Some(&git_history::GitAheadBehind),
         "git-branch" => Some(&git_branch::GitBranch),
         "git-changes" => Some(&git_changes::GitChanges::Both),
+        "git-ci-status" => Some(&git_ci_status::GitCiStatus),
         "git-clean-status" => Some(&git_status::GitCleanStatus),
         "git-conflicts" => Some(&git_conflicts::GitConflicts),
         "git-deletions" => Some(&git_changes::GitChanges::Deletions),
@@ -179,7 +181,6 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 
 /// The original's widgets that this port doesn't have yet. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
-    "git-ci-status",
     "jj-bookmarks",
     "jj-workspace",
     "jj-root-dir",
@@ -339,6 +340,7 @@ mod tests {
             "git-ahead-behind",
             "git-branch",
             "git-changes",
+            "git-ci-status",
             "git-clean-status",
             "git-conflicts",
             "git-deletions",
