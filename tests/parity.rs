@@ -20,7 +20,11 @@ struct Recording {
 #[derive(Deserialize)]
 struct Case {
     name: String,
+    /// As text when a string. Without any, there is no file.
+    #[serde(default)]
     settings: Value,
+    /// The file afterwards, unless it is as it was.
+    saved: Option<String>,
     input: String,
     /// Whether there is a stand-in for jj, or "installed" for jj itself.
     jj: Value,
@@ -74,6 +78,7 @@ type Outcome = (
     Vec<[String; 2]>,
     Vec<[String; 2]>,
     Review,
+    Option<String>,
 );
 
 #[test]
@@ -125,6 +130,7 @@ fn matches_the_original() {
                     .collect(),
                 files: case.review.files.clone(),
             },
+            case.saved.clone(),
         );
         // The original asks ssh twice in a row
         original.5.calls.dedup();
@@ -359,7 +365,14 @@ fn review(case: &Case, home: &Path) -> Review {
 
 fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let config = home.join("settings.json");
-    fs::write(&config, case.settings.to_string()).unwrap();
+    let settings = match &case.settings {
+        Value::Null => None,
+        Value::String(text) => Some(text.clone()),
+        settings => Some(settings.to_string()),
+    };
+    if let Some(settings) = &settings {
+        fs::write(&config, settings).unwrap();
+    }
     if let Some(transcript) = &case.transcript {
         fs::write(
             home.join("transcript.jsonl"),
@@ -441,5 +454,8 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         locks(home),
         skills(home),
         review(case, home),
+        fs::read_to_string(&config)
+            .ok()
+            .filter(|content| Some(content) != settings.as_ref()),
     )
 }

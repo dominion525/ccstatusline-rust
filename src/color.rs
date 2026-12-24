@@ -27,11 +27,12 @@ impl ColorLevel {
 
 impl<'de> Deserialize<'de> for ColorLevel {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        match u8::deserialize(deserializer)? {
-            0 => Ok(ColorLevel::None),
-            1 => Ok(ColorLevel::Ansi16),
-            2 => Ok(ColorLevel::Ansi256),
-            3 => Ok(ColorLevel::Truecolor),
+        // JSON may also spell it `2.0`
+        match f64::deserialize(deserializer)? {
+            0.0 => Ok(ColorLevel::None),
+            1.0 => Ok(ColorLevel::Ansi16),
+            2.0 => Ok(ColorLevel::Ansi256),
+            3.0 => Ok(ColorLevel::Truecolor),
             other => Err(de::Error::custom(format!("invalid colorLevel {other}"))),
         }
     }

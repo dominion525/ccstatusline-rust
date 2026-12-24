@@ -1244,6 +1244,35 @@ branch_options = [
 add_git.('git-branch options', %w[git-branch], %w[branch-slash branch-detached branch-emoji main outside remotes-both], branch_options, defaultSeparator: '|')
 add_git.('git-branch link', %w[git-branch], (1..remote_urls).map { "remote-url-#{_1}" }, [{ metadata: link }])
 
+# The settings file: missing, unreadable or with one value that may be wrong
+add_file = lambda do |name, content, files: nil|
+  CASES << { name: "settings file #{name}", settings: content, input: JSON.generate(STATUS.merge(cwd: '{root}/main')), jj: false, files: }.compact
+end
+add_file.('missing', nil)
+add_file.('that is a directory', nil, files: { 'settings.json/x' => file('') })
+['', '{', '[]', '1', 'null', '"x"', "\uFEFF{}", '{"version":"4"}', '{"version":null}', '{"version":4}', '{"version":5}', ' {"version":4.0}'].each { |text| add_file.("of #{text.inspect}", text) }
+SOME_VALID = {
+  'colorLevel' => [0, 3, 4], 'defaultPaddingSide' => ['left'], 'numberFormat' => [{ token: nil }], 'dim' => ['parens'], 'merge' => ['no-padding'], 'metadata' => [{ a: 'x' }],
+  'gitCacheTtlSeconds' => [60, 60.5], 'terminalWidthCacheTtlSeconds' => [300, 301], 'customCommandCacheTtlSeconds' => [60, 61],
+  'style' => ['compact'], 'decimals' => [6, 7], 'lines' => [[[]], [[], [1]]], 'separatorInvertBackground' => [[true]], 'updatemessage' => [{ message: ' ', remaining: 1 }]
+}.freeze
+one_item = { version: 4, lines: [[{ id: '1', type: 'model' }]] }
+values = [nil, true, 2.0, 0.5, -1, 'x', '', [], [1], ['x'], {}, { a: 1 }]
+add_values = ->(name, &change) { (values + SOME_VALID.fetch(name[/\w+\z/], [])).each { |value| add_file.("with #{name} #{value.inspect}", JSON.generate(change.(value))) } }
+%i[lines colorLevel defaultSeparator defaultPaddingSide globalBold numberFormat gitCacheTtlSeconds terminalWidthCacheTtlSeconds customCommandCacheTtlSeconds powerline updatemessage installation].each do |key|
+  add_values.(key.to_s) { |value| { **one_item, key => value } }
+end
+%i[id type color bold dim numberFormat maxWidth timeout merge metadata].each do |key|
+  add_values.("a widget's #{key}") { |value| { version: 4, lines: [[{ id: '1', type: 'model', key => value }]] } }
+end
+%i[style decimals].each { |key| add_values.("numberFormat.token.#{key}") { |value| { **one_item, numberFormat: { token: { key => value } } } } }
+%i[enabled separators separatorInvertBackground theme].each { |key| add_values.("powerline.#{key}") { |value| { **one_item, powerline: { key => value } } } }
+%i[message remaining].each { |key| add_values.("updatemessage.#{key}") { |value| { **one_item, updatemessage: { key => value } } } }
+[{ method: 'pinned' }, { method: 'pinned', installedVersion: '1' }, { method: 'pinned', installedVersion: 1 }, { method: 'x' },
+ *%w[auto-update self-managed unknown].flat_map { |method| [{ method: }, *['npm', 'bun', 'unknown', 'x', nil].map { { method:, packageManager: _1 } }] }].each do |installation|
+  add_file.("with installation #{installation}", JSON.generate({ **one_item, installation: }))
+end
+
 # The email address of the account, of the login or else of the last one
 email = { type: 'claude-account-email' }
 email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]
@@ -1496,7 +1525,8 @@ cases = Dir.mktmpdir do |directory|
           'CLAUDE_CONFIG_DIR' => nil, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => nil,
           'HTTPS_PROXY' => 'http://127.0.0.1:1', 'NO_PROXY' => nil, 'no_proxy' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
   system(env, 'sh', REPOSITORIES, root, exception: true)
-  record = lambda do |c, i|
+  # Its own variables, as several threads run it
+  record = lambda do |c, i; settings, saved|
     # A home per case, so that none reads what another cached
     home = File.join(directory, "home#{i}")
     stubs = File.join(home, 'stubs')
@@ -1516,10 +1546,12 @@ cases = Dir.mktmpdir do |directory|
     File.write("#{stubs}/jj", "#!/bin/sh\nexit 1\n", perm: 0o755) unless c[:jj] == 'installed'
     case_env = (c[:env] || {}).transform_values { at_run_time(_1, root, home) }
     config = File.join(home, 'settings.json')
-    File.write(config, JSON.generate(c[:settings]))
+    settings = c[:settings].is_a?(Hash) ? JSON.generate(c[:settings]) : c[:settings]
+    File.write(config, settings) if settings
     File.write("#{home}/transcript.jsonl", at_run_time(c[:transcript], root, home)) if c[:transcript]
     stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path, 'JJ_CONFIG' => "#{root}/jj.toml"), 'node', DIST, '--config', config, *c[:args],
                                              stdin_data: at_run_time(c[:input], root, home))
+    saved = File.read(config) if File.file?(config) && File.read(config) != settings
     log = "#{home}/security.log"
     security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
     security_calls.map! { _1.sub(" -a #{Etc.getpwuid.name} ", ' -a {user} ').sub(SERVICE_HASH, 'H') }
@@ -1538,7 +1570,7 @@ cases = Dir.mktmpdir do |directory|
       calls.map! { _1.gsub(root, '{root}') }
       review = { calls:, files: Dir["#{home}/.cache/ccstatusline/git-review/*"].map { [File.basename(_1).split('.', 2).last, File.read(_1)] }.sort }
     end
-    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?), review: }.compact
+    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?), review:, saved: }.compact
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close

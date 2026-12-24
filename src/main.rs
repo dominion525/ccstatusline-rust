@@ -46,10 +46,8 @@ fn run() -> Result<(), String> {
         return Ok(());
     }
 
-    let settings = std::fs::read_to_string(&settings_path)
-        .map_err(|error| format!("Failed to read {}: {error}", settings_path.display()))?;
-
-    let output = ccstatusline_rust::render(&input, &settings).map_err(|error| error.to_string())?;
+    let output =
+        ccstatusline_rust::render(&input, &settings_path).map_err(|error| error.to_string())?;
     std::io::stdout()
         .write_all(output.as_bytes())
         .map_err(|error| format!("Failed to write output: {error}"))

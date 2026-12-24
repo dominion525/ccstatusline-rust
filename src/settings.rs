@@ -7,7 +7,7 @@ use serde_json::Value;
 
 use crate::Error;
 use crate::color::ColorLevel;
-use crate::json;
+use crate::js;
 use crate::number_format::{GlobalNumberFormat, NumberFormat};
 use crate::widgets;
 
@@ -16,7 +16,6 @@ const CURRENT_VERSION: f64 = 4.0;
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Settings {
-    version: Option<f64>,
     pub lines: Vec<Vec<WidgetItem>>,
     #[serde(default)]
     pub color_level: ColorLevel,
@@ -168,25 +167,12 @@ impl WidgetItem {
 }
 
 impl Settings {
-    pub fn parse(content: &str) -> Result<Self, Error> {
-        let value: Value =
-            json::parse(content).map_err(|error| Error::InvalidSettings(error.to_string()))?;
-        let settings: Settings = serde_json::from_value(value)
+    /// For settings that passed the checks in settings_file.rs.
+    pub fn from_value(settings: Value) -> Result<Self, Error> {
+        let settings: Settings = serde_json::from_value(settings)
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
-        for (name, seconds) in [
-            ("gitCacheTtlSeconds", settings.git_cache_ttl_seconds),
-            (
-                "customCommandCacheTtlSeconds",
-                settings.custom_command_cache_ttl_seconds,
-            ),
-        ] {
-            if !(0.0..=60.0).contains(&seconds) {
-                let reason = format!("{name} must be between 0 and 60");
-                return Err(Error::InvalidSettings(reason));
-            }
-        }
-        if let Some(name) = settings.unsupported() {
-            return Err(Error::UnsupportedSetting(name));
+        if settings.has_update_message() {
+            return Err(Error::UnsupportedSetting("updatemessage"));
         }
         let option = settings.lines.iter().flatten().find_map(|item| {
             let option = widgets::get(&item.kind)?.unsupported_option(item)?;
@@ -198,16 +184,36 @@ impl Settings {
         Ok(settings)
     }
 
-    /// A setting that changes the output in a way this port doesn't implement.
-    /// Failing on it beats rendering something the original wouldn't.
-    fn unsupported(&self) -> Option<&'static str> {
-        if self.version != Some(CURRENT_VERSION) {
-            Some("version other than 4")
-        } else if self.updatemessage.is_some() {
-            Some("updatemessage")
-        } else {
-            None
+    /// Reads settings that may leave out what the original demands, such as IDs.
+    #[cfg(test)]
+    pub fn parse(content: &str) -> Result<Self, Error> {
+        let settings = crate::json::parse(content);
+        Self::from_value(settings.map_err(|error| Error::InvalidSettings(error.to_string()))?)
+    }
+
+    /// Fails for an older version, which this port can't convert. Failing beats
+    /// rendering something the original wouldn't.
+    pub fn check_version(settings: &Value) -> Result<(), Error> {
+        let is_older = settings.as_object().is_some_and(|members| {
+            let version = members.get("version");
+            version.is_none_or(|version| version.as_f64().is_some_and(|v| v < CURRENT_VERSION))
+        });
+        if is_older {
+            return Err(Error::UnsupportedSetting("version other than 4"));
         }
+        Ok(())
+    }
+
+    /// Whether the original would show a message below the status line.
+    fn has_update_message(&self) -> bool {
+        self.updatemessage.as_ref().is_some_and(|update| {
+            let has_text =
+                (update["message"].as_str()).is_some_and(|text| !js::trim(text).is_empty());
+            has_text
+                && update["remaining"]
+                    .as_f64()
+                    .is_some_and(|count| count > 0.0)
+        })
     }
 }
 
@@ -220,21 +226,38 @@ mod tests {
     }
 
     #[test]
-    fn rejects_settings_that_would_change_the_output() {
-        let cases = [
-            (r#"{"lines":[]}"#, "version other than 4"),
-            (r#"{"version":3,"lines":[]}"#, "version other than 4"),
-            (
-                r#"{"version":4,"lines":[],"updatemessage":{}}"#,
-                "updatemessage",
-            ),
-        ];
-        for (settings, name) in cases {
-            assert_eq!(
-                error(settings),
-                Error::UnsupportedSetting(name),
-                "{settings}"
-            );
+    fn rejects_older_versions() {
+        let check =
+            |settings: &str| Settings::check_version(&serde_json::from_str(settings).unwrap());
+        for settings in [r#"{"lines":[]}"#, r#"{"version":3,"lines":[]}"#] {
+            let error = Error::UnsupportedSetting("version other than 4");
+            assert_eq!(check(settings), Err(error), "{settings}");
+        }
+        for settings in [
+            r#"{"version":4}"#,
+            r#"{"version":5}"#,
+            r#"{"version":"3"}"#,
+            "[]",
+        ] {
+            assert_eq!(check(settings), Ok(()), "{settings}");
+        }
+    }
+
+    #[test]
+    fn rejects_an_update_message_that_would_show() {
+        let settings = |update| format!(r#"{{"lines":[],"updatemessage":{update}}}"#);
+        assert_eq!(
+            error(&settings(r#"{"message":"x","remaining":1}"#)),
+            Error::UnsupportedSetting("updatemessage")
+        );
+        for update in [
+            "{}",
+            r#"{"message":"x"}"#,
+            r#"{"message":"x","remaining":0}"#,
+            r#"{"message":" ","remaining":1}"#,
+            r#"{"message":null,"remaining":1}"#,
+        ] {
+            assert!(Settings::parse(&settings(update)).is_ok(), "{update}");
         }
     }
 
@@ -254,24 +277,5 @@ mod tests {
         let content = r#"{"version":4,"lines":[[{"type":"model","character":"\ud83d"}]]}"#;
         let settings = Settings::parse(content).unwrap();
         assert_eq!(settings.lines[0][0].character.as_deref(), Some("\u{fffd}"));
-    }
-
-    #[test]
-    fn rejects_malformed_settings() {
-        for settings in [
-            "{",
-            "[]",
-            r#"{"version":4}"#,
-            r#"{"version":4,"lines":[],"gitCacheTtlSeconds":61}"#,
-            r#"{"version":4,"lines":[[{"type":"model","merge":"x"}]]}"#,
-            r#"{"version":4,"lines":[[{"type":"model","dim":1}]]}"#,
-            r#"{"version":4,"lines":[],"powerline":{"separators":[1]}}"#,
-            r#"{"version":4,"lines":[],"gitCacheTtlSeconds":-1}"#,
-        ] {
-            assert!(
-                matches!(error(settings), Error::InvalidSettings(_)),
-                "{settings}"
-            );
-        }
     }
 }

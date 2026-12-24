@@ -27,6 +27,7 @@ mod repository_file;
 mod service_status;
 mod session_forecast;
 pub mod settings;
+mod settings_file;
 pub mod skills;
 pub mod status;
 pub mod system;
@@ -43,10 +44,12 @@ pub mod widgets;
 mod width;
 
 use std::fmt;
+use std::path::Path;
 
+use color::Style;
 use context::Context;
 use powerline::{Position, Powerline};
-use settings::Settings;
+use settings_file::Loaded;
 use status::StatusJson;
 use system::RealSystem;
 
@@ -84,12 +87,15 @@ impl fmt::Display for Error {
 
 /// Renders the status line for Claude Code's status JSON, one output line per
 /// configured line that has visible text.
-pub fn render(input: &str, settings: &str) -> Result<String, Error> {
+pub fn render(input: &str, settings_path: &Path) -> Result<String, Error> {
     if js::trim(input).is_empty() {
         return Err(Error::NoInput);
     }
     let status = StatusJson::parse(input)?;
-    let settings = Settings::parse(settings)?;
+    let Loaded {
+        settings,
+        is_fallback,
+    } = settings_file::load(settings_path)?;
     let context = Context::new(&status, &settings, &RealSystem)?;
 
     let lines = settings.lines.iter();
@@ -102,6 +108,13 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
         .enabled
         .then(|| Powerline::new(&settings, &texts, columns));
 
+    let mut warning = is_fallback.then(|| {
+        let red = Style {
+            foreground: Some("red"),
+            ..Style::default()
+        };
+        color::apply("⚠ invalid config", red, settings.color_level)
+    });
     let mut output = String::new();
     let mut position = Position::default();
     for (index, items) in settings.lines.iter().enumerate() {
@@ -120,8 +133,15 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
         position = next_position;
         // The leading reset overrides Claude Code's dim styling
         output.push_str("\x1b[0m");
+        if let Some(warning) = warning.take() {
+            output.push_str(&terminal::replace_spaces(&(warning + " | ")));
+        }
         output.push_str(&terminal::replace_spaces(&rendered));
         output.push('\n');
+    }
+    // No line to put it on
+    if let Some(warning) = warning {
+        output = format!("\x1b[0m{}\n", terminal::replace_spaces(&warning));
     }
     Ok(output)
 }
