@@ -64,6 +64,8 @@ def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env:
   CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security: }.compact
 end
 
+def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
+
 BASIC = [[model, sep, version]].freeze
 
 # Input
@@ -320,6 +322,55 @@ in_worktree = [*modes, *%w[worktree-name worktree-branch worktree-original-branc
 [nil, {}, [], 1, { name: 'n', path: '/p', branch: 'b', original_cwd: '/o', original_branch: 'main' }, { branch: '' }, { branch: nil }, { original_branch: "a\e[2Jb" }, { original_branch: 1 }].each { |w| told.("worktree of #{w.inspect}", in_worktree, worktree: w) }
 told.('worktree without one', in_worktree)
 
+# What Claude Code's settings files tell
+project = { cwd: '{home}/project', version: '1' }
+layers = { user: '.claude/settings.json', user_local: '.claude/settings.local.json', project: 'project/.claude/settings.json', project_local: 'project/.claude/settings.local.json' }
+settings = ->(**contents) { contents.to_h { |layer, content| [layers.fetch(layer, layer.to_s), file(content.is_a?(String) ? content : JSON.generate(content))] } }
+formats = ->(type, names) { [{}, { rawValue: true }].flat_map { |raw| [{}, { nerdFont: 'true' }].flat_map { |font| [nil, *names].map { |format| [{ type:, metadata: { format:, **font }.compact, **raw }] } } } }
+features = { 'voice' => formats.('voice-status', %w[icon icon-text text word other]), 'sandbox' => formats.('sandbox-status', %w[glyph text word other]) }
+both_features = features.keys.map { |key| [{ type: "#{key}-status" }] } + [[version]]
+state_of = ->(on) { features.keys.to_h { |key| [key, { enabled: on }] } }
+on_layer, off_layer = state_of.(true), state_of.(false)
+[[true, on_layer], [false, off_layer]].each { |on, layer| features.each { |key, lines| add "#{key}-status #{on}", [*lines, [{ type: "#{key}-status", metadata: { label: 'L ' } }]], input: project, files: settings.(user: layer) } }
+add 'features without settings', both_features, input: project
+{
+  'user local' => { user: off_layer, user_local: on_layer }, 'project' => { user: off_layer, user_local: off_layer, project: on_layer }, 'project local' => { user: off_layer, project: off_layer, project_local: on_layer },
+  'user below others without them' => { user: on_layer, user_local: {}, project: { voice: {}, sandbox: nil }, project_local: '{ x' }, 'project alone' => { project: on_layer }, 'malformed' => { user: '{ x' }, 'null' => { user: 'null' }, 'an array' => { user: '[]' },
+  'a byte order mark' => { user: "\u{feff}#{JSON.generate(on_layer)}" }
+}.each { |name, files| add "features of #{name}", both_features, input: project, files: settings.(**files) }
+[nil, true, 'on', [], {}, { enabled: nil }, { enabled: 'true' }, { enabled: 1 }, { mode: 'hold', enabled: true }].each { |value| add "features with #{JSON.generate(value)}", both_features, input: project, files: settings.(user: on_layer, project: { voice: value, sandbox: value }) }
+[{ workspace: { project_dir: '{home}/project', current_dir: '/x' }, cwd: '/x' }, { workspace: { project_dir: ' ', current_dir: '{home}/project' } }, { workspace: { current_dir: '{home}/project' }, cwd: '/x' }, { cwd: '{home}/project/sub' }, { cwd: '{home}/x/../project/.' }, { cwd: '{home}/project/.claude/settings.json' }].each do |input|
+  add "features in #{JSON.generate(input)}", both_features, input: { **input, version: '1' }, files: settings.(project: on_layer)
+end
+add 'features of a configured directory', both_features, input: project, files: settings.('other/settings.json': on_layer), env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+add 'features of a configured file', both_features, input: project, files: settings.(user: on_layer, other: 'x'), env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+remote = [*formats.('remote-control-status', %w[icon icon-text text word label-check label-mark other]), *%w[icon icon-text word label-check label-mark].flat_map { |format| [{ symbolOn: '+', symbolOff: '' }, { symbolOn: "\u{f05aa}", symbolOff: '📡' }, { label: 'RC: ' }, { label: '' }].map { |options| [{ type: 'remote-control-status', metadata: { format:, nerdFont: 'true', **options } }] } }]
+manifest = ->(*manifests) { settings.(**manifests.each_with_index.to_h { |content, i| [:".claude/sessions/#{i}.json", content] }) }
+[{ sessionId: 's', bridgeSessionId: 'b' }, { sessionId: 's', bridgeSessionId: nil }].each { |m| add "remote-control-status of #{JSON.generate(m)}", [*remote, [version]], input: { session_id: 's', version: '1' }, files: manifest.(m) }
+add_remote = ->(name, files, id = 's') { add "remote-control-status #{name}", [[{ type: 'remote-control-status' }], [version]], input: { session_id: id, version: '1' }, files: }
+[[{ sessionId: 's' }], [{ sessionId: 's', bridgeSessionId: '' }], [{ sessionId: 's', bridgeSessionId: 5 }], [{ sessionId: 's', bridgeSessionId: 5 }, { sessionId: 's', bridgeSessionId: 'b' }], [{ sessionId: 's' }, { sessionId: 's', bridgeSessionId: 'b' }], [{ sessionId: 's', bridgeSessionId: 'b' }, { sessionId: 's' }],
+ [{ sessionId: 5 }, '{ x', 'null', '[]', { sessionId: 's', bridgeSessionId: 'b' }], [{ sessionId: 'other', bridgeSessionId: 'b' }], []].each { |ms| add_remote.("among #{JSON.generate(ms)}", manifest.(*ms)) }
+add_remote.('of an empty id', manifest.({ sessionId: '', bridgeSessionId: 'b' }), '')
+add_remote.('in a file without the extension', settings.('.claude/sessions/1.txt': { sessionId: 's', bridgeSessionId: 'b' }))
+usable = [{}, { rawValue: true }, { metadata: { label: 'L ' } }, { metadata: { inverse: 'true' } }, *%w[slider slider-only line progress].map { |display| { metadata: { display: } } }, { numberFormat: { style: 'whole' } }].map { |o| [{ type: 'context-percentage-usable', **o }] }
+filled = ->(count, size) { { context_window: { context_window_size: size, current_usage: count, used_percentage: 3 }, **project } }
+[[0, 200_000], [96_000, 200_000], [160_000, 200_000], [250_000, 200_000], [42_000, 1_000_000], [1, 1]].each { |count, size| add "context-percentage-usable of #{count}/#{size}", usable, input: filled.(count, size) }
+add 'context-percentage-usable without a count', [*usable.first(1), [version]], input: project
+add 'context-percentage-usable of a transcript', usable, input: { transcript_path: '{home}/transcript.jsonl', model: 'x[1m]', **project }, transcript: use.(1000, 9, 41_000, 0, stop_reason: 'end_turn').sub('{', '{"timestamp":"2026-01-01T10:00:00Z",')
+compact = ->(name, count: 96_000, size: 1_000_000, files: {}, env: nil) { add "context-percentage-usable with #{name}", usable.first(1), input: filled.(count, size), files: settings.(**files), env: }
+[{ autoCompactEnabled: false }, { autoCompactWindow: 200_000 }, { autoCompactEnabled: true, autoCompactWindow: 300_000 }, { autoCompactWindow: 99_999 }, { autoCompactWindow: 1_000_001 }, { autoCompactWindow: 200_000.5 }, { autoCompactWindow: '200000' }, { autoCompactEnabled: 'false', autoCompactWindow: 400_000 }].each do |config|
+  compact.(JSON.generate(config), files: { user: config })
+  compact.("#{JSON.generate(config)} below the project's", files: { user: config, project: { autoCompactWindow: 500_000 }, project_local: { autoCompactEnabled: true } })
+end
+compact.('a window above the size', size: 200_000, files: { user: { autoCompactWindow: 500_000 } })
+compact.('the older setting', files: { '.claude.json': { autoCompactEnabled: false } })
+compact.('the older setting below a newer', files: { '.claude.json': { autoCompactEnabled: false }, user: { autoCompactEnabled: true } })
+compact.('the older setting in a configured directory', files: { 'other/.claude.json': { autoCompactEnabled: false } }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' })
+compact.('the older setting beside a configured directory', files: { '.claude.json': { autoCompactEnabled: false }, 'other/x': '' }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' })
+%w[DISABLE_AUTO_COMPACT DISABLE_COMPACT].product(['1', ' TRUE ', 'yes', 'On', '0', 'false', '', 'x1']).each { |key, value| compact.("#{key}=#{value.inspect}", env: { key => value }) }
+['200000', '200k', ' 1.5M ', '50000', '5', '0', '', 'x', '1_50_000', '150000.6', '9m', '-5'].each { |value| compact.("a window of #{value.inspect}", files: { user: { autoCompactWindow: 700_000 } }, env: { 'CLAUDE_CODE_AUTO_COMPACT_WINDOW' => value }) }
+['60', '80', '95', '100', '101', '1', '0.5', '0', '', 'x', '6_0', ' 50 ', '0x20', '1e1', '-5', '33.3'].each { |value| compact.("a percentage of #{value.inspect}", env: { 'CLAUDE_AUTOCOMPACT_PCT_OVERRIDE' => value }) }
+
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
 timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }
@@ -538,7 +589,6 @@ end
 # Usage limits from the usage API's cache. Cases where the original would ask the
 # API aren't here.
 def login(access = 'access', refresh = 'refresh') = JSON.generate(claudeAiOauth: { accessToken: access, refreshToken: refresh }.compact)
-def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
 def cached(age = 10, token: 'refresh', directory: '{home}/.claude', **answer)
   { ".cache/ccstatusline/usage-{sha16:#{directory}}.json" => file({ weeklyUsage: 5, **answer, tokenHash: Digest::SHA256.hexdigest(token)[0, 16] }, age) }
 end
@@ -1060,6 +1110,7 @@ cases = Dir.mktmpdir do |directory|
   Dir.mkdir(root)
   env = { 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil,
           'CCSTATUSLINE_CONTEXT_WINDOW_SIZE' => nil, 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => nil,
+          'CLAUDE_AUTOCOMPACT_PCT_OVERRIDE' => nil, 'CLAUDE_CODE_AUTO_COMPACT_WINDOW' => nil, 'DISABLE_AUTO_COMPACT' => nil, 'DISABLE_COMPACT' => nil,
           'CLAUDE_CONFIG_DIR' => nil, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => nil,
           'HTTPS_PROXY' => 'http://127.0.0.1:1', 'NO_PROXY' => nil, 'no_proxy' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
   system(env, 'sh', REPOSITORIES, root, exception: true)

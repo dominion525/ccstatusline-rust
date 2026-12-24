@@ -22024,6 +22024,5988 @@
       "locks": []
     },
     {
+      "name": "voice-status true",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 on\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96mvoice on\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m on\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96mvoice on\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m◉\u001b[39m\n\u001b[0m\u001b[38;5;96m◉\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96m◉\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96mon\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "sandbox-status true",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ON\u001b[39m\n\u001b[0m\u001b[38;5;70mSandbox: ON\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: \u001b[39m\n\u001b[0m\u001b[38;5;70mSB: \u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ON\u001b[39m\n\u001b[0m\u001b[38;5;70mSandbox: ON\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: \u001b[39m\n\u001b[0m\u001b[38;5;70m●\u001b[39m\n\u001b[0m\u001b[38;5;70m●\u001b[39m\n\u001b[0m\u001b[38;5;70mON\u001b[39m\n\u001b[0m\u001b[38;5;70mON\u001b[39m\n\u001b[0m\u001b[38;5;70m●\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mON\u001b[39m\n\u001b[0m\u001b[38;5;70mON\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "voice-status false",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "voice-status",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":false},\"sandbox\":{\"enabled\":false}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 off\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96mvoice off\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m off\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96mvoice off\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m○\u001b[39m\n\u001b[0m\u001b[38;5;96m○\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96m○\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96moff\u001b[39m\n\u001b[0m\u001b[38;5;96m\u001b[39m\n\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "sandbox-status false",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "glyph",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":false},\"sandbox\":{\"enabled\":false}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: OFF\u001b[39m\n\u001b[0m\u001b[38;5;70mSandbox: OFF\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: \u001b[39m\n\u001b[0m\u001b[38;5;70mSB: \u001b[39m\n\u001b[0m\u001b[38;5;70mSB: OFF\u001b[39m\n\u001b[0m\u001b[38;5;70mSandbox: OFF\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: \u001b[39m\n\u001b[0m\u001b[38;5;70m○\u001b[39m\n\u001b[0m\u001b[38;5;70m○\u001b[39m\n\u001b[0m\u001b[38;5;70mOFF\u001b[39m\n\u001b[0m\u001b[38;5;70mOFF\u001b[39m\n\u001b[0m\u001b[38;5;70m○\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mOFF\u001b[39m\n\u001b[0m\u001b[38;5;70mOFF\u001b[39m\n\u001b[0m\u001b[38;5;70m\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features without settings",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of user local",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":false},\"sandbox\":{\"enabled\":false}}",
+          "age": 0
+        },
+        ".claude/settings.local.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of project",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":false},\"sandbox\":{\"enabled\":false}}",
+          "age": 0
+        },
+        ".claude/settings.local.json": {
+          "content": "{\"voice\":{\"enabled\":false},\"sandbox\":{\"enabled\":false}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of project local",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":false},\"sandbox\":{\"enabled\":false}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":false},\"sandbox\":{\"enabled\":false}}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of user below others without them",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        ".claude/settings.local.json": {
+          "content": "{}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{},\"sandbox\":null}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{ x",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of project alone",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{ x",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "null",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of an array",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "[]",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of a byte order mark",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "﻿{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":null,\"sandbox\":null}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with true",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":true,\"sandbox\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with \"on\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":\"on\",\"sandbox\":\"on\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":[],\"sandbox\":[]}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{},\"sandbox\":{}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with {\"enabled\":null}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":null},\"sandbox\":{\"enabled\":null}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with {\"enabled\":\"true\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":\"true\"},\"sandbox\":{\"enabled\":\"true\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with {\"enabled\":1}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":1},\"sandbox\":{\"enabled\":1}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features with {\"mode\":\"hold\",\"enabled\":true}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"mode\":\"hold\",\"enabled\":true},\"sandbox\":{\"mode\":\"hold\",\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features in {\"workspace\":{\"project_dir\":\"{home}/project\",\"current_dir\":\"/x\"},\"cwd\":\"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"workspace\":{\"project_dir\":\"{home}/project\",\"current_dir\":\"/x\"},\"cwd\":\"/x\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features in {\"workspace\":{\"project_dir\":\" \",\"current_dir\":\"{home}/project\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"workspace\":{\"project_dir\":\" \",\"current_dir\":\"{home}/project\"},\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features in {\"workspace\":{\"current_dir\":\"{home}/project\"},\"cwd\":\"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"workspace\":{\"current_dir\":\"{home}/project\"},\"cwd\":\"/x\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features in {\"cwd\":\"{home}/project/sub\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project/sub\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features in {\"cwd\":\"{home}/x/../project/.\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/x/../project/.\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features in {\"cwd\":\"{home}/project/.claude/settings.json\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project/.claude/settings.json\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "project/.claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ○\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of a configured directory",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "other/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CONFIG_DIR": "{home}/other"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "features of a configured file",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "voice-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "sandbox-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"voice\":{\"enabled\":true},\"sandbox\":{\"enabled\":true}}",
+          "age": 0
+        },
+        "other": {
+          "content": "x",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CONFIG_DIR": "{home}/other"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96m🎤 ◉\u001b[39m\n\u001b[0m\u001b[38;5;70mSB: ●\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status of {\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ◉\u001b[39m\n\u001b[0m\u001b[38;5;26m📡 ◉\u001b[39m\n\u001b[0m\u001b[38;5;26m📡 on\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26mremote on\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✅\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✓\u001b[39m\n\u001b[0m\u001b[38;5;26m📡 ◉\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26m  on\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26mremote on\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✅\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✓\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26m◉\u001b[39m\n\u001b[0m\u001b[38;5;26m◉\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26m✅\u001b[39m\n\u001b[0m\u001b[38;5;26m✓\u001b[39m\n\u001b[0m\u001b[38;5;26m◉\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26mon\u001b[39m\n\u001b[0m\u001b[38;5;26m✅\u001b[39m\n\u001b[0m\u001b[38;5;26m✓\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26m+\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26m\u001b[39m\n\u001b[0m\u001b[38;5;26m+ on\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪  on\u001b[39m\n\u001b[0m\u001b[38;5;26m  on\u001b[39m\n\u001b[0m\u001b[38;5;26m  on\u001b[39m\n\u001b[0m\u001b[38;5;26mremote on\u001b[39m\n\u001b[0m\u001b[38;5;26mremote on\u001b[39m\n\u001b[0m\u001b[38;5;26mremote on\u001b[39m\n\u001b[0m\u001b[38;5;26mremote on\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✅\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✅\u001b[39m\n\u001b[0m\u001b[38;5;26mRC: ✅\u001b[39m\n\u001b[0m\u001b[38;5;26m✅\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✓\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✓\u001b[39m\n\u001b[0m\u001b[38;5;26mRC: ✓\u001b[39m\n\u001b[0m\u001b[38;5;26m✓\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status of {\"sessionId\":\"s\",\"bridgeSessionId\":null}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "text",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "other",
+                "nerdFont": "true"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "icon-text",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "word",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-check",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "symbolOn": "+",
+                "symbolOff": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "symbolOn": "󰖪",
+                "symbolOff": "📡"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "label": "RC: "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status",
+              "metadata": {
+                "format": "label-mark",
+                "nerdFont": "true",
+                "label": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":null}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ○\u001b[39m\n\u001b[0m\u001b[38;5;26m📡 ○\u001b[39m\n\u001b[0m\u001b[38;5;26m📡 off\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26mremote off\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ❌\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✗\u001b[39m\n\u001b[0m\u001b[38;5;26m📡 ○\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪  off\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26mremote off\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ❌\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✗\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26m○\u001b[39m\n\u001b[0m\u001b[38;5;26m○\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26m❌\u001b[39m\n\u001b[0m\u001b[38;5;26m✗\u001b[39m\n\u001b[0m\u001b[38;5;26m○\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26m❌\u001b[39m\n\u001b[0m\u001b[38;5;26m✗\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26m📡\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪\u001b[39m\n\u001b[0m\u001b[38;5;26moff\u001b[39m\n\u001b[0m\u001b[38;5;26m📡 off\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪  off\u001b[39m\n\u001b[0m\u001b[38;5;26m󰖪  off\u001b[39m\n\u001b[0m\u001b[38;5;26mremote off\u001b[39m\n\u001b[0m\u001b[38;5;26mremote off\u001b[39m\n\u001b[0m\u001b[38;5;26mremote off\u001b[39m\n\u001b[0m\u001b[38;5;26mremote off\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ❌\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ❌\u001b[39m\n\u001b[0m\u001b[38;5;26mRC: ❌\u001b[39m\n\u001b[0m\u001b[38;5;26m❌\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✗\u001b[39m\n\u001b[0m\u001b[38;5;26mremote ✗\u001b[39m\n\u001b[0m\u001b[38;5;26mRC: ✗\u001b[39m\n\u001b[0m\u001b[38;5;26m✗\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":\"s\"}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":\"s\",\"bridgeSessionId\":\"\"}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":\"\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":\"s\",\"bridgeSessionId\":5}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":5}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":\"s\",\"bridgeSessionId\":5},{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":5}",
+          "age": 0
+        },
+        ".claude/sessions/1.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ◉\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":\"s\"},{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\"}",
+          "age": 0
+        },
+        ".claude/sessions/1.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ○\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"},{\"sessionId\":\"s\"}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        },
+        ".claude/sessions/1.json": {
+          "content": "{\"sessionId\":\"s\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ◉\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":5},\"{ x\",\"null\",\"[]\",{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":5}",
+          "age": 0
+        },
+        ".claude/sessions/1.json": {
+          "content": "{ x",
+          "age": 0
+        },
+        ".claude/sessions/2.json": {
+          "content": "null",
+          "age": 0
+        },
+        ".claude/sessions/3.json": {
+          "content": "[]",
+          "age": 0
+        },
+        ".claude/sessions/4.json": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26m📡 ◉\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among [{\"sessionId\":\"other\",\"bridgeSessionId\":\"b\"}]",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"other\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status among []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status of an empty id",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/0.json": {
+          "content": "{\"sessionId\":\"\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "remote-control-status in a file without the extension",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "remote-control-status"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/sessions/1.txt": {
+          "content": "{\"sessionId\":\"s\",\"bridgeSessionId\":\"b\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable of 0/200000",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "inverse": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":200000,\"current_usage\":0,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70m0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mL 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Left: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ░░░░░░░░░░ 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ░░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ──────────────── 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable of 96000/200000",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "inverse": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":200000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70m60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mL 60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Left: 40.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓░░░░ 60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓░░░░\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ━━━━━━━━━━────── 60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 60.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 60%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable of 160000/200000",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "inverse": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":200000,\"current_usage\":160000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mL 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Left: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ━━━━━━━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 100%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable of 250000/200000",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "inverse": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":200000,\"current_usage\":250000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mL 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Left: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ━━━━━━━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 100%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable of 42000/1000000",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "inverse": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":42000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70m5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mL 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Left: 94.8%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓░░░░░░░░░ 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ━─────────────── 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 5%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable of 1/1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "inverse": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1,\"current_usage\":1,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70m100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mL 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Left: 0.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓▓▓▓▓ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓▓▓▓▓▓▓▓▓▓\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ━━━━━━━━━━━━━━━━ 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 100%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable without a count",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable of a transcript",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "inverse": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "slider-only"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "line"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "metadata": {
+                "display": "progress"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"transcript_path\":\"{home}/transcript.jsonl\",\"model\":\"x[1m]\",\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "transcript": "{\"timestamp\":\"2026-01-01T10:00:00Z\",\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":9,\"cache_read_input_tokens\":41000,\"cache_creation_input_tokens\":0},\"stop_reason\":\"end_turn\"}}",
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70m5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mL 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Left: 94.8%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓░░░░░░░░░ 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ▓░░░░░░░░░\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: ━─────────────── 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 5.3%\u001b[39m\n\u001b[0m\u001b[38;5;70mCtx(u) Used: 5%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactEnabled\":false}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactEnabled\":false}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactEnabled\":false} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactEnabled\":false}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":200000}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":200000}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 60.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":200000} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":200000}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactEnabled\":true,\"autoCompactWindow\":300000}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactEnabled\":true,\"autoCompactWindow\":300000}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 40.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactEnabled\":true,\"autoCompactWindow\":300000} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactEnabled\":true,\"autoCompactWindow\":300000}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":99999}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":99999}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":99999} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":99999}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":1000001}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":1000001}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":1000001} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":1000001}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":200000.5}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":200000.5}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":200000.5} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":200000.5}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":\"200000\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":\"200000\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactWindow\":\"200000\"} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":\"200000\"}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactEnabled\":\"false\",\"autoCompactWindow\":400000}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactEnabled\":\"false\",\"autoCompactWindow\":400000}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 30.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with {\"autoCompactEnabled\":\"false\",\"autoCompactWindow\":400000} below the project's",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactEnabled\":\"false\",\"autoCompactWindow\":400000}",
+          "age": 0
+        },
+        "project/.claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        },
+        "project/.claude/settings.local.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 24.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window above the size",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":200000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":500000}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 60.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with the older setting",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"autoCompactEnabled\":false}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with the older setting below a newer",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"autoCompactEnabled\":false}",
+          "age": 0
+        },
+        ".claude/settings.json": {
+          "content": "{\"autoCompactEnabled\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with the older setting in a configured directory",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        "other/.claude.json": {
+          "content": "{\"autoCompactEnabled\":false}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CONFIG_DIR": "{home}/other"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with the older setting beside a configured directory",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"autoCompactEnabled\":false}",
+          "age": 0
+        },
+        "other/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CONFIG_DIR": "{home}/other"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\"1\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": "1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\" TRUE \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": " TRUE "
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\"yes\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": "yes"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\"On\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": "On"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\"0\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": "0"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\"false\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": "false"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": ""
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_AUTO_COMPACT=\"x1\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_AUTO_COMPACT": "x1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\"1\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": "1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\" TRUE \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": " TRUE "
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\"yes\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": "yes"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\"On\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": "On"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 9.6%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\"0\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": "0"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\"false\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": "false"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": ""
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with DISABLE_COMPACT=\"x1\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "DISABLE_COMPACT": "x1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"200000\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 60.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"200k\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200k"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 60.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \" 1.5M \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": " 1.5M "
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"50000\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "50000"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"5\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "5"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"0\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "0"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 17.1%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": ""
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 17.1%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "x"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 17.1%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"1_50_000\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1_50_000"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 80.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"150000.6\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "150000.6"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 80.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"9m\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "9m"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a window of \"-5\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"autoCompactWindow\":700000}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "-5"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 17.1%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"60\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "60"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 16.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"80\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"95\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "95"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"100\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "100"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"101\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "101"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"1\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 100.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"0.5\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "0.5"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"0\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "0"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": ""
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "x"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"6_0\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "6_0"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 16.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \" 50 \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": " 50 "
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 19.2%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"0x20\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "0x20"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 30.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"1e1\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "1e1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 96.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"-5\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "-5"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 12.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "context-percentage-usable with a percentage of \"33.3\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "context-percentage-usable"
+            }
+          ]
+        ]
+      },
+      "input": "{\"context_window\":{\"context_window_size\":1000000,\"current_usage\":96000,\"used_percentage\":3},\"cwd\":\"{home}/project\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "33.3"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;70mCtx(u) Used: 28.8%\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "cache timer with -60 seconds left",
       "settings": {
         "version": 4,

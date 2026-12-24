@@ -239,12 +239,12 @@ mod tests {
     #[test]
     fn names_every_unported_widget_once() {
         let error = error(
-            r#"{"version":4,"lines":[[{"type":"voice-status"},{"type":"model"}],
-                [{"type":"git-pr"},{"type":"voice-status"},{"type":"not-a-widget"}]]}"#,
+            r#"{"version":4,"lines":[[{"type":"git-ci-status"},{"type":"model"}],
+                [{"type":"git-pr"},{"type":"git-ci-status"},{"type":"not-a-widget"}]]}"#,
         );
         assert_eq!(
             error.to_string(),
-            "Unsupported widgets: voice-status, git-pr"
+            "Unsupported widgets: git-ci-status, git-pr"
         );
     }
 

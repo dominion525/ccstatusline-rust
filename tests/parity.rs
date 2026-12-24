@@ -300,6 +300,10 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         .env_remove("CCSTATUSLINE_WIDTH")
         .env_remove("CCSTATUSLINE_CONTEXT_WINDOW_SIZE")
         .env_remove("CCSTATUSLINE_CONTEXT_SIZE_FALLBACK")
+        .env_remove("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE")
+        .env_remove("CLAUDE_CODE_AUTO_COMPACT_WINDOW")
+        .env_remove("DISABLE_AUTO_COMPACT")
+        .env_remove("DISABLE_COMPACT")
         .env_remove("CLAUDE_CONFIG_DIR")
         .env_remove("CLAUDE_SECURESTORAGE_CONFIG_DIR")
         // Keeps every request off the real API: nothing listens there

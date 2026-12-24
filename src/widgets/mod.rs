@@ -5,6 +5,7 @@ mod block_timer;
 mod cache_expiry;
 mod cache_misses;
 mod cache_tokens;
+mod claude_features;
 mod claude_session;
 mod claude_worktree;
 mod context_usage;
@@ -34,6 +35,7 @@ use cache_expiry::{CacheIfCold, CacheTimer};
 use cache_misses::CacheMisses;
 use cache_tokens::CacheTokens;
 use claude_worktree::{ClaudeWorktree, WorktreeMode};
+use context_usage::ContextPercentage;
 use extra_usage::ExtraUsageWidget;
 
 use crate::context::Context;
@@ -66,7 +68,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "claude-session-id" => Some(&claude_session::SessionId),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
-        "context-percentage" => Some(&context_usage::ContextPercentage),
+        "context-percentage" => Some(&ContextPercentage::Total),
+        "context-percentage-usable" => Some(&ContextPercentage::Usable),
         "context-window" => Some(&context_usage::ContextWindow),
         "extra-usage-daily-budget" => Some(&ExtraUsageWidget::DailyBudget),
         "extra-usage-limit" => Some(&ExtraUsageWidget::Limit),
@@ -107,6 +110,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "reset-timer" => Some(&reset_timer::SESSION),
         "session-clock" => Some(&session_clock::SessionClock),
         "output-style" => Some(&claude_session::OutputStyle),
+        "remote-control-status" => Some(&claude_features::RemoteControlStatus),
+        "sandbox-status" => Some(&claude_features::SandboxStatus),
         "session-cost" => Some(&session_cost::SessionCost),
         "session-cost-rate" => Some(&session_cost::SessionCostRate),
         "session-usage" => Some(&usage_percent::SESSION),
@@ -125,6 +130,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "weekly-usage" => Some(&usage_percent::WEEKLY),
         "fast-mode" => Some(&claude_session::FastMode),
         "vim-mode" => Some(&claude_session::VimMode),
+        "voice-status" => Some(&claude_features::VoiceStatus),
         "worktree-branch" => Some(&ClaudeWorktree::Branch),
         "worktree-mode" => Some(&WorktreeMode),
         "worktree-name" => Some(&ClaudeWorktree::Name),
@@ -147,7 +153,6 @@ const UNPORTED: &[&str] = &[
     "jj-description",
     "jj-revision",
     "current-working-dir",
-    "context-percentage-usable",
     "terminal-width",
     "custom-text",
     "custom-symbol",
@@ -155,13 +160,10 @@ const UNPORTED: &[&str] = &[
     "link",
     "claude-account-email",
     "claude-status",
-    "sandbox-status",
     "session-name",
     "free-memory",
     "skills",
     "thinking-effort",
-    "voice-status",
-    "remote-control-status",
     "compaction-counter",
     "git-pr",
 ];
@@ -359,7 +361,11 @@ mod tests {
             "claude-session-id",
             "context-window",
             "fast-mode",
+            "context-percentage-usable",
             "output-style",
+            "remote-control-status",
+            "sandbox-status",
+            "voice-status",
             "session-cost-rate",
             "vim-mode",
             "worktree-branch",

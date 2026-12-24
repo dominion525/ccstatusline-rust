@@ -1,5 +1,6 @@
 //! What Claude Code tells of the session and its modes.
 
+use super::claude_features::on_or_off;
 use super::{Widget, display_format, is_flag_enabled, is_hidden, raw_or_labeled};
 use crate::context::Context;
 use crate::settings::WidgetItem;
@@ -79,23 +80,13 @@ impl Widget for FastMode {
             return None;
         }
 
-        let has_nerd_font = is_flag_enabled(item, "nerdFont");
-        let icon = match (has_nerd_font, is_on) {
+        let icon = match (is_flag_enabled(item, "nerdFont"), is_on) {
             (false, _) => "⚡",
             (true, true) => "\u{f0241}",
             (true, false) => "\u{f0243}",
         };
-        let (state, dot) = if is_on { ("on", "◉") } else { ("off", "○") };
         let format = display_format(item, &["icon-text", "icon", "text", "word"]);
-        Some(match format {
-            "icon" if has_nerd_font => icon.to_owned(),
-            "icon" if item.raw_value => dot.to_owned(),
-            "icon" => format!("{icon} {dot}"),
-            _ if item.raw_value => state.to_owned(),
-            "text" => state.to_owned(),
-            "word" => format!("fast {state}"),
-            _ => format!("{icon} {state}"),
-        })
+        Some(on_or_off(item, format, is_on, icon, "fast"))
     }
 }
 

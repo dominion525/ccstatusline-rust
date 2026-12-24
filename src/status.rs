@@ -382,6 +382,19 @@ impl StatusJson {
         .find(|directory| !js::trim(directory).is_empty())
     }
 
+    /// The directory whose settings Claude Code uses.
+    pub fn settings_directory(&self) -> Option<&str> {
+        let workspace = self.workspace.as_ref();
+        [
+            workspace.and_then(|workspace| workspace.project_dir.as_deref()),
+            self.cwd.as_deref(),
+            workspace.and_then(|workspace| workspace.current_dir.as_deref()),
+        ]
+        .into_iter()
+        .flatten()
+        .find(|directory| !js::trim(directory).is_empty())
+    }
+
     /// The input tokens Claude Code itself counts for the session.
     pub fn total_input_tokens(&self) -> Option<f64> {
         let tokens = self.context_window.as_ref()?.total_input_tokens?;
