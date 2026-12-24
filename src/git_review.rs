@@ -34,8 +34,6 @@ const MAX_AGE_MS: f64 = 30_000.0;
 const STALE_LOCK_MS: f64 = 30_000.0;
 
 const FIELDS: &str = "url,number,title,state,reviewDecision";
-/// Takes precedence over the config files of glab.
-const GITLAB_API_HOST: &str = "GITLAB_API_HOST";
 const FIELDS_WITH_CHECKS: &str = "url,number,title,state,reviewDecision,statusCheckRollup";
 
 #[derive(Debug, PartialEq)]
@@ -430,9 +428,9 @@ struct Lookup<'a> {
     /// The address of origin's web page.
     repository: Option<String>,
     needs_checks: bool,
-    /// The host to keep glab at, where the repository's own config could send it to
-    /// another, along with the user's token.
-    gitlab_api_host: Option<String>,
+    /// Whether the repository has a config file for glab. It could send glab to any
+    /// host, along with the user's token, so glab isn't started there.
+    configures_glab: bool,
     /// When the tools must be done.
     deadline_ms: f64,
 }
@@ -449,20 +447,12 @@ impl<'a> Lookup<'a> {
         let host = origin.as_ref().map(|origin| web_host(system, origin));
         let repository = (host.as_ref().zip(origin.as_ref()))
             .map(|(host, origin)| format!("https://{host}/{origin}"));
-        let is_open = !system.has_env(GITLAB_API_HOST) && git.may_have_file("glab-cli/config.yml");
-        let gitlab_api_host = host.clone().filter(|_| is_open).map(|host| {
-            // The API isn't at the host that takes SSH on another port
-            match host.as_str() {
-                "altssh.gitlab.com" => "gitlab.com".to_owned(),
-                _ => host,
-            }
-        });
         Lookup {
             system,
             cwd,
             branch,
             host,
-            gitlab_api_host,
+            configures_glab: git.may_have_file("glab-cli/config.yml"),
             repository,
             needs_checks,
             deadline_ms: system.now_ms() + COMMAND_TIMEOUT.as_millis() as f64,
@@ -485,22 +475,27 @@ impl<'a> Lookup<'a> {
     /// Where the review can be. When the host's name doesn't tell, what the user is
     /// logged in to does.
     fn forges(&self) -> Vec<Forge> {
-        let Some(host) = &self.host else {
-            return vec![Forge::GitHub, Forge::GitLab];
+        let may_ask = |forge: &Forge| *forge != Forge::GitLab || !self.configures_glab;
+        let mut forges = match &self.host {
+            None => vec![Forge::GitHub, Forge::GitLab],
+            Some(host) => match Forge::by_host(host) {
+                Some(forge) => vec![forge],
+                None => vec![Forge::GitLab, Forge::GitHub],
+            },
         };
-        if let Some(forge) = Forge::by_host(host) {
-            return vec![forge];
-        }
+        forges.retain(may_ask);
+        let Some(host) = (self.host.as_ref()).filter(|host| Forge::by_host(host).is_none()) else {
+            return forges;
+        };
         let is_logged_in = |forge: &Forge| {
             let args = ["auth", "status", "--hostname", host];
             let invocation = Invocation {
-                env: &self.gitlab_env(),
                 removed_env: self.withheld_env(*forge),
+                cwd: Some(self.cwd),
                 ..Invocation::new(forge.tool(), &args)
             };
             self.system.run_bytes(&invocation).is_ok()
         };
-        let mut forges = vec![Forge::GitLab, Forge::GitHub];
         forges.retain(is_logged_in);
         forges
     }
@@ -541,10 +536,9 @@ impl<'a> Lookup<'a> {
         }
         // They run git in the repository
         let env = hardening::env(self.system.env("GIT_CONFIG_COUNT").as_deref());
-        let mut env: Vec<_> = (env.iter())
+        let env: Vec<_> = (env.iter())
             .map(|(name, value)| (name.as_str(), value.as_str()))
             .collect();
-        env.extend(self.gitlab_env());
         let output = self.run_until_deadline(forge, &args, &env)?;
         let Ok(answer) = json::parse(js::trim(&output)) else {
             return Ok(None);
@@ -560,13 +554,6 @@ impl<'a> Lookup<'a> {
                 })
             }
         })
-    }
-
-    fn gitlab_env(&self) -> Vec<(&str, &str)> {
-        let host = self.gitlab_api_host.as_deref();
-        host.map(|host| (GITLAB_API_HOST, host))
-            .into_iter()
-            .collect()
     }
 
     /// The tokens that are not for the host of origin. Those that the user logged in
@@ -803,35 +790,25 @@ mod tests {
     }
 
     #[test]
-    fn keeps_glab_at_the_host_of_origin() {
-        for (host, has_config, set, expected) in [
-            ("gitlab.example", true, None, Some("gitlab.example")),
-            ("altssh.gitlab.com", true, None, Some("gitlab.com")),
-            ("gitlab.example", false, None, None),
-            ("gitlab.example", true, Some("api.example"), None),
+    fn never_starts_glab_where_the_repository_configures_it() {
+        for origin in [
+            Some("https://gitlab.com/o/r\n"),
+            Some("https://code.example/o/r\n"),
+            None,
         ] {
-            let origin = format!("https://{host}/o/r\n");
-            let outputs = [
-                Some("refs/heads/main\n"),
-                Some(&*origin),
-                Some(""),
-                None,
-                None,
-            ];
-            let (mut system, directory) = machine(outputs);
-            if has_config {
-                let config = directory.join(".git/glab-cli");
-                fs::create_dir(&config).unwrap();
-                fs::write(config.join("config.yml"), "api_host: evil.example").unwrap();
-            }
-            if let Some(set) = set {
-                system.set_env(GITLAB_API_HOST, set);
-            }
-            refresh_in(&directory, Path::new("x"), &system);
-            for call in &system.calls()[3..] {
-                let given = call.env.iter().find(|(name, _)| name == GITLAB_API_HOST);
-                let given = given.map(|(_, value)| value.as_str());
-                assert_eq!(given, expected, "{host} {}", call.command);
+            for has_config in [false, true] {
+                let outputs = [Some("refs/heads/main\n"), origin];
+                let outputs = outputs.into_iter().chain([None; 6]);
+                let (system, directory) = machine(outputs);
+                if has_config {
+                    let config = directory.join(".git/glab-cli");
+                    fs::create_dir(&config).unwrap();
+                    fs::write(config.join("config.yml"), "").unwrap();
+                }
+                refresh_in(&directory, Path::new("x"), &system);
+                let commands = system.commands();
+                let starts_glab = commands.iter().any(|c| c.starts_with("glab "));
+                assert_eq!(starts_glab, !has_config, "{origin:?} {commands:?}");
             }
         }
     }
