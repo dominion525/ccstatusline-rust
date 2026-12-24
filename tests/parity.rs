@@ -198,11 +198,10 @@ fn isolated(command: &mut Command) -> &mut Command {
 }
 
 /// A program that stands in for `security`, so that no test reads the user's
-/// keychain. It logs its arguments.
-fn write_security_stub(directory: &Path, script: &str) {
-    fs::create_dir(directory).unwrap();
-    let path = directory.join("security");
-    let log = r#"echo "$*" >> "$HOME/security.log""#;
+/// keychain, or for one that would use the network. It logs its arguments.
+fn write_stub(directory: &Path, program: &str, script: &str) {
+    let path = directory.join(program);
+    let log = format!(r#"echo "$*" >> "$HOME/{program}.log""#);
     fs::write(&path, format!("#!/bin/sh\n{log}\n{script}\n")).unwrap();
     let made_executable = Command::new("chmod").arg("+x").arg(&path).status().unwrap();
     assert!(made_executable.success());
@@ -317,7 +316,11 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     }
     let stubs = home.join("stubs");
     let script = case.security.as_deref().unwrap_or("exit 44");
-    write_security_stub(&stubs, &at_run_time(script, root, home));
+    fs::create_dir(&stubs).unwrap();
+    write_stub(&stubs, "security", &at_run_time(script, root, home));
+    for program in ["gh", "glab", "ssh"] {
+        write_stub(&stubs, program, "exit 1");
+    }
     let mut path = format!("{}:{}", stubs.display(), std::env::var("PATH").unwrap());
     if case.jj {
         path = format!("{}:{path}", root.join("bin").display());

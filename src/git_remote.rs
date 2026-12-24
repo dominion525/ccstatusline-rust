@@ -47,6 +47,11 @@ impl Remote {
         })
     }
 
+    /// Going by the name of the host.
+    pub fn is_on_gitlab(&self) -> bool {
+        self.host.to_lowercase().contains("gitlab")
+    }
+
     /// The address of the repository's web page.
     pub fn web_url(&self) -> String {
         let scheme = if self.is_plain_http { "http" } else { "https" };

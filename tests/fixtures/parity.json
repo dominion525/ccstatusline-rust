@@ -224082,6 +224082,2350 @@
       "locks": []
     },
     {
+      "name": "git-review open",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review by its old name",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-pr"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-pr",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review styled",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "color": "red",
+              "bold": true,
+              "backgroundColor": "bgWhite"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[1m\u001b[48;5;188m\u001b[38;5;160m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[49m\u001b[22m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review OPEN ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review OPEN APPROVED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"APPROVED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ APPROVED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review OPEN CHANGES_REQUESTED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"CHANGES_REQUESTED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ CHANGES_REQ Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review OPEN REVIEW_REQUIRED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"REVIEW_REQUIRED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review MERGED ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"MERGED\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ MERGED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review MERGED APPROVED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"MERGED\",\"reviewDecision\":\"APPROVED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ MERGED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review MERGED CHANGES_REQUESTED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"MERGED\",\"reviewDecision\":\"CHANGES_REQUESTED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ MERGED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review MERGED REVIEW_REQUIRED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"MERGED\",\"reviewDecision\":\"REVIEW_REQUIRED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ MERGED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review CLOSED ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"CLOSED\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ CLOSED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review CLOSED APPROVED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"CLOSED\",\"reviewDecision\":\"APPROVED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ CLOSED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review CLOSED CHANGES_REQUESTED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"CLOSED\",\"reviewDecision\":\"CHANGES_REQUESTED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ CLOSED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review CLOSED REVIEW_REQUIRED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"CLOSED\",\"reviewDecision\":\"REVIEW_REQUIRED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ CLOSED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review LOCKED ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"LOCKED\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ LOCKED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review LOCKED APPROVED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"LOCKED\",\"reviewDecision\":\"APPROVED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ APPROVED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review LOCKED CHANGES_REQUESTED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"LOCKED\",\"reviewDecision\":\"CHANGES_REQUESTED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ CHANGES_REQ Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review LOCKED REVIEW_REQUIRED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"LOCKED\",\"reviewDecision\":\"REVIEW_REQUIRED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ LOCKED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review other ",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"other\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ other Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review other APPROVED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"other\",\"reviewDecision\":\"APPROVED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ APPROVED Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review other CHANGES_REQUESTED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"other\",\"reviewDecision\":\"CHANGES_REQUESTED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ CHANGES_REQ Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review other REVIEW_REQUIRED",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"other\",\"reviewDecision\":\"REVIEW_REQUIRED\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ other Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review title empty",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review title of 30 columns",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review title of 31 columns",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ xxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review title wide",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"とても長い名前のプルリクエストの題です\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN とても長い名前のプルリクエス…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN とても長い名前のプルリクエス…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ とても長い名前のプルリクエス…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN とても長い名前のプルリクエス…\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review title with emoji",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxx👨‍👩‍👧‍👦yz\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ xxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN xxxxxxxxxxxxxxxxxxxxxxxxxxxx…\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review title with control sequences",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"\\u001b[31mred\\u001b[39m \\u001b]52;c;AAAA\\u0007\\u001b[2Jtitle\\nnext line which is long\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN \u001b[31mred\u001b[39m title\nnext line which is l…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN \u001b[31mred\u001b[39m title\nnext line which is l…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ \u001b[31mred\u001b[39m title\nnext line which is l…\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN \u001b[31mred\u001b[39m title\nnext line which is l…\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review title with spaces",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\" a  b \",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN  a  b \u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN  a  b \u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\  a  b \u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN  a  b \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to gitlab.com by nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://gitlab.com/o/r/-/merge_requests/3\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to gitlab.com by \"gh\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://gitlab.com/o/r/-/merge_requests/3\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to gitlab.com by \"glab\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://gitlab.com/o/r/-/merge_requests/3\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to gitlab.com by \"other\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"other\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://gitlab.com/o/r/-/merge_requests/3\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to an unknown host by nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/-/merge_requests/3\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to an unknown host by \"gh\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/-/merge_requests/3\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to an unknown host by \"glab\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/-/merge_requests/3\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to an unknown host by \"other\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/-/merge_requests/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"other\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/-/merge_requests/3\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to another path by nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/3\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to another path by \"gh\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/3\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to another path by \"glab\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/3\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to another path by \"other\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://code.example/o/r/3\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"other\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://code.example/o/r/3\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to unsafe characters by nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/a b\\u0007\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30mPR #42 OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to unsafe characters by \"gh\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/a b\\u0007\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30mPR #42 OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to unsafe characters by \"glab\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/a b\\u0007\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30mMR #42 OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to unsafe characters by \"other\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/a b\\u0007\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"other\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30mPR #42 OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to nothing by nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to nothing by \"gh\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to nothing by \"glab\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;\u001b\\MR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review link to nothing by \"other\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"other\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review number 1.5",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":1.5,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #1.5\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review number 0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":0,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #0\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review number -1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":-1,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #-1\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":null,\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review missing in an empty file",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": " \n",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review in an old file",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review missing on GitLab",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-36\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remote-url-36\u0000branch:unborn}.json": {
+          "content": "{\"version\":1,\"data\":null,\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review on another branch",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/slash\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/slash\u0000branch:feature/日本語#1}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review on a branch with the name of a tag",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/tagged\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/tagged\u0000branch:release}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review on another ref",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/other\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/other\u0000branch:refs/other/x}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review on a detached HEAD",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "status"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "title"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/detached\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/detached\u0000head:80fe94c}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\#42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ Example PR title\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN\u001b[39m\n\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review outside a repository hiding nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {}
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review outside a repository hiding \"no-git\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-git"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-review outside a repository hiding \"no-data\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review",
+              "metadata": {
+                "hide": "no-data"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "powerline git-review",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ],
+        "powerline": {
+          "enabled": true,
+          "separators": [
+            ""
+          ]
+        }
+      },
+      "input": "{\"cwd\":\"{root}/main\",\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/main\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 0
+        }
+      },
+      "env": {
+        "COLUMNS": "60"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[49m\u001b[39m\u001b[38;5;59mv1\u001b[49m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "weekly-usage in a profile without a login",
       "settings": {
         "version": 4,

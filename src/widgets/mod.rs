@@ -21,6 +21,7 @@ mod git_changes;
 mod git_conflicts;
 mod git_history;
 mod git_remote;
+mod git_review;
 mod git_root_dir;
 mod git_status;
 mod git_worktree;
@@ -120,6 +121,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-origin-owner" => Some(&git_remote::ORIGIN_OWNER),
         "git-origin-owner-repo" => Some(&git_remote::ORIGIN_OWNER_REPO),
         "git-origin-repo" => Some(&git_remote::ORIGIN_REPO),
+        // git-pr is its old name
+        "git-review" | "git-pr" => Some(&git_review::GitReview),
         "git-root-dir" => Some(&git_root_dir::GitRootDir),
         "git-sha" => Some(&git_history::GitSha),
         "git-staged" => Some(&git_status::STAGED),
@@ -174,10 +177,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     }
 }
 
-/// The original's widgets that this port doesn't have yet, with `git-pr`, its
-/// old name for `git-review`. Porting a widget moves it from here to `get`.
+/// The original's widgets that this port doesn't have yet. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
-    "git-review",
     "git-ci-status",
     "jj-bookmarks",
     "jj-workspace",
@@ -187,7 +188,6 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "git-pr",
 ];
 
 /// Whether the original would render this widget and this port can't. Kinds
@@ -347,6 +347,8 @@ mod tests {
             "git-origin-owner",
             "git-origin-owner-repo",
             "git-origin-repo",
+            "git-pr",
+            "git-review",
             "git-root-dir",
             "git-sha",
             "git-staged",

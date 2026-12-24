@@ -14,7 +14,7 @@
 #
 # The original never gets to real credentials or the network here: its `security`
 # is a stand-in that finds nothing or runs the case's security: script, and its
-# proxy a closed port.
+# proxy a closed port. gh, glab and ssh are stand-ins that fail.
 #
 # Usage: ruby scripts/record_parity.rb <path to ccstatusline's dist/ccstatusline.js>
 require 'digest'
@@ -1295,6 +1295,47 @@ add_usage 'claude-status asked for by a file', plain_lines, files: { '.cache/ccs
   add "powerline claude-status #{indicator}, overridden", status_lines, **on_page, powerline: { enabled: true }, overrideForegroundColor: 'gradient:ff0000,0000ff', globalBold: true
 end
 
+# Pull and merge requests
+def review(**options) = { type: 'git-review', **options }
+def review_file(directory, checked_out, content, age = 0)
+  { ".cache/ccstatusline/git-review/git-review-{sha16:{root}/#{directory}\0#{checked_out}}.json" => file(content, age) }
+end
+PULL = { number: 42, url: 'https://github.com/me/repo/pull/42', title: 'Example PR title', state: 'OPEN', reviewDecision: '', provider: 'gh' }.freeze
+stored = ->(data, checks: true) { { version: 1, data:, checksQueried: checks } }
+add_review = lambda do |name, content, directory: 'remotes-both', checked_out: 'branch:main', lines: nil|
+  lines ||= [[review], [review(rawValue: true)], [review(metadata: { hide: 'status' })], [review(metadata: { hide: 'title' })], [review(metadata: { hide: 'no-data' }), version]]
+  add "git-review #{name}", lines, input: { cwd: "{root}/#{directory}", version: '1' }, files: review_file(directory, checked_out, content)
+end
+add_review.call 'open', stored.call(PULL)
+add_review.call 'by its old name', stored.call(PULL), lines: [[{ type: 'git-pr' }, sep, { type: 'git-pr', rawValue: true }]]
+add_review.call 'styled', stored.call(PULL), lines: [[review(color: 'red', bold: true, backgroundColor: 'bgWhite'), sep, version]]
+%w[OPEN MERGED CLOSED LOCKED other].product(['', 'APPROVED', 'CHANGES_REQUESTED', 'REVIEW_REQUIRED']).each do |state, decision|
+  add_review.call "#{state} #{decision}", stored.call({ **PULL, state:, reviewDecision: decision }), lines: [[review]]
+end
+{ 'empty' => '', 'of 30 columns' => 'x' * 30, 'of 31 columns' => 'x' * 31, 'wide' => 'とても長い名前のプルリクエストの題です', 'with emoji' => "#{'x' * 28}👨‍👩‍👧‍👦yz",
+  'with control sequences' => "\e[31mred\e[39m \e]52;c;AAAA\a\e[2Jtitle\nnext line which is long", 'with spaces' => ' a  b ' }.each do |name, title|
+  add_review.call "title #{name}", stored.call({ **PULL, title: })
+end
+{ 'gitlab.com' => 'https://gitlab.com/o/r/-/merge_requests/3', 'an unknown host' => 'https://code.example/o/r/-/merge_requests/3', 'another path' => 'https://code.example/o/r/3',
+  'unsafe characters' => "https://github.com/a b\a", 'nothing' => '' }.each do |name, url|
+  [nil, 'gh', 'glab', 'other'].each do |provider|
+    add_review.call "link to #{name} by #{provider.inspect}", stored.call({ **PULL, url:, provider: }.compact), lines: [[review]]
+  end
+end
+[1.5, 0, -1].each { |number| add_review.call "number #{number}", stored.call({ **PULL, number: }), lines: [[review]] }
+add_review.call 'missing', stored.call(nil)
+add_review.call 'missing in an empty file', " \n"
+add_review.call 'in an old file', PULL.except(:provider)
+add_review.call 'missing on GitLab', stored.call(nil), directory: 'remote-url-36', checked_out: 'branch:unborn'
+add_review.call 'on another branch', stored.call(PULL), directory: 'slash', checked_out: 'branch:feature/日本語#1'
+add_review.call 'on a branch with the name of a tag', stored.call(PULL), directory: 'tagged', checked_out: 'branch:release'
+add_review.call 'on another ref', stored.call(PULL), directory: 'other', checked_out: 'branch:refs/other/x'
+add_review.call 'on a detached HEAD', stored.call(PULL), directory: 'detached', checked_out: 'head:80fe94c'
+[nil, 'no-git', 'no-data'].each do |hide|
+  add "git-review outside a repository hiding #{hide.inspect}", [[review(metadata: { hide: }.compact), sep, version]], input: outside
+end
+add 'powerline git-review', [[review, version]], input: in_main, files: review_file('main', 'branch:main', stored.call(PULL)), env: { 'COLUMNS' => '60' }, powerline: { enabled: true, separators: ["\uE0B0"] }
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }
@@ -1354,7 +1395,9 @@ cases = Dir.mktmpdir do |directory|
     stubs = File.join(home, 'stubs')
     FileUtils.mkdir_p(stubs)
     script = at_run_time(c[:security] || 'exit 44', root, home)
-    File.write("#{stubs}/security", %(#!/bin/sh\necho "$*" >> "$HOME/security.log"\n#{script}\n), perm: 0o755)
+    { security: script, gh: 'exit 1', glab: 'exit 1', ssh: 'exit 1' }.each do |program, body|
+      File.write("#{stubs}/#{program}", %(#!/bin/sh\necho "$*" >> "$HOME/#{program}.log"\n#{body}\n), perm: 0o755)
+    end
     (c[:files] || {}).each do |path, file|
       path = File.join(home, at_run_time(path, root, home))
       FileUtils.mkdir_p(File.dirname(path))

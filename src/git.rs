@@ -183,6 +183,18 @@ impl<'a> Git<'a> {
         Some((ahead.parse().ok()?, behind.parse().ok()?))
     }
 
+    /// The branch that is checked out, or the full ref when HEAD is at another one.
+    /// `None` on a detached HEAD.
+    pub fn current_branch(&self) -> Option<String> {
+        // The full ref, since --short turns it into "heads/<name>" when a tag has
+        // the same name
+        let name = self.run("symbolic-ref HEAD")?;
+        match name.strip_prefix("refs/heads/") {
+            Some(branch) => Some(branch.to_owned()).filter(|branch| !branch.is_empty()),
+            None => Some(name),
+        }
+    }
+
     pub fn short_sha(&self) -> Option<String> {
         self.run("rev-parse --short HEAD")
     }
