@@ -11,6 +11,7 @@ mod claude_worktree;
 mod compaction_counter;
 mod context_usage;
 mod current_dir;
+mod custom;
 mod environment;
 mod extra_usage;
 mod git_branch;
@@ -41,6 +42,7 @@ use cache_misses::CacheMisses;
 use cache_tokens::CacheTokens;
 use claude_worktree::{ClaudeWorktree, WorktreeMode};
 use context_usage::ContextPercentage;
+use custom::Custom;
 use extra_usage::ExtraUsageWidget;
 
 use crate::context::Context;
@@ -55,6 +57,10 @@ pub trait Widget {
     /// Whether the text colors parts of itself and leaves the rest to the
     /// renderer.
     fn colors_only_its_runs(&self, _item: &WidgetItem) -> bool {
+        false
+    }
+    /// Whether it only decorates the widget it is merged with.
+    fn is_decorative(&self) -> bool {
         false
     }
     /// An option set on the item that this port doesn't implement yet.
@@ -85,6 +91,9 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "current-working-dir" => Some(&current_dir::CurrentWorkingDir),
         "free-memory" => Some(&environment::FreeMemory),
         "terminal-width" => Some(&environment::TerminalWidth),
+        "custom-symbol" => Some(&Custom::Symbol),
+        "custom-text" => Some(&Custom::Text),
+        "link" => Some(&custom::Link),
         "extra-usage-daily-budget" => Some(&ExtraUsageWidget::DailyBudget),
         "extra-usage-limit" => Some(&ExtraUsageWidget::Limit),
         "extra-usage-remaining" => Some(&ExtraUsageWidget::Remaining),
@@ -169,10 +178,7 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "custom-text",
-    "custom-symbol",
     "custom-command",
-    "link",
     "claude-account-email",
     "claude-status",
     "git-pr",
@@ -378,6 +384,9 @@ mod tests {
             "thinking-effort",
             "compaction-counter",
             "session-name",
+            "custom-symbol",
+            "custom-text",
+            "link",
             "current-working-dir",
             "free-memory",
             "terminal-width",

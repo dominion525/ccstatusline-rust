@@ -470,6 +470,37 @@ add 'current-working-dir cut', [[{ type: 'current-working-dir', metadata: { link
 widths = [[{ type: 'terminal-width' }], [{ type: 'terminal-width', rawValue: true }], [{ type: 'terminal-width', metadata: { label: 'W ' } }]]
 [{ 'COLUMNS' => '80' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => '100' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => '0' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => 'x' }, { 'COLUMNS' => '90.5 x' }].each { |env| add "terminal-width with #{env.inspect}", widths, env: }
 
+# What the user wrote into the settings
+def text(value = 'txt', **options) = { type: 'custom-text', customText: value, **options }
+def symbol(value = '★', **options) = { type: 'custom-symbol', customSymbol: value, **options }
+def link(url = nil, label = nil, **options) = { type: 'link', metadata: { url:, text: label }.compact, **options }
+custom_styles = [{}, { color: 'red', bold: true }, { backgroundColor: 'bgBlue', dim: true }, { color: 'gradient:ff0000,0000ff' }, { rawValue: true, metadata: { label: 'L ' } }, { maxWidth: 2 }, { dim: 'parens' }]
+['txt', '', ' ', '  a  ', "a\tb\nc", "\e[31mr\e[0m b", "\e]8;;https://a.b\e\\l\e]8;;\e\\", "\e[2Jx\u009b1mq", '日本語 🎉 (x)', "\ue0a0 main", '|', '{home'].each do |value|
+  add "custom-text of #{value.inspect}", [*custom_styles.map { |style| [text(value, **style), sep, version] }, [version, sep, symbol(value)]]
+  add_power.call "custom-text of #{value.inspect}", [[text(value, backgroundColor: 'bgRed'), symbol(value, backgroundColor: 'bgBlue'), version]], columns: 80
+end
+add 'custom items without a value', [[{ type: 'custom-text' }, version], [{ type: 'custom-symbol' }, version], [{ type: 'link' }]]
+hides = { metadata: { hide: 'merge-target-hidden' } }
+chains = [true, 'no-padding'].flat_map do |merge|
+  [[symbol(merge:, **hides), empty, version], [symbol(merge:, **hides), model], [symbol(merge:), empty, version], [empty.merge(merge:), text(**hides), version], [model(merge:), text(**hides)],
+   [symbol(merge:, **hides), text(merge:, **hides), empty.merge(merge:), text(**hides), version], [symbol(merge:, **hides), text(merge:, **hides), model(merge:), symbol('☆', **hides)],
+   [empty.merge(merge:), symbol(merge:, **hides), model], [model(merge:), symbol(merge:, **hides), empty], [symbol(merge:, **hides), text(**hides)], [symbol(merge:, **hides), sep, empty, version],
+   [symbol(merge:, **hides), { type: 'flex-separator' }, empty, version], [symbol(**hides), empty, version], [version, sep, symbol(merge:, **hides), empty], [symbol(merge:, metadata: { hide: 'zero, merge-target-hidden' }), empty, sep, version],
+   [link('https://a.b', merge:, **{}), empty], [version, sep, symbol(merge:, **hides), empty, sep, model], [empty.merge(merge:), sep, symbol(**hides), model]]
+end
+chains.each_slice(6).with_index do |lines, i|
+  add "merged decorations #{i}", lines
+  add "merged decorations #{i} with padding", lines, defaultPadding: ' ', defaultSeparator: '|', env: { 'COLUMNS' => '60' }
+  add_power.call "merged decorations #{i}", lines, columns: 60
+  add_power.call "merged decorations #{i} aligned", lines, columns: 60, autoAlign: true
+end
+['https://a.b/c', ' https://a.b/c ', 'http://a.b', 'HTTPS://A.B/C', 'https://a.b/c d', "https://a.b/\e[31mx", "https://a.b/\tx", 'https://a.b/日本', 'https://日本.jp/ x', 'https://', 'https:a.b', 'https:/a.b/x y', 'a.b', 'file:///a', 'javascript:alert(1)', 'ftp://a.b', 'https://a.b:99999', 'https://u:p@a.b/', 'http://[::1]/ q', 'https://a b/', '', ' '].each do |url|
+  add "link to #{url.inspect}", [[link(url)], [link(url, ' Docs ')], [link(url, ' ')], [link(url, 'Docs', rawValue: true)], [link(url, 'a (b)', dim: 'parens', color: 'red')]]
+end
+add 'link to a URL with parentheses', [[link('https://a.b/(x)')]]
+add 'link without a URL', [[link], [link(nil, 'x')], [link(nil, 'x', rawValue: true)]]
+add 'link cut', [[link('https://a.b/c', 'a long label for a page')]], env: { 'COLUMNS' => '20' }
+
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
 timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }

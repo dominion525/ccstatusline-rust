@@ -135,6 +135,8 @@ pub struct WidgetItem {
     #[serde(default)]
     pub dim: Dim,
     pub character: Option<String>,
+    pub custom_text: Option<String>,
+    pub custom_symbol: Option<String>,
     #[serde(default)]
     pub raw_value: bool,
     #[serde(default)]

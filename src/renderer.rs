@@ -31,10 +31,44 @@ pub fn widget_texts(
     settings: &Settings,
     context: &Context,
 ) -> Vec<Option<String>> {
-    let texts = items.iter();
-    texts
+    let mut texts: Vec<_> = items
+        .iter()
         .map(|item| widget_text(item, settings, context))
-        .collect()
+        .collect();
+    hide_decorations(items, &mut texts);
+    texts
+}
+
+/// Hides decorations that go away with the widget they are merged with, where
+/// that has nothing to show.
+fn hide_decorations(items: &[WidgetItem], texts: &mut [Option<String>]) {
+    let is_separator = |item: &WidgetItem| item.is_separator() || item.is_flex_separator();
+    let is_decorative =
+        |item: &WidgetItem| widgets::get(&item.kind).is_some_and(|widget| widget.is_decorative());
+    let mut start = 0;
+    // Each chunk is a chain of merged widgets, or a separator
+    for chain in items.chunk_by(|item, next| {
+        item.merge != Merge::No && !is_separator(item) && !is_separator(next)
+    }) {
+        let texts = &mut texts[start..start + chain.len()];
+        start += chain.len();
+        for (index, item) in chain.iter().enumerate() {
+            if !is_decorative(item) || !widgets::is_hidden(item, "merge-target-hidden") {
+                continue;
+            }
+            let mut following = index + 1..chain.len();
+            let target = following
+                .find(|&other| !is_decorative(&chain[other]))
+                .or_else(|| {
+                    (0..index)
+                        .rev()
+                        .find(|&other| !is_decorative(&chain[other]))
+                });
+            if target.is_some_and(|target| texts[target].is_none()) {
+                texts[index] = None;
+            }
+        }
+    }
 }
 
 pub fn render_line(

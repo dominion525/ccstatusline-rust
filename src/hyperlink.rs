@@ -5,10 +5,15 @@ use url::Url;
 /// The text as a hyperlink. A URL with control characters or spaces could end
 /// the sequence early and start one of its own, so it gets no link.
 pub fn render(url: &str, text: &str) -> String {
-    if url.chars().any(|c| c == ' ' || c.is_control()) {
+    if !is_safe(url) {
         return text.to_owned();
     }
     format!("\x1b]8;;{url}\x1b\\{text}\x1b]8;;\x1b\\")
+}
+
+/// Whether the URL can go in a hyperlink as it is.
+pub fn is_safe(url: &str) -> bool {
+    !url.chars().any(|c| c == ' ' || c.is_control())
 }
 
 /// The URL that opens a file in an editor, by the editor's URL scheme.
