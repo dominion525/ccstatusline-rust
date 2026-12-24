@@ -111,8 +111,8 @@ fn matches_the_original() {
 
 /// Fills in what scripts/record_parity.rb left for each run.
 fn at_run_time(text: &str, root: &Path, home: &Path) -> String {
-    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
-    let now = now.as_secs() as i64;
+    let exact_now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+    let now = exact_now.as_secs() as i64;
     let text = text
         .replace("{root}", root.to_str().unwrap())
         .replace("{home}", home.to_str().unwrap());
@@ -123,7 +123,18 @@ fn at_run_time(text: &str, root: &Path, home: &Path) -> String {
     let text = fill(&text, "{day", "}", |offset| {
         iso_8601(time(offset))[..10].to_owned()
     });
-    fill(&text, "{iso", "}", |offset| iso_8601(time(offset)))
+    let text = fill(&text, "{iso", "}", |offset| iso_8601(time(offset)));
+    // Most of a second later, so that starting up doesn't change how many
+    // whole seconds are left
+    let later = exact_now + Duration::from_millis(900);
+    let (seconds, ms) = (later.as_secs() as i64, later.subsec_millis());
+    let time = |offset: &str| seconds + offset.parse::<i64>().unwrap();
+    let text = fill(&text, "\"{until", "}\"", |offset| {
+        format!("{}.{ms:03}", time(offset))
+    });
+    fill(&text, "{utc", "}", |offset| {
+        iso_8601(time(offset)).replace('Z', &format!(".{ms:03}Z"))
+    })
 }
 
 fn fill(text: &str, start: &str, end: &str, value: impl Fn(&str) -> String) -> String {

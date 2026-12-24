@@ -53,6 +53,10 @@ def at_run_time(text, root, home)
       .gsub(/"\{now([+-]\d+)\}"/) { (now.to_i + $1.to_i).to_s }
       .gsub(/\{day([+-]\d+)\}/) { (now + $1.to_i).utc.strftime('%F') }
       .gsub(/\{iso([+-]\d+)\}/) { (now + $1.to_i).utc.iso8601(3) }
+      # Most of a second later, so that starting up doesn't change how many
+      # whole seconds are left
+      .gsub(/"\{until([+-]\d+)\}"/) { format('%.3f', now.to_r + $1.to_i + 0.9r) }
+      .gsub(/\{utc([+-]\d+)\}/) { (now + $1.to_i + 0.9r).utc.iso8601(3) }
 end
 
 def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, **settings)
@@ -248,6 +252,109 @@ end
   add "every token count with output #{count.inspect} in the status", all_tokens.() + all_tokens.(metadata: { hide: 'zero' }), input: { context_window: { total_input_tokens: 1111, total_output_tokens: count } }
 end
 add 'every token count of a missing transcript', all_tokens.(), input: { **both_totals, transcript_path: '/nonexistent' }
+
+# How much of the prompt came from the cache
+caches = lambda do |options = {}, **metadata|
+  %w[hit-rate read write].flat_map { |kind| [{}, { cacheScopeSession: 'true' }].map { |scope| [{ type: "cache-#{kind}", metadata: { **metadata, **scope }, **options }] } }
+end
+turn = ->(input, creation, read) { { context_window: { current_usage: { input_tokens: input, output_tokens: 9, cache_creation_input_tokens: creation, cache_read_input_tokens: read } } } }
+in_transcript = { transcript_path: '{home}/transcript.jsonl' }
+[[500, 2000, 8000], [0, 0, 0], [500, 0, 0], [500, 2000, 0], [0, 0, 7], [1, 1, 99_999], [12_345, 678_901, 23_456_789], [1.5, 2.5, 0.5], [-5, -5, 10], ['500', '2e3', ' 8000 ']].each do |counts|
+  add "cache tokens of #{counts.inspect}", caches.() + caches.(hide: 'empty'), input: { **turn.(*counts), **in_transcript }, transcript: use.(counts[0], 9, counts[2], counts[1])
+end
+[{ rawValue: true }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 3 } }].each do |options|
+  add "cache tokens with #{JSON.generate(options)}", caches.(options), input: { **turn.(500, 2000, 8000), **in_transcript }, transcript: use.(1000, 9, 6000, 4000)
+end
+add 'cache tokens with a label', caches.(label: 'C '), input: { **turn.(500, 2000, 8000), **in_transcript }, transcript: use.(1000, 9, 6000, 4000)
+add 'cache tokens in the global formats', caches.(), input: turn.(500, 2000, 8000), numberFormat: { token: { style: 'compact' }, percent: { style: 'whole' } }
+add 'cache tokens with other values of the scope', [['false', 'TRUE', ''].map { |scope| { type: 'cache-read', metadata: { cacheScopeSession: scope } } }], input: { **turn.(500, 2000, 8000), **in_transcript }, transcript: use.(1000, 9, 6000, 4000)
+add 'cache tokens of several responses', caches.(), input: in_transcript, transcript: [use.(5, 10, 20, 30, id: 'a', stop_reason: 'end_turn'), use.(5, 10, 20, 30, id: 'a', stop_reason: 'end_turn'), use.(100, 1, 2000, 3, id: 'b', stop_reason: 'end_turn')].join("\n")
+[{}, { context_window: nil }, { context_window: {} }, { context_window: { current_usage: 5000 } }, { context_window: { current_usage: nil } }, { context_window: { current_usage: {} } }, { context_window: { current_usage: [] } }, { transcript_path: '/nonexistent' }, { transcript_path: '' }].each do |status|
+  add "cache tokens of the status #{JSON.generate(status)}", [*caches.(), *caches.(hide: 'empty'), [version]], input: { **status, version: '1' }
+end
+
+# The cache misses that Claude Code reports
+misses = %w[cache-misses last-cache-miss cache-miss-tokens]
+miss_lines = misses.flat_map { |type| [[{ type: }], [{ type:, metadata: { hide: 'zero' } }]] }
+missed = { requests: 14, misses: 2, miss_recache_tokens: 310_200, last_miss_at: '{now-210}', last_miss_cause: { causes: ['tools_changed'], tools_added: 2, tools_removed: 0 } }
+add_misses = ->(name, cache, lines = [*miss_lines, [version]]) { add "cache misses #{name}", lines, input: { prompt_cache: cache, version: '1' } }
+add_misses.('reported', { warm: true, caching_observed: true, ttl: '1h', expires_at: '{now+3000}', expected_rebuilds: 1, hit_ratio: 0.91, cache_write_tokens: 352_000, miss_causes: { tools_changed: 2 }, recache_tokens_if_cold: 45_000, **missed })
+[{ rawValue: true }, { metadata: { label: 'M ' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 3 } }].each do |options|
+  add_misses.("with #{JSON.generate(options)}", missed, misses.map { |type| [{ type:, **options }] })
+end
+add_misses.('without any', { requests: 6, misses: 0, miss_recache_tokens: 0, last_miss_at: nil, last_miss_cause: nil })
+[nil, {}, [], 5, 'x', { misses: 2 }, { requests: 14 }, { miss_recache_tokens: 5 }, { misses: '2', requests: ' 14 ' }, { misses: 2, requests: 'many' }, { misses: 'x', requests: 14, miss_recache_tokens: 7 }, { misses: true }, { misses: [], miss_recache_tokens: {} },
+ { misses: 0.5, requests: 1.25 }, { misses: -1, requests: -2, miss_recache_tokens: -1500 }, { misses: 0 }, { misses: 0, miss_recache_tokens: 9 }].each { |cache| add_misses.("of #{JSON.generate(cache)}", cache) }
+[-60, 30, 90, 3630, 7320, 90_030, 180_090].each { |age| add_misses.("#{age} seconds ago", { last_miss_at: "{now#{format('%+d', -age)}}" }, [[{ type: 'last-cache-miss' }]]) }
+['x', true].each { |time| add_misses.("at #{time.inspect}", { last_miss_at: time }) }
+[nil, [], {}, 5, 'tools_changed', { causes: [] }, { causes: nil }, { causes: 'tools_changed' }, { causes: ['tools_changed', 5] }, { causes: ['tools_changed'] }, { causes: ['tools_changed'], tools_added: 1, tools_removed: 3 }, { causes: ['tools_changed'], tools_added: 0, tools_removed: 3 },
+ { causes: ['tools_changed'], tools_added: -1, tools_removed: '2.5' }, { causes: ['tools_changed'], tools_added: 'x', tools_removed: nil }, { causes: ['system_prompt_changed'] }, { causes: ['system_prompt_changed'], system_char_delta: 120 }, { causes: ['system_prompt_changed'], system_char_delta: -120.5 },
+ { causes: ['system_prompt_changed'], system_char_delta: 0 }, { causes: %w[ttl_expired_5m system_prompt_changed likely_server_side ttl_expired_1h], tools_added: 5 }, { causes: ['ttl_expired_', 'ttl_expired', 'a__b', '', '日本_語', "ttl_expired_a\nb"] }].each do |cause|
+  add_misses.("caused by #{JSON.generate(cause)}", { last_miss_at: '{now-30}', last_miss_cause: cause }, [[{ type: 'last-cache-miss' }]])
+end
+
+# How long the cache lasts, and what an expired one costs
+timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
+timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }
+add_timer = ->(name, cache, lines = timer_lines, **options) { add "cache timer #{name}", [*lines, [version]], input: { prompt_cache: cache, transcript_path: '{home}/transcript.jsonl', version: '1' }, **options }
+answered = ->(age, **fields) { JSON.generate(type: 'assistant', timestamp: "{utc#{format('%+d', -age)}}", **fields) }
+asked = ->(content = 'x', **fields) { JSON.generate(type: 'user', message: { role: 'user', content: }, **fields) }
+used_cache = ->(read, creation) { { message: { usage: { cache_read_input_tokens: read, cache_creation_input_tokens: creation } } } }
+[-60, 0, 30, 58, 61, 146, 149, 299, 700, 720, 1790, 1800, 3599, 3600, 90_061].each do |left|
+  add_timer.("with #{left} seconds left", { expires_at: "{until#{format('%+d', left)}}" })
+  next unless [30, 146, 1790].include?(left)
+
+  %w[5m 1h 2h].each { |ttl| add_timer.("with #{left} seconds left of #{ttl}", { warm: true, caching_observed: true, ttl:, expires_at: "{until#{format('%+d', left)}}" }) }
+end
+soon = '{until+240}'
+[nil, {}, [], { warm: false }, { warm: false, expires_at: soon }, { warm: 'false', expires_at: soon }, { caching_observed: false, warm: false, expires_at: soon }, { caching_observed: 0, expires_at: soon }, { expires_at: nil }, { expires_at: 'x' }, { expires_at: 0 }, { ttl: 5, expires_at: soon }].each do |cache|
+  add_timer.("of #{JSON.generate(cache)}", cache, transcript: asked.())
+  add_timer.("of #{JSON.generate(cache)} without a transcript", cache)
+end
+glyphs = { symbolHot: 'H', symbolFresh: 'F', symbolDraining: 'D', symbolUrgent: 'U', symbolCold: 'C' }
+styled = [{ metadata: glyphs }, { metadata: glyphs.transform_values { '' } }, { rawValue: true }, { metadata: { label: 'T ' } }].map { |options| [{ type: 'cache-timer', **options }] }
+[10, 180, 260, 400].each { |age| add_timer.("styled #{age} seconds after a response", nil, styled, transcript: answered.(age)) }
+add_timer.('styled during a request', nil, styled, transcript: asked.())
+add_timer.('with other lifetimes', nil, ['7200', '6', '5', '0', '-9', 'abc', '', ' 600x', '1e3', '900.7'].map { |ttl| [{ type: 'cache-timer', metadata: { ttlSeconds: ttl } }] }, transcript: answered.(3))
+{
+  'an empty transcript' => [''],
+  'no records' => ['x', '5', 'null', '[]', '"user"', '{"type":"user"'],
+  'a response' => [asked.(), answered.(100)],
+  'a request' => [answered.(100), asked.()],
+  'a request without a message' => [answered.(100), '{"type":"user"}'],
+  'a tool result' => [answered.(100), asked.([{ type: 'tool_result', content: 'x' }])],
+  'a subagent' => [answered.(100), asked.(isSidechain: true), answered.(5, isSidechain: true)],
+  'an API error' => [answered.(100), asked.(), answered.(5, isApiErrorMessage: true)],
+  'only an API error' => [asked.(), answered.(5, isApiErrorMessage: true)],
+  'a truthy error mark' => [answered.(100), answered.(5, isApiErrorMessage: 1)],
+  'an uncached response' => [answered.(100, **used_cache.(9, 0)), asked.(), answered.(5, **used_cache.(0, 0))],
+  'only an uncached response' => [asked.(), answered.(5, **used_cache.(nil, nil))],
+  'cache reads' => [answered.(100), answered.(5, **used_cache.(9, 0))],
+  'cache writes' => [answered.(100), answered.(5, **used_cache.(0, 9))],
+  'counts that cancel out' => [answered.(100), answered.(5, **used_cache.(9, -9))],
+  'odd messages' => [answered.(100), answered.(50, message: 'x'), answered.(20, message: { usage: 5 })],
+  'an empty usage' => [answered.(100), answered.(20, message: { usage: {} }), answered.(10, message: { usage: [] })],
+  'no usage' => [answered.(100), answered.(20, message: { usage: nil })],
+  'malformed times' => [answered.(100), '{"type":"assistant","timestamp":"x"}', '{"type":"assistant","timestamp":""}', '{"type":"assistant"}'],
+  'an interruption' => [answered.(100), asked.(), asked.([{ type: 'text', text: '[Request interrupted by user]' }])],
+  'only an interruption' => [asked.(), asked.('[Request interrupted by user for tool use]')],
+  'a request after an interruption' => [answered.(100), asked.('[Request interrupted by user]'), asked.()],
+  'a local command' => [answered.(100), asked.('<local-command-caveat>x', isMeta: true), asked.(" \n<command-name>/cost"), asked.('<local-command-stdout>x'), asked.('<local-command-stderr>x')],
+  'a prompt command' => [answered.(100), asked.("<command-message>review</command-message>\n<command-name>/review"), asked.('x', isMeta: true)],
+  'a marker among other blocks' => [answered.(100), asked.([{ type: 'text', text: '[Request interrupted by user]' }, { type: 'text', text: 'x' }])],
+  'a marker in another block' => [answered.(100), asked.([{ type: 'x', text: '[Request interrupted by user]' }])],
+  'odd contents' => [answered.(100), asked.([nil])],
+  'other records' => [answered.(100), '{"type":"system","x":"user"}', '', ' ', "\u{feff}{\"type\":\"summary\",\"x\":\"assistant\"}"],
+  'byte order marks and spaces' => [answered.(100), "\u{feff} #{answered.(20)}\u00a0\r"],
+  'escapes' => [answered.(100), '{"type":"\u0075ser"}'],
+  'long records' => [answered.(100, content: 'x' * 40_000), asked.(isSidechain: true, content: 'y' * 40_000)],
+  'a long request' => [answered.(100), asked.('x' * 40_000)],
+  'a response from the future' => [answered.(-500)]
+}.each { |name, records| add_timer.("after #{name}", nil, transcript: records.join("\n")) }
+[{}, { rawValue: true }, { metadata: { label: 'I ' } }, { numberFormat: { style: 'whole' } }].each do |options|
+  add "cache if cold with #{JSON.generate(options)}", [[{ type: 'cache-if-cold', **options }]], input: { prompt_cache: { recache_tokens_if_cold: 45_000 } }
+end
+[0, -1500, '2500', nil, 'x'].each { |tokens| add "cache if cold of #{tokens.inspect}", [[{ type: 'cache-if-cold' }], [version]], input: { prompt_cache: { recache_tokens_if_cold: tokens }, version: '1' } }
 
 # The context
 context = %w[bar length percentage].map { |kind| ->(**metadata) { { type: "context-#{kind}", metadata: } } }
