@@ -52,7 +52,7 @@ pub enum RunError {
     TimedOut,
 }
 
-pub trait System {
+pub trait System: Sync {
     /// The program's standard output.
     fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError>;
     /// `None` when no response came.

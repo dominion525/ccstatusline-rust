@@ -88,26 +88,19 @@ impl ServiceStatus {
     }
 }
 
+/// The status that an earlier render was told, while it is current.
+pub fn known(system: &dyn System, needs_incidents: bool) -> Option<ServiceStatus> {
+    Lookup::new(system, needs_incidents)?.read_within(MAX_AGE)
+}
+
 /// The status, from an earlier render or the page. `None` while that fails and
 /// what is known is too old.
 pub fn load(system: &dyn System, needs_incidents: bool) -> Option<ServiceStatus> {
-    let now_ms = system.now_ms();
-    let lookup = Lookup {
-        system,
-        needs_incidents,
-        directory: system.cache_dir()?,
-        now_ms,
-        now: (now_ms / 1000.0).floor(),
-    };
-    let known = lookup.read();
-    if let Some(status) = &known
-        && lookup.is_within(status, MAX_AGE)
-    {
-        return known;
-    }
+    let lookup = Lookup::new(system, needs_incidents)?;
     lookup
-        .ask()
-        .or_else(|| known.filter(|status| lookup.is_within(status, MAX_STALE_AGE)))
+        .read_within(MAX_AGE)
+        .or_else(|| lookup.ask())
+        .or_else(|| lookup.read_within(MAX_STALE_AGE))
 }
 
 struct Lookup<'a> {
@@ -119,7 +112,18 @@ struct Lookup<'a> {
     now: f64,
 }
 
-impl Lookup<'_> {
+impl<'a> Lookup<'a> {
+    fn new(system: &'a dyn System, needs_incidents: bool) -> Option<Self> {
+        let now_ms = system.now_ms();
+        Some(Lookup {
+            system,
+            needs_incidents,
+            directory: system.cache_dir()?,
+            now_ms,
+            now: (now_ms / 1000.0).floor(),
+        })
+    }
+
     fn path(&self, extension: &str) -> PathBuf {
         self.directory.join(format!("claude-status.{extension}"))
     }
@@ -145,8 +149,9 @@ impl Lookup<'_> {
         (self.now - (ms / 1000.0).floor()).abs() < seconds
     }
 
-    fn is_within(&self, status: &ServiceStatus, seconds: f64) -> bool {
-        self.is_near(status.fetched_at, seconds)
+    fn read_within(&self, seconds: f64) -> Option<ServiceStatus> {
+        self.read()
+            .filter(|status| self.is_near(status.fetched_at, seconds))
     }
 
     fn is_recent(&self, path: &Path) -> bool {
@@ -166,7 +171,7 @@ impl Lookup<'_> {
 
     fn ask_with_claim(&self) -> Option<ServiceStatus> {
         // Another render may have finished meanwhile
-        let latest = self.read().filter(|status| self.is_within(status, MAX_AGE));
+        let latest = self.read_within(MAX_AGE);
         if latest.is_some() || self.is_recent(&self.path("lock")) {
             return latest;
         }

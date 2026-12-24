@@ -63,7 +63,13 @@ pub fn look_up(system: &dyn System, login: &Login) -> Option<Account> {
     })
 }
 
-/// The account's email address, likewise.
+/// The account's email address, from an earlier lookup.
+pub fn known_email(system: &dyn System, login: &Login) -> Option<String> {
+    Lookup::new(system, login)?.find_email()
+}
+
+/// The account's email address, from an earlier lookup or the API. `None` while
+/// that fails.
 pub fn look_up_email(system: &dyn System, login: &Login) -> Option<String> {
     let lookup = Lookup::new(system, login)?;
     lookup.find_email().or_else(|| {
