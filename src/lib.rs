@@ -7,6 +7,7 @@ pub mod color;
 pub mod context;
 mod context_window;
 pub mod credentials;
+mod custom_command;
 mod daily_spend;
 pub mod git;
 mod git_remote;

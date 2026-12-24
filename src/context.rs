@@ -1,9 +1,10 @@
 //! What a widget can draw on.
 
-use std::cell::OnceCell;
+use std::cell::{OnceCell, RefCell};
 use std::path::Path;
 
 use crate::Error;
+use crate::custom_command::{Outcome, Request, Results};
 use crate::git::Git;
 use crate::settings::Settings;
 use crate::status::StatusJson;
@@ -24,6 +25,7 @@ pub struct Context<'a> {
     pub usage: Option<Usage>,
     transcript: OnceCell<Option<Transcript>>,
     terminal_columns: OnceCell<Option<usize>>,
+    command_results: RefCell<Results>,
 }
 
 impl<'a> Context<'a> {
@@ -42,6 +44,7 @@ impl<'a> Context<'a> {
             usage: usage::load(settings, status, system)?,
             transcript: OnceCell::new(),
             terminal_columns: OnceCell::new(),
+            command_results: RefCell::default(),
         })
     }
 
@@ -49,6 +52,13 @@ impl<'a> Context<'a> {
     pub fn terminal_columns(&self) -> Option<usize> {
         let detect = || terminal_width::detect(self.system, std::process::id());
         *self.terminal_columns.get_or_init(detect)
+    }
+
+    /// Runs a command of the user's, or reuses its result as the settings say.
+    pub fn run_command(&self, request: &Request) -> Outcome {
+        let max_age_ms = self.settings.custom_command_cache_ttl_seconds * 1000.0;
+        let mut results = self.command_results.borrow_mut();
+        results.run(request, max_age_ms, self.system)
     }
 
     /// The session's transcript, if the status names one. Read on first use, as

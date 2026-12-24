@@ -2,7 +2,7 @@
 
 mod table;
 
-use crate::terminal::split_allowed_sequence;
+use crate::terminal::split_sequence;
 
 /// Takes no column by itself.
 const ZERO: u8 = 1;
@@ -213,12 +213,12 @@ fn is_flag(first: char, second: Option<char>) -> bool {
         .any(|flag| flag.as_bytes() == [first, second])
 }
 
-/// The text without color codes and hyperlinks.
-fn visible_text(text: &str) -> String {
+/// The text without escape sequences, as the original finds them.
+pub fn visible_text(text: &str) -> String {
     let mut result = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(c) = rest.chars().next() {
-        if let Some((_, after)) = split_allowed_sequence(rest) {
+        if let Some((_, after)) = split_sequence(rest) {
             rest = after;
         } else {
             result.push(c);
@@ -231,11 +231,12 @@ fn visible_text(text: &str) -> String {
 /// How the hyperlink that a sequence opens is terminated, or `Some(None)` when it
 /// closes one.
 fn link_terminator(sequence: &str) -> Option<Option<&'static str>> {
-    let (_, url) = sequence.strip_prefix("\x1b]8;")?.split_once(';')?;
-    let terminator = ["\x07", "\x1b\\"]
+    let body = (sequence.strip_prefix("\x1b]")).or_else(|| sequence.strip_prefix('\u{9d}'))?;
+    let (_, url) = body.strip_prefix("8;")?.split_once(';')?;
+    let (terminator, close) = [("\x07", "\x07"), ("\x1b\\", "\x1b\\"), ("\u{9c}", "\x1b\\")]
         .into_iter()
-        .find(|terminator| url.ends_with(terminator))?;
-    Some((url != terminator).then_some(terminator))
+        .find(|(terminator, _)| url.ends_with(terminator))?;
+    Some((url != terminator).then_some(close))
 }
 
 /// The columns that text takes. Color codes and hyperlinks take none.
@@ -280,21 +281,25 @@ pub fn truncate(text: &str, columns: usize) -> String {
     if columns <= ELLIPSIS.len() {
         return ".".repeat(columns);
     }
+    cut(text, columns - ELLIPSIS.len()) + ELLIPSIS
+}
 
+/// The same without dots.
+pub fn cut(text: &str, columns: usize) -> String {
     // Clusters are found in the visible text, as a code can stand inside one
     let visible = visible_text(text);
     let mut clusters = visible.as_str();
-    let mut columns_left = columns - ELLIPSIS.len();
+    let mut columns_left = columns;
     let mut cluster_bytes_left = 0;
     let mut open_link = None;
     let mut result = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(c) = rest.chars().next() {
-        if let Some((sequence, after)) = split_allowed_sequence(rest) {
-            if let Some(link) = link_terminator(&sequence) {
+        if let Some((sequence, after)) = split_sequence(rest) {
+            if let Some(link) = link_terminator(sequence) {
                 open_link = link;
             }
-            result.push_str(&sequence);
+            result.push_str(sequence);
             rest = after;
             continue;
         }
@@ -315,7 +320,7 @@ pub fn truncate(text: &str, columns: usize) -> String {
         result.push_str("\x1b]8;;");
         result.push_str(terminator);
     }
-    result + ELLIPSIS
+    result
 }
 
 /// Ported from src/utils/__tests__/ansi-width.test.ts and the width tests in

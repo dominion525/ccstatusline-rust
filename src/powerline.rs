@@ -9,7 +9,8 @@ use std::ops::RangeInclusive;
 use crate::color::{self, ColorLevel, ansi_code};
 use crate::gradient::{Gradient, is_gradient};
 use crate::renderer::{
-    active_override, colors_only_its_runs, default_color, non_empty, padding_sides,
+    active_override, colors_only_its_runs, default_color, has_own_colors, non_empty, padding_sides,
+    resume_style,
 };
 use crate::settings::{Dim, Merge, PowerlineConfig, Settings, WidgetItem};
 use crate::terminal_width;
@@ -20,6 +21,7 @@ const DIM: &str = "\x1b[2m";
 const END_INTENSITY: &str = "\x1b[22m";
 const END_DIM_ONLY: &str = "\x1b[22;1m";
 const END_FOREGROUND: &str = "\x1b[39m";
+const END_ALL: &str = "\x1b[0m";
 const END_BACKGROUND: &str = "\x1b[49m";
 
 /// A widget that renders something.
@@ -118,7 +120,9 @@ impl<'a> Powerline<'a> {
             self.push_block(result, block, colors[i], gradient.as_mut());
             // Bold goes on through what follows, dim doesn't
             let bold_goes_on = has_separator || has_end_cap;
-            if dim && bold && bold_goes_on {
+            if self.shows_own_colors(block.item) {
+                // The block ended with a full reset
+            } else if dim && bold && bold_goes_on {
                 result.push_str(END_DIM_ONLY);
             } else if dim || (bold && !bold_goes_on) {
                 result.push_str(END_INTENSITY);
@@ -189,6 +193,12 @@ impl<'a> Powerline<'a> {
         })
     }
 
+    /// Whether the item's text is in its own colors, which a color for everything
+    /// replaces.
+    fn shows_own_colors(&self, item: &WidgetItem) -> bool {
+        has_own_colors(item) && active_override(&self.settings.override_foreground_color).is_none()
+    }
+
     fn code(&self, color: Option<&str>, background: bool) -> String {
         color.map_or_else(String::new, |name| {
             ansi_code(name, self.settings.color_level, background)
@@ -209,13 +219,18 @@ impl<'a> Powerline<'a> {
         if block.item.dim == Dim::All {
             result.push_str(DIM);
         }
+        let shows_own_colors = self.shows_own_colors(block.item);
         let foreground = match gradient {
-            Some(_) => String::new(),
-            None => self.code(colors.foreground, false),
+            None if !shows_own_colors => self.code(colors.foreground, false),
+            _ => String::new(),
         };
         result.push_str(&foreground);
         result.push_str(&self.code(colors.background, true));
         let mut content = Cow::Borrowed(&block.content);
+        if shows_own_colors {
+            let (item, background) = (block.item, colors.background);
+            content = Cow::Owned(resume_style(&content, item, background, self.settings));
+        }
         if block.item.dim == Dim::Parentheses {
             content = Cow::Owned(color::dim_parentheses(&content, bold));
         }
@@ -225,6 +240,10 @@ impl<'a> Powerline<'a> {
         match gradient {
             Some(gradient) => result.push_str(&gradient.paint(&content, self.settings.color_level)),
             None => result.push_str(&content),
+        }
+        if shows_own_colors {
+            result.push_str(END_ALL);
+            return;
         }
         result.push_str(END_BACKGROUND);
         result.push_str(END_FOREGROUND);

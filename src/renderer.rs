@@ -6,7 +6,7 @@ use crate::color::{self, Style};
 use crate::context::Context;
 use crate::gradient::{Gradient, is_gradient};
 use crate::js;
-use crate::settings::{Merge, PaddingSide, Settings, WidgetItem};
+use crate::settings::{Dim, Merge, PaddingSide, Settings, WidgetItem};
 use crate::terminal;
 use crate::terminal_width;
 use crate::widgets;
@@ -115,7 +115,8 @@ fn widget_text(item: &WidgetItem, settings: &Settings, context: &Context) -> Opt
     }
     // A color for everything replaces the widget's own as well
     let is_overridden = active_override(&settings.override_foreground_color).is_some();
-    Some(if is_overridden && widget.colors_only_its_runs(&item) {
+    let has_colors = widget.colors_only_its_runs(&item) || widget.has_own_colors(&item);
+    Some(if is_overridden && has_colors {
         terminal::strip_colors(&text)
     } else {
         text
@@ -154,15 +155,22 @@ fn build_elements<'a>(
                 merges_with_next: false,
             });
         } else if let Some(text) = &texts[index] {
+            let has_own_colors = has_own_colors(item);
+            let text = if has_own_colors {
+                Cow::Owned(fit_own_colors(text, item, settings))
+            } else {
+                Cow::Borrowed(text)
+            };
+            let foreground = item.color.as_deref().or(default_color(item));
             let style = Style {
-                foreground: item.color.as_deref().or(default_color(item)),
+                foreground: foreground.filter(|_| !has_own_colors),
                 background: item.background_color.as_deref(),
                 bold: item.bold,
                 dim: item.dim,
                 keeps_colored_runs: colors_only_its_runs(item),
             };
             elements.push(Element {
-                content: apply_style(text, style, settings),
+                content: apply_style(&text, style, settings),
                 item,
                 merges_with_next: merge_goes_on(items, texts, index),
             });
@@ -175,6 +183,38 @@ fn build_elements<'a>(
         elements.pop();
     }
     elements
+}
+
+/// Text with colors of its own, cut to the item's width and with the item's style
+/// going on after each reset.
+fn fit_own_colors(text: &str, item: &WidgetItem, settings: &Settings) -> String {
+    let columns = item.max_width.filter(|columns| *columns > 0.0);
+    let columns = columns.map(|columns| columns as usize);
+    let text = match columns.filter(|columns| width::of(text) > *columns) {
+        Some(columns) => Cow::Owned(width::cut(text, columns)),
+        None => Cow::Borrowed(text),
+    };
+    resume_style(&text, item, background(item, settings), settings)
+}
+
+/// Goes on with the item's style after each reset in text with colors of its own.
+pub fn resume_style(
+    text: &str,
+    item: &WidgetItem,
+    background: Option<&str>,
+    settings: &Settings,
+) -> String {
+    let code = |name| color::ansi_code(name, settings.color_level, true);
+    color::resume_after_resets(
+        text,
+        &background.map_or_else(String::new, code),
+        settings.global_bold || item.bold,
+        item.dim == Dim::All,
+    )
+}
+
+fn background<'a>(item: &'a WidgetItem, settings: &'a Settings) -> Option<&'a str> {
+    active_override(&settings.override_background_color).or(item.background_color.as_deref())
 }
 
 /// Whether the item is merged with what follows. Merging ends at a widget that
@@ -398,6 +438,10 @@ fn apply_style(text: &str, style: Style, settings: &Settings) -> String {
 
 pub fn default_color(item: &WidgetItem) -> Option<&'static str> {
     widgets::get(&item.kind).map(|widget| widget.default_color())
+}
+
+pub fn has_own_colors(item: &WidgetItem) -> bool {
+    widgets::get(&item.kind).is_some_and(|widget| widget.has_own_colors(item))
 }
 
 pub fn colors_only_its_runs(item: &WidgetItem) -> bool {

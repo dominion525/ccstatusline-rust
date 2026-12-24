@@ -108,6 +108,46 @@ fn skip_sequence(text: &str) -> &str {
     }
 }
 
+/// The escape sequence at the start of the text and the text after it, as the
+/// original finds them to measure text. Of the 8-bit forms it knows two.
+pub fn split_sequence(text: &str) -> Option<(&str, &str)> {
+    let (introducer, body) = match text.chars().next()? {
+        ESC | '\u{9b}' | '\u{9d}' => split_introducer(text).unwrap_or((ESC, "")),
+        _ => return None,
+    };
+    let after = |found: Option<usize>| match found {
+        Some(at) => {
+            let mut rest = body[at..].chars();
+            rest.next();
+            rest.as_str()
+        }
+        None => "",
+    };
+    let rest = match introducer {
+        '[' => after(body.find(|c| matches!(c, '@'..='~'))),
+        ']' => {
+            let end = body
+                .char_indices()
+                .find(|&(at, c)| matches!(c, BEL | C1_ST) || body[at..].starts_with("\x1b\\"));
+            let rest = after(end.map(|(at, _)| at));
+            match end {
+                Some((_, ESC)) => &rest[1..],
+                _ => rest,
+            }
+        }
+        _ => skip_sequence(text),
+    };
+    Some(text.split_at(text.len() - rest.len()))
+}
+
+/// Whether the text has a color code.
+pub fn has_colors(text: &str) -> bool {
+    text.match_indices([ESC, '\u{9b}']).any(|(at, _)| {
+        split_allowed_sequence(&text[at..])
+            .is_some_and(|(sequence, _)| sequence.starts_with("\x1b["))
+    })
+}
+
 /// The text without any escape sequences.
 pub fn strip_sequences(text: &str) -> String {
     let mut result = String::with_capacity(text.len());

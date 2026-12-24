@@ -22,8 +22,17 @@ pub fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
 /// costs what was new. Also removes the temporary files of renders that ended
 /// before they could.
 pub fn replace(path: &Path, content: &str, now_ms: f64) {
+    replace_by(path, now_ms, |temporary| fs::write(temporary, content));
+}
+
+/// The same for a file that only the user can read.
+pub fn replace_private(path: &Path, content: &str, now_ms: f64) {
+    replace_by(path, now_ms, |temporary| create_private(temporary, content));
+}
+
+fn replace_by(path: &Path, now_ms: f64, write: impl Fn(&Path) -> io::Result<()>) {
     let temporary = with_suffix(path, &format!(".{}.tmp", std::process::id()));
-    let written = fs::write(&temporary, content).and_then(|()| fs::rename(&temporary, path));
+    let written = write(&temporary).and_then(|()| fs::rename(&temporary, path));
     if written.is_err() {
         let _ = fs::remove_file(&temporary);
     }
@@ -67,6 +76,16 @@ pub fn update<T>(path: &Path, now_ms: f64, update: impl FnOnce() -> T) -> Option
         let _ = fs::remove_file(lock);
     }
     Some(result)
+}
+
+/// Creates a directory that only the user can use, and those above it, unless it
+/// exists.
+pub fn create_private_directory(path: &Path) -> io::Result<()> {
+    let mut builder = fs::DirBuilder::new();
+    builder.recursive(true);
+    #[cfg(unix)]
+    std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
+    builder.create(path)
 }
 
 /// Creates a file that only the user can read. Fails if there is one.

@@ -233,6 +233,72 @@ pub fn apply(text: &str, style: Style, level: ColorLevel) -> String {
     result
 }
 
+/// Goes on with the background, bold and dim after each code in the text that ends
+/// them.
+pub fn resume_after_resets(text: &str, background: &str, bold: bool, dim: bool) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(at) = rest.find('\x1b') {
+        let (before, code) = rest.split_at(at);
+        result.push_str(before);
+        let Some((sequence, after)) = split_allowed_sequence(code) else {
+            result.push('\x1b');
+            rest = &code[1..];
+            continue;
+        };
+        result.push_str(&sequence);
+        if let Some(parameters) = sequence.strip_prefix("\x1b[") {
+            let ends = Ends::of(parameters.trim_end_matches('m'));
+            result.push_str(if bold && ends.bold { "\x1b[1m" } else { "" });
+            result.push_str(if dim && ends.dim { "\x1b[2m" } else { "" });
+            result.push_str(if ends.background { background } else { "" });
+        }
+        rest = after;
+    }
+    result + rest
+}
+
+/// What a color code leaves turned off.
+#[derive(Default)]
+struct Ends {
+    background: bool,
+    bold: bool,
+    dim: bool,
+}
+
+impl Ends {
+    fn of(parameters: &str) -> Self {
+        let mut ends = Ends::default();
+        let mut fields = parameters.split(';');
+        while let Some(field) = fields.next() {
+            let parameter = js::parse_int(if field.is_empty() { "0" } else { field });
+            match parameter {
+                Some(0) => {
+                    ends = Ends {
+                        background: true,
+                        bold: true,
+                        dim: true,
+                    }
+                }
+                Some(1) => ends.bold = false,
+                Some(2) => ends.dim = false,
+                Some(22) => (ends.bold, ends.dim) = (true, true),
+                Some(40..=48 | 100..=107) => ends.background = false,
+                Some(49) => ends.background = true,
+                _ => {}
+            }
+            // The color itself follows, unless it is in the same field
+            if matches!(parameter, Some(38 | 48 | 58)) && !field.contains(':') {
+                let is_palette = fields.next().and_then(js::parse_int) == Some(5);
+                for _ in 0..if is_palette { 1 } else { 3 } {
+                    fields.next();
+                }
+            }
+        }
+        ends
+    }
+}
+
 /// Goes on with the foreground where a colored part of the text ends.
 pub fn resume_after_runs(text: &str, foreground: &str) -> String {
     text.replace("\x1b[39m", foreground)

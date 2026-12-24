@@ -501,6 +501,49 @@ add 'link to a URL with parentheses', [[link('https://a.b/(x)')]]
 add 'link without a URL', [[link], [link(nil, 'x')], [link(nil, 'x', rawValue: true)]]
 add 'link cut', [[link('https://a.b/c', 'a long label for a page')]], env: { 'COLUMNS' => '20' }
 
+# Commands of the user's. The time limit leaves room for a busy machine
+def command(path, **options) = { type: 'custom-command', commandPath: path, timeout: 20_000, **options }
+kept = { preserveColors: true }
+{
+  'the input' => ['cat', { model: { id: 'x', display_name: 'O"\\/' }, version: '1', cost: { total_cost_usd: 1.5 }, extra: [1, nil, true, {}, []], "é\u007f\u0001\n" => '日本 🎉' }],
+  'input with whitespace and numbers' => ['cat', %({ "version" : "1",\n "a": [1.0, -0.0, -2.50, 1e3, 1e21, 1.5e-7, 12345678901234567890, 0.1], "b":"\\u0041\\/\\u00e9", "c":{ } })],
+  'a terminal width in the input' => ['cat', '{"terminal_width":{"a":[1]},"version":"1"}'],
+  'an empty input' => ['cat', '{}']
+}.each { |name, (path, input)| add "custom-command with #{name}", [[command(path)]], input:, env: { 'COLUMNS' => '900' } }
+endings = ['echo ok', "printf '  a b \\n\\n'", 'true', 'echo out; echo err >&2; exit 3', '/nonexistent/x', 'kill -9 $$', 'kill -TERM $$', 'kill -HUP $$', 'exit 256', 'echo "$COLUMNS"', 'echo "unclosed', "printf 'a\\nb'", "printf '\\377x\\357\\273\\277'", "printf 'a\\tb'"]
+add 'custom-command endings', endings.map { [command(_1), sep, version] }
+add 'custom-command endings with colors kept', endings.map { [command(_1, **kept, color: 'red'), sep, version] }
+add 'custom-command without a command', [[{ type: 'custom-command' }, sep, version], [command('')], [version]]
+add 'custom-command over its time', [[command('echo a; sleep 9', timeout: 300)], [command('echo a; sleep 9 & exit 0', timeout: 300)], [command('sleep 9 & exit 3', timeout: 300)]]
+add 'custom-command without a time limit', [[command('echo a', timeout: 0)], [command('echo a', timeout: -1)]]
+add 'custom-command with much output', [[command("head -c 1048576 /dev/zero | tr '\\0' x", maxWidth: 20)], [command("head -c 1048577 /dev/zero | tr '\\0' x")]]
+counter = 'echo >> "$HOME/runs"; wc -l < "$HOME/runs" | tr -d " "'
+[nil, 0, 5, 60].each do |ttl|
+  add "custom-command reused for #{ttl.inspect}", [[command(counter), sep, command(counter), sep, command(counter, timeout: 19_000)]], **{ customCommandCacheTtlSeconds: ttl }.compact
+  add "custom-command of a session reused for #{ttl.inspect}", [[command(counter), sep, command(counter), sep, command(counter, timeout: 19_000)]], input: { version: '1', session_id: 's' }, **{ customCommandCacheTtlSeconds: ttl }.compact
+end
+colored = {
+  'a color' => '\033[31mred\033[0m rest', 'an open color' => '\033[32;1mopen', 'its default color' => '\033[31mred\033[39m rest', 'a background' => '\033[41mred\033[49m rest\033[m end',
+  'many codes' => '\033[1;31mA\033[22mB\033[0;1mC\033[2mD\033[0;44mE\033[38;5;0mF\033[48;5;49mG\033[38;2;0;0;22mH\033[38:5:0mI\033[48:2::0:0:0mJ\033[4:3mK\033[58;5;0mL\033[;mM\033[1;0mN\033[49;42mO\033[0 qP',
+  'an 8-bit color' => '\302\23331mred\302\2330m rest', 'tput' => '\033[32mOK\033(B\033[m done', 'a link' => '\033]8;;https://a.b/c\033\\\\link (x)\033]8;;\033\\\\ rest', 'an 8-bit link' => '\302\2358;;https://a.b\302\234link text\302\2358;;\302\234 rest',
+  'a BEL link' => '\033]8;;https://a.b\007a long link text\033]8;;\007 rest', 'no text' => '\033[32m\033[0m', 'only a link' => '\033]8;;https://a.b\033\\\\\033]8;;\033\\\\', 'other controls' => '\033[2Ja\033]0;title\007b\033Pq#0\033\\\\c\033=d\033#8e\302\220x\302\234f\bg\rh',
+  'an unclosed sequence' => 'ab\033]0;title', 'an unclosed code' => 'ab\033[31', 'an ESC at the end' => 'ab\033', 'a code across text' => 'a\033[日本語m b', 'wide text' => '\033[33m日本語の長い文字列\033[0m', 'emoji' => '\033[33m🎉👩‍💻❤\033[31m️ x\033[0m', 'lines' => 'a\033[31m\nb\033[0m c'
+}
+item_styles = [{}, { color: 'blue', backgroundColor: 'bgYellow' }, { bold: true, dim: true, backgroundColor: 'ansi256:20' }, { dim: 'parens', bold: true }, { color: 'gradient:ff0000,0000ff' }]
+colored.each do |name, text|
+  path = "printf '#{text.gsub(/[\u0080-\u{10ffff}]/) { |c| c.bytes.map { format('\\%03o', _1) }.join }}'"
+  lines = item_styles.map { |style| [command(path, **kept, **style), sep, version] } + [[command(path), sep, version], *[1, 3, 4, 7, 12].flat_map { |maxWidth| [[command(path, **kept, maxWidth:, color: 'red'), version], [command(path, maxWidth:), version]] }]
+  add "custom-command printing #{name}", lines
+  add "custom-command printing #{name}, styled", lines, overrideForegroundColor: 'green', overrideBackgroundColor: 'bgBlue', globalBold: true, defaultPadding: ' '
+  add "custom-command printing #{name}, in basic colors", lines.first(5), colorLevel: 1, inheritSeparatorColors: true, globalBold: true
+  add "custom-command printing #{name}, in a gradient", lines.first(5), overrideForegroundColor: 'gradient:ff0000,0000ff'
+  add "custom-command printing #{name}, cut", lines.first(5), env: { 'COLUMNS' => '13' }
+  add_power.call "custom-command printing #{name}", lines.first(7), columns: 60
+  add_power.call "custom-command printing #{name}, in a theme", lines.first(5) + [[version, command(path, **kept, bold: true)]], columns: 60, theme: 'nord', autoAlign: true, endCaps: ["\ue0b4"]
+  add_power.call "custom-command printing #{name}, overridden", lines.first(5), columns: 60, settings: { overrideForegroundColor: 'gradient:ff0000,0000ff', globalBold: true }
+end
+["\e[31m:\e[0m", "\e]0;t\a|", "a\eb", "\e(B:"].each { |c| add "control sequences in the separator #{c.inspect} of a cut line", [[model, sep(c), version, sep(c), model]], env: { 'COLUMNS' => '30' } }
+
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
 timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }

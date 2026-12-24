@@ -39,6 +39,9 @@ pub struct StatusJson {
     pub prompt_cache: Option<PromptCache>,
     #[serde(default, deserialize_with = "nullable_object")]
     effort: Option<Effort>,
+    /// As it arrived.
+    #[serde(skip)]
+    source: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -478,7 +481,18 @@ impl StatusJson {
         if !value.is_object() {
             return Err(Error::InvalidStatus("expected an object".into()));
         }
-        serde_json::from_value(value).map_err(|error| Error::InvalidStatus(error.to_string()))
+        let status: StatusJson = serde_json::from_value(value)
+            .map_err(|error| Error::InvalidStatus(error.to_string()))?;
+        Ok(StatusJson {
+            source: input.to_owned(),
+            ..status
+        })
+    }
+
+    /// The JSON as it arrived, with the terminal's width if that is known.
+    pub fn with_terminal_width(&self, columns: Option<usize>) -> String {
+        let width = columns.map(|columns| ("terminal_width", columns.to_string()));
+        json::stringify_again(&self.source, width).unwrap_or_default()
     }
 }
 

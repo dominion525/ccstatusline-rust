@@ -12,6 +12,7 @@ mod compaction_counter;
 mod context_usage;
 mod current_dir;
 mod custom;
+mod custom_command;
 mod environment;
 mod extra_usage;
 mod git_branch;
@@ -59,6 +60,10 @@ pub trait Widget {
     fn colors_only_its_runs(&self, _item: &WidgetItem) -> bool {
         false
     }
+    /// Whether the text has colors of its own, which replace the item's.
+    fn has_own_colors(&self, _item: &WidgetItem) -> bool {
+        false
+    }
     /// Whether it only decorates the widget it is merged with.
     fn is_decorative(&self) -> bool {
         false
@@ -91,6 +96,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "current-working-dir" => Some(&current_dir::CurrentWorkingDir),
         "free-memory" => Some(&environment::FreeMemory),
         "terminal-width" => Some(&environment::TerminalWidth),
+        "custom-command" => Some(&custom_command::CustomCommand),
         "custom-symbol" => Some(&Custom::Symbol),
         "custom-text" => Some(&Custom::Text),
         "link" => Some(&custom::Link),
@@ -178,7 +184,6 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "custom-command",
     "claude-account-email",
     "claude-status",
     "git-pr",
@@ -384,6 +389,7 @@ mod tests {
             "thinking-effort",
             "compaction-counter",
             "session-name",
+            "custom-command",
             "custom-symbol",
             "custom-text",
             "link",
