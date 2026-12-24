@@ -35,6 +35,21 @@ pub struct StatusJson {
 /// ignores any of it that has an unknown form, instead of the whole status.
 #[derive(Debug, Deserialize)]
 pub struct PromptCache {
+    /// Whether it still holds the conversation.
+    #[serde(default, deserialize_with = "tolerant")]
+    pub warm: Option<bool>,
+    /// Whether the session used it at all.
+    #[serde(default, deserialize_with = "tolerant")]
+    pub caching_observed: Option<bool>,
+    /// `5m` or `1h`.
+    #[serde(default, deserialize_with = "tolerant")]
+    pub ttl: Option<String>,
+    /// In seconds since the Unix epoch.
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub expires_at: Option<f64>,
+    /// What the next request writes to it if it has expired by then.
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub recache_tokens_if_cold: Option<f64>,
     #[serde(default, deserialize_with = "tolerant_number")]
     pub requests: Option<f64>,
     #[serde(default, deserialize_with = "tolerant_number")]

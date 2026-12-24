@@ -53,6 +53,10 @@ def at_run_time(text, root, home)
       .gsub(/"\{now([+-]\d+)\}"/) { (now.to_i + $1.to_i).to_s }
       .gsub(/\{day([+-]\d+)\}/) { (now + $1.to_i).utc.strftime('%F') }
       .gsub(/\{iso([+-]\d+)\}/) { (now + $1.to_i).utc.iso8601(3) }
+      # Most of a second later, so that starting up doesn't change how many
+      # whole seconds are left
+      .gsub(/"\{until([+-]\d+)\}"/) { format('%.3f', now.to_r + $1.to_i + 0.9r) }
+      .gsub(/\{utc([+-]\d+)\}/) { (now + $1.to_i + 0.9r).utc.iso8601(3) }
 end
 
 def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, **settings)
@@ -288,6 +292,69 @@ add_misses.('without any', { requests: 6, misses: 0, miss_recache_tokens: 0, las
  { causes: ['system_prompt_changed'], system_char_delta: 0 }, { causes: %w[ttl_expired_5m system_prompt_changed likely_server_side ttl_expired_1h], tools_added: 5 }, { causes: ['ttl_expired_', 'ttl_expired', 'a__b', '', '日本_語', "ttl_expired_a\nb"] }].each do |cause|
   add_misses.("caused by #{JSON.generate(cause)}", { last_miss_at: '{now-30}', last_miss_cause: cause }, [[{ type: 'last-cache-miss' }]])
 end
+
+# How long the cache lasts, and what an expired one costs
+timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
+timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }
+add_timer = ->(name, cache, lines = timer_lines, **options) { add "cache timer #{name}", [*lines, [version]], input: { prompt_cache: cache, transcript_path: '{home}/transcript.jsonl', version: '1' }, **options }
+answered = ->(age, **fields) { JSON.generate(type: 'assistant', timestamp: "{utc#{format('%+d', -age)}}", **fields) }
+asked = ->(content = 'x', **fields) { JSON.generate(type: 'user', message: { role: 'user', content: }, **fields) }
+used_cache = ->(read, creation) { { message: { usage: { cache_read_input_tokens: read, cache_creation_input_tokens: creation } } } }
+[-60, 0, 30, 58, 61, 146, 149, 299, 700, 720, 1790, 1800, 3599, 3600, 90_061].each do |left|
+  add_timer.("with #{left} seconds left", { expires_at: "{until#{format('%+d', left)}}" })
+  next unless [30, 146, 1790].include?(left)
+
+  %w[5m 1h 2h].each { |ttl| add_timer.("with #{left} seconds left of #{ttl}", { warm: true, caching_observed: true, ttl:, expires_at: "{until#{format('%+d', left)}}" }) }
+end
+soon = '{until+240}'
+[nil, {}, [], { warm: false }, { warm: false, expires_at: soon }, { warm: 'false', expires_at: soon }, { caching_observed: false, warm: false, expires_at: soon }, { caching_observed: 0, expires_at: soon }, { expires_at: nil }, { expires_at: 'x' }, { expires_at: 0 }, { ttl: 5, expires_at: soon }].each do |cache|
+  add_timer.("of #{JSON.generate(cache)}", cache, transcript: asked.())
+  add_timer.("of #{JSON.generate(cache)} without a transcript", cache)
+end
+glyphs = { symbolHot: 'H', symbolFresh: 'F', symbolDraining: 'D', symbolUrgent: 'U', symbolCold: 'C' }
+styled = [{ metadata: glyphs }, { metadata: glyphs.transform_values { '' } }, { rawValue: true }, { metadata: { label: 'T ' } }].map { |options| [{ type: 'cache-timer', **options }] }
+[10, 180, 260, 400].each { |age| add_timer.("styled #{age} seconds after a response", nil, styled, transcript: answered.(age)) }
+add_timer.('styled during a request', nil, styled, transcript: asked.())
+add_timer.('with other lifetimes', nil, ['7200', '6', '5', '0', '-9', 'abc', '', ' 600x', '1e3', '900.7'].map { |ttl| [{ type: 'cache-timer', metadata: { ttlSeconds: ttl } }] }, transcript: answered.(3))
+{
+  'an empty transcript' => [''],
+  'no records' => ['x', '5', 'null', '[]', '"user"', '{"type":"user"'],
+  'a response' => [asked.(), answered.(100)],
+  'a request' => [answered.(100), asked.()],
+  'a request without a message' => [answered.(100), '{"type":"user"}'],
+  'a tool result' => [answered.(100), asked.([{ type: 'tool_result', content: 'x' }])],
+  'a subagent' => [answered.(100), asked.(isSidechain: true), answered.(5, isSidechain: true)],
+  'an API error' => [answered.(100), asked.(), answered.(5, isApiErrorMessage: true)],
+  'only an API error' => [asked.(), answered.(5, isApiErrorMessage: true)],
+  'a truthy error mark' => [answered.(100), answered.(5, isApiErrorMessage: 1)],
+  'an uncached response' => [answered.(100, **used_cache.(9, 0)), asked.(), answered.(5, **used_cache.(0, 0))],
+  'only an uncached response' => [asked.(), answered.(5, **used_cache.(nil, nil))],
+  'cache reads' => [answered.(100), answered.(5, **used_cache.(9, 0))],
+  'cache writes' => [answered.(100), answered.(5, **used_cache.(0, 9))],
+  'counts that cancel out' => [answered.(100), answered.(5, **used_cache.(9, -9))],
+  'odd messages' => [answered.(100), answered.(50, message: 'x'), answered.(20, message: { usage: 5 })],
+  'an empty usage' => [answered.(100), answered.(20, message: { usage: {} }), answered.(10, message: { usage: [] })],
+  'no usage' => [answered.(100), answered.(20, message: { usage: nil })],
+  'malformed times' => [answered.(100), '{"type":"assistant","timestamp":"x"}', '{"type":"assistant","timestamp":""}', '{"type":"assistant"}'],
+  'an interruption' => [answered.(100), asked.(), asked.([{ type: 'text', text: '[Request interrupted by user]' }])],
+  'only an interruption' => [asked.(), asked.('[Request interrupted by user for tool use]')],
+  'a request after an interruption' => [answered.(100), asked.('[Request interrupted by user]'), asked.()],
+  'a local command' => [answered.(100), asked.('<local-command-caveat>x', isMeta: true), asked.(" \n<command-name>/cost"), asked.('<local-command-stdout>x'), asked.('<local-command-stderr>x')],
+  'a prompt command' => [answered.(100), asked.("<command-message>review</command-message>\n<command-name>/review"), asked.('x', isMeta: true)],
+  'a marker among other blocks' => [answered.(100), asked.([{ type: 'text', text: '[Request interrupted by user]' }, { type: 'text', text: 'x' }])],
+  'a marker in another block' => [answered.(100), asked.([{ type: 'x', text: '[Request interrupted by user]' }])],
+  'odd contents' => [answered.(100), asked.([nil])],
+  'other records' => [answered.(100), '{"type":"system","x":"user"}', '', ' ', "\u{feff}{\"type\":\"summary\",\"x\":\"assistant\"}"],
+  'byte order marks and spaces' => [answered.(100), "\u{feff} #{answered.(20)}\u00a0\r"],
+  'escapes' => [answered.(100), '{"type":"\u0075ser"}'],
+  'long records' => [answered.(100, content: 'x' * 40_000), asked.(isSidechain: true, content: 'y' * 40_000)],
+  'a long request' => [answered.(100), asked.('x' * 40_000)],
+  'a response from the future' => [answered.(-500)]
+}.each { |name, records| add_timer.("after #{name}", nil, transcript: records.join("\n")) }
+[{}, { rawValue: true }, { metadata: { label: 'I ' } }, { numberFormat: { style: 'whole' } }].each do |options|
+  add "cache if cold with #{JSON.generate(options)}", [[{ type: 'cache-if-cold', **options }]], input: { prompt_cache: { recache_tokens_if_cold: 45_000 } }
+end
+[0, -1500, '2500', nil, 'x'].each { |tokens| add "cache if cold of #{tokens.inspect}", [[{ type: 'cache-if-cold' }], [version]], input: { prompt_cache: { recache_tokens_if_cold: tokens }, version: '1' } }
 
 # The context
 context = %w[bar length percentage].map { |kind| ->(**metadata) { { type: "context-#{kind}", metadata: } } }

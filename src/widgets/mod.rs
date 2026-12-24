@@ -2,6 +2,7 @@
 
 mod block_forecast;
 mod block_timer;
+mod cache_expiry;
 mod cache_misses;
 mod cache_tokens;
 mod context_usage;
@@ -28,6 +29,7 @@ mod usage_time;
 mod version;
 mod worktree_name;
 
+use cache_expiry::{CacheIfCold, CacheTimer};
 use cache_misses::CacheMisses;
 use cache_tokens::CacheTokens;
 use extra_usage::ExtraUsageWidget;
@@ -53,9 +55,11 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "block-limit-timer" => Some(&limit_timer::SESSION),
         "block-timer" => Some(&block_timer::BlockTimer),
         "cache-hit-rate" => Some(&CacheTokens::HitRate),
+        "cache-if-cold" => Some(&CacheIfCold),
         "cache-miss-tokens" => Some(&CacheMisses::Tokens),
         "cache-misses" => Some(&CacheMisses::Count),
         "cache-read" => Some(&CacheTokens::Read),
+        "cache-timer" => Some(&CacheTimer),
         "cache-write" => Some(&CacheTokens::Write),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
@@ -157,8 +161,6 @@ const UNPORTED: &[&str] = &[
     "worktree-branch",
     "worktree-original-branch",
     "compaction-counter",
-    "cache-timer",
-    "cache-if-cold",
     "git-pr",
 ];
 
@@ -281,10 +283,12 @@ mod tests {
             "block-limit-timer",
             "block-timer",
             "cache-hit-rate",
+            "cache-if-cold",
             "cache-miss-tokens",
             "cache-misses",
             "cache-read",
             "last-cache-miss",
+            "cache-timer",
             "cache-write",
             "context-bar",
             "context-length",

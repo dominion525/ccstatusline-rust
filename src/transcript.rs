@@ -1,6 +1,7 @@
 //! What the transcript Claude Code keeps of a session tells: one JSON record a
 //! line.
 
+mod cache;
 mod speed;
 
 use std::collections::{HashMap, HashSet};
@@ -16,6 +17,7 @@ use serde_json::Value;
 use crate::js;
 use crate::json;
 
+pub use cache::{CacheUse, last_cache_use};
 use speed::{Collector, collect_agent_ids, subagent_transcripts};
 pub use speed::{SpeedLog, SpeedMetrics};
 
