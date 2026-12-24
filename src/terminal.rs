@@ -108,6 +108,39 @@ fn skip_sequence(text: &str) -> &str {
     }
 }
 
+/// The text without any escape sequences.
+pub fn strip_sequences(text: &str) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(c) = rest.chars().next() {
+        if c == ESC || c1_introducer(c).is_some() {
+            rest = skip_sequence(rest);
+        } else {
+            result.push(c);
+            rest = &rest[c.len_utf8()..];
+        }
+    }
+    result
+}
+
+/// Sanitized text without its color codes.
+pub fn strip_colors(text: &str) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(c) = rest.chars().next() {
+        if let Some((sequence, after)) = split_allowed_sequence(rest) {
+            if !sequence.starts_with("\x1b[") {
+                result.push_str(&sequence);
+            }
+            rest = after;
+        } else {
+            result.push(c);
+            rest = &rest[c.len_utf8()..];
+        }
+    }
+    result
+}
+
 /// The text without control characters and escape sequences other than color
 /// codes and safe hyperlinks. A tab becomes a space.
 pub fn sanitize(text: &str) -> Cow<'_, str> {

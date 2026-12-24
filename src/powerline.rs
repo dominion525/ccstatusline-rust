@@ -8,7 +8,9 @@ use std::ops::RangeInclusive;
 
 use crate::color::{self, ColorLevel, ansi_code};
 use crate::gradient::{Gradient, is_gradient};
-use crate::renderer::{active_override, default_color, non_empty, padding_sides};
+use crate::renderer::{
+    active_override, colors_only_its_runs, default_color, non_empty, padding_sides,
+};
 use crate::settings::{Dim, Merge, PowerlineConfig, Settings, WidgetItem};
 use crate::terminal_width;
 use crate::width;
@@ -207,13 +209,18 @@ impl<'a> Powerline<'a> {
         if block.item.dim == Dim::All {
             result.push_str(DIM);
         }
-        if gradient.is_none() {
-            result.push_str(&self.code(colors.foreground, false));
-        }
+        let foreground = match gradient {
+            Some(_) => String::new(),
+            None => self.code(colors.foreground, false),
+        };
+        result.push_str(&foreground);
         result.push_str(&self.code(colors.background, true));
         let mut content = Cow::Borrowed(&block.content);
         if block.item.dim == Dim::Parentheses {
             content = Cow::Owned(color::dim_parentheses(&content, bold));
+        }
+        if !foreground.is_empty() && colors_only_its_runs(block.item) {
+            content = Cow::Owned(color::resume_after_runs(&content, &foreground));
         }
         match gradient {
             Some(gradient) => result.push_str(&gradient.paint(&content, self.settings.color_level)),

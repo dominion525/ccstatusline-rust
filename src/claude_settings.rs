@@ -54,6 +54,12 @@ pub fn is_enabled(key: &str, status: &StatusJson, system: &dyn System) -> Option
     has_settings.then_some(false)
 }
 
+/// The thinking effort the user chose for all sessions.
+pub fn effort_level(system: &dyn System) -> Option<String> {
+    let settings = read(&config_dir(system)?.join("settings.json"))?;
+    Some(settings.get("effortLevel")?.as_str()?.to_owned())
+}
+
 /// When Claude Code compacts the context by itself.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct AutoCompact {

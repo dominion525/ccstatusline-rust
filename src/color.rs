@@ -181,6 +181,8 @@ pub struct Style<'a> {
     pub background: Option<&'a str>,
     pub bold: bool,
     pub dim: Dim,
+    /// The text has colors of its own, which the foreground goes around.
+    pub keeps_colored_runs: bool,
 }
 
 /// Wraps text in a style, resetting only what it turned on.
@@ -201,7 +203,12 @@ pub fn apply(text: &str, style: Style, level: ColorLevel) -> String {
         text = dim_parentheses(&text, style.bold).into();
     }
     if let Some(gradient) = &gradient {
-        text = gradient.paint_characters(&text, level).into();
+        text = gradient
+            .paint_characters(&text, level, style.keeps_colored_runs)
+            .into();
+    }
+    if style.keeps_colored_runs && !foreground.is_empty() {
+        text = resume_after_runs(&text, &foreground).into();
     }
 
     let mut result = String::with_capacity(text.len() + 32);
@@ -224,6 +231,11 @@ pub fn apply(text: &str, style: Style, level: ColorLevel) -> String {
         result.push_str("\x1b[22m");
     }
     result
+}
+
+/// Goes on with the foreground where a colored part of the text ends.
+pub fn resume_after_runs(text: &str, foreground: &str) -> String {
+    text.replace("\x1b[39m", foreground)
 }
 
 /// Dims each innermost part in parentheses, but not those in the URL of a link, which

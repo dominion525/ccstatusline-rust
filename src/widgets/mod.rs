@@ -25,6 +25,7 @@ mod session_clock;
 mod session_cost;
 pub mod speed;
 mod spend_limit;
+mod thinking_effort;
 mod token_count;
 mod usage_bar;
 mod usage_percent;
@@ -47,6 +48,11 @@ pub trait Widget {
     fn default_color(&self) -> &'static str;
     /// The widget's text, or `None` when there is nothing to show.
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String>;
+    /// Whether the text colors parts of itself and leaves the rest to the
+    /// renderer.
+    fn colors_only_its_runs(&self, _item: &WidgetItem) -> bool {
+        false
+    }
     /// An option set on the item that this port doesn't implement yet.
     fn unsupported_option(&self, _item: &WidgetItem) -> Option<&'static str> {
         None
@@ -129,6 +135,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "weekly-sonnet-usage" => Some(&usage_percent::WEEKLY_SONNET),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
         "fast-mode" => Some(&claude_session::FastMode),
+        "thinking-effort" => Some(&thinking_effort::ThinkingEffort),
         "vim-mode" => Some(&claude_session::VimMode),
         "voice-status" => Some(&claude_features::VoiceStatus),
         "worktree-branch" => Some(&ClaudeWorktree::Branch),
@@ -163,7 +170,6 @@ const UNPORTED: &[&str] = &[
     "session-name",
     "free-memory",
     "skills",
-    "thinking-effort",
     "compaction-counter",
     "git-pr",
 ];
@@ -365,6 +371,7 @@ mod tests {
             "output-style",
             "remote-control-status",
             "sandbox-status",
+            "thinking-effort",
             "voice-status",
             "session-cost-rate",
             "vim-mode",

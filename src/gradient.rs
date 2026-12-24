@@ -75,25 +75,38 @@ impl Gradient {
         foreground_code(self.sample(position), level)
     }
 
-    /// Colors each character of a widget's text except for whitespace. The caller
-    /// ends the color.
-    pub fn paint_characters(&self, text: &str, level: ColorLevel) -> String {
-        let count = characters(text)
-            .filter(|part| matches!(part, Part::Character(c) if !js::is_whitespace(*c)))
-            .count();
+    /// Colors each character of a widget's text except for whitespace and, if
+    /// asked, for what has a color already. The caller ends the color.
+    pub fn paint_characters(
+        &self,
+        text: &str,
+        level: ColorLevel,
+        keeps_colored_runs: bool,
+    ) -> String {
+        // Whether the character gets a color, by the parts up to it
+        let paints = || {
+            let mut in_run = false;
+            move |part: &Part| match part {
+                Part::Sequence(sequence) => {
+                    in_run = keeps_colored_runs && goes_on_colored(sequence, in_run);
+                    false
+                }
+                Part::Character(c) => !in_run && !js::is_whitespace(*c),
+            }
+        };
+        let count = characters(text).filter(paints()).count();
         let steps = count.saturating_sub(1).max(1) as f64;
         let mut result = String::with_capacity(text.len() + count * 20);
         let mut index = 0;
+        let mut paints = paints();
         for part in characters(text) {
+            if paints(&part) {
+                result.push_str(&self.code_at(f64::from(index) / steps, level));
+                index += 1;
+            }
             match part {
                 Part::Sequence(sequence) => result.push_str(&sequence),
-                Part::Character(c) => {
-                    if !js::is_whitespace(c) {
-                        result.push_str(&self.code_at(f64::from(index) / steps, level));
-                        index += 1;
-                    }
-                    result.push(c);
-                }
+                Part::Character(c) => result.push(c),
             }
         }
         result
@@ -134,6 +147,19 @@ impl Gradient {
         }
         self.paint_columns(line, level, 0, total).0 + "\x1b[39m"
     }
+}
+
+/// Whether text has a color of its own after a sequence.
+fn goes_on_colored(sequence: &str, was_colored: bool) -> bool {
+    if sequence == "\x1b[39m" {
+        return false;
+    }
+    let sets_foreground = || {
+        let code = sequence.strip_prefix("\x1b[")?.split([';', 'm']).next()?;
+        let is_foreground = matches!(code.as_bytes(), [b'3', b'0'..=b'8'] | [b'9', b'0'..=b'7']);
+        is_foreground.then_some(())
+    };
+    was_colored || sets_foreground().is_some()
 }
 
 enum Part {
@@ -267,12 +293,12 @@ mod tests {
     fn paints_the_characters_of_a_widget() {
         let gradient = red_to_blue();
         assert_eq!(
-            gradient.paint_characters("\x1b[1ma \x1b]8;;https://x\x07b\x1b]8;;\x07", LEVEL),
+            gradient.paint_characters("\x1b[1ma \x1b]8;;https://x\x07b\x1b]8;;\x07", LEVEL, false),
             "\x1b[1m\x1b[38;2;255;0;0ma \x1b]8;;https://x\x07\x1b[38;2;0;0;255mb\x1b]8;;\x07"
         );
-        assert_eq!(gradient.paint_characters("  ", LEVEL), "  ");
+        assert_eq!(gradient.paint_characters("  ", LEVEL, false), "  ");
         assert_eq!(
-            gradient.paint_characters("a", ColorLevel::Ansi256),
+            gradient.paint_characters("a", ColorLevel::Ansi256, false),
             "\x1b[38;5;196ma"
         );
     }

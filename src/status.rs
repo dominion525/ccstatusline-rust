@@ -37,6 +37,15 @@ pub struct StatusJson {
     pub fast_mode: Option<bool>,
     #[serde(default, deserialize_with = "tolerant_object")]
     pub prompt_cache: Option<PromptCache>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    effort: Option<Effort>,
+}
+
+#[derive(Debug, Deserialize)]
+struct Effort {
+    /// `Some(None)` for `null`, which isn't the same as no level.
+    #[serde(default, deserialize_with = "non_null")]
+    level: Option<Option<String>>,
 }
 
 /// What Claude Code says of the main conversation's prompt cache. The original
@@ -364,6 +373,12 @@ where
 }
 
 impl StatusJson {
+    /// The thinking effort, if the status has it; `Some(None)` for the default.
+    pub fn effort_level(&self) -> Option<Option<&str>> {
+        let level = self.effort.as_ref()?.level.as_ref()?;
+        Some(level.as_deref())
+    }
+
     /// The tokens of the last response's prompt.
     pub fn prompt_tokens(&self) -> Option<PromptTokens> {
         self.context_window.as_ref()?.prompt_tokens()

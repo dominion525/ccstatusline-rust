@@ -75,7 +75,17 @@ fn widget_text(item: &WidgetItem, settings: &Settings, context: &Context) -> Opt
         Cow::Borrowed(item)
     };
     let text = widget.render(&item, context)?;
-    Some(terminal::sanitize(&text).into_owned()).filter(|text| !text.is_empty())
+    let text = terminal::sanitize(&text).into_owned();
+    if text.is_empty() {
+        return None;
+    }
+    // A color for everything replaces the widget's own as well
+    let is_overridden = active_override(&settings.override_foreground_color).is_some();
+    Some(if is_overridden && widget.colors_only_its_runs(&item) {
+        terminal::strip_colors(&text)
+    } else {
+        text
+    })
 }
 
 fn build_elements<'a>(
@@ -115,6 +125,7 @@ fn build_elements<'a>(
                 background: item.background_color.as_deref(),
                 bold: item.bold,
                 dim: item.dim,
+                keeps_colored_runs: colors_only_its_runs(item),
             };
             elements.push(Element {
                 content: apply_style(text, style, settings),
@@ -230,6 +241,7 @@ fn render_separator(item: &WidgetItem, previous: &WidgetItem, settings: &Setting
             background: item.background_color.as_deref(),
             bold: item.bold,
             dim: item.dim,
+            ..Default::default()
         }
     };
     apply_style(
@@ -246,6 +258,7 @@ fn inherited_style(previous: &WidgetItem) -> Style<'_> {
         background: previous.background_color.as_deref(),
         bold: previous.bold,
         dim: previous.dim,
+        ..Default::default()
     }
 }
 
@@ -344,13 +357,17 @@ fn apply_style(text: &str, style: Style, settings: &Settings) -> String {
         foreground,
         background: active_override(&settings.override_background_color).or(style.background),
         bold: settings.global_bold || style.bold,
-        dim: style.dim,
+        ..style
     };
     color::apply(text, style, settings.color_level)
 }
 
 pub fn default_color(item: &WidgetItem) -> Option<&'static str> {
     widgets::get(&item.kind).map(|widget| widget.default_color())
+}
+
+pub fn colors_only_its_runs(item: &WidgetItem) -> bool {
+    widgets::get(&item.kind).is_some_and(|widget| widget.colors_only_its_runs(item))
 }
 
 /// JavaScript treats an empty string as unset wherever it tests truthiness.

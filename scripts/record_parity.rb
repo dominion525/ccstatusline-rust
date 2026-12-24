@@ -66,6 +66,10 @@ end
 
 def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
 
+add_power = lambda do |name, lines, columns: nil, settings: {}, input: STATUS, **powerline|
+  add "powerline #{name}", lines, input:, env: ({ 'COLUMNS' => columns.to_s } if columns), powerline: { enabled: true, **powerline }, **settings
+end
+
 BASIC = [[model, sep, version]].freeze
 
 # Input
@@ -370,6 +374,44 @@ compact.('the older setting beside a configured directory', files: { '.claude.js
 %w[DISABLE_AUTO_COMPACT DISABLE_COMPACT].product(['1', ' TRUE ', 'yes', 'On', '0', 'false', '', 'x1']).each { |key, value| compact.("#{key}=#{value.inspect}", env: { key => value }) }
 ['200000', '200k', ' 1.5M ', '50000', '5', '0', '', 'x', '1_50_000', '150000.6', '9m', '-5'].each { |value| compact.("a window of #{value.inspect}", files: { user: { autoCompactWindow: 700_000 } }, env: { 'CLAUDE_CODE_AUTO_COMPACT_WINDOW' => value }) }
 ['60', '80', '95', '100', '101', '1', '0.5', '0', '', 'x', '6_0', ' 50 ', '0x20', '1e1', '-5', '33.3'].each { |value| compact.("a percentage of #{value.inspect}", env: { 'CLAUDE_AUTOCOMPACT_PCT_OVERRIDE' => value }) }
+
+# Thinking effort
+effort = ->(**options) { { type: 'thinking-effort', **options.slice(:color, :rawValue, :bold, :dim, :backgroundColor, :merge), metadata: options.except(:color, :rawValue, :bold, :dim, :backgroundColor, :merge).transform_keys(&:to_s) } }
+chosen = ->(*outputs) { outputs.map { |o| JSON.generate(message: { content: "<local-command-stdout>#{o}</local-command-stdout>" }) + "\n" }.join }
+add_effort = lambda do |name, input: {}, transcript: nil, setting: nil|
+  add "thinking-effort of #{name}", [[effort.()], [effort.(rawValue: true, brackets: '[]')], [version]], input: { version: '1', **input, **(transcript ? { transcript_path: '{home}/transcript.jsonl' } : {}) }, transcript:, files: ({ '.claude/settings.json' => file(setting) } if setting)
+end
+[*%w[low medium high xhigh max xHIGH super-max x 1 -- a- a_b], '', ' high', 'a' * 20, 'a' * 21, 'ı1', "\u212A1", nil].each { |level| add_effort.("status #{level.inspect}", input: { effort: { level: } }, transcript: chosen.('Set effort level to low'), setting: { effortLevel: 'max' }) }
+[nil, {}, { other: 1 }, { level: 1 }, { level: [] }, [], 'high'].each { |value| add_effort.("status effort #{value.inspect}", input: { effort: value }, transcript: chosen.('Set effort level to low')) }
+opus = "Set model to \e[1mopus (default)\e[22m"
+["#{opus} with \e[1mhigh\e[22m effort", "#{opus} with xHigh effort", opus, "#{opus} with a b effort", "#{opus} with  effort", 'Set model to with max effort', "#{opus} with low effort and more", "#{opus} with low effort with new-one EFFORT", 'Set model to x WITH low effort', "Set model to a\nb with low effort", 'Set effort level to medium', 'Set effort level to max (this session only): x', 'Set effort level to high-', 'Set effort level to high_x', 'Set effort level to a-b_c', 'Set effort level to !', "Set effort level to \e[1mlow\e[22m", "\e[2mSet effort level to low", 'Set effort level to ', 'set effort level to low', ' Set effort level to low'].each do |output|
+  add_effort.("output #{output.inspect}", transcript: chosen.('Set effort level to medium', output), setting: { effortLevel: 'max' })
+end
+{
+  'commands with spaces around' => JSON.generate(message: { content: "\n <local-command-stdout>Set effort level to low</local-command-stdout> \n" }), 'commands with text before' => JSON.generate(message: { content: 'x <local-command-stdout>Set effort level to low</local-command-stdout>' }),
+  'an escaped command' => chosen.('Set effort level to low').gsub('<', '\u003c').gsub('S', '\u0053'), 'a list' => JSON.generate(message: { content: [{ type: 'text', text: '<local-command-stdout>Set effort level to low</local-command-stdout>' }] }),
+  'a broken line' => chosen.('Set effort level to low') + '{"message":{"content":"<local-command-stdout>Set effort level to max', 'colors around' => chosen.("\e[1mSet effort level to low").sub('<local', '\u001b[1m<local')
+}.each { |name, transcript| add_effort.(name, transcript:, setting: { effortLevel: 'max' }) }
+['high', 'xHigh', 'super', 'x', 5, nil, []].each { |value| add_effort.("setting #{value.inspect}", setting: { effortLevel: value }) }
+add_effort.('a broken setting', setting: '{ x')
+add_effort.('a missing transcript', input: { transcript_path: '/nonexistent' }, setting: { effortLevel: 'low' })
+orange = { levelColors: 'true' }
+custom = { 'levelColor.xhigh': 'hex:112233', 'levelColor.max': 'gradient:FF0000-0000FF', 'levelColor.low': 'nope', 'levelColor.high': '' }
+styled = [orange, { levelColors: 'false' }, { brackets: '()' }, { brackets: '<>', **orange }, { brackets: '{}', bracketColor: 'widget', **orange }, { brackets: '(]' }, { brackets: '()', **orange, **custom }, { label: '', **orange }, { label: "\e[31mT\e[39m (x) ", **orange }, { rawValue: true, brackets: '[]', **orange }]
+styled += [{ color: 'cyan' }, { color: '' }, { color: 'nope' }, { color: 'gradient:FF0000-0000FF' }, { bold: true }, { dim: true }, { dim: 'parens' }, { dim: 'parens', bold: true, color: 'gradient:FF0000-0000FF' }, { backgroundColor: 'bgBlue' }].flat_map { |o| [{ brackets: '()', **orange, **o }, { brackets: '()', bracketColor: 'widget', **orange, **o }] }
+rows = [*styled.map { |o| [effort.(**o)] }, [effort.(brackets: '()', **orange), sep, version, sep, effort.(**orange, merge: true), effort.(rawValue: true, **orange)]]
+%w[low medium high xhigh max new].each do |level|
+  input = { version: '1', effort: { level: } }
+  (0..3).each { |color| add "thinking-effort styles of #{level} at level #{color}", rows, input:, colorLevel: color }
+end
+input = { version: '1', effort: { level: 'xhigh' } }
+[['override', { overrideForegroundColor: 'red' }], ['no override', { overrideForegroundColor: 'none' }], ['gradient override', { overrideForegroundColor: 'gradient:FF0000-0000FF' }], ['unknown override', { overrideForegroundColor: 'gradient:x' }], ['background override', { overrideBackgroundColor: 'bgRed', globalBold: true }], ['padding and separators', { defaultPadding: ' ', defaultSeparator: '|', inheritSeparatorColors: true }], ['minimalist mode', { minimalistMode: true }]].each do |name, settings|
+  [1, 2, 3].each do |color|
+    add "thinking-effort styles with #{name} at level #{color}", rows, input:, colorLevel: color, **settings
+    add_power.("thinking-effort with #{name} at level #{color}", rows, input:, settings: { colorLevel: color, **settings }, theme: 'nord-aurora')
+  end
+end
+(0..3).each { |color| [nil, 'nord-aurora'].each { |theme| add_power.("thinking-effort at level #{color} with theme #{theme.inspect}", rows, input:, settings: { colorLevel: color }, **{ theme: }.compact) } }
 
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
@@ -946,9 +988,6 @@ add 'git-worktree beside git-branch', [[branch, sep, worktree.()]], input: { cwd
 flex = { type: 'flex-separator' }.freeze
 gap = { type: 'renders-nothing', merge: true }.freeze
 colored = [model(backgroundColor: 'bgBlue'), version(color: 'black', backgroundColor: 'bgBrightYellow'), model(rawValue: true, backgroundColor: 'hex:5F87af'), version(rawValue: true, backgroundColor: 'ansi256:88')].freeze
-add_power = lambda do |name, lines, columns: nil, settings: {}, input: STATUS, **powerline|
-  add "powerline #{name}", lines, input:, env: ({ 'COLUMNS' => columns.to_s } if columns), powerline: { enabled: true, **powerline }, **settings
-end
 add_power.('defaults', [colored, [], colored])
 add_power.('disabled', [colored], enabled: false, theme: 'nord')
 add_power.('without backgrounds', [[model, version], [model(backgroundColor: 'bgRed'), version, model(backgroundColor: 'bgRed')], [model(backgroundColor: ''), version(color: '')]], startCaps: ['<'], endCaps: ['>'])

@@ -2,6 +2,7 @@
 //! line.
 
 mod cache;
+mod effort;
 mod speed;
 
 use std::collections::{HashMap, HashSet};
@@ -18,6 +19,7 @@ use crate::js;
 use crate::json;
 
 pub use cache::{CacheUse, last_cache_use};
+pub use effort::last_chosen_effort;
 use speed::{Collector, collect_agent_ids, subagent_transcripts};
 pub use speed::{SpeedLog, SpeedMetrics};
 
