@@ -1299,6 +1299,26 @@ add_file.('of version 3 with an older backup', JSON.generate({ version: 3, lines
 end
 add_file.('without a version but with a later setting that is invalid', JSON.generate({ lines: old_line, minimalistMode: 1 }))
 
+# The message about an update, whose count goes down in the file. Saving adds the
+# defaults and drops what isn't known
+update = { message: 'updated', remaining: 12 }
+[12, 2, 1.5, 1, 0.5, 0, -1].each { |remaining| add_file.("with an update shown #{remaining} times", JSON.generate({ **one_item, updatemessage: { x: 1, remaining:, message: 'updated' } })) }
+["a\nb", "\ttab  spaces ", "\e[31mred\e[0m \e[2Jgone", '日本🎉', "\u3000"].each { |message| add_file.("with the update #{message.inspect}", JSON.generate({ **one_item, updatemessage: { message:, remaining: 3 } })) }
+all_settings = {
+  installation: { packageManager: 'npm', method: 'pinned', installedVersion: '1' }, powerline: { continueThemeAcrossLines: true, theme: 'nord', x: 1 }, updatemessage: update, minimalistMode: false, x: { y: 1 },
+  numberFormat: { cost: { decimals: 1.0, x: 1 }, x: 1, token: { decimals: 2, style: 'compact' } }, globalBold: true, defaultPaddingSide: 'left', defaultPadding: ' ', defaultSeparator: '|', colorLevel: 3.0,
+  lines: [[{ metadata: { z: '1', a: '2' }, numberFormat: { x: 1, style: 'whole' }, merge: 'no-padding', dim: 'parens', bold: true, x: 1, color: 'red', type: 'model', id: '1' }, { type: 'git-pr', id: '2', maxWidth: 5.0 }], []], version: 5
+}
+add_file.('with an update and all kinds of settings', JSON.generate(all_settings))
+add_file.('of version 3 with an update', JSON.generate({ **all_settings, version: 3 }))
+add_file.('of version 3 with an update, without a backup', JSON.generate({ **all_settings, version: 3 }), files: { 'settings.json.v3.bak/x' => file('') })
+add_file.('without a version but with an update', JSON.generate({ lines: old_line, updatemessage: update }))
+add_file.('with only an update', JSON.generate({ updatemessage: update }))
+add_file.('with an update and nothing to show', JSON.generate({ version: 4, lines: [[]], updatemessage: update }))
+add_file.('with an update and an invalid value', JSON.generate({ **one_item, updatemessage: update, colorLevel: 9 }))
+[{ method: 'self-managed' }, { method: 'unknown', packageManager: 'bun', x: 1 }, { packageManager: 'npm', installedVersion: '1', method: 'auto-update' }].each { |installation| add_file.("with an update and installation #{installation}", JSON.generate({ **one_item, updatemessage: update, installation: })) }
+%w[enabled separators separatorInvertBackground startCaps endCaps autoAlign].zip([true, ['x'], [true], ['a'], [], true]) { |key, value| add_file.("with an update and powerline.#{key}", JSON.generate({ **one_item, updatemessage: update, powerline: { key => value } })) }
+
 # The email address of the account, of the login or else of the last one
 email = { type: 'claude-account-email' }
 email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]

@@ -7,7 +7,6 @@ use serde_json::Value;
 
 use crate::Error;
 use crate::color::ColorLevel;
-use crate::js;
 use crate::number_format::{GlobalNumberFormat, NumberFormat};
 use crate::widgets;
 
@@ -37,7 +36,6 @@ pub struct Settings {
     pub number_format: GlobalNumberFormat,
     #[serde(default)]
     pub powerline: PowerlineConfig,
-    updatemessage: Option<Value>,
 }
 
 pub fn default_git_cache_ttl_seconds() -> f64 {
@@ -169,9 +167,6 @@ impl Settings {
     pub fn from_value(settings: Value) -> Result<Self, Error> {
         let settings: Settings = serde_json::from_value(settings)
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
-        if settings.has_update_message() {
-            return Err(Error::UnsupportedSetting("updatemessage"));
-        }
         let option = settings.lines.iter().flatten().find_map(|item| {
             let option = widgets::get(&item.kind)?.unsupported_option(item)?;
             Some((item.kind.clone(), option))
@@ -188,18 +183,6 @@ impl Settings {
         let settings = crate::json::parse(content);
         Self::from_value(settings.map_err(|error| Error::InvalidSettings(error.to_string()))?)
     }
-
-    /// Whether the original would show a message below the status line.
-    fn has_update_message(&self) -> bool {
-        self.updatemessage.as_ref().is_some_and(|update| {
-            let has_text =
-                (update["message"].as_str()).is_some_and(|text| !js::trim(text).is_empty());
-            has_text
-                && update["remaining"]
-                    .as_f64()
-                    .is_some_and(|count| count > 0.0)
-        })
-    }
 }
 
 #[cfg(test)]
@@ -208,24 +191,6 @@ mod tests {
 
     fn error(settings: &str) -> Error {
         Settings::parse(settings).expect_err(settings)
-    }
-
-    #[test]
-    fn rejects_an_update_message_that_would_show() {
-        let settings = |update| format!(r#"{{"lines":[],"updatemessage":{update}}}"#);
-        assert_eq!(
-            error(&settings(r#"{"message":"x","remaining":1}"#)),
-            Error::UnsupportedSetting("updatemessage")
-        );
-        for update in [
-            "{}",
-            r#"{"message":"x"}"#,
-            r#"{"message":"x","remaining":0}"#,
-            r#"{"message":" ","remaining":1}"#,
-            r#"{"message":null,"remaining":1}"#,
-        ] {
-            assert!(Settings::parse(&settings(update)).is_ok(), "{update}");
-        }
     }
 
     #[test]

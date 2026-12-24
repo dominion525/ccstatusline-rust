@@ -46,11 +46,14 @@ fn run() -> Result<(), String> {
         return Ok(());
     }
 
-    let output =
+    let rendered =
         ccstatusline_rust::render(&input, &settings_path).map_err(|error| error.to_string())?;
     std::io::stdout()
-        .write_all(output.as_bytes())
-        .map_err(|error| format!("Failed to write output: {error}"))
+        .write_all(rendered.text.as_bytes())
+        .map_err(|error| format!("Failed to write output: {error}"))?;
+    rendered
+        .finish(&settings_path)
+        .map_err(|error| format!("Failed to save settings: {error}"))
 }
 
 /// `--config <path>`, or the settings file ccstatusline uses by default.

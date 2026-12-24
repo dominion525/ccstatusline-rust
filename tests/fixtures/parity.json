@@ -222642,6 +222642,434 @@
       "locks": []
     },
     {
+      "name": "settings file with an update shown 12 times",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"x\":1,\"remaining\":12,\"message\":\"updated\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update shown 2 times",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"x\":1,\"remaining\":2,\"message\":\"updated\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 1\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update shown 1.5 times",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"x\":1,\"remaining\":1.5,\"message\":\"updated\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 0.5\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update shown 1 times",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"x\":1,\"remaining\":1,\"message\":\"updated\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update shown 0.5 times",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"x\":1,\"remaining\":0.5,\"message\":\"updated\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update shown 0 times",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"x\":1,\"remaining\":0,\"message\":\"updated\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file with an update shown -1 times",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"x\":1,\"remaining\":-1,\"message\":\"updated\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file with the update \"a\\nb\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"a\\nb\",\"remaining\":3}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\na\nb\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"a\\nb\",\n    \"remaining\": 2\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with the update \"\\ttab  spaces \"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"\\ttab  spaces \",\"remaining\":3}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n tab  spaces \n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"\\ttab  spaces \",\n    \"remaining\": 2\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with the update \"\\e[31mred\\e[0m \\e[2Jgone\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"\\u001b[31mred\\u001b[0m \\u001b[2Jgone\",\"remaining\":3}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n\u001b[31mred\u001b[0m gone\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"\\u001b[31mred\\u001b[0m \\u001b[2Jgone\",\n    \"remaining\": 2\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with the update \"日本🎉\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"日本🎉\",\"remaining\":3}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n日本🎉\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"日本🎉\",\n    \"remaining\": 2\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with the update \"　\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"　\",\"remaining\":3}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file with an update and all kinds of settings",
+      "settings": "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":5}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[38;2;6;152;154m(no PR)\u001b[39m\u001b[22m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"red\",\n        \"bold\": true,\n        \"dim\": \"parens\",\n        \"numberFormat\": {\n          \"style\": \"whole\"\n        },\n        \"merge\": \"no-padding\",\n        \"metadata\": {\n          \"z\": \"1\",\n          \"a\": \"2\"\n        }\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"git-review\",\n        \"maxWidth\": 5\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"left\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"numberFormat\": {\n    \"token\": {\n      \"style\": \"compact\",\n      \"decimals\": 2\n    },\n    \"cost\": {\n      \"decimals\": 1\n    }\n  },\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"theme\": \"nord\",\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": true\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"pinned\",\n    \"installedVersion\": \"1\"\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 3 with an update",
+      "settings": "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":3}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[38;2;6;152;154m(no PR)\u001b[39m\u001b[22m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"red\",\n        \"bold\": true,\n        \"dim\": \"parens\",\n        \"numberFormat\": {\n          \"style\": \"whole\"\n        },\n        \"merge\": \"no-padding\",\n        \"metadata\": {\n          \"z\": \"1\",\n          \"a\": \"2\"\n        }\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"git-review\",\n        \"maxWidth\": 5\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"left\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"numberFormat\": {\n    \"token\": {\n      \"style\": \"compact\",\n      \"decimals\": 2\n    },\n    \"cost\": {\n      \"decimals\": 1\n    }\n  },\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"theme\": \"nord\",\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": true\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"pinned\",\n    \"installedVersion\": \"1\"\n  }\n}"
+        ],
+        [
+          "settings.json.v3.bak",
+          "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":3}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 3 with an update, without a backup",
+      "settings": "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":3}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        "settings.json.v3.bak/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[38;2;6;152;154m(no PR)\u001b[39m\u001b[22m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file without a version but with an update",
+      "settings": "{\"lines\":[[{\"id\":\"1\",\"type\":\"git-branch\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"id\":\"2\",\"type\":\"separator\"},{\"id\":\"3\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with only an update",
+      "settings": "{\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and nothing to show",
+      "settings": "{\"version\":4,\"lines\":[[]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "updated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and an invalid value",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"colorLevel\":9}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file with an update and installation {method: \"self-managed\"}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"installation\":{\"method\":\"self-managed\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"self-managed\",\n    \"packageManager\": \"unknown\"\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and installation {method: \"unknown\", packageManager: \"bun\", x: 1}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"installation\":{\"method\":\"unknown\",\"packageManager\":\"bun\",\"x\":1}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"unknown\",\n    \"packageManager\": \"bun\"\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and installation {packageManager: \"npm\", installedVersion: \"1\", method: \"auto-update\"}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"installation\":{\"packageManager\":\"npm\",\"installedVersion\":\"1\",\"method\":\"auto-update\"}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"auto-update\",\n    \"packageManager\": \"npm\"\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and powerline.enabled",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"powerline\":{\"enabled\":true}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[49m\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": true,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and powerline.separators",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"powerline\":{\"separators\":[\"x\"]}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"x\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and powerline.separatorInvertBackground",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"powerline\":{\"separatorInvertBackground\":[true]}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      true\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and powerline.startCaps",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"powerline\":{\"startCaps\":[\"a\"]}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [\n      \"a\"\n    ],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and powerline.endCaps",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"powerline\":{\"endCaps\":[]}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and powerline.autoAlign",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"powerline\":{\"autoAlign\":true}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": true,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
       "name": "claude-account-email without a login",
       "settings": {
         "version": 4,

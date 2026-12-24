@@ -45,12 +45,13 @@ pub mod widgets;
 mod width;
 
 use std::fmt;
+use std::io;
 use std::path::Path;
 
 use color::Style;
 use context::Context;
 use powerline::{Position, Powerline};
-use settings_file::Loaded;
+use settings_file::{Loaded, Update};
 use status::StatusJson;
 use system::RealSystem;
 
@@ -86,9 +87,25 @@ impl fmt::Display for Error {
     }
 }
 
+/// What to print, and what to do after that.
+pub struct Rendered {
+    pub text: String,
+    update: Option<Update>,
+}
+
+impl Rendered {
+    /// Saves that the message about an update was shown, if there is one.
+    pub fn finish(&self, settings_path: &Path) -> io::Result<()> {
+        match &self.update {
+            Some(update) => update.count_down(settings_path),
+            None => Ok(()),
+        }
+    }
+}
+
 /// Renders the status line for Claude Code's status JSON, one output line per
 /// configured line that has visible text.
-pub fn render(input: &str, settings_path: &Path) -> Result<String, Error> {
+pub fn render(input: &str, settings_path: &Path) -> Result<Rendered, Error> {
     if js::trim(input).is_empty() {
         return Err(Error::NoInput);
     }
@@ -96,6 +113,7 @@ pub fn render(input: &str, settings_path: &Path) -> Result<String, Error> {
     let Loaded {
         settings,
         is_fallback,
+        update,
     } = settings_file::load(settings_path)?;
     let context = Context::new(&status, &settings, &RealSystem)?;
 
@@ -144,5 +162,12 @@ pub fn render(input: &str, settings_path: &Path) -> Result<String, Error> {
     if let Some(warning) = warning {
         output = format!("\x1b[0m{}\n", terminal::replace_spaces(&warning));
     }
-    Ok(output)
+    if let Some(update) = &update {
+        output.push_str(&terminal::sanitize(&update.message));
+        output.push('\n');
+    }
+    Ok(Rendered {
+        text: output,
+        update,
+    })
 }
