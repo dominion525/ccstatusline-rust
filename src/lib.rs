@@ -37,6 +37,7 @@ pub mod terminal;
 mod terminal_width;
 #[cfg(test)]
 mod test_support;
+mod time_zone;
 pub mod transcript;
 pub mod usage;
 mod usage_account;

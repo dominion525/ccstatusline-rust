@@ -84,8 +84,7 @@ impl Widget for ResetTimer {
 }
 
 /// Ported from src/widgets/__tests__/WeeklyResetTimer.test.ts and
-/// BlockResetTimer.test.ts, except the TUI,
-/// time zones and locales.
+/// BlockResetTimer.test.ts, except the TUI.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -178,15 +177,11 @@ mod tests {
     #[test]
     fn reports_date_options_only_where_they_apply() {
         for (metadata, expected) in [
-            (r#"{"timezone":"local"}"#, None),
+            (r#"{"locale":"th-TH"}"#, None),
+            (r#"{"absolute":"true","timezone":"local"}"#, None),
+            (r#"{"absolute":"true","locale":"th-TH"}"#, Some("locale")),
             (
-                r#"{"absolute":"true","timezone":"local"}"#,
-                Some("timezone"),
-            ),
-            (r#"{"absolute":"true","timezone":"UTC"}"#, None),
-            (r#"{"absolute":"true","locale":"ja-JP"}"#, Some("locale")),
-            (
-                r#"{"absolute":"true","locale":"ja-JP","display":"line"}"#,
+                r#"{"absolute":"true","locale":"th-TH","display":"line"}"#,
                 None,
             ),
         ] {
