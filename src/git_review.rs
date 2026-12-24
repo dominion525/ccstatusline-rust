@@ -63,6 +63,33 @@ impl Forge {
         }
     }
 
+    /// Whether the host is the forge's own, or the one that the user set for its tool.
+    /// Any repository can name a host that only looks like it.
+    fn is_trusted(self, host: &str, system: &dyn System) -> bool {
+        let (own, variables): (&[&str], &[&str]) = match self {
+            Forge::GitHub => (&["github.com", "ssh.github.com"], &["GH_HOST"]),
+            Forge::GitLab => (
+                &["gitlab.com", "altssh.gitlab.com"],
+                &["GITLAB_HOST", "GITLAB_URI", "GL_HOST"],
+            ),
+        };
+        let is_set = |variable: &&str| {
+            system.env(variable).is_some_and(|url| {
+                let set = url.split_once("://").map_or(url.as_str(), |(_, rest)| rest);
+                set.trim_end_matches('/').eq_ignore_ascii_case(host)
+            })
+        };
+        own.contains(&host) || variables.iter().any(is_set)
+    }
+
+    /// The variables with tokens that the tool sends to whatever host it is given.
+    fn token_variables(self) -> &'static [&'static str] {
+        match self {
+            Forge::GitHub => &["GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN"],
+            Forge::GitLab => &["GITLAB_TOKEN", "GITLAB_ACCESS_TOKEN", "OAUTH_TOKEN"],
+        }
+    }
+
     /// The forge's command line tool.
     fn tool(self) -> &'static str {
         match self {
@@ -326,7 +353,10 @@ impl<'a> Lookup<'a> {
         }
         let is_logged_in = |forge: &Forge| {
             let args = ["auth", "status", "--hostname", host];
-            let invocation = Invocation::new(forge.tool(), &args);
+            let invocation = Invocation {
+                removed_env: self.withheld_env(*forge),
+                ..Invocation::new(forge.tool(), &args)
+            };
             self.system.run_bytes(&invocation).is_ok()
         };
         let mut forges = vec![Forge::GitLab, Forge::GitHub];
@@ -369,6 +399,16 @@ impl<'a> Lookup<'a> {
         }
     }
 
+    /// The tokens that are not for the host of origin. Those that the user logged in
+    /// to it with are stored under its name, and stay in use.
+    fn withheld_env(&self, forge: Forge) -> &'static [&'static str] {
+        let host = self.host.as_deref();
+        match host.is_some_and(|host| forge.is_trusted(host, self.system)) {
+            true => &[],
+            false => forge.token_variables(),
+        }
+    }
+
     fn run_until_deadline(
         &self,
         forge: Forge,
@@ -381,6 +421,7 @@ impl<'a> Lookup<'a> {
         }
         let invocation = Invocation {
             env,
+            removed_env: self.withheld_env(forge),
             cwd: Some(self.cwd),
             timeout: Duration::from_millis(left_ms as u64).min(COMMAND_TIMEOUT),
             ..Invocation::new(forge.tool(), args)
@@ -520,6 +561,54 @@ mod tests {
                 format!("gh pr view --json {FIELDS}")
             ]
         );
+    }
+
+    #[test]
+    fn gives_tokens_only_to_hosts_the_user_trusts() {
+        let github = Forge::GitHub.token_variables();
+        let gitlab = Forge::GitLab.token_variables();
+        for (host, variable, withheld) in [
+            ("github.com", None, &[][..]),
+            ("gitlab.com", None, &[]),
+            ("github.com.example", None, github),
+            ("github.example", None, github),
+            ("github.example", Some(("GH_HOST", "GitHub.example")), &[]),
+            (
+                "github.example",
+                Some(("GITLAB_HOST", "github.example")),
+                github,
+            ),
+            ("gitlab.example", None, gitlab),
+            (
+                "gitlab.example",
+                Some(("GITLAB_HOST", "https://gitlab.example/")),
+                &[],
+            ),
+            ("gitlab.example", Some(("GL_HOST", "gitlab.com")), gitlab),
+        ] {
+            let origin = format!("https://{host}/o/r\n");
+            let outputs = [
+                Some("refs/heads/main\n"),
+                Some(origin.as_str()),
+                Some(""),
+                None,
+                None,
+            ];
+            let (mut system, directory) = machine(outputs);
+            if let Some((name, value)) = variable {
+                system.set_env(name, value);
+            }
+            refresh_in(&directory, Path::new("x"), &system);
+            let calls = &system.calls()[2..];
+            assert_eq!(calls.len(), 3);
+            for call in calls {
+                assert_eq!(
+                    call.removed_env, withheld,
+                    "{host} {variable:?} {}",
+                    call.command
+                );
+            }
+        }
     }
 
     #[test]

@@ -58,6 +58,7 @@ pub struct Call {
     pub command: String,
     pub cwd: Option<String>,
     pub env: Vec<(String, String)>,
+    pub removed_env: Vec<String>,
 }
 
 /// Answers commands with prepared results, in order, and records them.
@@ -149,6 +150,9 @@ impl System for FakeSystem {
                 .iter()
                 .map(|(name, value)| (name.to_string(), value.to_string()))
                 .collect(),
+            removed_env: (invocation.removed_env.iter())
+                .map(|name| name.to_string())
+                .collect(),
         });
         *self.now_ms.lock().unwrap() += *self.run_duration_ms.lock().unwrap();
         self.results
@@ -164,6 +168,7 @@ impl System for FakeSystem {
             command: format!("self {}", args.join(" ")),
             cwd: None,
             env: Vec::new(),
+            removed_env: Vec::new(),
         });
         true
     }
