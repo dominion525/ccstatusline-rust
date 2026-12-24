@@ -5,8 +5,8 @@ mod hardening;
 use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ffi::OsStr;
-use std::fs::{self, File};
-use std::io::{self, Read};
+use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
@@ -16,6 +16,7 @@ use self::hardening::{filter_overrides, parse_config};
 use crate::js;
 use crate::json;
 use crate::node::{self, mtime_ms, resolve};
+use crate::repository_file;
 use crate::system::{Invocation, System};
 
 const ENV: [(&str, &str); 3] = [
@@ -32,9 +33,6 @@ const ENV: [(&str, &str); 3] = [
 /// `git config` would read the file this names, and nothing else does. Filters found
 /// that way aren't those that `status` and `diff` run.
 const REMOVED_ENV: [&str; 1] = ["GIT_CONFIG"];
-
-/// Far more than any file that git keeps its settings in.
-const MAX_FILE_BYTES: u64 = 10 * 1024 * 1024;
 
 const CACHE_VERSION: u8 = 1;
 
@@ -457,7 +455,7 @@ fn config_directories(start: &Path) -> Option<Vec<PathBuf>> {
         let git_dir = match fs::metadata(&git_path) {
             Ok(metadata) if metadata.is_dir() => Some(git_path),
             Ok(_) => {
-                let content = String::from_utf8(read_file(&git_path).ok()?).ok()?;
+                let content = String::from_utf8(repository_file::read(&git_path).ok()?).ok()?;
                 let target = content.strip_prefix("gitdir: ")?;
                 Some(ancestor.join(target.trim_end_matches(['\r', '\n'])))
             }
@@ -468,7 +466,7 @@ fn config_directories(start: &Path) -> Option<Vec<PathBuf>> {
         let is_git_dir = fs::symlink_metadata(ancestor.join("HEAD")).is_ok();
         let own = is_git_dir.then(|| ancestor.to_path_buf());
         for git_dir in git_dir.into_iter().chain(own) {
-            match read_file(&git_dir.join("commondir")) {
+            match repository_file::read(&git_dir.join("commondir")) {
                 Ok(content) => {
                     let common = String::from_utf8(content).ok()?;
                     directories.push(git_dir.join(common.trim_end_matches(['\r', '\n'])));
@@ -482,22 +480,6 @@ fn config_directories(start: &Path) -> Option<Vec<PathBuf>> {
     Some(directories)
 }
 
-/// Reads a file that the repository may have brought. Unlike git, this has no
-/// timeout, so it must not wait for a pipe or read without end.
-fn read_file(path: &Path) -> io::Result<Vec<u8>> {
-    if !fs::metadata(path)?.is_file() {
-        return Err(io::ErrorKind::InvalidInput.into());
-    }
-    let mut content = Vec::new();
-    File::open(path)?
-        .take(MAX_FILE_BYTES + 1)
-        .read_to_end(&mut content)?;
-    if content.len() as u64 > MAX_FILE_BYTES {
-        return Err(io::ErrorKind::FileTooLarge.into());
-    }
-    Ok(content)
-}
-
 fn is_missing(error: &io::Error) -> bool {
     matches!(
         error.kind(),
@@ -509,9 +491,8 @@ fn is_missing(error: &io::Error) -> bool {
 /// include, or change what Git LFS runs. A backslash can hide a line that Git LFS
 /// reads as another setting.
 fn may_define_filters(directory: &Path) -> bool {
-    ["config", "config.worktree"]
-        .iter()
-        .any(|name| match read_file(&directory.join(name)) {
+    ["config", "config.worktree"].iter().any(|name| {
+        match repository_file::read(&directory.join(name)) {
             Ok(config) => {
                 let config = String::from_utf8_lossy(&config).to_ascii_lowercase();
                 ["filter", "include", "lfs", "\\"]
@@ -519,7 +500,8 @@ fn may_define_filters(directory: &Path) -> bool {
                     .any(|section| config.contains(section))
             }
             Err(error) => !is_missing(&error),
-        })
+        }
+    })
 }
 
 /// One file per repository and directory, since some outputs depend on both.
@@ -594,7 +576,7 @@ fn discover_git_dir(start: &Path) -> Option<PathBuf> {
 /// Follows a worktree's or submodule's `gitdir: <path>` file.
 fn read_git_file(path: &Path, directory: &Path) -> Option<PathBuf> {
     const PREFIX: &str = "gitdir:";
-    let content = read_file(path).ok()?;
+    let content = repository_file::read(path).ok()?;
     let content = String::from_utf8_lossy(&content);
     let content = js::trim(&content);
     let prefix = content.get(..PREFIX.len())?;
@@ -1202,8 +1184,11 @@ mod tests {
     #[test]
     fn asks_git_about_a_config_too_long_to_read() {
         let root = create_repository();
-        let config = File::create(root.join(".git/config")).unwrap();
-        for (length, expected) in [(MAX_FILE_BYTES, false), (MAX_FILE_BYTES + 1, true)] {
+        let config = fs::File::create(root.join(".git/config")).unwrap();
+        for (length, expected) in [
+            (repository_file::MAX_BYTES, false),
+            (repository_file::MAX_BYTES + 1, true),
+        ] {
             config.set_len(length).unwrap();
             assert_eq!(may_define_filters(&root.join(".git")), expected);
         }

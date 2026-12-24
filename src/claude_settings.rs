@@ -9,7 +9,7 @@ use serde_json::Value;
 use crate::credentials::config_dir;
 use crate::status::StatusJson;
 use crate::system::System;
-use crate::{json, node};
+use crate::{json, node, repository_file};
 
 /// The settings files that can hold a setting, from the one that counts most:
 /// the project's, then the user's.
@@ -31,7 +31,7 @@ fn paths(status: &StatusJson, system: &dyn System) -> Vec<PathBuf> {
 
 /// A missing file is `None`, one that isn't JSON `null`.
 fn read(path: &Path) -> Option<Value> {
-    match fs::read(path) {
+    match repository_file::read(path) {
         Ok(content) => Some(json::parse(&String::from_utf8_lossy(&content)).unwrap_or_default()),
         Err(error) if error.kind() == io::ErrorKind::NotFound => None,
         Err(_) => Some(Value::Null),
@@ -191,6 +191,15 @@ mod tests {
             let setup = Setup::new(&[(USER, settings)]);
             assert_eq!(setup.is_enabled(), Some(expected), "{settings}");
         }
+    }
+
+    #[test]
+    fn does_not_read_without_end() {
+        let setup = Setup::new(&[(USER, ON)]);
+        let project = setup.directory.join("project/.claude");
+        fs::create_dir_all(&project).unwrap();
+        std::os::unix::fs::symlink("/dev/zero", project.join("settings.json")).unwrap();
+        assert_eq!(setup.is_enabled(), Some(true));
     }
 
     #[test]
