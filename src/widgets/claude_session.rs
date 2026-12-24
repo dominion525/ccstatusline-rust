@@ -1,9 +1,12 @@
 //! What Claude Code tells of the session and its modes.
 
+use std::path::Path;
+
 use super::claude_features::on_or_off;
 use super::{Widget, display_format, is_flag_enabled, is_hidden, raw_or_labeled};
 use crate::context::Context;
 use crate::settings::WidgetItem;
+use crate::transcript;
 
 pub struct OutputStyle;
 
@@ -18,6 +21,20 @@ impl Widget for OutputStyle {
             return None;
         }
         Some(raw_or_labeled(item, "Style: ", style))
+    }
+}
+
+pub struct SessionName;
+
+impl Widget for SessionName {
+    fn default_color(&self) -> &'static str {
+        "cyan"
+    }
+
+    fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        let path = context.status.transcript_path.as_deref()?;
+        let title = transcript::session_title(Path::new(path))?;
+        Some(raw_or_labeled(item, "Session: ", &title))
     }
 }
 

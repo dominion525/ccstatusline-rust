@@ -8,6 +8,7 @@ mod cache_tokens;
 mod claude_features;
 mod claude_session;
 mod claude_worktree;
+mod compaction_counter;
 mod context_usage;
 mod extra_usage;
 mod git_branch;
@@ -72,6 +73,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "cache-timer" => Some(&CacheTimer),
         "cache-write" => Some(&CacheTokens::Write),
         "claude-session-id" => Some(&claude_session::SessionId),
+        "compaction-counter" => Some(&compaction_counter::CompactionCounter),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&ContextPercentage::Total),
@@ -118,6 +120,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "output-style" => Some(&claude_session::OutputStyle),
         "remote-control-status" => Some(&claude_features::RemoteControlStatus),
         "sandbox-status" => Some(&claude_features::SandboxStatus),
+        "session-name" => Some(&claude_session::SessionName),
         "session-cost" => Some(&session_cost::SessionCost),
         "session-cost-rate" => Some(&session_cost::SessionCostRate),
         "session-usage" => Some(&usage_percent::SESSION),
@@ -167,10 +170,8 @@ const UNPORTED: &[&str] = &[
     "link",
     "claude-account-email",
     "claude-status",
-    "session-name",
     "free-memory",
     "skills",
-    "compaction-counter",
     "git-pr",
 ];
 
@@ -372,6 +373,8 @@ mod tests {
             "remote-control-status",
             "sandbox-status",
             "thinking-effort",
+            "compaction-counter",
+            "session-name",
             "voice-status",
             "session-cost-rate",
             "vim-mode",

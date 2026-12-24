@@ -8,7 +8,7 @@ use crate::git::Git;
 use crate::settings::Settings;
 use crate::status::StatusJson;
 use crate::system::System;
-use crate::transcript::{self, SpeedLog, TokenMetrics, Transcript, Wanted};
+use crate::transcript::{self, Compactions, SpeedLog, TokenMetrics, Transcript, Wanted};
 use crate::usage::{self, Usage};
 use crate::widgets::speed;
 
@@ -61,6 +61,12 @@ impl<'a> Context<'a> {
     /// The token counts of the session's transcript, if the status names one.
     pub fn token_metrics(&self) -> Option<TokenMetrics> {
         Some(self.transcript()?.tokens)
+    }
+
+    /// The compactions of the session, none without a transcript.
+    pub fn compactions(&self) -> Compactions {
+        self.transcript()
+            .map_or_else(Compactions::default, |transcript| transcript.compactions)
     }
 
     /// The responses of the session, if a widget shows a speed.

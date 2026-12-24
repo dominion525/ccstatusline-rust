@@ -57939,6 +57939,4683 @@
       "locks": []
     },
     {
+      "name": "session-name of the user",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":\"mine\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: mine\u001b[39m\n\u001b[0m\u001b[38;5;30mmine\u001b[39m\n\u001b[0m\u001b[38;5;30mS mine\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name of the user, twice",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":\"old\"}\n{\"type\":\"custom-title\",\"customTitle\":\"new\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: new\u001b[39m\n\u001b[0m\u001b[38;5;30mnew\u001b[39m\n\u001b[0m\u001b[38;5;30mS new\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name of Claude Code",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"ai-title\",\"aiTitle\":\"old\"}\n{\"type\":\"ai-title\",\"aiTitle\":\"new\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: new\u001b[39m\n\u001b[0m\u001b[38;5;30mnew\u001b[39m\n\u001b[0m\u001b[38;5;30mS new\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name of both",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":\"mine\"}\n{\"type\":\"ai-title\",\"aiTitle\":\"automatic\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: mine\u001b[39m\n\u001b[0m\u001b[38;5;30mmine\u001b[39m\n\u001b[0m\u001b[38;5;30mS mine\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name of both, the user last",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"ai-title\",\"aiTitle\":\"automatic\"}\n{\"type\":\"custom-title\",\"customTitle\":\"mine\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: mine\u001b[39m\n\u001b[0m\u001b[38;5;30mmine\u001b[39m\n\u001b[0m\u001b[38;5;30mS mine\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name emptied",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":\"mine\"}\n{\"type\":\"custom-title\",\"customTitle\":\"\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: mine\u001b[39m\n\u001b[0m\u001b[38;5;30mmine\u001b[39m\n\u001b[0m\u001b[38;5;30mS mine\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name emptied after a title",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"ai-title\",\"aiTitle\":\"automatic\"}\n{\"type\":\"custom-title\",\"customTitle\":\"\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: automatic\u001b[39m\n\u001b[0m\u001b[38;5;30mautomatic\u001b[39m\n\u001b[0m\u001b[38;5;30mS automatic\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name of another type",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":5}\n{\"type\":\"ai-title\",\"aiTitle\":[\"x\"]}\n",
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name swapped",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"aiTitle\":\"x\"}\n{\"type\":\"ai-title\",\"customTitle\":\"x\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name of spaces",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":\" \"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession:  \u001b[39m\n\u001b[0m\u001b[38;5;30mS  \u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name with codes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":\"a\\u001b[31mb\\u001b[2J\\tc\\nd\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: a\u001b[31mb c\nd\u001b[39m\n\u001b[0m\u001b[38;5;30ma\u001b[31mb c\nd\u001b[39m\n\u001b[0m\u001b[38;5;30mS a\u001b[31mb c\nd\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name in Japanese",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom-title\",\"customTitle\":\"修正 🎉\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: 修正 🎉\u001b[39m\n\u001b[0m\u001b[38;5;30m修正 🎉\u001b[39m\n\u001b[0m\u001b[38;5;30mS 修正 🎉\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name escaped",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"custom\\u002dtitle\",\"customTitle\":\"x\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: x\u001b[39m\n\u001b[0m\u001b[38;5;30mx\u001b[39m\n\u001b[0m\u001b[38;5;30mS x\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name beside broken lines",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{ x\n{\"type\":\"custom-title\",\"customTitle\":\"mine\"}\n{\"type\":\"custom-title\",\"customTitle\":\"cut\nnull\n[]\n\n",
+      "stdout": "\u001b[0m\u001b[38;5;30mSession: mine\u001b[39m\n\u001b[0m\u001b[38;5;30mmine\u001b[39m\n\u001b[0m\u001b[38;5;30mS mine\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "session-name",
+              "metadata": {
+                "label": "S "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"user\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name in nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name in \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name in \"/nonexistent\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"/nonexistent\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "session-name in \"{home}\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "session-name"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of none",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;178m 0\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 0\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;178m 0\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of none beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 0\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of an automatic one",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":170000,\"postTokens\":20000}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 ↓150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto) ↓150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 X150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 ↓150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto) ↓150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 X150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m150.0k\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m150k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of an automatic one beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":170000,\"postTokens\":20000}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of all kinds",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":170000,\"postTokens\":20000}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":1000000,\"postTokens\":5}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"manual\",\"preTokens\":50000.5,\"postTokens\":100}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"AUTO\"}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5\u001b[39m\n\u001b[0m\u001b[38;5;178m 5\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 5\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 5\u001b[39m\n\u001b[0m\u001b[38;5;178m5\u001b[39m\n\u001b[0m\u001b[38;5;178m5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5\u001b[39m\n\u001b[0m\u001b[38;5;178m 5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 (2 auto, 1 manual, 2 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 ↓1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m5 (2 auto, 1 manual, 2 unknown) ↓1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 X1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m5 (2 auto, 1 manual, 2 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m5 (2 auto, 1 manual, 2 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5\u001b[39m\n\u001b[0m\u001b[38;5;178m 5\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 5\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 5\u001b[39m\n\u001b[0m\u001b[38;5;178m5\u001b[39m\n\u001b[0m\u001b[38;5;178m5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5\u001b[39m\n\u001b[0m\u001b[38;5;178m 5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 (2 auto, 1 manual, 2 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 ↓1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m5 (2 auto, 1 manual, 2 unknown) ↓1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 X1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 5 1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m5 (2 auto, 1 manual, 2 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m1.2M\u001b[39m\n\u001b[0m\u001b[38;5;178m5 (2 auto, 1 manual, 2 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m1M\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of all kinds beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":170000,\"postTokens\":20000}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":1000000,\"postTokens\":5}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"manual\",\"preTokens\":50000.5,\"postTokens\":100}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"AUTO\"}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 5\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of manual ones",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"manual\"}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"manual\"}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 manual)\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of manual ones beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"manual\"}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"manual\"}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of one that grew",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":5,\"postTokens\":10}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":10,\"postTokens\":5}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 (2 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 ↓5\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 auto) ↓5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 X5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 5\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m5\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;178m 2\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 (2 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 ↓5\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 auto) ↓5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 X5\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 2 5\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m2\u001b[39m\n\u001b[0m\u001b[38;5;178m5\u001b[39m\n\u001b[0m\u001b[38;5;178m2 (2 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m5\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of one that grew beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":5,\"postTokens\":10}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":10,\"postTokens\":5}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 2\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of other types of numbers",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":\"100\",\"postTokens\":5}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":100}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"postTokens\":5}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":5,\"preTokens\":true,\"postTokens\":1}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m 4\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 4\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 4\u001b[39m\n\u001b[0m\u001b[38;5;178m4\u001b[39m\n\u001b[0m\u001b[38;5;178m4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m 4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m 4\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 4\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 4\u001b[39m\n\u001b[0m\u001b[38;5;178m4\u001b[39m\n\u001b[0m\u001b[38;5;178m4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m 4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;178m4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m4 (3 auto, 1 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of other types of numbers beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":\"100\",\"postTokens\":5}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":100}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"postTokens\":5}}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":5,\"preTokens\":true,\"postTokens\":1}}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 4\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of sidechains",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":9,\"postTokens\":1},\"isSidechain\":true}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":9,\"postTokens\":1},\"isSidechain\":\"true\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 ↓8\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto) ↓8\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 X8\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 8\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m8\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;178m 1\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 ↓8\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto) ↓8\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 X8\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 1 8\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m1\u001b[39m\n\u001b[0m\u001b[38;5;178m8\u001b[39m\n\u001b[0m\u001b[38;5;178m1 (1 auto)\u001b[39m\n\u001b[0m\u001b[38;5;178m8\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of sidechains beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":9,\"postTokens\":1},\"isSidechain\":true}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":{\"trigger\":\"auto\",\"preTokens\":9,\"postTokens\":1},\"isSidechain\":\"true\"}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 1\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of other records",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": ""
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-space-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "text-and-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "format": "icon-number",
+                "nerdFont": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showTriggers": "true",
+                "showReclaimed": "true",
+                "format": "number",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "X",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "showReclaimed": "true",
+                "symbolReclaimed": "",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "count",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "auto",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "manual",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "unknown",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "reclaimed",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {
+                "metric": "other",
+                "format": "number",
+                "showTriggers": "true",
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "rawValue": true,
+              "metadata": {
+                "metric": "reclaimed"
+              },
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"user\",\"subtype\":\"compact_boundary\"}\n{\"type\":\"system\",\"subtype\":\"x\",\"text\":\"compact_boundary\"}\n\"compact_boundary\"\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":null}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":\"x\"}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":[\"auto\"]}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m 3\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 3\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 3\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m 3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;178m3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m 3\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 3\u001b[39m\n\u001b[0m\u001b[38;5;178mCompactions: 3\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m 3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;178m3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m3\u001b[39m\n\u001b[0m\u001b[38;5;178m3 (3 unknown)\u001b[39m\n\u001b[0m\u001b[38;5;178m0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "compaction-counter of other records beside a speed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "compaction-counter",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "total-speed",
+              "metadata": {
+                "windowSeconds": "60"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "tokens-total"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"transcript_path\":\"{home}/transcript.jsonl\"}",
+      "jj": false,
+      "transcript": "{\"type\":\"user\",\"subtype\":\"compact_boundary\"}\n{\"type\":\"system\",\"subtype\":\"x\",\"text\":\"compact_boundary\"}\n\"compact_boundary\"\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":null}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":\"x\"}\n{\"type\":\"system\",\"subtype\":\"compact_boundary\",\"compactMetadata\":[\"auto\"]}\n",
+      "stdout": "\u001b[0m\u001b[38;5;178m↻ 3\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: —\u001b[39m\n\u001b[0m\u001b[38;5;30mTotal: 0\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "cache timer with -60 seconds left",
       "settings": {
         "version": 4,

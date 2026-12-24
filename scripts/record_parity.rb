@@ -413,6 +413,30 @@ input = { version: '1', effort: { level: 'xhigh' } }
 end
 (0..3).each { |color| [nil, 'nord-aurora'].each { |theme| add_power.("thinking-effort at level #{color} with theme #{theme.inspect}", rows, input:, settings: { colorLevel: color }, **{ theme: }.compact) } }
 
+# The session's name and its compactions
+in_transcript = { version: '1', transcript_path: '{home}/transcript.jsonl' }
+titled = ->(name, *records) { add "session-name #{name}", [[{ type: 'session-name' }], [{ type: 'session-name', rawValue: true }], [{ type: 'session-name', metadata: { label: 'S ' } }], [version]], input: in_transcript, transcript: records.map { |r| (r.is_a?(String) ? r : JSON.generate(r)) + "\n" }.join }
+custom_title = ->(customTitle) { { type: 'custom-title', customTitle: } }
+ai_title = ->(aiTitle) { { type: 'ai-title', aiTitle: } }
+{
+  'of the user' => [custom_title.('mine')], 'of the user, twice' => [custom_title.('old'), custom_title.('new')], 'of Claude Code' => [ai_title.('old'), ai_title.('new')], 'of both' => [custom_title.('mine'), ai_title.('automatic')], 'of both, the user last' => [ai_title.('automatic'), custom_title.('mine')],
+  'emptied' => [custom_title.('mine'), custom_title.('')], 'emptied after a title' => [ai_title.('automatic'), custom_title.('')], 'of another type' => [custom_title.(5), ai_title.(['x'])], 'swapped' => [{ type: 'custom-title', aiTitle: 'x' }, { type: 'ai-title', customTitle: 'x' }], 'of spaces' => [custom_title.(' ')],
+  'with codes' => [custom_title.("a\e[31mb\e[2J\tc\nd")], 'in Japanese' => [custom_title.('修正 🎉')], 'escaped' => ['{"type":"custom\u002dtitle","customTitle":"x"}'], 'beside broken lines' => ['{ x', custom_title.('mine'), '{"type":"custom-title","customTitle":"cut', 'null', '[]', ''], 'missing' => [{ type: 'user' }]
+}.each { |name, records| titled.(name, *records) }
+[nil, '', '/nonexistent', '{home}'].each { |path| add "session-name in #{path.inspect}", [[{ type: 'session-name' }], [{ type: 'compaction-counter' }], [version]], input: { version: '1', transcript_path: path }.compact }
+counters = [{}, *%w[icon-space-number text-and-number number icon-number].flat_map { |format| [{ format: }, { format:, nerdFont: 'true' }] }, { showTriggers: 'true' }, { showReclaimed: 'true' }, { showTriggers: 'true', showReclaimed: 'true', format: 'number' }, { showReclaimed: 'true', symbolReclaimed: 'X' }, { showReclaimed: 'true', symbolReclaimed: '' }, *%w[count auto manual unknown reclaimed other].map { |metric| { metric:, format: 'number', showTriggers: 'true' } }]
+counters = [*counters, *counters.map { |o| { **o, hide: 'zero' } }].map { |metadata| [{ type: 'compaction-counter', metadata: }] } + [[{ type: 'compaction-counter', rawValue: true, metadata: { metric: 'reclaimed' }, numberFormat: { style: 'whole' } }], [version]]
+boundary = ->(trigger = nil, pre = nil, post = nil, **other) { { type: 'system', subtype: 'compact_boundary', compactMetadata: { trigger:, preTokens: pre, postTokens: post }.compact, **other } }
+{
+  'none' => [], 'an automatic one' => [boundary.('auto', 170_000, 20_000)], 'all kinds' => [boundary.('auto', 170_000, 20_000), boundary.('auto', 1_000_000, 5), boundary.('manual', 50_000.5, 100), boundary.(), boundary.('AUTO')], 'manual ones' => [boundary.('manual')] * 2,
+  'one that grew' => [boundary.('auto', 5, 10), boundary.('auto', 10, 5)], 'other types of numbers' => [boundary.('auto', '100', 5), boundary.('auto', 100), boundary.('auto', nil, 5), boundary.(5, true, 1)], 'sidechains' => [boundary.('auto', 9, 1, isSidechain: true), boundary.('auto', 9, 1, isSidechain: 'true')],
+  'other records' => [{ type: 'user', subtype: 'compact_boundary' }, { type: 'system', subtype: 'x', text: 'compact_boundary' }, 'compact_boundary', boundary.('auto', compactMetadata: nil), boundary.('auto', compactMetadata: 'x'), boundary.('auto', compactMetadata: ['auto'])]
+}.each do |name, records|
+  transcript = records.map { |r| JSON.generate(r) + "\n" }.join
+  add "compaction-counter of #{name}", counters, input: in_transcript, transcript: transcript
+  add "compaction-counter of #{name} beside a speed", [*counters.first(1), [{ type: 'total-speed', metadata: { windowSeconds: '60' } }], [{ type: 'tokens-total' }]], input: in_transcript, transcript: transcript
+end
+
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
 timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }
