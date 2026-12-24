@@ -141,6 +141,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "output-style" => Some(&claude_session::OutputStyle),
         "remote-control-status" => Some(&claude_features::RemoteControlStatus),
         "sandbox-status" => Some(&claude_features::SandboxStatus),
+        "claude-account-email" => Some(&claude_session::AccountEmail),
         "session-name" => Some(&claude_session::SessionName),
         "session-cost" => Some(&session_cost::SessionCost),
         "session-cost-rate" => Some(&session_cost::SessionCostRate),
@@ -184,7 +185,6 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "claude-account-email",
     "claude-status",
     "git-pr",
 ];
@@ -388,6 +388,7 @@ mod tests {
             "sandbox-status",
             "thinking-effort",
             "compaction-counter",
+            "claude-account-email",
             "session-name",
             "custom-command",
             "custom-symbol",

@@ -90,6 +90,14 @@ pub fn auto_compact(status: &StatusJson, system: &dyn System) -> AutoCompact {
     found
 }
 
+/// The email address of the account at the last login. It stays when the
+/// credentials change underneath.
+pub fn last_login_email(system: &dyn System) -> Option<String> {
+    let state = json::parse(&node::read_text(&state_path(system)?)?).ok()?;
+    let email = state.get("oauthAccount")?.get("emailAddress")?.as_str()?;
+    (!email.is_empty()).then(|| email.to_owned())
+}
+
 /// `.claude.json`, which is beside the default config directory but inside a
 /// configured one.
 fn state_path(system: &dyn System) -> Option<PathBuf> {

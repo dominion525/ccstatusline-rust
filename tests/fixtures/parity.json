@@ -215058,6 +215058,1468 @@
       "locks": []
     },
     {
+      "name": "claude-account-email without a login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {},
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email of the last login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: last@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mlast@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA last@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email of an empty last login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email of a last login that is no text",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":5}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email of a malformed last login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email of no last account",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":null}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email in Japanese",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"日本\\u001b[31m@例え.jp\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: 日本\u001b[31m@例え.jp\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26m日本\u001b[31m@例え.jp\u001b[39m\n\u001b[0m\u001b[38;5;26mA 日本\u001b[31m@例え.jp\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email kept",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}",
+          "age": 0
+        },
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mnow@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA now@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email kept by an older version",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email.json": {
+          "content": "[{\"tokenHash\":\"x\",\"email\":\"x@example.com\"},{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}]",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mnow@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA now@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email kept by both",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email.json": {
+          "content": "[{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"old@example.com\"}]",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mnow@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA now@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email kept for another login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"x\",\"email\":\"x@example.com\"}",
+          "age": 0
+        },
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"tokenHash\":\"d6cc0a088c07683c\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email kept empty",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email.json": {
+          "content": "[{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}]",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mnow@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA now@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email kept malformed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "[{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}]",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email.json": {
+          "content": "[{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"},5]",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"tokenHash\":\"d6cc0a088c07683c\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email held off",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"tokenHash\":\"{sha16:refresh}\",\"kept\":1}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"tokenHash\":\"d6cc0a088c07683c\",\"kept\":1}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email being asked for",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.inflight": {
+          "content": "{\"owner\":\"x\",\"expiresAt\":\"{now+20}\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email with the API out of reach",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "lock",
+          "{\"blockedUntil\":N,\"tokenHash\":\"d6cc0a088c07683c\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email with a login known to be missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.credentials.lock": {
+          "content": "{\"blockedUntil\":\"{now+20}\",\"source\":\"[null,\\\"{home}/.claude\\\"]\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: last@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mlast@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA last@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email in a configured directory",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        },
+        "other/.claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"other@example.com\"}}",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CONFIG_DIR": "{home}/other"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: other@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mother@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA other@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials-H -w"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[\\\"Claude Code-credentials-H\\\",\\\"{home}/other\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email missing in a configured directory",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        },
+        "other/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "env": {
+        "CLAUDE_CONFIG_DIR": "{home}/other"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials-H -w"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[\\\"Claude Code-credentials-H\\\",\\\"{home}/other\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email beside the usage",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain",
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email beside the usage without a login",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: last@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;111m[No credentials]\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
+      "name": "claude-account-email of a login in the keychain",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "version"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email",
+              "metadata": {
+                "label": "A "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}",
+          "age": 0
+        },
+        ".claude.json": {
+          "content": "{\"oauthAccount\":{\"emailAddress\":\"last@example.com\"}}",
+          "age": 0
+        }
+      },
+      "security": "echo '{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}'",
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n\u001b[0m\u001b[38;5;26mnow@example.com\u001b[39m\n\u001b[0m\u001b[38;5;26mA now@example.com\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email beside the usage, of a login in the keychain",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "weekly-usage",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 10
+        }
+      },
+      "security": "echo '{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}'",
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;111mWeekly: 5.0%\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -w"
+      ],
+      "locks": []
+    },
+    {
+      "name": "claude-account-email beside the spending of today",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "extra-usage-today",
+              "metadata": {}
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".claude/.credentials.json": {
+          "content": "{\"claudeAiOauth\":{\"accessToken\":\"access\",\"refreshToken\":\"refresh\"}}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-{sha16:{home}/.claude}.json": {
+          "content": "{\"weeklyUsage\":5,\"extraUsageEnabled\":true,\"extraUsageLimit\":400000,\"extraUsageUsed\":10600,\"extraUsageUtilization\":2.6,\"extraUsageCurrency\":\"USD\",\"tokenHash\":\"d6cc0a088c07683c\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/usage-account.json": {
+          "content": "[{\"tokenHash\":\"{sha16:refresh}\",\"accountKey\":\"account:a\"},{\"tokenHash\":\"before\",\"accountKey\":\"account:a\"},{\"tokenHash\":\"other\",\"accountKey\":\"account:b\"}]",
+          "age": 0
+        },
+        ".cache/ccstatusline/account-email-{sha16:refresh}.json": {
+          "content": "{\"tokenHash\":\"{sha16:refresh}\",\"email\":\"now@example.com\"}",
+          "age": 0
+        },
+        ".cache/ccstatusline/daily.json": {
+          "content": "{\"version\":1,\"spend\":{\"account:a\":{\"day\":\"{day+0}\",\"baselineUsed\":5990,\"lastSeenDay\":\"{day+0}\",\"lastSeenUsed\":10000,\"lastSeenAt\":\"{now-60}\"000}}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;26mAccount: now@example.com\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;70mOverage Today: $46.10\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain",
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": []
+    },
+    {
+      "name": "powerline claude-account-email",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "claude-account-email"
+            },
+            {
+              "id": "1",
+              "type": "version"
+            }
+          ]
+        ],
+        "powerline": {
+          "enabled": true
+        }
+      },
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\"}",
+      "jj": false,
+      "env": {
+        "COLUMNS": "60"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;59mv2.1.80\u001b[49m\u001b[39m\n",
+      "success": true,
+      "security_calls": [
+        "find-generic-password -s Claude Code-credentials -w",
+        "find-generic-password -s Claude Code-credentials -a {user} -w",
+        "dump-keychain"
+      ],
+      "locks": [
+        [
+          "credentials.lock",
+          "{\"blockedUntil\":N,\"source\":\"[null,\\\"{home}/.claude\\\"]\"}"
+        ]
+      ]
+    },
+    {
       "name": "weekly-usage in a profile without a login",
       "settings": {
         "version": 4,

@@ -4,6 +4,7 @@ use std::cell::{OnceCell, RefCell};
 use std::path::Path;
 
 use crate::Error;
+use crate::claude_settings;
 use crate::custom_command::{Outcome, Request, Results};
 use crate::git::Git;
 use crate::settings::Settings;
@@ -12,6 +13,8 @@ use crate::system::System;
 use crate::terminal_width;
 use crate::transcript::{self, Compactions, SpeedLog, TokenMetrics, Transcript, Wanted};
 use crate::usage::{self, Usage};
+use crate::usage_account;
+use crate::usage_cache::{self, Login};
 use crate::widgets::speed;
 
 pub struct Context<'a> {
@@ -23,6 +26,8 @@ pub struct Context<'a> {
     pub git: Git<'a>,
     /// The usage limits, if a widget shows them.
     pub usage: Option<Usage>,
+    /// The email address of the account, if a widget shows it and it is known.
+    pub account_email: Option<String>,
     transcript: OnceCell<Option<Transcript>>,
     terminal_columns: OnceCell<Option<usize>>,
     command_results: RefCell<Results>,
@@ -35,13 +40,15 @@ impl<'a> Context<'a> {
         system: &'a dyn System,
     ) -> Result<Self, Error> {
         let cwd = status.working_directory();
+        let login = OnceCell::new();
         Ok(Context {
             status,
             settings,
             system,
             cwd,
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
-            usage: usage::load(settings, status, system)?,
+            usage: usage::load(settings, status, system, &login)?,
+            account_email: account_email(settings, system, &login)?,
             transcript: OnceCell::new(),
             terminal_columns: OnceCell::new(),
             command_results: RefCell::default(),
@@ -92,4 +99,20 @@ impl<'a> Context<'a> {
     pub fn speed_log(&self) -> Option<&SpeedLog> {
         self.transcript()?.speed.as_ref()
     }
+}
+
+fn account_email(
+    settings: &Settings,
+    system: &dyn System,
+    login: &OnceCell<Option<Login>>,
+) -> Result<Option<String>, Error> {
+    let mut items = settings.lines.iter().flatten();
+    if !items.any(|item| item.kind == "claude-account-email") {
+        return Ok(None);
+    }
+    Ok(match usage_cache::login_once(system, login)? {
+        // While that fails, not the last login's, which may be to another account
+        Some(login) => usage_account::look_up_email(system, login),
+        None => claude_settings::last_login_email(system),
+    })
 }

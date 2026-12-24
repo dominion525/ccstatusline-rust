@@ -1,5 +1,6 @@
 //! What the usage API last answered, in the files the original keeps it in.
 
+use std::cell::OnceCell;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -55,12 +56,28 @@ impl Login {
     }
 }
 
-pub fn login(system: &dyn System) -> Result<Option<Login>, Error> {
+fn login(system: &dyn System) -> Result<Option<Login>, Error> {
     let now = (system.now_ms() / 1000.0).floor();
     let store = Store::locate(system)?;
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
     let credentials = find_credentials(system, &store, &files, now);
     Ok(credentials.as_ref().map(Login::new))
+}
+
+/// The same, unless an earlier lookup left it. Looking for it can take several
+/// programs.
+pub fn login_once<'a>(
+    system: &dyn System,
+    known: &'a OnceCell<Option<Login>>,
+) -> Result<Option<&'a Login>, Error> {
+    let login = match known.get() {
+        Some(login) => login,
+        None => {
+            let login = login(system)?;
+            known.get_or_init(|| login)
+        }
+    };
+    Ok(login.as_ref())
 }
 
 fn login_hash(credentials: &Credentials) -> String {

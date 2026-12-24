@@ -4,7 +4,7 @@
 use std::collections::hash_map::RandomState;
 use std::fs;
 use std::hash::{BuildHasher, Hasher};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -42,22 +42,39 @@ struct Lease {
     expires_at: f64,
 }
 
+/// What the API says of a login, as far as it does.
+#[derive(Default)]
+struct Profile {
+    email: Option<String>,
+    account_key: Option<String>,
+}
+
 /// The account, from an earlier lookup or the API. `None` while that fails.
 pub fn look_up(system: &dyn System, login: &Login) -> Option<Account> {
-    let lookup = Lookup {
-        system,
-        login,
-        directory: system.cache_dir()?,
-    };
+    let lookup = Lookup::new(system, login)?;
     lookup.find().or_else(|| {
-        let key = lookup.ask();
+        let is_known = || lookup.find().is_some();
+        let profile = lookup.ask(is_known, |profile| profile.account_key.is_some());
         // Has the account's other logins, or what another render was told
         lookup.find().or_else(|| {
             Some(Account {
-                key: key?,
+                key: profile?.account_key?,
                 logins: vec![login.hash.clone()],
             })
         })
+    })
+}
+
+/// The account's email address, likewise.
+pub fn look_up_email(system: &dyn System, login: &Login) -> Option<String> {
+    let lookup = Lookup::new(system, login)?;
+    lookup.find_email().or_else(|| {
+        let is_known = || lookup.find_email().is_some();
+        match lookup.ask(is_known, |profile| profile.email.is_some()) {
+            Some(profile) => profile.email,
+            // Another render may have been told
+            None => lookup.find_email(),
+        }
     })
 }
 
@@ -67,7 +84,15 @@ struct Lookup<'a> {
     directory: PathBuf,
 }
 
-impl Lookup<'_> {
+impl<'a> Lookup<'a> {
+    fn new(system: &'a dyn System, login: &'a Login) -> Option<Self> {
+        Some(Lookup {
+            system,
+            login,
+            directory: system.cache_dir()?,
+        })
+    }
+
     fn now(&self) -> f64 {
         (self.system.now_ms() / 1000.0).floor()
     }
@@ -76,7 +101,7 @@ impl Lookup<'_> {
         self.directory.join("usage-account.json")
     }
 
-    /// A file for this login, which the original's email widget shares.
+    /// A file for this login.
     fn path(&self, extension: &str) -> PathBuf {
         let hash = &self.login.hash;
         self.directory
@@ -109,22 +134,52 @@ impl Lookup<'_> {
             .unwrap_or_default()
     }
 
-    /// Asks the API, unless it is not to be asked now.
-    fn ask(&self) -> Option<String> {
+    fn find_email(&self) -> Option<String> {
+        let read = |path: &Path| json::parse(&node::read_text(path)?).ok();
+        // The email of an entry for this login, `None` for a malformed one
+        let email_of = |entry: &Value| {
+            let hash = entry.get("tokenHash")?.as_str()?;
+            let email = entry
+                .get("email")?
+                .as_str()
+                .filter(|email| !email.is_empty())?;
+            Some((hash == self.login.hash).then(|| email.to_owned()))
+        };
+        let own = read(&self.path("json")).and_then(|entry| email_of(&entry)?);
+        own.or_else(|| {
+            // Where older versions kept those of all logins
+            let entries = read(&self.directory.join("account-email.json"))?;
+            let emails: Option<Vec<_>> = entries.as_array()?.iter().map(email_of).collect();
+            emails?.into_iter().flatten().next()
+        })
+    }
+
+    /// Asks the API, unless it is not to be asked now or the answer is known by
+    /// then. Holds off the next time if what is wanted isn't in the answer.
+    fn ask(
+        &self,
+        is_known: impl Fn() -> bool,
+        has_wanted: impl Fn(&Profile) -> bool,
+    ) -> Option<Profile> {
         if self.is_held_off() {
             return None;
         }
         let owner = self.acquire_lease()?;
-        let key = self.ask_as(&owner);
+        let profile = self.ask_as(&owner, is_known, has_wanted);
         if self.owns_lease(&owner) {
             let _ = fs::remove_file(self.path("inflight"));
         }
-        key
+        profile
     }
 
-    fn ask_as(&self, owner: &str) -> Option<String> {
+    fn ask_as(
+        &self,
+        owner: &str,
+        is_known: impl Fn() -> bool,
+        has_wanted: impl Fn(&Profile) -> bool,
+    ) -> Option<Profile> {
         // Another render may have been told meanwhile
-        if self.find().is_some() || self.is_held_off() {
+        if is_known() || self.is_held_off() {
             return None;
         }
         let reply = usage_api::ask(
@@ -135,22 +190,24 @@ impl Lookup<'_> {
         if !self.owns_lease(owner) {
             return None;
         }
-        let (email, key) = match &reply {
+        let profile = match &reply {
             Reply::Body(body) => parse_profile(body),
-            _ => (None, None),
+            _ => Profile::default(),
         };
         // Failing to keep either only costs asking again
-        if let Some(email) = email {
-            self.keep_email(&email, owner);
+        if let Some(email) = &profile.email {
+            self.keep_email(email, owner);
         }
-        match &key {
-            Some(key) => self.keep_account(key),
-            None => self.hold_off(match reply {
+        if let Some(key) = &profile.account_key {
+            self.keep_account(key);
+        }
+        if !has_wanted(&profile) {
+            self.hold_off(match reply {
                 Reply::RateLimited(seconds) => seconds.min(MAX_LOCK_HORIZON),
                 _ => BACKOFF,
-            }),
+            });
         }
-        key
+        Some(profile)
     }
 
     fn keep_email(&self, email: &str, owner: &str) {
@@ -240,11 +297,10 @@ impl Lookup<'_> {
     }
 }
 
-/// The email address and the key of the account, as far as the API names them.
-/// Each organization of an account has a usage of its own.
-fn parse_profile(body: &str) -> (Option<String>, Option<String>) {
+/// Each organization of an account has a usage of its own, and so a key.
+fn parse_profile(body: &str) -> Profile {
     let Ok(profile) = json::parse(body) else {
-        return (None, None);
+        return Profile::default();
     };
     let text = |object: &str, key: &str| {
         let text = profile.get(object)?.get(key)?.as_str()?;
@@ -257,7 +313,10 @@ fn parse_profile(body: &str) -> (Option<String>, Option<String>) {
         let hash = node::sha256_hex(&format!("{organization}/{account}"), 16);
         Some(format!("account:{hash}"))
     };
-    (text("account", "email"), key())
+    Profile {
+        email: text("account", "email"),
+        account_key: key(),
+    }
 }
 
 /// Ported from the tests of lookUpUsageAccount in
@@ -334,7 +393,7 @@ mod tests {
             let profile = format!(
                 r#"{{"account":{{"uuid":"{account}"}},"organization":{{"uuid":"{organization}"}}}}"#
             );
-            parse_profile(&profile).1.unwrap()
+            parse_profile(&profile).account_key.unwrap()
         };
         assert_ne!(key("a", "o"), key("a", "p"));
         assert_ne!(key("a", "o"), key("b", "o"));
@@ -377,6 +436,70 @@ mod tests {
         assert_eq!(look_up(&system, &login("a")), None);
         assert!(path(&system, "account-email-a.json").exists());
         assert_eq!(lock(&system), lock_until(NOW + 30.0));
+    }
+
+    #[test]
+    fn answers_the_email_and_the_account_from_one_request() {
+        for asks_email_first in [true, false] {
+            let system = system();
+            system.reply(200, None, PROFILE);
+            if asks_email_first {
+                look_up_email(&system, &login("a")).unwrap();
+            }
+            assert!(look_up(&system, &login("a")).is_some());
+            let email = look_up_email(&system, &login("a"));
+            assert_eq!(email.as_deref(), Some("user@example.com"));
+            assert_eq!(system.requests().len(), 1);
+        }
+    }
+
+    #[test]
+    fn needs_no_account_for_the_email() {
+        let system = system();
+        system.reply(200, None, r#"{"account":{"email":"user@example.com"}}"#);
+        let email = look_up_email(&system, &login("a"));
+        assert_eq!(email.as_deref(), Some("user@example.com"));
+        assert_eq!(lock(&system), None);
+    }
+
+    #[test]
+    fn asks_again_for_an_email_that_is_missing() {
+        for (status, retry_after, body, seconds) in [
+            (401, None, "", 30.0),
+            (200, None, r#"{"account":{"email":""}}"#, 30.0),
+            (200, None, r#"{"account":null}"#, 30.0),
+            (429, Some("120"), "", 120.0),
+        ] {
+            let system = system();
+            system.reply(status, retry_after, body);
+            assert_eq!(look_up_email(&system, &login("a")), None);
+            assert_eq!(lock(&system), lock_until(NOW + seconds));
+            assert_eq!(look_up_email(&system, &login("a")), None);
+            system.set_now((NOW + seconds) * 1000.0);
+            system.reply(200, None, PROFILE);
+            assert!(look_up_email(&system, &login("a")).is_some());
+        }
+    }
+
+    #[test]
+    fn finds_the_email_that_an_older_version_kept() {
+        let system = system();
+        let old = path(&system, "account-email.json");
+        let entries = r#"[{"tokenHash":"b","email":"b@example.com"},{"tokenHash":"a","email":"a@example.com"}]"#;
+        fs::write(&old, entries).unwrap();
+        // One of another login doesn't count
+        fs::write(
+            path(&system, "account-email-a.json"),
+            r#"{"tokenHash":"b","email":"c"}"#,
+        )
+        .unwrap();
+        let email = look_up_email(&system, &login("a"));
+        assert_eq!(email.as_deref(), Some("a@example.com"));
+        assert_eq!(node::read_text(&old).unwrap(), entries);
+        fs::write(&old, r#"[{"tokenHash":"a","email":"a@example.com"},{}]"#).unwrap();
+        system.reply(200, None, PROFILE);
+        let email = look_up_email(&system, &login("a"));
+        assert_eq!(email.as_deref(), Some("user@example.com"));
     }
 
     #[test]

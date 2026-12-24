@@ -1231,6 +1231,35 @@ remotes = %w[both renamed same inverted not-inverted tracked nested unreadable].
 add_git.('git remotes', remote_widgets, [*remotes, *work_trees], [{}, { rawValue: true, character: 'x' }, { character: '' }, { metadata: link }, { metadata: { ownerOnlyWhenFork: 'true' } }, { metadata: { hide: 'no-remote' } }, { metadata: { hide: 'no-upstream,not-fork' } }], defaultSeparator: '|')
 add_git.('git remote', %w[git-origin-owner git-origin-repo], (1..remote_urls).map { "remote-url-#{_1}" }, [{}, { metadata: link }], defaultSeparator: '|')
 
+# The email address of the account, of the login or else of the last one
+email = { type: 'claude-account-email' }
+email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]
+last_login = ->(address, path = '.claude.json') { { path => file({ oauthAccount: { emailAddress: address } }) } }
+own_email = ->(content) { { '.cache/ccstatusline/account-email-{sha16:refresh}.json' => file(content) } }
+all_emails = ->(content) { { '.cache/ccstatusline/account-email.json' => file(content) } }
+known = { tokenHash: '{sha16:refresh}', email: 'now@example.com' }
+other_login = { tokenHash: 'x', email: 'x@example.com' }
+{
+  'without a login' => {}, 'of the last login' => last_login.('last@example.com'), 'of an empty last login' => last_login.(''), 'of a last login that is no text' => last_login.(5),
+  'of a malformed last login' => { '.claude.json' => file('{') }, 'of no last account' => { '.claude.json' => file({ oauthAccount: nil }) }, 'in Japanese' => last_login.("日本\e[31m@例え.jp"),
+  'kept' => { **LOGIN, **own_email.(known), **last_login.('last@example.com') }, 'kept by an older version' => { **LOGIN, **all_emails.([other_login, known]) },
+  'kept by both' => { **LOGIN, **own_email.(known), **all_emails.([{ **known, email: 'old@example.com' }]) },
+  'kept for another login' => { **LOGIN, **own_email.(other_login), **last_login.('last@example.com') }, 'kept empty' => { **LOGIN, **own_email.({ **known, email: '' }), **all_emails.([known]) },
+  'kept malformed' => { **LOGIN, **own_email.([known]), **all_emails.([known, 5]) },
+  'held off' => { **LOGIN, **last_login.('last@example.com'), '.cache/ccstatusline/account-email-{sha16:refresh}.lock' => file('{"blockedUntil":"{now+20}","tokenHash":"{sha16:refresh}","kept":1}') },
+  'being asked for' => { **LOGIN, '.cache/ccstatusline/account-email-{sha16:refresh}.inflight' => file('{"owner":"x","expiresAt":"{now+20}"}') },
+  'with the API out of reach' => { **LOGIN, **last_login.('last@example.com') },
+  'with a login known to be missing' => { **LOGIN, **last_login.('last@example.com'), **without_login({ blockedUntil: '{now+20}', source: '[null,"{home}/.claude"]' }) }
+}.each { |name, files| add_usage "claude-account-email #{name}", email_lines, files: }
+add_usage 'claude-account-email in a configured directory', email_lines, files: { **last_login.('last@example.com'), **last_login.('other@example.com', 'other/.claude.json') }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+add_usage 'claude-account-email missing in a configured directory', email_lines, files: { **last_login.('last@example.com'), 'other/x' => file('') }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+add_usage 'claude-account-email beside the usage', [[email, sep, weekly], [email]], files: { **LOGIN, **own_email.(known), **cached(weeklyUsage: 5) }
+add_usage 'claude-account-email beside the usage without a login', [[email, sep, weekly]], files: last_login.('last@example.com')
+add_usage 'claude-account-email of a login in the keychain', email_lines, files: { **own_email.(known), **last_login.('last@example.com') }, security: "echo '#{login}'"
+add_usage 'claude-account-email beside the usage, of a login in the keychain', [[email, sep, weekly]], files: { **own_email.(known), **cached }, security: "echo '#{login}'"
+add_usage 'claude-account-email beside the spending of today', [[email, sep, extra.('today')]], files: { **extra_cache.(0, **on_extra), **account, **own_email.(known), **daily.('account:a': spend_record.(5990, 10_000)) }
+add_power.call 'claude-account-email', [[email, version]], columns: 60
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

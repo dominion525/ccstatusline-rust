@@ -1,5 +1,6 @@
 //! How much of the plan's usage limits is used.
 
+use std::cell::OnceCell;
 use std::path::Path;
 
 use crate::Error;
@@ -10,7 +11,7 @@ use crate::settings::{Settings, WidgetItem};
 use crate::status::{RateLimit, StatusJson};
 use crate::system::System;
 use crate::transcript;
-use crate::usage_cache::{self, Answer};
+use crate::usage_cache::{self, Answer, Login};
 use crate::widgets::is_hidden;
 
 /// How long a session's limit lasts, which the original calls a block.
@@ -260,10 +261,13 @@ fn follows_session_limit(item: &WidgetItem) -> bool {
 ///
 /// What the status lacks comes from the usage API. So does a newer percent when
 /// the session has been idle, as other sessions use up the limits meanwhile.
+///
+/// Leaves the login in `login` if it had to look for it.
 pub fn load(
     settings: &Settings,
     status: &StatusJson,
     system: &dyn System,
+    login: &OnceCell<Option<Login>>,
 ) -> Result<Option<Usage>, Error> {
     let items = || settings.lines.iter().flatten();
     if !items().any(is_usage_widget) {
@@ -317,12 +321,13 @@ pub fn load(
             ..Usage::default()
         };
         if shows_forecast {
-            usage.forecast = forecast(status, system, &usage, None)?;
+            usage.forecast = forecast(status, system, &usage, None, login)?;
         }
         return Ok(Some(usage));
     }
 
     let answer = usage_cache::read(system, &fields)?;
+    let _ = login.set(answer.login.clone());
     let is_answer_newer = answer.error.is_none()
         && idle_since_ms
             .is_some_and(|idle_since_ms| answer.fetched_at_ms.is_some_and(|ms| ms > idle_since_ms));
@@ -369,7 +374,7 @@ pub fn load(
         let is_percent_answered =
             reported.session.used_percent.is_none() || is_newer(Window::Session);
         let source = (&answer, is_percent_answered);
-        usage.forecast = forecast(status, system, &usage, Some(source))?;
+        usage.forecast = forecast(status, system, &usage, Some(source), login)?;
     }
     Ok(Some(usage))
 }
@@ -381,6 +386,7 @@ fn forecast(
     system: &dyn System,
     usage: &Usage,
     answer: Option<(&Answer, bool)>,
+    login: &OnceCell<Option<Login>>,
 ) -> Result<Option<Forecast>, Error> {
     let session = usage.limits.session;
     let (Some(percent), Some(resets_at_ms)) = (session.used_percent, session.resets_at_ms) else {
@@ -389,18 +395,14 @@ fn forecast(
     if resets_at_ms.is_nan() || resets_at_ms <= system.now_ms() {
         return Ok(None);
     }
-    let login = match answer {
-        // Looking for it can take several programs
-        Some((answer, _)) => answer.login.clone(),
-        None => usage_cache::login(system)?,
-    };
+    let login = usage_cache::login_once(system, login)?;
     let seen_at_ms = || match answer {
         Some((answer, true)) => answer.fetched_at_ms,
         _ => transcript::last_response_at_ms(Path::new(status.transcript_path.as_deref()?)),
     };
     let forecast = session_forecast::record_and_forecast(
         system,
-        login.map(|login| login.hash).as_deref(),
+        login.map(|login| login.hash.as_str()),
         percent,
         resets_at_ms,
         seen_at_ms,
@@ -531,6 +533,7 @@ mod tests {
             &Settings::parse(&settings).unwrap(),
             &StatusJson::parse(status).unwrap(),
             system,
+            &OnceCell::new(),
         )
     }
 

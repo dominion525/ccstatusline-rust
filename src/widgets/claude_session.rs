@@ -107,6 +107,20 @@ impl Widget for FastMode {
     }
 }
 
+/// The email address of the account that the login is to.
+pub struct AccountEmail;
+
+impl Widget for AccountEmail {
+    fn default_color(&self) -> &'static str {
+        "blue"
+    }
+
+    fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        let email = context.account_email.as_deref()?;
+        Some(raw_or_labeled(item, "Account: ", email))
+    }
+}
+
 /// Ported from OutputStyle.test.ts, VimMode.test.ts and FastMode.test.ts in
 /// src/widgets/__tests__, except the TUI.
 #[cfg(test)]
