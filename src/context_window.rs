@@ -1,11 +1,16 @@
 //! How much of the model's context window the session fills.
 
+use crate::claude_settings;
 use crate::context::Context;
 use crate::js;
 use crate::status::Model;
 
 const DEFAULT_SIZE: f64 = 200_000.0;
 const MIN_OVERRIDE: f64 = 1000.0;
+
+/// How much of the window is taken to fill before a compaction, as Claude Code
+/// doesn't tell.
+const ESTIMATED_SHARE: f64 = 0.8;
 
 /// The tokens in the context: from the status, else from the transcript.
 pub fn used_tokens(context: &Context) -> Option<f64> {
@@ -27,6 +32,45 @@ pub fn used_percent(context: &Context) -> Option<f64> {
     Some((used_tokens(context)? / size(context) * 100.0).min(100.0))
 }
 
+/// The percentage that the context fills of what is estimated to fit before
+/// Claude Code compacts it, up to 100.
+pub fn used_percent_until_compaction(context: &Context) -> Option<f64> {
+    let used = used_tokens(context)?;
+    Some((used / size_until_compaction(context) * 100.0).min(100.0))
+}
+
+fn size_until_compaction(context: &Context) -> f64 {
+    let size = size(context);
+    let settings = claude_settings::auto_compact(context.status, context.system);
+    let env = |name| context.system.env(name);
+    let is_set = |name| {
+        let value = env(name).unwrap_or_default();
+        let value = js::trim(&value);
+        ["1", "true", "yes", "on"]
+            .iter()
+            .any(|on| value.eq_ignore_ascii_case(on))
+    };
+    if settings.is_enabled == Some(false)
+        || is_set("DISABLE_AUTO_COMPACT")
+        || is_set("DISABLE_COMPACT")
+    {
+        return size;
+    }
+
+    let window = env("CLAUDE_CODE_AUTO_COMPACT_WINDOW")
+        .and_then(|text| parse_window(&text))
+        .map(|window| js::round(window.clamp(100_000.0, 1_000_000.0)))
+        .or(settings.window)
+        .map_or(size, |window| window.min(size));
+    let share = env("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE")
+        .and_then(|text| js::parse_number(&text.replace('_', "")))
+        .filter(|percent| (1.0..=100.0).contains(percent))
+        .map_or(ESTIMATED_SHARE, |percent| {
+            (percent / 100.0).min(ESTIMATED_SHARE)
+        });
+    (window * share).floor().max(1.0)
+}
+
 /// The window's size in tokens.
 pub fn size(context: &Context) -> f64 {
     let window = context.status.context_window.as_ref();
@@ -42,13 +86,18 @@ fn override_size(context: &Context) -> Option<f64> {
     parse_override(&text)
 }
 
-/// A size such as `200000`, `1_000_000` or `1.5M`.
 fn parse_override(text: &str) -> Option<f64> {
+    let size = js::round(parse_window(text)?);
+    (size >= MIN_OVERRIDE).then_some(size)
+}
+
+/// A size such as `200000`, `1_000_000` or `1.5M`.
+fn parse_window(text: &str) -> Option<f64> {
     let (number, rest) = take_number(js::trim(text))?;
     let rest = skip_whitespace(rest);
     let (multiplier, rest) = take_unit(rest).unwrap_or((1.0, rest));
-    let size = js::round(number * multiplier);
-    (rest.is_empty() && size.is_finite() && size >= MIN_OVERRIDE).then_some(size)
+    let size = number * multiplier;
+    (rest.is_empty() && size.is_finite() && size > 0.0).then_some(size)
 }
 
 fn fallback_size(context: &Context) -> Option<f64> {
@@ -223,6 +272,63 @@ mod tests {
             assert_eq!(size_of("m", 250_000, &[(OVERRIDE, text)]), 250_000.0);
             let env = [(OVERRIDE, text), (FALLBACK, "500000")];
             assert_eq!(size_of("m", 0, &env), 500_000.0, "{text}");
+        }
+    }
+
+    /// The cases of src/widgets/__tests__/ContextPercentageUsable.test.ts.
+    #[test]
+    fn estimates_what_fits_until_a_compaction() {
+        const PERCENT: &str = "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE";
+        const WINDOW: &str = "CLAUDE_CODE_AUTO_COMPACT_WINDOW";
+        let directory = TempDir::new();
+        let path = directory.to_str().unwrap();
+        for (settings, env, size, expected) in [
+            ("{}", None, 200_000, 160_000.0),
+            ("{}", None, 1_000_000, 800_000.0),
+            ("{}", Some((PERCENT, "60")), 200_000, 120_000.0),
+            ("{}", Some((PERCENT, "95")), 200_000, 160_000.0),
+            ("{}", Some((PERCENT, "0")), 200_000, 160_000.0),
+            ("{}", Some((WINDOW, "500k")), 1_000_000, 400_000.0),
+            ("{}", Some((WINDOW, "5")), 1_000_000, 80_000.0),
+            ("{}", Some((WINDOW, "500k")), 200_000, 160_000.0),
+            (
+                "{}",
+                Some(("DISABLE_AUTO_COMPACT", "1")),
+                200_000,
+                200_000.0,
+            ),
+            ("{}", Some(("DISABLE_COMPACT", " Yes ")), 200_000, 200_000.0),
+            ("{}", Some(("DISABLE_COMPACT", "0")), 200_000, 160_000.0),
+            (r#"{"autoCompactEnabled":false}"#, None, 200_000, 200_000.0),
+            (
+                r#"{"autoCompactWindow":200000}"#,
+                None,
+                1_000_000,
+                160_000.0,
+            ),
+            (
+                r#"{"autoCompactWindow":200000}"#,
+                Some((WINDOW, "500k")),
+                1_000_000,
+                400_000.0,
+            ),
+        ] {
+            std::fs::write(directory.join("settings.json"), settings).unwrap();
+            let status = serde_json::json!({
+                "cwd": path,
+                "context_window": { "context_window_size": size, "current_usage": 40_000 },
+            });
+            let mut variables = vec![("CLAUDE_CONFIG_DIR", path)];
+            variables.extend(env);
+            with_context(&status.to_string(), &variables, |context| {
+                assert_eq!(
+                    size_until_compaction(context),
+                    expected,
+                    "{settings} {env:?}"
+                );
+                let percent = used_percent_until_compaction(context);
+                assert_eq!(percent, Some(40_000.0 / expected * 100.0));
+            });
         }
     }
 

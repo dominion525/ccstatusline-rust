@@ -14,7 +14,7 @@ pub struct StatusJson {
     pub model: Option<Model>,
     pub version: Option<String>,
     #[serde(default, deserialize_with = "non_null")]
-    cwd: Option<String>,
+    pub cwd: Option<String>,
     #[serde(default, deserialize_with = "nullable_object")]
     workspace: Option<Workspace>,
     #[serde(default, deserialize_with = "non_null")]
@@ -26,9 +26,29 @@ pub struct StatusJson {
     #[serde(default, deserialize_with = "nullable_object")]
     cost: Option<Cost>,
     #[serde(default, deserialize_with = "nullable_object")]
-    worktree: Option<Worktree>,
+    pub worktree: Option<Worktree>,
+    #[serde(default, deserialize_with = "non_null")]
+    pub session_id: Option<String>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    output_style: Option<OutputStyle>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    vim: Option<Vim>,
+    #[serde(default, deserialize_with = "tolerant")]
+    pub fast_mode: Option<bool>,
     #[serde(default, deserialize_with = "tolerant_object")]
     pub prompt_cache: Option<PromptCache>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    effort: Option<Effort>,
+    /// As it arrived.
+    #[serde(skip)]
+    source: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct Effort {
+    /// `Some(None)` for `null`, which isn't the same as no level.
+    #[serde(default, deserialize_with = "non_null")]
+    level: Option<Option<String>>,
 }
 
 /// What Claude Code says of the main conversation's prompt cache. The original
@@ -83,31 +103,40 @@ struct Cost {
     total_cost_usd: Option<CoercedNumber>,
     #[serde(default, deserialize_with = "non_null")]
     total_duration_ms: Option<CoercedNumber>,
-    #[serde(
-        default,
-        deserialize_with = "non_null",
-        rename = "total_api_duration_ms"
-    )]
-    _total_api_duration_ms: Option<CoercedNumber>,
+    #[serde(default, deserialize_with = "non_null")]
+    total_api_duration_ms: Option<CoercedNumber>,
     #[serde(default, deserialize_with = "non_null", rename = "total_lines_added")]
     _total_lines_added: Option<CoercedNumber>,
     #[serde(default, deserialize_with = "non_null", rename = "total_lines_removed")]
     _total_lines_removed: Option<CoercedNumber>,
 }
 
-/// The worktree Claude Code made for the session.
 #[derive(Debug, Deserialize)]
-struct Worktree {
+struct OutputStyle {
     #[serde(default, deserialize_with = "non_null")]
     name: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct Vim {
+    #[serde(default, deserialize_with = "non_null")]
+    mode: Option<String>,
+}
+
+/// The worktree Claude Code made for the session.
+#[derive(Debug, Deserialize)]
+pub struct Worktree {
+    #[serde(default, deserialize_with = "non_null")]
+    pub name: Option<String>,
     #[serde(default, deserialize_with = "non_null", rename = "path")]
     _path: Option<String>,
-    #[serde(default, deserialize_with = "non_null", rename = "branch")]
-    _branch: Option<String>,
+    #[serde(default, deserialize_with = "non_null")]
+    pub branch: Option<String>,
     #[serde(default, deserialize_with = "non_null", rename = "original_cwd")]
     _original_cwd: Option<String>,
-    #[serde(default, deserialize_with = "non_null", rename = "original_branch")]
-    _original_branch: Option<String>,
+    /// The branch the session was on before.
+    #[serde(default, deserialize_with = "non_null")]
+    pub original_branch: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -347,6 +376,12 @@ where
 }
 
 impl StatusJson {
+    /// The thinking effort, if the status has it; `Some(None)` for the default.
+    pub fn effort_level(&self) -> Option<Option<&str>> {
+        let level = self.effort.as_ref()?.level.as_ref()?;
+        Some(level.as_deref())
+    }
+
     /// The tokens of the last response's prompt.
     pub fn prompt_tokens(&self) -> Option<PromptTokens> {
         self.context_window.as_ref()?.prompt_tokens()
@@ -359,6 +394,19 @@ impl StatusJson {
             self.cwd.as_deref(),
             workspace.and_then(|workspace| workspace.current_dir.as_deref()),
             workspace.and_then(|workspace| workspace.project_dir.as_deref()),
+        ]
+        .into_iter()
+        .flatten()
+        .find(|directory| !js::trim(directory).is_empty())
+    }
+
+    /// The directory whose settings Claude Code uses.
+    pub fn settings_directory(&self) -> Option<&str> {
+        let workspace = self.workspace.as_ref();
+        [
+            workspace.and_then(|workspace| workspace.project_dir.as_deref()),
+            self.cwd.as_deref(),
+            workspace.and_then(|workspace| workspace.current_dir.as_deref()),
         ]
         .into_iter()
         .flatten()
@@ -389,8 +437,20 @@ impl StatusJson {
         (ms >= 0.0).then_some(ms)
     }
 
-    pub fn worktree_name(&self) -> Option<&str> {
-        self.worktree.as_ref()?.name.as_deref()
+    /// How long Claude spent working in the session.
+    pub fn api_duration_ms(&self) -> Option<f64> {
+        let CoercedNumber(ms) = self.cost.as_ref()?.total_api_duration_ms?;
+        Some(ms)
+    }
+
+    /// The name of the output style, unless it is empty.
+    pub fn output_style(&self) -> Option<&str> {
+        let name = self.output_style.as_ref()?.name.as_deref()?;
+        (!name.is_empty()).then_some(name)
+    }
+
+    pub fn vim_mode(&self) -> Option<&str> {
+        self.vim.as_ref()?.mode.as_deref()
     }
 
     pub fn session_limit(&self) -> Option<&RateLimit> {
@@ -421,7 +481,18 @@ impl StatusJson {
         if !value.is_object() {
             return Err(Error::InvalidStatus("expected an object".into()));
         }
-        serde_json::from_value(value).map_err(|error| Error::InvalidStatus(error.to_string()))
+        let status: StatusJson = serde_json::from_value(value)
+            .map_err(|error| Error::InvalidStatus(error.to_string()))?;
+        Ok(StatusJson {
+            source: input.to_owned(),
+            ..status
+        })
+    }
+
+    /// The JSON as it arrived, with the terminal's width if that is known.
+    pub fn with_terminal_width(&self, columns: Option<usize>) -> String {
+        let width = columns.map(|columns| ("terminal_width", columns.to_string()));
+        json::stringify_again(&self.source, width).unwrap_or_default()
     }
 }
 

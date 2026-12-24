@@ -59,9 +59,15 @@ def at_run_time(text, root, home)
       .gsub(/\{utc([+-]\d+)\}/) { (now + $1.to_i + 0.9r).utc.iso8601(3) }
 end
 
-def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, **settings)
+def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, args: nil, **settings)
   lines = lines.map { |line| line.each_with_index.map { |item, i| { id: i.to_s, **item } } }
-  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security: }.compact
+  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security:, args: }.compact
+end
+
+def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
+
+add_power = lambda do |name, lines, columns: nil, settings: {}, input: STATUS, **powerline|
+  add "powerline #{name}", lines, input:, env: ({ 'COLUMNS' => columns.to_s } if columns), powerline: { enabled: true, **powerline }, **settings
 end
 
 BASIC = [[model, sep, version]].freeze
@@ -293,6 +299,251 @@ add_misses.('without any', { requests: 6, misses: 0, miss_recache_tokens: 0, las
   add_misses.("caused by #{JSON.generate(cause)}", { last_miss_at: '{now-30}', last_miss_cause: cause }, [[{ type: 'last-cache-miss' }]])
 end
 
+# What Claude Code tells of the session and its modes
+told = ->(name, lines, **input) { add name, [*lines, [version]], input: { **input, version: '1' } }
+shown = ->(type, *options) { [{}, { rawValue: true }, { metadata: { label: 'L ' } }, *options].map { |o| [{ type:, **o }] } }
+styles = shown.('output-style', { metadata: { hide: 'default-value' } })
+['Explanatory', 'default', 'Default', '', ' ', "a\e[2Jb", '日本語', nil, 1].each { |name| told.("output-style #{name.inspect}", styles, output_style: { name: }) }
+[nil, {}, [], 'x', { x: 1 }].each { |style| told.("output-style of #{style.inspect}", styles, output_style: style) }
+['abc-123', '', ' ', "a\nb", nil, 1].each { |id| told.("claude-session-id #{id.inspect}", shown.('claude-session-id'), session_id: id) }
+vim = [{}, { nerdFont: 'true' }].flat_map { |font| [nil, 'icon-dash-letter', 'icon-letter', 'icon', 'letter', 'word', 'other', ''].map { |format| [{ type: 'vim-mode', metadata: { format:, **font }.compact }] } }
+['NORMAL', 'INSERT', 'COMMAND', 'normal', 'VISUAL LINE', '', '😀x', 'é', ' '].each { |mode| told.("vim-mode #{mode.inspect}", vim + shown.('vim-mode'), vim: { mode: }) }
+[nil, {}, [], 'NORMAL', { mode: nil }, { mode: 1 }].each { |mode| told.("vim-mode of #{mode.inspect}", vim.first(1), vim: mode) }
+fast = [{}, { rawValue: true }].flat_map { |raw| [{}, { nerdFont: 'true' }].flat_map { |font| [nil, 'icon-text', 'icon', 'text', 'word', 'other'].map { |format| [{ type: 'fast-mode', metadata: { format:, **font }.compact, **raw }] } } }
+[true, false, nil, 'true', 1, {}].each { |mode| told.("fast-mode #{mode.inspect}", [*fast, [{ type: 'fast-mode', metadata: { hide: 'off' } }]], fast_mode: mode) }
+windows = shown.('context-window', { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 2 } })
+[200_000, 1_000_000, 123_456, 1, 0, -5, nil, '300000'].each { |size| told.("context-window of #{size.inspect}", windows, context_window: { context_window_size: size }) }
+['claude-opus-4-1[1m]', 'claude-sonnet-4-5', { id: 'claude-x[500k]' }, { display_name: 'Opus (1M context)' }].each { |name| told.("context-window for #{name.inspect}", windows, model: name) }
+told.('context-window without anything', windows)
+{ 'CCSTATUSLINE_CONTEXT_WINDOW_SIZE' => '1.5M', 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => '64000' }.each { |key, value| add "context-window with #{key}", windows, input: {}, env: { key => value } }
+rates = shown.('session-cost-rate', { metadata: { clockTime: 'true' } }, { metadata: { clockTime: 'false' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 4 } })
+[[2.5, 7_200_000, 1_800_000], [0.1, 59_999, 59_999.9], [0.1, 60_000, 60_000], [0, 90_000, 90_000], [-1, 90_000, 90_000], [1234.5, 90_000_000, 61_000], [2.5, nil, nil], [nil, 90_000, 90_000], [1, -90_000, -90_000], ['1.5', '90000', '1e5']].each do |usd, ms, api_ms|
+  told.("session-cost-rate of #{[usd, ms, api_ms].inspect}", rates, cost: { total_cost_usd: usd, total_duration_ms: ms, total_api_duration_ms: api_ms }.compact)
+end
+[nil, {}, { total_cost_usd: 1, total_api_duration_ms: nil }].each { |c| told.("session-cost-rate with a cost of #{c.inspect}", rates, cost: c) }
+modes = shown.('worktree-mode', { character: 'W' }, { character: '' }, { character: '', rawValue: true })
+in_worktree = [*modes, *%w[worktree-name worktree-branch worktree-original-branch].map { |type| [{ type:, rawValue: true, metadata: { label: 'L ' } }] }]
+[nil, {}, [], 1, { name: 'n', path: '/p', branch: 'b', original_cwd: '/o', original_branch: 'main' }, { branch: '' }, { branch: nil }, { original_branch: "a\e[2Jb" }, { original_branch: 1 }].each { |w| told.("worktree of #{w.inspect}", in_worktree, worktree: w) }
+told.('worktree without one', in_worktree)
+
+# What Claude Code's settings files tell
+project = { cwd: '{home}/project', version: '1' }
+layers = { user: '.claude/settings.json', user_local: '.claude/settings.local.json', project: 'project/.claude/settings.json', project_local: 'project/.claude/settings.local.json' }
+settings = ->(**contents) { contents.to_h { |layer, content| [layers.fetch(layer, layer.to_s), file(content.is_a?(String) ? content : JSON.generate(content))] } }
+formats = ->(type, names) { [{}, { rawValue: true }].flat_map { |raw| [{}, { nerdFont: 'true' }].flat_map { |font| [nil, *names].map { |format| [{ type:, metadata: { format:, **font }.compact, **raw }] } } } }
+features = { 'voice' => formats.('voice-status', %w[icon icon-text text word other]), 'sandbox' => formats.('sandbox-status', %w[glyph text word other]) }
+both_features = features.keys.map { |key| [{ type: "#{key}-status" }] } + [[version]]
+state_of = ->(on) { features.keys.to_h { |key| [key, { enabled: on }] } }
+on_layer, off_layer = state_of.(true), state_of.(false)
+[[true, on_layer], [false, off_layer]].each { |on, layer| features.each { |key, lines| add "#{key}-status #{on}", [*lines, [{ type: "#{key}-status", metadata: { label: 'L ' } }]], input: project, files: settings.(user: layer) } }
+add 'features without settings', both_features, input: project
+{
+  'user local' => { user: off_layer, user_local: on_layer }, 'project' => { user: off_layer, user_local: off_layer, project: on_layer }, 'project local' => { user: off_layer, project: off_layer, project_local: on_layer },
+  'user below others without them' => { user: on_layer, user_local: {}, project: { voice: {}, sandbox: nil }, project_local: '{ x' }, 'project alone' => { project: on_layer }, 'malformed' => { user: '{ x' }, 'null' => { user: 'null' }, 'an array' => { user: '[]' },
+  'a byte order mark' => { user: "\u{feff}#{JSON.generate(on_layer)}" }
+}.each { |name, files| add "features of #{name}", both_features, input: project, files: settings.(**files) }
+[nil, true, 'on', [], {}, { enabled: nil }, { enabled: 'true' }, { enabled: 1 }, { mode: 'hold', enabled: true }].each { |value| add "features with #{JSON.generate(value)}", both_features, input: project, files: settings.(user: on_layer, project: { voice: value, sandbox: value }) }
+[{ workspace: { project_dir: '{home}/project', current_dir: '/x' }, cwd: '/x' }, { workspace: { project_dir: ' ', current_dir: '{home}/project' } }, { workspace: { current_dir: '{home}/project' }, cwd: '/x' }, { cwd: '{home}/project/sub' }, { cwd: '{home}/x/../project/.' }, { cwd: '{home}/project/.claude/settings.json' }].each do |input|
+  add "features in #{JSON.generate(input)}", both_features, input: { **input, version: '1' }, files: settings.(project: on_layer)
+end
+add 'features of a configured directory', both_features, input: project, files: settings.('other/settings.json': on_layer), env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+add 'features of a configured file', both_features, input: project, files: settings.(user: on_layer, other: 'x'), env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+remote = [*formats.('remote-control-status', %w[icon icon-text text word label-check label-mark other]), *%w[icon icon-text word label-check label-mark].flat_map { |format| [{ symbolOn: '+', symbolOff: '' }, { symbolOn: "\u{f05aa}", symbolOff: '📡' }, { label: 'RC: ' }, { label: '' }].map { |options| [{ type: 'remote-control-status', metadata: { format:, nerdFont: 'true', **options } }] } }]
+manifest = ->(*manifests) { settings.(**manifests.each_with_index.to_h { |content, i| [:".claude/sessions/#{i}.json", content] }) }
+[{ sessionId: 's', bridgeSessionId: 'b' }, { sessionId: 's', bridgeSessionId: nil }].each { |m| add "remote-control-status of #{JSON.generate(m)}", [*remote, [version]], input: { session_id: 's', version: '1' }, files: manifest.(m) }
+add_remote = ->(name, files, id = 's') { add "remote-control-status #{name}", [[{ type: 'remote-control-status' }], [version]], input: { session_id: id, version: '1' }, files: }
+[[{ sessionId: 's' }], [{ sessionId: 's', bridgeSessionId: '' }], [{ sessionId: 's', bridgeSessionId: 5 }], [{ sessionId: 's', bridgeSessionId: 5 }, { sessionId: 's', bridgeSessionId: 'b' }], [{ sessionId: 's' }, { sessionId: 's', bridgeSessionId: 'b' }], [{ sessionId: 's', bridgeSessionId: 'b' }, { sessionId: 's' }],
+ [{ sessionId: 5 }, '{ x', 'null', '[]', { sessionId: 's', bridgeSessionId: 'b' }], [{ sessionId: 'other', bridgeSessionId: 'b' }], []].each { |ms| add_remote.("among #{JSON.generate(ms)}", manifest.(*ms)) }
+add_remote.('of an empty id', manifest.({ sessionId: '', bridgeSessionId: 'b' }), '')
+add_remote.('in a file without the extension', settings.('.claude/sessions/1.txt': { sessionId: 's', bridgeSessionId: 'b' }))
+usable = [{}, { rawValue: true }, { metadata: { label: 'L ' } }, { metadata: { inverse: 'true' } }, *%w[slider slider-only line progress].map { |display| { metadata: { display: } } }, { numberFormat: { style: 'whole' } }].map { |o| [{ type: 'context-percentage-usable', **o }] }
+filled = ->(count, size) { { context_window: { context_window_size: size, current_usage: count, used_percentage: 3 }, **project } }
+[[0, 200_000], [96_000, 200_000], [160_000, 200_000], [250_000, 200_000], [42_000, 1_000_000], [1, 1]].each { |count, size| add "context-percentage-usable of #{count}/#{size}", usable, input: filled.(count, size) }
+add 'context-percentage-usable without a count', [*usable.first(1), [version]], input: project
+add 'context-percentage-usable of a transcript', usable, input: { transcript_path: '{home}/transcript.jsonl', model: 'x[1m]', **project }, transcript: use.(1000, 9, 41_000, 0, stop_reason: 'end_turn').sub('{', '{"timestamp":"2026-01-01T10:00:00Z",')
+compact = ->(name, count: 96_000, size: 1_000_000, files: {}, env: nil) { add "context-percentage-usable with #{name}", usable.first(1), input: filled.(count, size), files: settings.(**files), env: }
+[{ autoCompactEnabled: false }, { autoCompactWindow: 200_000 }, { autoCompactEnabled: true, autoCompactWindow: 300_000 }, { autoCompactWindow: 99_999 }, { autoCompactWindow: 1_000_001 }, { autoCompactWindow: 200_000.5 }, { autoCompactWindow: '200000' }, { autoCompactEnabled: 'false', autoCompactWindow: 400_000 }].each do |config|
+  compact.(JSON.generate(config), files: { user: config })
+  compact.("#{JSON.generate(config)} below the project's", files: { user: config, project: { autoCompactWindow: 500_000 }, project_local: { autoCompactEnabled: true } })
+end
+compact.('a window above the size', size: 200_000, files: { user: { autoCompactWindow: 500_000 } })
+compact.('the older setting', files: { '.claude.json': { autoCompactEnabled: false } })
+compact.('the older setting below a newer', files: { '.claude.json': { autoCompactEnabled: false }, user: { autoCompactEnabled: true } })
+compact.('the older setting in a configured directory', files: { 'other/.claude.json': { autoCompactEnabled: false } }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' })
+compact.('the older setting beside a configured directory', files: { '.claude.json': { autoCompactEnabled: false }, 'other/x': '' }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' })
+%w[DISABLE_AUTO_COMPACT DISABLE_COMPACT].product(['1', ' TRUE ', 'yes', 'On', '0', 'false', '', 'x1']).each { |key, value| compact.("#{key}=#{value.inspect}", env: { key => value }) }
+['200000', '200k', ' 1.5M ', '50000', '5', '0', '', 'x', '1_50_000', '150000.6', '9m', '-5'].each { |value| compact.("a window of #{value.inspect}", files: { user: { autoCompactWindow: 700_000 } }, env: { 'CLAUDE_CODE_AUTO_COMPACT_WINDOW' => value }) }
+['60', '80', '95', '100', '101', '1', '0.5', '0', '', 'x', '6_0', ' 50 ', '0x20', '1e1', '-5', '33.3'].each { |value| compact.("a percentage of #{value.inspect}", env: { 'CLAUDE_AUTOCOMPACT_PCT_OVERRIDE' => value }) }
+
+# Thinking effort
+effort = ->(**options) { { type: 'thinking-effort', **options.slice(:color, :rawValue, :bold, :dim, :backgroundColor, :merge), metadata: options.except(:color, :rawValue, :bold, :dim, :backgroundColor, :merge).transform_keys(&:to_s) } }
+chosen = ->(*outputs) { outputs.map { |o| JSON.generate(message: { content: "<local-command-stdout>#{o}</local-command-stdout>" }) + "\n" }.join }
+add_effort = lambda do |name, input: {}, transcript: nil, setting: nil|
+  add "thinking-effort of #{name}", [[effort.()], [effort.(rawValue: true, brackets: '[]')], [version]], input: { version: '1', **input, **(transcript ? { transcript_path: '{home}/transcript.jsonl' } : {}) }, transcript:, files: ({ '.claude/settings.json' => file(setting) } if setting)
+end
+[*%w[low medium high xhigh max xHIGH super-max x 1 -- a- a_b], '', ' high', 'a' * 20, 'a' * 21, 'ı1', "\u212A1", nil].each { |level| add_effort.("status #{level.inspect}", input: { effort: { level: } }, transcript: chosen.('Set effort level to low'), setting: { effortLevel: 'max' }) }
+[nil, {}, { other: 1 }, { level: 1 }, { level: [] }, [], 'high'].each { |value| add_effort.("status effort #{value.inspect}", input: { effort: value }, transcript: chosen.('Set effort level to low')) }
+opus = "Set model to \e[1mopus (default)\e[22m"
+["#{opus} with \e[1mhigh\e[22m effort", "#{opus} with xHigh effort", opus, "#{opus} with a b effort", "#{opus} with  effort", 'Set model to with max effort', "#{opus} with low effort and more", "#{opus} with low effort with new-one EFFORT", 'Set model to x WITH low effort', "Set model to a\nb with low effort", 'Set effort level to medium', 'Set effort level to max (this session only): x', 'Set effort level to high-', 'Set effort level to high_x', 'Set effort level to a-b_c', 'Set effort level to !', "Set effort level to \e[1mlow\e[22m", "\e[2mSet effort level to low", 'Set effort level to ', 'set effort level to low', ' Set effort level to low'].each do |output|
+  add_effort.("output #{output.inspect}", transcript: chosen.('Set effort level to medium', output), setting: { effortLevel: 'max' })
+end
+{
+  'commands with spaces around' => JSON.generate(message: { content: "\n <local-command-stdout>Set effort level to low</local-command-stdout> \n" }), 'commands with text before' => JSON.generate(message: { content: 'x <local-command-stdout>Set effort level to low</local-command-stdout>' }),
+  'an escaped command' => chosen.('Set effort level to low').gsub('<', '\u003c').gsub('S', '\u0053'), 'a list' => JSON.generate(message: { content: [{ type: 'text', text: '<local-command-stdout>Set effort level to low</local-command-stdout>' }] }),
+  'a broken line' => chosen.('Set effort level to low') + '{"message":{"content":"<local-command-stdout>Set effort level to max', 'colors around' => chosen.("\e[1mSet effort level to low").sub('<local', '\u001b[1m<local')
+}.each { |name, transcript| add_effort.(name, transcript:, setting: { effortLevel: 'max' }) }
+['high', 'xHigh', 'super', 'x', 5, nil, []].each { |value| add_effort.("setting #{value.inspect}", setting: { effortLevel: value }) }
+add_effort.('a broken setting', setting: '{ x')
+add_effort.('a missing transcript', input: { transcript_path: '/nonexistent' }, setting: { effortLevel: 'low' })
+orange = { levelColors: 'true' }
+custom = { 'levelColor.xhigh': 'hex:112233', 'levelColor.max': 'gradient:FF0000-0000FF', 'levelColor.low': 'nope', 'levelColor.high': '' }
+styled = [orange, { levelColors: 'false' }, { brackets: '()' }, { brackets: '<>', **orange }, { brackets: '{}', bracketColor: 'widget', **orange }, { brackets: '(]' }, { brackets: '()', **orange, **custom }, { label: '', **orange }, { label: "\e[31mT\e[39m (x) ", **orange }, { rawValue: true, brackets: '[]', **orange }]
+styled += [{ color: 'cyan' }, { color: '' }, { color: 'nope' }, { color: 'gradient:FF0000-0000FF' }, { bold: true }, { dim: true }, { dim: 'parens' }, { dim: 'parens', bold: true, color: 'gradient:FF0000-0000FF' }, { backgroundColor: 'bgBlue' }].flat_map { |o| [{ brackets: '()', **orange, **o }, { brackets: '()', bracketColor: 'widget', **orange, **o }] }
+rows = [*styled.map { |o| [effort.(**o)] }, [effort.(brackets: '()', **orange), sep, version, sep, effort.(**orange, merge: true), effort.(rawValue: true, **orange)]]
+%w[low medium high xhigh max new].each do |level|
+  input = { version: '1', effort: { level: } }
+  (0..3).each { |color| add "thinking-effort styles of #{level} at level #{color}", rows, input:, colorLevel: color }
+end
+input = { version: '1', effort: { level: 'xhigh' } }
+[['override', { overrideForegroundColor: 'red' }], ['no override', { overrideForegroundColor: 'none' }], ['gradient override', { overrideForegroundColor: 'gradient:FF0000-0000FF' }], ['unknown override', { overrideForegroundColor: 'gradient:x' }], ['background override', { overrideBackgroundColor: 'bgRed', globalBold: true }], ['padding and separators', { defaultPadding: ' ', defaultSeparator: '|', inheritSeparatorColors: true }], ['minimalist mode', { minimalistMode: true }]].each do |name, settings|
+  [1, 2, 3].each do |color|
+    add "thinking-effort styles with #{name} at level #{color}", rows, input:, colorLevel: color, **settings
+    add_power.("thinking-effort with #{name} at level #{color}", rows, input:, settings: { colorLevel: color, **settings }, theme: 'nord-aurora')
+  end
+end
+(0..3).each { |color| [nil, 'nord-aurora'].each { |theme| add_power.("thinking-effort at level #{color} with theme #{theme.inspect}", rows, input:, settings: { colorLevel: color }, **{ theme: }.compact) } }
+
+# The session's name and its compactions
+in_transcript = { version: '1', transcript_path: '{home}/transcript.jsonl' }
+titled = ->(name, *records) { add "session-name #{name}", [[{ type: 'session-name' }], [{ type: 'session-name', rawValue: true }], [{ type: 'session-name', metadata: { label: 'S ' } }], [version]], input: in_transcript, transcript: records.map { |r| (r.is_a?(String) ? r : JSON.generate(r)) + "\n" }.join }
+custom_title = ->(customTitle) { { type: 'custom-title', customTitle: } }
+ai_title = ->(aiTitle) { { type: 'ai-title', aiTitle: } }
+{
+  'of the user' => [custom_title.('mine')], 'of the user, twice' => [custom_title.('old'), custom_title.('new')], 'of Claude Code' => [ai_title.('old'), ai_title.('new')], 'of both' => [custom_title.('mine'), ai_title.('automatic')], 'of both, the user last' => [ai_title.('automatic'), custom_title.('mine')],
+  'emptied' => [custom_title.('mine'), custom_title.('')], 'emptied after a title' => [ai_title.('automatic'), custom_title.('')], 'of another type' => [custom_title.(5), ai_title.(['x'])], 'swapped' => [{ type: 'custom-title', aiTitle: 'x' }, { type: 'ai-title', customTitle: 'x' }], 'of spaces' => [custom_title.(' ')],
+  'with codes' => [custom_title.("a\e[31mb\e[2J\tc\nd")], 'in Japanese' => [custom_title.('修正 🎉')], 'escaped' => ['{"type":"custom\u002dtitle","customTitle":"x"}'], 'beside broken lines' => ['{ x', custom_title.('mine'), '{"type":"custom-title","customTitle":"cut', 'null', '[]', ''], 'missing' => [{ type: 'user' }]
+}.each { |name, records| titled.(name, *records) }
+[nil, '', '/nonexistent', '{home}'].each { |path| add "session-name in #{path.inspect}", [[{ type: 'session-name' }], [{ type: 'compaction-counter' }], [version]], input: { version: '1', transcript_path: path }.compact }
+counters = [{}, *%w[icon-space-number text-and-number number icon-number].flat_map { |format| [{ format: }, { format:, nerdFont: 'true' }] }, { showTriggers: 'true' }, { showReclaimed: 'true' }, { showTriggers: 'true', showReclaimed: 'true', format: 'number' }, { showReclaimed: 'true', symbolReclaimed: 'X' }, { showReclaimed: 'true', symbolReclaimed: '' }, *%w[count auto manual unknown reclaimed other].map { |metric| { metric:, format: 'number', showTriggers: 'true' } }]
+counters = [*counters, *counters.map { |o| { **o, hide: 'zero' } }].map { |metadata| [{ type: 'compaction-counter', metadata: }] } + [[{ type: 'compaction-counter', rawValue: true, metadata: { metric: 'reclaimed' }, numberFormat: { style: 'whole' } }], [version]]
+boundary = ->(trigger = nil, pre = nil, post = nil, **other) { { type: 'system', subtype: 'compact_boundary', compactMetadata: { trigger:, preTokens: pre, postTokens: post }.compact, **other } }
+{
+  'none' => [], 'an automatic one' => [boundary.('auto', 170_000, 20_000)], 'all kinds' => [boundary.('auto', 170_000, 20_000), boundary.('auto', 1_000_000, 5), boundary.('manual', 50_000.5, 100), boundary.(), boundary.('AUTO')], 'manual ones' => [boundary.('manual')] * 2,
+  'one that grew' => [boundary.('auto', 5, 10), boundary.('auto', 10, 5)], 'other types of numbers' => [boundary.('auto', '100', 5), boundary.('auto', 100), boundary.('auto', nil, 5), boundary.(5, true, 1)], 'sidechains' => [boundary.('auto', 9, 1, isSidechain: true), boundary.('auto', 9, 1, isSidechain: 'true')],
+  'other records' => [{ type: 'user', subtype: 'compact_boundary' }, { type: 'system', subtype: 'x', text: 'compact_boundary' }, 'compact_boundary', boundary.('auto', compactMetadata: nil), boundary.('auto', compactMetadata: 'x'), boundary.('auto', compactMetadata: ['auto'])]
+}.each do |name, records|
+  transcript = records.map { |r| JSON.generate(r) + "\n" }.join
+  add "compaction-counter of #{name}", counters, input: in_transcript, transcript: transcript
+  add "compaction-counter of #{name} beside a speed", [*counters.first(1), [{ type: 'total-speed', metadata: { windowSeconds: '60' } }], [{ type: 'tokens-total' }]], input: in_transcript, transcript: transcript
+end
+
+# The skills that hooks log
+skill_log = ->(*lines, id: 's') { { ".cache/ccstatusline/skills/skills-#{id}.jsonl" => file(lines.map { |l| l.is_a?(String) ? l : JSON.generate(l) }.join("\n")) } }
+used = ->(skill, session_id = 's') { { timestamp: '2026-01-01T00:00:00.000Z', session_id:, skill:, source: 'PreToolUse' } }
+skill_items = [{}, { mode: 'count' }, { mode: 'list' }, *%w[1 2 0 -1 2x x].map { |listLimit| { mode: 'list', listLimit: } }, { mode: 'other', label: 'L ' }].flat_map { |m| [{ metadata: m }, { metadata: m, rawValue: true }, { metadata: { **m, hide: 'empty' } }] }.map { |o| [{ type: 'skills', **o }] } + [[version]]
+{
+  'none' => {}, 'one' => skill_log.(used.('commit')), 'several' => skill_log.(*%w[a b a c b].map(&used), ''), 'an empty log' => skill_log.(''), 'empty names' => skill_log.(used.('a'), used.('')), 'only empty names' => skill_log.(used.('')),
+  'broken lines' => skill_log.('{ x', used.('a'), 'null', '5', ' ', used.(5), used.('b', nil), { skill: 'c' }, used.('d', 'other'), "#{JSON.generate(used.('e'))}\r"), 'another session' => skill_log.(used.('a'), id: 'other'), 'names with codes' => skill_log.(used.("a\e[31mb\nc"))
+}.each { |name, files| add "skills with #{name}", skill_items, input: { version: '1', session_id: 's' }, files: }
+[nil, '', 'x/../skills-s', 's ', 'é'].each { |id| add "skills of the session #{id.inspect}", [[{ type: 'skills' }], [version]], input: { version: '1', session_id: id }.compact, files: skill_log.(used.('a')) }
+prompt = ->(prompt, **other) { { session_id: 's', hook_event_name: 'UserPromptSubmit', prompt:, **other } }
+tool = ->(skill, **other) { { session_id: 's', hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: }, **other } }
+[tool.('commit'), tool.("plugin:修正 \"q\"\n\u2028\u007f"), tool.(''), tool.(nil), tool.('x', tool_name: 'Bash'), tool.('x', tool_input: nil), *['/x', '/a_b:c-1 more', "/x\ny", "/x\u3000", '/x/y', '/', ' /x', 'x', '/é', '', nil].map(&prompt), prompt.('/x', session_id: '../x'), prompt.('/x', session_id: ''), prompt.('/x', session_id: nil), prompt.('/x', hook_event_name: 'Stop'), prompt.('/x', version: '1'), { session_id: 's', version: '1' }, '{ x', 'null', '[]', ''].each do |input|
+  [['--hook'], nil].each { |args| add "hook#{' without the option' unless args} of #{input.inspect}", [[version]], input:, args: }
+end
+add 'hook of a session with a log', [[version]], input: prompt.('/x'), args: ['--hook'], files: skill_log.(used.('a'), '')
+
+# The current directory and the terminal's width
+cwd_items = [{}, { rawValue: true }, { character: '📁' }, { character: '' }, { character: 'D', rawValue: true }].map { |o| [{ type: 'current-working-dir', **o }] }
+cwd_items += [{ label: 'L ' }, { abbreviateHome: 'true' }, { fishStyle: 'true' }, { fishStyle: 'true', segments: '1', abbreviateHome: 'true' }, *%w[1 2 3 0 -1 2x x].flat_map { |segments| [{ segments: }, { segments:, abbreviateHome: 'true' }] }, *%w[file vscode cursor zed other].flat_map { |linkTo| [{ linkTo: }, { linkTo:, segments: '1' }] }].map { |metadata| [{ type: 'current-working-dir', metadata: }] }
+['/', '//', '/a', '/a/', '/a//b///c/', '/var/.config/.x/./..a/app', 'relative/path/to', '~/a/b/c', '~', '.', ' ', '', 'C:', 'c:\\', 'C:\\Users\\bob\\my app', 'C:/Users/bob/app', '\\\\Server\\share\\dir\\app', '\\\\server', '\\\\', '\\\\\\x\\y', '//server/share/dir/app', '///x/y/z', '//a\\b/c', '\\\\server#fragment\\share', '\\\\localhost\\a', '\\\\user@host\\a', '\\\\host:80\\a', '\\\\ホスト\\a', '\\\\[::1]\\a', '\\\\C:\\a', '\\\\127.1\\a', '\\\\a b\\c', '/a\\b/c\\d/e',
+ "/x/y #?%&=+;:@!'()*~[]{}|^`\"<>/z", "/x/a\e[31mb\e]8;;http://x\a/z\tq", '/x/日本語/修正 🎉/z', "/a/e\u0301te\u0301/👩‍💻x/🇯🇵🇺🇸x/🇯x/カ\u3099ス/\uff76\uff9e\uff7d/\u1100\u1161\u11a8\u1103\u1169/각\u11a8x/👍🏽x/✏️x/1️⃣x/\u0e01\u0e34\u0e19/x\u200cy/\u0e19\u0e49\u0e33x/x\u200dy/\u0301x/z"].each do |cwd|
+  add "current-working-dir of #{cwd.inspect}", [*cwd_items, [version]], input: { version: '1', cwd: }
+end
+# Only with what hides the home directory, which is another one in every run
+in_home = cwd_items.select { |(item)| item[:metadata]&.values_at(:abbreviateHome, :fishStyle)&.any? }
+['{home}', '{home}/', '{home}/Documents/Projects/app', '{home}\\Documents\\app'].each do |cwd|
+  add "current-working-dir of #{cwd.inspect}", [*in_home, [version]], input: { version: '1', cwd: }
+end
+add 'current-working-dir without one', [*cwd_items.first(1), [version]], input: { version: '1', workspace: { current_dir: '/x' } }
+add 'current-working-dir cut', [[{ type: 'current-working-dir', metadata: { linkTo: 'file' } }, version]], input: { version: '1', cwd: '/var/www/site/of/mine' }, env: { 'COLUMNS' => '20' }
+widths = [[{ type: 'terminal-width' }], [{ type: 'terminal-width', rawValue: true }], [{ type: 'terminal-width', metadata: { label: 'W ' } }]]
+[{ 'COLUMNS' => '80' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => '100' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => '0' }, { 'COLUMNS' => '80', 'CCSTATUSLINE_WIDTH' => 'x' }, { 'COLUMNS' => '90.5 x' }].each { |env| add "terminal-width with #{env.inspect}", widths, env: }
+
+# What the user wrote into the settings
+def text(value = 'txt', **options) = { type: 'custom-text', customText: value, **options }
+def symbol(value = '★', **options) = { type: 'custom-symbol', customSymbol: value, **options }
+def link(url = nil, label = nil, **options) = { type: 'link', metadata: { url:, text: label }.compact, **options }
+custom_styles = [{}, { color: 'red', bold: true }, { backgroundColor: 'bgBlue', dim: true }, { color: 'gradient:ff0000,0000ff' }, { rawValue: true, metadata: { label: 'L ' } }, { maxWidth: 2 }, { dim: 'parens' }]
+['txt', '', ' ', '  a  ', "a\tb\nc", "\e[31mr\e[0m b", "\e]8;;https://a.b\e\\l\e]8;;\e\\", "\e[2Jx\u009b1mq", '日本語 🎉 (x)', "\ue0a0 main", '|', '{home'].each do |value|
+  add "custom-text of #{value.inspect}", [*custom_styles.map { |style| [text(value, **style), sep, version] }, [version, sep, symbol(value)]]
+  add_power.call "custom-text of #{value.inspect}", [[text(value, backgroundColor: 'bgRed'), symbol(value, backgroundColor: 'bgBlue'), version]], columns: 80
+end
+add 'custom items without a value', [[{ type: 'custom-text' }, version], [{ type: 'custom-symbol' }, version], [{ type: 'link' }]]
+hides = { metadata: { hide: 'merge-target-hidden' } }
+chains = [true, 'no-padding'].flat_map do |merge|
+  [[symbol(merge:, **hides), empty, version], [symbol(merge:, **hides), model], [symbol(merge:), empty, version], [empty.merge(merge:), text(**hides), version], [model(merge:), text(**hides)],
+   [symbol(merge:, **hides), text(merge:, **hides), empty.merge(merge:), text(**hides), version], [symbol(merge:, **hides), text(merge:, **hides), model(merge:), symbol('☆', **hides)],
+   [empty.merge(merge:), symbol(merge:, **hides), model], [model(merge:), symbol(merge:, **hides), empty], [symbol(merge:, **hides), text(**hides)], [symbol(merge:, **hides), sep, empty, version],
+   [symbol(merge:, **hides), { type: 'flex-separator' }, empty, version], [symbol(**hides), empty, version], [version, sep, symbol(merge:, **hides), empty], [symbol(merge:, metadata: { hide: 'zero, merge-target-hidden' }), empty, sep, version],
+   [link('https://a.b', merge:, **{}), empty], [version, sep, symbol(merge:, **hides), empty, sep, model], [empty.merge(merge:), sep, symbol(**hides), model]]
+end
+chains.each_slice(6).with_index do |lines, i|
+  add "merged decorations #{i}", lines
+  add "merged decorations #{i} with padding", lines, defaultPadding: ' ', defaultSeparator: '|', env: { 'COLUMNS' => '60' }
+  add_power.call "merged decorations #{i}", lines, columns: 60
+  add_power.call "merged decorations #{i} aligned", lines, columns: 60, autoAlign: true
+end
+['https://a.b/c', ' https://a.b/c ', 'http://a.b', 'HTTPS://A.B/C', 'https://a.b/c d', "https://a.b/\e[31mx", "https://a.b/\tx", 'https://a.b/日本', 'https://日本.jp/ x', 'https://', 'https:a.b', 'https:/a.b/x y', 'a.b', 'file:///a', 'javascript:alert(1)', 'ftp://a.b', 'https://a.b:99999', 'https://u:p@a.b/', 'http://[::1]/ q', 'https://a b/', '', ' '].each do |url|
+  add "link to #{url.inspect}", [[link(url)], [link(url, ' Docs ')], [link(url, ' ')], [link(url, 'Docs', rawValue: true)], [link(url, 'a (b)', dim: 'parens', color: 'red')]]
+end
+add 'link to a URL with parentheses', [[link('https://a.b/(x)')]]
+add 'link without a URL', [[link], [link(nil, 'x')], [link(nil, 'x', rawValue: true)]]
+add 'link cut', [[link('https://a.b/c', 'a long label for a page')]], env: { 'COLUMNS' => '20' }
+
+# Commands of the user's. The time limit leaves room for a busy machine
+def command(path, **options) = { type: 'custom-command', commandPath: path, timeout: 20_000, **options }
+kept = { preserveColors: true }
+{
+  'the input' => ['cat', { model: { id: 'x', display_name: 'O"\\/' }, version: '1', cost: { total_cost_usd: 1.5 }, extra: [1, nil, true, {}, []], "é\u007f\u0001\n" => '日本 🎉' }],
+  'input with whitespace and numbers' => ['cat', %({ "version" : "1",\n "a": [1.0, -0.0, -2.50, 1e3, 1e21, 1.5e-7, 12345678901234567890, 0.1], "b":"\\u0041\\/\\u00e9", "c":{ } })],
+  'a terminal width in the input' => ['cat', '{"terminal_width":{"a":[1]},"version":"1"}'],
+  'an empty input' => ['cat', '{}']
+}.each { |name, (path, input)| add "custom-command with #{name}", [[command(path)]], input:, env: { 'COLUMNS' => '900' } }
+endings = ['echo ok', "printf '  a b \\n\\n'", 'true', 'echo out; echo err >&2; exit 3', '/nonexistent/x', 'kill -9 $$', 'kill -TERM $$', 'kill -HUP $$', 'exit 256', 'echo "$COLUMNS"', 'echo "unclosed', "printf 'a\\nb'", "printf '\\377x\\357\\273\\277'", "printf 'a\\tb'"]
+add 'custom-command endings', endings.map { [command(_1), sep, version] }
+add 'custom-command endings with colors kept', endings.map { [command(_1, **kept, color: 'red'), sep, version] }
+add 'custom-command without a command', [[{ type: 'custom-command' }, sep, version], [command('')], [version]]
+add 'custom-command over its time', [[command('echo a; sleep 9', timeout: 300)], [command('echo a; sleep 9 & exit 0', timeout: 300)], [command('sleep 9 & exit 3', timeout: 300)]]
+add 'custom-command without a time limit', [[command('echo a', timeout: 0)], [command('echo a', timeout: -1)]]
+add 'custom-command with much output', [[command("head -c 1048576 /dev/zero | tr '\\0' x", maxWidth: 20)], [command("head -c 1048577 /dev/zero | tr '\\0' x")]]
+counter = 'echo >> "$HOME/runs"; wc -l < "$HOME/runs" | tr -d " "'
+[nil, 0, 5, 60].each do |ttl|
+  add "custom-command reused for #{ttl.inspect}", [[command(counter), sep, command(counter), sep, command(counter, timeout: 19_000)]], **{ customCommandCacheTtlSeconds: ttl }.compact
+  add "custom-command of a session reused for #{ttl.inspect}", [[command(counter), sep, command(counter), sep, command(counter, timeout: 19_000)]], input: { version: '1', session_id: 's' }, **{ customCommandCacheTtlSeconds: ttl }.compact
+end
+colored = {
+  'a color' => '\033[31mred\033[0m rest', 'an open color' => '\033[32;1mopen', 'its default color' => '\033[31mred\033[39m rest', 'a background' => '\033[41mred\033[49m rest\033[m end',
+  'many codes' => '\033[1;31mA\033[22mB\033[0;1mC\033[2mD\033[0;44mE\033[38;5;0mF\033[48;5;49mG\033[38;2;0;0;22mH\033[38:5:0mI\033[48:2::0:0:0mJ\033[4:3mK\033[58;5;0mL\033[;mM\033[1;0mN\033[49;42mO\033[0 qP',
+  'an 8-bit color' => '\302\23331mred\302\2330m rest', 'tput' => '\033[32mOK\033(B\033[m done', 'a link' => '\033]8;;https://a.b/c\033\\\\link (x)\033]8;;\033\\\\ rest', 'an 8-bit link' => '\302\2358;;https://a.b\302\234link text\302\2358;;\302\234 rest',
+  'a BEL link' => '\033]8;;https://a.b\007a long link text\033]8;;\007 rest', 'no text' => '\033[32m\033[0m', 'only a link' => '\033]8;;https://a.b\033\\\\\033]8;;\033\\\\', 'other controls' => '\033[2Ja\033]0;title\007b\033Pq#0\033\\\\c\033=d\033#8e\302\220x\302\234f\bg\rh',
+  'an unclosed sequence' => 'ab\033]0;title', 'an unclosed code' => 'ab\033[31', 'an ESC at the end' => 'ab\033', 'a code across text' => 'a\033[日本語m b', 'wide text' => '\033[33m日本語の長い文字列\033[0m', 'emoji' => '\033[33m🎉👩‍💻❤\033[31m️ x\033[0m', 'lines' => 'a\033[31m\nb\033[0m c'
+}
+item_styles = [{}, { color: 'blue', backgroundColor: 'bgYellow' }, { bold: true, dim: true, backgroundColor: 'ansi256:20' }, { dim: 'parens', bold: true }, { color: 'gradient:ff0000,0000ff' }]
+colored.each do |name, text|
+  path = "printf '#{text.gsub(/[\u0080-\u{10ffff}]/) { |c| c.bytes.map { format('\\%03o', _1) }.join }}'"
+  lines = item_styles.map { |style| [command(path, **kept, **style), sep, version] } + [[command(path), sep, version], *[1, 3, 4, 7, 12].flat_map { |maxWidth| [[command(path, **kept, maxWidth:, color: 'red'), version], [command(path, maxWidth:), version]] }]
+  add "custom-command printing #{name}", lines
+  add "custom-command printing #{name}, styled", lines, overrideForegroundColor: 'green', overrideBackgroundColor: 'bgBlue', globalBold: true, defaultPadding: ' '
+  add "custom-command printing #{name}, in basic colors", lines.first(5), colorLevel: 1, inheritSeparatorColors: true, globalBold: true
+  add "custom-command printing #{name}, in a gradient", lines.first(5), overrideForegroundColor: 'gradient:ff0000,0000ff'
+  add "custom-command printing #{name}, cut", lines.first(5), env: { 'COLUMNS' => '13' }
+  add_power.call "custom-command printing #{name}", lines.first(7), columns: 60
+  add_power.call "custom-command printing #{name}, in a theme", lines.first(5) + [[version, command(path, **kept, bold: true)]], columns: 60, theme: 'nord', autoAlign: true, endCaps: ["\ue0b4"]
+  add_power.call "custom-command printing #{name}, overridden", lines.first(5), columns: 60, settings: { overrideForegroundColor: 'gradient:ff0000,0000ff', globalBold: true }
+end
+["\e[31m:\e[0m", "\e]0;t\a|", "a\eb", "\e(B:"].each { |c| add "control sequences in the separator #{c.inspect} of a cut line", [[model, sep(c), version, sep(c), model]], env: { 'COLUMNS' => '30' } }
+
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
 timer_lines = timer_kinds.map { |metadata| [{ type: 'cache-timer', metadata: }] }
@@ -511,7 +762,6 @@ end
 # Usage limits from the usage API's cache. Cases where the original would ask the
 # API aren't here.
 def login(access = 'access', refresh = 'refresh') = JSON.generate(claudeAiOauth: { accessToken: access, refreshToken: refresh }.compact)
-def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
 def cached(age = 10, token: 'refresh', directory: '{home}/.claude', **answer)
   { ".cache/ccstatusline/usage-{sha16:#{directory}}.json" => file({ weeklyUsage: 5, **answer, tokenHash: Digest::SHA256.hexdigest(token)[0, 16] }, age) }
 end
@@ -869,9 +1119,6 @@ add 'git-worktree beside git-branch', [[branch, sep, worktree.()]], input: { cwd
 flex = { type: 'flex-separator' }.freeze
 gap = { type: 'renders-nothing', merge: true }.freeze
 colored = [model(backgroundColor: 'bgBlue'), version(color: 'black', backgroundColor: 'bgBrightYellow'), model(rawValue: true, backgroundColor: 'hex:5F87af'), version(rawValue: true, backgroundColor: 'ansi256:88')].freeze
-add_power = lambda do |name, lines, columns: nil, settings: {}, input: STATUS, **powerline|
-  add "powerline #{name}", lines, input:, env: ({ 'COLUMNS' => columns.to_s } if columns), powerline: { enabled: true, **powerline }, **settings
-end
 add_power.('defaults', [colored, [], colored])
 add_power.('disabled', [colored], enabled: false, theme: 'nord')
 add_power.('without backgrounds', [[model, version], [model(backgroundColor: 'bgRed'), version, model(backgroundColor: 'bgRed')], [model(backgroundColor: ''), version(color: '')]], startCaps: ['<'], endCaps: ['>'])
@@ -984,6 +1231,70 @@ remotes = %w[both renamed same inverted not-inverted tracked nested unreadable].
 add_git.('git remotes', remote_widgets, [*remotes, *work_trees], [{}, { rawValue: true, character: 'x' }, { character: '' }, { metadata: link }, { metadata: { ownerOnlyWhenFork: 'true' } }, { metadata: { hide: 'no-remote' } }, { metadata: { hide: 'no-upstream,not-fork' } }], defaultSeparator: '|')
 add_git.('git remote', %w[git-origin-owner git-origin-repo], (1..remote_urls).map { "remote-url-#{_1}" }, [{}, { metadata: link }], defaultSeparator: '|')
 
+# The email address of the account, of the login or else of the last one
+email = { type: 'claude-account-email' }
+email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]
+last_login = ->(address, path = '.claude.json') { { path => file({ oauthAccount: { emailAddress: address } }) } }
+own_email = ->(content) { { '.cache/ccstatusline/account-email-{sha16:refresh}.json' => file(content) } }
+all_emails = ->(content) { { '.cache/ccstatusline/account-email.json' => file(content) } }
+known = { tokenHash: '{sha16:refresh}', email: 'now@example.com' }
+other_login = { tokenHash: 'x', email: 'x@example.com' }
+{
+  'without a login' => {}, 'of the last login' => last_login.('last@example.com'), 'of an empty last login' => last_login.(''), 'of a last login that is no text' => last_login.(5),
+  'of a malformed last login' => { '.claude.json' => file('{') }, 'of no last account' => { '.claude.json' => file({ oauthAccount: nil }) }, 'in Japanese' => last_login.("日本\e[31m@例え.jp"),
+  'kept' => { **LOGIN, **own_email.(known), **last_login.('last@example.com') }, 'kept by an older version' => { **LOGIN, **all_emails.([other_login, known]) },
+  'kept by both' => { **LOGIN, **own_email.(known), **all_emails.([{ **known, email: 'old@example.com' }]) },
+  'kept for another login' => { **LOGIN, **own_email.(other_login), **last_login.('last@example.com') }, 'kept empty' => { **LOGIN, **own_email.({ **known, email: '' }), **all_emails.([known]) },
+  'kept malformed' => { **LOGIN, **own_email.([known]), **all_emails.([known, 5]) },
+  'held off' => { **LOGIN, **last_login.('last@example.com'), '.cache/ccstatusline/account-email-{sha16:refresh}.lock' => file('{"blockedUntil":"{now+20}","tokenHash":"{sha16:refresh}","kept":1}') },
+  'being asked for' => { **LOGIN, '.cache/ccstatusline/account-email-{sha16:refresh}.inflight' => file('{"owner":"x","expiresAt":"{now+20}"}') },
+  'with the API out of reach' => { **LOGIN, **last_login.('last@example.com') },
+  'with a login known to be missing' => { **LOGIN, **last_login.('last@example.com'), **without_login({ blockedUntil: '{now+20}', source: '[null,"{home}/.claude"]' }) }
+}.each { |name, files| add_usage "claude-account-email #{name}", email_lines, files: }
+add_usage 'claude-account-email in a configured directory', email_lines, files: { **last_login.('last@example.com'), **last_login.('other@example.com', 'other/.claude.json') }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+add_usage 'claude-account-email missing in a configured directory', email_lines, files: { **last_login.('last@example.com'), 'other/x' => file('') }, env: { 'CLAUDE_CONFIG_DIR' => '{home}/other' }
+add_usage 'claude-account-email beside the usage', [[email, sep, weekly], [email]], files: { **LOGIN, **own_email.(known), **cached(weeklyUsage: 5) }
+add_usage 'claude-account-email beside the usage without a login', [[email, sep, weekly]], files: last_login.('last@example.com')
+add_usage 'claude-account-email of a login in the keychain', email_lines, files: { **own_email.(known), **last_login.('last@example.com') }, security: "echo '#{login}'"
+add_usage 'claude-account-email beside the usage, of a login in the keychain', [[email, sep, weekly]], files: { **own_email.(known), **cached }, security: "echo '#{login}'"
+add_usage 'claude-account-email beside the spending of today', [[email, sep, extra.('today')]], files: { **extra_cache.(0, **on_extra), **account, **own_email.(known), **daily.('account:a': spend_record.(5990, 10_000)) }
+add_power.call 'claude-account-email', [[email, version]], columns: 60
+
+# Whether Claude is up, from the cache of its status page
+claude = ->(**metadata) { { type: 'claude-status', metadata: metadata.transform_values(&:to_s) } }
+strip = claude.(history: true)
+status_lines = [[claude.(), sep, version], [claude.().merge(rawValue: true)], [claude.(label: 'C ')], [claude.(linkToStatusPage: true)], [strip, sep, version], [strip.merge(rawValue: true)],
+                [claude.(history: true, linkToStatusPage: true, label: 'C ')], [strip.merge(color: 'red', backgroundColor: 'bgBlue', bold: true)], [strip.merge(dim: true)], *[5, 12, 14].map { |maxWidth| [strip.merge(maxWidth:), version] }]
+plain_lines = status_lines.first(4)
+incident = ->(impact, from, to = nil) { %({"impact":"#{impact}","startMs":#{ms.(-from)},"endMs":#{to ? ms.(-to) : 'null'}}) }
+page = lambda do |indicator, incidents = nil, age: 10, queried: true, **rest|
+  { '.cache/ccstatusline/claude-status.json' => file(%({"fetchedAt":#{ms.(-age)},"indicator":#{JSON.generate(indicator)},"incidents":#{incidents ? "[#{incidents.join(',')}]" : 'null'},"incidentsQueried":#{queried}}), **rest) }
+end
+hour = 3600
+seen = [incident.('minor', 13 * hour, 8 * hour), incident.('major', 4 * hour), incident.('critical', 40 * hour, 39 * hour), incident.('minor', 41 * hour, 32 * hour)]
+['none', 'minor', 'major', 'critical', 'maintenance', 'strange', '', "a\e[31mb 日本", nil].each { |indicator| add_usage "claude-status #{indicator.inspect}", status_lines, files: page.(indicator, seen) }
+[0, 1, 3].each { |colorLevel| %w[none major critical maintenance].each { |indicator| add_usage "claude-status #{indicator} at color level #{colorLevel}", status_lines, files: page.(indicator, seen), colorLevel: } }
+add_usage 'claude-status overridden', status_lines, files: page.('minor', seen), overrideForegroundColor: 'green', overrideBackgroundColor: 'bgBlue', globalBold: true
+add_usage 'claude-status in a gradient', status_lines, files: page.('minor', seen), overrideForegroundColor: 'gradient:ff0000,0000ff', defaultPadding: ' '
+{ 'no incidents' => [], 'an incident ahead' => [incident.('major', -hour)], 'an old incident' => [incident.('major', 99 * hour, 49 * hour)], 'an endless incident' => [incident.('critical', 99 * hour)], 'an incident that ended before it began' => [incident.('major', hour, 9 * hour)],
+  'an unknown impact' => [incident.('none', hour)], 'an incident without an end' => ['{"impact":"minor","startMs":1}'], 'an incident that is no object' => ['["minor",1,2]'], 'an incident with more' => ['{"impact":"minor","startMs":1,"endMs":null,"x":1}'] }.each { |name, incidents| add_usage "claude-status with #{name}", status_lines.first(6), files: page.('none', incidents) }
+[200, 400, 3000, 4000, -200, -400, -4000].each { |age| add_usage "claude-status of #{age} seconds ago", status_lines.first(6), files: page.('minor', seen, age:) }
+add_usage 'claude-status without incidents asked for', status_lines.first(6), files: page.('minor', queried: false)
+add_usage 'claude-status without incidents needed', plain_lines, files: page.('minor', queried: false)
+add_usage 'claude-status with the page out of reach', status_lines
+['{', '[]', '{}', '{"fetchedAt":"x","incidentsQueried":true}'].each { |content| add_usage "claude-status from a cache of #{content}", plain_lines, files: { '.cache/ccstatusline/claude-status.json' => file(content) } }
+[0, 20, 60, -20, -60].each do |age|
+  add_usage "claude-status #{age} seconds after a failure", plain_lines, files: { **page.('minor', age: 400), '.cache/ccstatusline/claude-status.lock' => file('old', age) }
+  add_usage "claude-status asked for #{age} seconds ago", plain_lines, files: { **page.('minor', age: 400), '.cache/ccstatusline/claude-status.inflight/x' => file('', age) }
+end
+add_usage 'claude-status asked for by a file', plain_lines, files: { '.cache/ccstatusline/claude-status.inflight' => file('') }
+%w[none major].each do |indicator|
+  on_page = { input: { version: '1' }, files: page.(indicator, seen), env: { 'COLUMNS' => '60' } }
+  add "powerline claude-status #{indicator}", status_lines, **on_page, powerline: { enabled: true }
+  add "powerline claude-status #{indicator}, in a theme", status_lines, **on_page, powerline: { enabled: true, theme: 'nord', autoAlign: true }
+  add "powerline claude-status #{indicator}, overridden", status_lines, **on_page, powerline: { enabled: true }, overrideForegroundColor: 'gradient:ff0000,0000ff', globalBold: true
+end
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }
@@ -1033,6 +1344,7 @@ cases = Dir.mktmpdir do |directory|
   Dir.mkdir(root)
   env = { 'COLUMNS' => '500', 'CCSTATUSLINE_WIDTH' => nil,
           'CCSTATUSLINE_CONTEXT_WINDOW_SIZE' => nil, 'CCSTATUSLINE_CONTEXT_SIZE_FALLBACK' => nil,
+          'CLAUDE_AUTOCOMPACT_PCT_OVERRIDE' => nil, 'CLAUDE_CODE_AUTO_COMPACT_WINDOW' => nil, 'DISABLE_AUTO_COMPACT' => nil, 'DISABLE_COMPACT' => nil,
           'CLAUDE_CONFIG_DIR' => nil, 'CLAUDE_SECURESTORAGE_CONFIG_DIR' => nil,
           'HTTPS_PROXY' => 'http://127.0.0.1:1', 'NO_PROXY' => nil, 'no_proxy' => nil, 'GIT_CONFIG_GLOBAL' => '/dev/null', 'GIT_CONFIG_NOSYSTEM' => '1' }
   system(env, 'sh', REPOSITORIES, root, exception: true)
@@ -1054,7 +1366,7 @@ cases = Dir.mktmpdir do |directory|
     config = File.join(home, 'settings.json')
     File.write(config, JSON.generate(c[:settings]))
     File.write("#{home}/transcript.jsonl", at_run_time(c[:transcript], root, home)) if c[:transcript]
-    stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path), 'node', DIST, '--config', config,
+    stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path), 'node', DIST, '--config', config, *c[:args],
                                              stdin_data: at_run_time(c[:input], root, home))
     log = "#{home}/security.log"
     security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
@@ -1064,7 +1376,8 @@ cases = Dir.mktmpdir do |directory|
     end.sort
     # git prints paths with their links resolved
     stdout = stdout.force_encoding('UTF-8').gsub(File.realpath(root), '{root}')
-    { **c, stdout:, success: status.success?, security_calls:, locks: }
+    skills = Dir["#{home}/.cache/ccstatusline/skills/*"].map { [File.basename(_1), File.read(_1).gsub(/"timestamp":"[^"]{23}Z"/, '"timestamp":"T"')] }.sort
+    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?) }.compact
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close

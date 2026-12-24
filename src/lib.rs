@@ -2,10 +2,12 @@
 
 mod blocks;
 mod cache_file;
+pub mod claude_settings;
 pub mod color;
 pub mod context;
 mod context_window;
 pub mod credentials;
+mod custom_command;
 mod daily_spend;
 pub mod git;
 mod git_remote;
@@ -15,12 +17,16 @@ mod hyperlink;
 pub mod jj;
 pub mod js;
 pub mod json;
+mod memory;
 pub mod node;
 pub mod number_format;
 mod powerline;
 pub mod renderer;
+mod repository_file;
+mod service_status;
 mod session_forecast;
 pub mod settings;
+pub mod skills;
 pub mod status;
 pub mod system;
 pub mod terminal;
@@ -93,7 +99,7 @@ pub fn render(input: &str, settings: &str) -> Result<String, Error> {
     let texts: Vec<_> = lines
         .map(|items| renderer::widget_texts(items, &settings, &context))
         .collect();
-    let columns = terminal_width::detect(&RealSystem, std::process::id());
+    let columns = context.terminal_columns();
     let powerline = settings
         .powerline
         .enabled

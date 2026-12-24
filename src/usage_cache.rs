@@ -1,5 +1,6 @@
 //! What the usage API last answered, in the files the original keeps it in.
 
+use std::cell::OnceCell;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -34,7 +35,6 @@ pub struct Answer {
     pub fetched_at_ms: Option<f64>,
     /// Whether it is so old that a refresh must have failed.
     pub has_outlived_refresh: bool,
-    pub login: Option<Login>,
 }
 
 /// The login that the usage is of.
@@ -46,6 +46,10 @@ pub struct Login {
     pub access_token: String,
 }
 
+/// The login once it was looked for, so that all who need it share one lookup.
+/// That can take several programs.
+pub type KnownLogin = OnceCell<Option<Login>>;
+
 impl Login {
     fn new(credentials: &Credentials) -> Self {
         Login {
@@ -53,14 +57,35 @@ impl Login {
             access_token: credentials.access_token.clone(),
         }
     }
+
+    /// Whether the hash is of this login. Older versions wrote the access
+    /// token's.
+    fn has_hash(&self, hash: &str) -> bool {
+        self.hash == hash || node::sha256_hex(&self.access_token, 16) == hash
+    }
 }
 
-pub fn login(system: &dyn System) -> Result<Option<Login>, Error> {
+fn login(system: &dyn System) -> Result<Option<Login>, Error> {
     let now = (system.now_ms() / 1000.0).floor();
     let store = Store::locate(system)?;
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
     let credentials = find_credentials(system, &store, &files, now);
     Ok(credentials.as_ref().map(Login::new))
+}
+
+/// The login, looked for unless it is known.
+pub fn login_once<'a>(
+    system: &dyn System,
+    known: &'a KnownLogin,
+) -> Result<Option<&'a Login>, Error> {
+    let login = match known.get() {
+        Some(login) => login,
+        None => {
+            let login = login(system)?;
+            known.get_or_init(|| login)
+        }
+    };
+    Ok(login.as_ref())
 }
 
 fn login_hash(credentials: &Credentials) -> String {
@@ -70,26 +95,22 @@ fn login_hash(credentials: &Credentials) -> String {
 }
 
 /// The cached answer or a new one, or why there is none.
-pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
+pub fn read(system: &dyn System, needs: &[Field], login: &KnownLogin) -> Result<Answer, Error> {
     let now = (system.now_ms() / 1000.0).floor();
     let store = Store::locate(system)?;
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
-    let credentials = find_credentials(system, &store, &files, now);
-    Ok(Answer {
-        login: credentials.as_ref().map(Login::new),
-        ..find_answer(system, &files, credentials.as_ref(), needs, now)
-    })
+    let login = login_once(system, login)?;
+    Ok(find_answer(system, &files, login, needs, now))
 }
 
-/// Without the login.
 fn find_answer(
     system: &dyn System,
     files: &Files,
-    credentials: Option<&Credentials>,
+    login: Option<&Login>,
     needs: &[Field],
     now: f64,
 ) -> Answer {
-    let cached = files.read_answer(credentials);
+    let cached = files.read_answer(login);
     if let Some(cached) = &cached
         && (now - (cached.fetched_at_ms / 1000.0).floor()).abs() < MAX_AGE
         && settles_all(&cached.limits, needs)
@@ -97,11 +118,11 @@ fn find_answer(
         return cached.answer(None);
     }
 
-    let error = match credentials {
+    let error = match login {
         None => UsageError::NoCredentials,
-        Some(credentials) => match files.active_lock(now) {
+        Some(login) => match files.active_lock(now) {
             Some(error) => error,
-            None => match files.refresh(system, credentials, needs, now) {
+            None => match files.refresh(system, login, needs, now) {
                 Ok(answer) => return answer,
                 Err(error) => error,
             },
@@ -109,7 +130,7 @@ fn find_answer(
     };
     // Another render may have written one meanwhile. One that is refreshing it
     // holds the lock for a while.
-    let cached = files.read_answer(credentials);
+    let cached = files.read_answer(login);
     let mut answer = match cached.map(|cached| cached.without_ended_windows(now)) {
         Some(stale) if settles_all(&stale.limits, needs) => stale.answer(None),
         Some(stale) if needs.iter().any(|&field| settles(&stale.limits, field)) => {
@@ -216,22 +237,15 @@ impl Files {
         self.directory.join(format!("{}.{extension}", self.name))
     }
 
-    /// The last answer, if it was for these credentials. Without any, there is
+    /// The last answer, if it was for this login. Without any, there is
     /// nothing to compare, and the answer stands.
-    fn read_answer(&self, credentials: Option<&Credentials>) -> Option<CachedAnswer> {
+    fn read_answer(&self, login: Option<&Login>) -> Option<CachedAnswer> {
         let path = self.path("json");
         let fetched_at_ms = node::mtime_ms(&path)?;
         let cache = read_object(&path)?;
-        if let Some(credentials) = credentials {
+        if let Some(login) = login {
             let hash = cache.get("tokenHash")?.as_str()?;
-            // By the refresh token, which outlives access tokens. Older
-            // versions wrote the access token's.
-            let tokens = [
-                credentials.refresh_token.as_ref(),
-                Some(&credentials.access_token),
-            ];
-            let mut tokens = tokens.into_iter().flatten();
-            if !tokens.any(|token| node::sha256_hex(token, 16) == hash) {
+            if !login.has_hash(hash) {
                 return None;
             }
         }
@@ -246,13 +260,13 @@ impl Files {
     fn refresh(
         &self,
         system: &dyn System,
-        credentials: &Credentials,
+        login: &Login,
         needs: &[Field],
         now: f64,
     ) -> Result<Answer, UsageError> {
         // Holds off other renders meanwhile, and after a failure
         let own_lock = self.write_lock(now + BACKOFF, "timeout");
-        let body = match usage_api::ask(system, usage_api::USAGE_URL, &credentials.access_token) {
+        let body = match usage_api::ask(system, usage_api::USAGE_URL, &login.access_token) {
             Reply::Body(body) => body,
             Reply::RateLimited(seconds) => {
                 self.write_lock(now + seconds, "rate-limited");
@@ -271,7 +285,7 @@ impl Files {
             return Err(UsageError::ParseError);
         };
 
-        answer.insert("tokenHash".into(), login_hash(credentials).into());
+        answer.insert("tokenHash".into(), login.hash.as_str().into());
         let _ = fs::write(self.path("json"), Value::Object(answer).to_string());
         // Another render may have been told to wait meanwhile
         let lock = self.path("lock");
@@ -450,6 +464,10 @@ mod tests {
         Files::new(system, &Store::locate(system).unwrap()).unwrap()
     }
 
+    fn read(system: &FakeSystem, needs: &[Field]) -> Result<Answer, Error> {
+        super::read(system, needs, &KnownLogin::new())
+    }
+
     /// Writes a file that is that many seconds old.
     fn write(system: &FakeSystem, extension: &str, content: &str, age: i64) {
         let files = files(system);
@@ -550,13 +568,8 @@ mod tests {
     }
 
     fn failure(error: UsageError) -> Result<Answer, Error> {
-        let is_logged_in = error != UsageError::NoCredentials;
         Ok(Answer {
             error: Some(error),
-            login: is_logged_in.then(|| Login {
-                hash: node::sha256_hex("refresh", 16),
-                access_token: "access".to_owned(),
-            }),
             ..Answer::default()
         })
     }

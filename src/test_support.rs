@@ -1,10 +1,10 @@
 //! Stand-ins for the machine in unit tests.
 
-use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, VecDeque};
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, UNIX_EPOCH};
 
 use crate::context::Context;
@@ -62,12 +62,12 @@ pub struct Call {
 
 /// Answers commands with prepared results, in order, and records them.
 pub struct FakeSystem {
-    results: RefCell<VecDeque<Result<String, RunError>>>,
-    calls: RefCell<Vec<Call>>,
-    responses: RefCell<VecDeque<Option<Response>>>,
-    requests: RefCell<Vec<String>>,
-    now_ms: Cell<f64>,
-    run_duration_ms: Cell<f64>,
+    results: Mutex<VecDeque<Result<String, RunError>>>,
+    calls: Mutex<Vec<Call>>,
+    responses: Mutex<VecDeque<Option<Response>>>,
+    requests: Mutex<Vec<String>>,
+    now_ms: Mutex<f64>,
+    run_duration_ms: Mutex<f64>,
     env: HashMap<&'static str, String>,
     /// On macOS, where a test asks for it.
     username: Option<String>,
@@ -84,20 +84,20 @@ impl FakeSystem {
     pub fn with_results<'a>(results: impl IntoIterator<Item = Result<&'a str, RunError>>) -> Self {
         let results = results.into_iter();
         FakeSystem {
-            results: RefCell::new(results.map(|result| result.map(str::to_owned)).collect()),
-            calls: RefCell::default(),
-            responses: RefCell::default(),
-            requests: RefCell::default(),
-            now_ms: Cell::new(1000.0),
-            run_duration_ms: Cell::new(0.0),
+            results: Mutex::new(results.map(|result| result.map(str::to_owned)).collect()),
+            calls: Mutex::default(),
+            responses: Mutex::default(),
+            requests: Mutex::default(),
+            now_ms: Mutex::new(1000.0),
+            run_duration_ms: Mutex::new(0.0),
             env: HashMap::new(),
             username: None,
             home: TempDir::new(),
         }
     }
 
-    pub fn calls(&self) -> std::cell::Ref<'_, Vec<Call>> {
-        self.calls.borrow()
+    pub fn calls(&self) -> MutexGuard<'_, Vec<Call>> {
+        self.calls.lock().unwrap()
     }
 
     pub fn commands(&self) -> Vec<String> {
@@ -106,7 +106,7 @@ impl FakeSystem {
 
     /// Prepares the response to the next request without one.
     pub fn reply(&self, status: u16, retry_after: Option<&str>, body: &str) {
-        self.responses.borrow_mut().push_back(Some(Response {
+        self.responses.lock().unwrap().push_back(Some(Response {
             status,
             retry_after: retry_after.map(str::to_owned),
             body: body.to_owned(),
@@ -114,19 +114,19 @@ impl FakeSystem {
     }
 
     pub fn fail_request(&self) {
-        self.responses.borrow_mut().push_back(None);
+        self.responses.lock().unwrap().push_back(None);
     }
 
-    pub fn requests(&self) -> std::cell::Ref<'_, Vec<String>> {
-        self.requests.borrow()
+    pub fn requests(&self) -> MutexGuard<'_, Vec<String>> {
+        self.requests.lock().unwrap()
     }
 
     pub fn set_now(&self, now_ms: f64) {
-        self.now_ms.set(now_ms);
+        *self.now_ms.lock().unwrap() = now_ms;
     }
 
     pub fn set_run_duration(&self, duration_ms: f64) {
-        self.run_duration_ms.set(duration_ms);
+        *self.run_duration_ms.lock().unwrap() = duration_ms;
     }
 
     pub fn set_env(&mut self, name: &'static str, value: &str) {
@@ -141,7 +141,7 @@ impl FakeSystem {
 
 impl System for FakeSystem {
     fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
-        self.calls.borrow_mut().push(Call {
+        self.calls.lock().unwrap().push(Call {
             command: format!("{} {}", invocation.program, invocation.args.join(" ")),
             cwd: invocation.cwd.map(str::to_owned),
             env: invocation
@@ -150,10 +150,10 @@ impl System for FakeSystem {
                 .map(|(name, value)| (name.to_string(), value.to_string()))
                 .collect(),
         });
-        self.now_ms
-            .set(self.now_ms.get() + self.run_duration_ms.get());
+        *self.now_ms.lock().unwrap() += *self.run_duration_ms.lock().unwrap();
         self.results
-            .borrow_mut()
+            .lock()
+            .unwrap()
             .pop_front()
             .expect("a result for every command")
             .map(String::into_bytes)
@@ -163,20 +163,21 @@ impl System for FakeSystem {
         let headers = request.headers.iter();
         let headers: Vec<_> = headers.map(|(k, v)| format!("{k}: {v}")).collect();
         let proxy = request.proxy.map(|proxy| format!(" via {proxy}"));
-        self.requests.borrow_mut().push(format!(
+        self.requests.lock().unwrap().push(format!(
             "{} {}{}",
             request.url,
             headers.join(", "),
             proxy.unwrap_or_default()
         ));
         self.responses
-            .borrow_mut()
+            .lock()
+            .unwrap()
             .pop_front()
             .expect("a response for every request")
     }
 
     fn now_ms(&self) -> f64 {
-        self.now_ms.get()
+        *self.now_ms.lock().unwrap()
     }
 
     fn cache_dir(&self) -> Option<PathBuf> {

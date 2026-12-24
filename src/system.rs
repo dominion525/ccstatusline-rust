@@ -52,11 +52,17 @@ pub enum RunError {
     TimedOut,
 }
 
-pub trait System {
+pub trait System: Sync {
     /// The program's standard output.
     fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError>;
     /// `None` when no response came.
     fn http_get(&self, request: &Request) -> Option<Response>;
+    /// The same for several, in their order.
+    fn http_get_all(&self, requests: &[Request]) -> Vec<Option<Response>> {
+        (requests.iter())
+            .map(|request| self.http_get(request))
+            .collect()
+    }
     /// Milliseconds since the Unix epoch.
     fn now_ms(&self) -> f64;
     fn home_dir(&self) -> Option<PathBuf>;
@@ -100,6 +106,18 @@ impl System for RealSystem {
 
     fn http_get(&self, request: &Request) -> Option<Response> {
         http::get(request)
+    }
+
+    /// At the same time.
+    fn http_get_all(&self, requests: &[Request]) -> Vec<Option<Response>> {
+        thread::scope(|scope| {
+            let threads: Vec<_> = (requests.iter())
+                .map(|request| scope.spawn(|| http::get(request)))
+                .collect();
+            (threads.into_iter())
+                .map(|thread| thread.join().ok().flatten())
+                .collect()
+        })
     }
 
     fn now_ms(&self) -> f64 {
@@ -176,7 +194,7 @@ fn run_with_timeout(
 }
 
 /// `None` when the program still runs at the deadline.
-fn wait_until(child: &mut Child, deadline: Instant) -> io::Result<Option<ExitStatus>> {
+pub fn wait_until(child: &mut Child, deadline: Instant) -> io::Result<Option<ExitStatus>> {
     loop {
         let status = child.try_wait()?;
         if status.is_some() || Instant::now() >= deadline {

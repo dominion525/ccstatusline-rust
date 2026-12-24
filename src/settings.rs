@@ -35,6 +35,8 @@ pub struct Settings {
     #[serde(default = "default_git_cache_ttl_seconds")]
     pub git_cache_ttl_seconds: f64,
     #[serde(default)]
+    pub custom_command_cache_ttl_seconds: f64,
+    #[serde(default)]
     pub number_format: GlobalNumberFormat,
     #[serde(default)]
     pub powerline: PowerlineConfig,
@@ -135,6 +137,13 @@ pub struct WidgetItem {
     #[serde(default)]
     pub dim: Dim,
     pub character: Option<String>,
+    pub custom_text: Option<String>,
+    pub custom_symbol: Option<String>,
+    pub command_path: Option<String>,
+    /// In milliseconds.
+    pub timeout: Option<f64>,
+    #[serde(default)]
+    pub preserve_colors: bool,
     #[serde(default)]
     pub raw_value: bool,
     #[serde(default)]
@@ -164,9 +173,17 @@ impl Settings {
             json::parse(content).map_err(|error| Error::InvalidSettings(error.to_string()))?;
         let settings: Settings = serde_json::from_value(value)
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
-        if !(0.0..=60.0).contains(&settings.git_cache_ttl_seconds) {
-            let reason = "gitCacheTtlSeconds must be between 0 and 60";
-            return Err(Error::InvalidSettings(reason.into()));
+        for (name, seconds) in [
+            ("gitCacheTtlSeconds", settings.git_cache_ttl_seconds),
+            (
+                "customCommandCacheTtlSeconds",
+                settings.custom_command_cache_ttl_seconds,
+            ),
+        ] {
+            if !(0.0..=60.0).contains(&seconds) {
+                let reason = format!("{name} must be between 0 and 60");
+                return Err(Error::InvalidSettings(reason));
+            }
         }
         if let Some(name) = settings.unsupported() {
             return Err(Error::UnsupportedSetting(name));
@@ -239,12 +256,12 @@ mod tests {
     #[test]
     fn names_every_unported_widget_once() {
         let error = error(
-            r#"{"version":4,"lines":[[{"type":"voice-status"},{"type":"model"}],
-                [{"type":"git-pr"},{"type":"voice-status"},{"type":"not-a-widget"}]]}"#,
+            r#"{"version":4,"lines":[[{"type":"git-ci-status"},{"type":"model"}],
+                [{"type":"git-pr"},{"type":"git-ci-status"},{"type":"not-a-widget"}]]}"#,
         );
         assert_eq!(
             error.to_string(),
-            "Unsupported widgets: voice-status, git-pr"
+            "Unsupported widgets: git-ci-status, git-pr"
         );
     }
 

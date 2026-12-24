@@ -52,19 +52,51 @@ impl Widget for ContextLength {
     }
 }
 
-pub struct ContextPercentage;
+/// How many tokens fit in the context.
+pub struct ContextWindow;
 
-impl Widget for ContextPercentage {
+impl Widget for ContextWindow {
     fn default_color(&self) -> &'static str {
-        "blue"
+        "brightBlack"
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let used = context_window::used_percent(context)?;
+        let size = context_window::size(context);
+        let format = NumberFormat::for_tokens(item, context.settings);
+        (size > 0.0).then(|| raw_or_labeled(item, "Win: ", &format_tokens(size, format)))
+    }
+}
+
+pub enum ContextPercentage {
+    /// Of all that fits.
+    Total,
+    /// Of what is estimated to fit before Claude Code compacts the context.
+    Usable,
+}
+
+impl Widget for ContextPercentage {
+    fn default_color(&self) -> &'static str {
+        match self {
+            ContextPercentage::Total => "blue",
+            ContextPercentage::Usable => "green",
+        }
+    }
+
+    fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        let (used, [used_label, left_label]) = match self {
+            ContextPercentage::Total => (
+                context_window::used_percent(context)?,
+                ["Ctx Used: ", "Ctx Left: "],
+            ),
+            ContextPercentage::Usable => (
+                context_window::used_percent_until_compaction(context)?,
+                ["Ctx(u) Used: ", "Ctx(u) Left: "],
+            ),
+        };
         let (label, percent) = if is_flag_enabled(item, "inverse") {
-            ("Ctx Left: ", 100.0 - used)
+            (left_label, 100.0 - used)
         } else {
-            ("Ctx Used: ", used)
+            (used_label, used)
         };
         let format = NumberFormat::for_percents(item, context.settings);
         let text = format_percent(percent, format);
@@ -177,14 +209,18 @@ mod tests {
             ),
             (r#","metadata":{"display":"progress"}"#, "Ctx Used: 9.3%"),
         ] {
-            let text = render(&ContextPercentage, options, r#"{"used_percentage":9.3}"#);
+            let text = render(
+                &ContextPercentage::Total,
+                options,
+                r#"{"used_percentage":9.3}"#,
+            );
             assert_eq!(text.as_deref(), Some(expected));
         }
     }
 
     #[test]
     fn renders_nothing_without_data() {
-        let widgets: [&dyn Widget; 3] = [&ContextBar, &ContextLength, &ContextPercentage];
+        let widgets: [&dyn Widget; 3] = [&ContextBar, &ContextLength, &ContextPercentage::Total];
         assert!(widgets.iter().all(|w| render(*w, "", "null").is_none()));
     }
 }

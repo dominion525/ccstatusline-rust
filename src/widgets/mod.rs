@@ -5,7 +5,16 @@ mod block_timer;
 mod cache_expiry;
 mod cache_misses;
 mod cache_tokens;
+mod claude_features;
+mod claude_session;
+pub mod claude_status;
+mod claude_worktree;
+mod compaction_counter;
 mod context_usage;
+mod current_dir;
+mod custom;
+mod custom_command;
+mod environment;
 mod extra_usage;
 mod git_branch;
 mod git_changes;
@@ -20,18 +29,22 @@ mod model;
 mod reset_timer;
 mod session_clock;
 mod session_cost;
+mod skills;
 pub mod speed;
 mod spend_limit;
+mod thinking_effort;
 mod token_count;
 mod usage_bar;
 mod usage_percent;
 mod usage_time;
 mod version;
-mod worktree_name;
 
 use cache_expiry::{CacheIfCold, CacheTimer};
 use cache_misses::CacheMisses;
 use cache_tokens::CacheTokens;
+use claude_worktree::{ClaudeWorktree, WorktreeMode};
+use context_usage::ContextPercentage;
+use custom::Custom;
 use extra_usage::ExtraUsageWidget;
 
 use crate::context::Context;
@@ -43,6 +56,19 @@ pub trait Widget {
     fn default_color(&self) -> &'static str;
     /// The widget's text, or `None` when there is nothing to show.
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String>;
+    /// Whether the text colors parts of itself and leaves the rest to the
+    /// renderer.
+    fn colors_only_its_runs(&self, _item: &WidgetItem) -> bool {
+        false
+    }
+    /// Whether the text has colors of its own, which replace the item's.
+    fn has_own_colors(&self, _item: &WidgetItem) -> bool {
+        false
+    }
+    /// Whether it only decorates the widget it is merged with.
+    fn is_decorative(&self) -> bool {
+        false
+    }
     /// An option set on the item that this port doesn't implement yet.
     fn unsupported_option(&self, _item: &WidgetItem) -> Option<&'static str> {
         None
@@ -61,9 +87,20 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "cache-read" => Some(&CacheTokens::Read),
         "cache-timer" => Some(&CacheTimer),
         "cache-write" => Some(&CacheTokens::Write),
+        "claude-session-id" => Some(&claude_session::SessionId),
+        "compaction-counter" => Some(&compaction_counter::CompactionCounter),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
-        "context-percentage" => Some(&context_usage::ContextPercentage),
+        "context-percentage" => Some(&ContextPercentage::Total),
+        "context-percentage-usable" => Some(&ContextPercentage::Usable),
+        "context-window" => Some(&context_usage::ContextWindow),
+        "current-working-dir" => Some(&current_dir::CurrentWorkingDir),
+        "free-memory" => Some(&environment::FreeMemory),
+        "terminal-width" => Some(&environment::TerminalWidth),
+        "custom-command" => Some(&custom_command::CustomCommand),
+        "custom-symbol" => Some(&Custom::Symbol),
+        "custom-text" => Some(&Custom::Text),
+        "link" => Some(&custom::Link),
         "extra-usage-daily-budget" => Some(&ExtraUsageWidget::DailyBudget),
         "extra-usage-limit" => Some(&ExtraUsageWidget::Limit),
         "extra-usage-remaining" => Some(&ExtraUsageWidget::Remaining),
@@ -102,7 +139,14 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "output-speed" => Some(&speed::OUTPUT),
         "reset-timer" => Some(&reset_timer::SESSION),
         "session-clock" => Some(&session_clock::SessionClock),
+        "output-style" => Some(&claude_session::OutputStyle),
+        "remote-control-status" => Some(&claude_features::RemoteControlStatus),
+        "sandbox-status" => Some(&claude_features::SandboxStatus),
+        "claude-account-email" => Some(&claude_session::AccountEmail),
+        "claude-status" => Some(&claude_status::ClaudeStatus),
+        "session-name" => Some(&claude_session::SessionName),
         "session-cost" => Some(&session_cost::SessionCost),
+        "session-cost-rate" => Some(&session_cost::SessionCostRate),
         "session-usage" => Some(&usage_percent::SESSION),
         "spend-limit-amount" => Some(&spend_limit::SpendLimit::Amount),
         "spend-limit-usage" => Some(&spend_limit::SpendLimit::Usage),
@@ -117,7 +161,15 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "weekly-reset-timer" => Some(&reset_timer::WEEKLY),
         "weekly-sonnet-usage" => Some(&usage_percent::WEEKLY_SONNET),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
-        "worktree-name" => Some(&worktree_name::WorktreeName),
+        "fast-mode" => Some(&claude_session::FastMode),
+        "skills" => Some(&skills::Skills),
+        "thinking-effort" => Some(&thinking_effort::ThinkingEffort),
+        "vim-mode" => Some(&claude_session::VimMode),
+        "voice-status" => Some(&claude_features::VoiceStatus),
+        "worktree-branch" => Some(&ClaudeWorktree::Branch),
+        "worktree-mode" => Some(&WorktreeMode),
+        "worktree-name" => Some(&ClaudeWorktree::Name),
+        "worktree-original-branch" => Some(&ClaudeWorktree::OriginalBranch),
         _ => None,
     }
 }
@@ -125,7 +177,6 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
 /// The original's widgets that this port doesn't have yet, with `git-pr`, its
 /// old name for `git-review`. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
-    "output-style",
     "git-review",
     "git-ci-status",
     "jj-bookmarks",
@@ -136,31 +187,6 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "current-working-dir",
-    "context-window",
-    "context-percentage-usable",
-    "session-cost-rate",
-    "terminal-width",
-    "custom-text",
-    "custom-symbol",
-    "custom-command",
-    "link",
-    "claude-session-id",
-    "claude-account-email",
-    "claude-status",
-    "sandbox-status",
-    "session-name",
-    "free-memory",
-    "skills",
-    "thinking-effort",
-    "vim-mode",
-    "voice-status",
-    "fast-mode",
-    "remote-control-status",
-    "worktree-mode",
-    "worktree-branch",
-    "worktree-original-branch",
-    "compaction-counter",
     "git-pr",
 ];
 
@@ -187,6 +213,15 @@ fn symbol_prefix(item: &WidgetItem, symbol: &str) -> String {
         "" => String::new(),
         symbol => format!("{symbol} "),
     }
+}
+
+/// The item's display format, or the first when it has none of the widget's.
+fn display_format<'a>(item: &WidgetItem, formats: &[&'a str]) -> &'a str {
+    let format = item.metadata.get("format");
+    let known = formats
+        .iter()
+        .find(|known| format.is_some_and(|f| f == *known));
+    known.unwrap_or(&formats[0])
 }
 
 /// One of several symbols of a widget: the item's override or the widget's own.
@@ -345,7 +380,33 @@ mod tests {
             "weekly-reset-timer",
             "weekly-sonnet-usage",
             "weekly-usage",
+            "claude-session-id",
+            "context-window",
+            "fast-mode",
+            "context-percentage-usable",
+            "output-style",
+            "remote-control-status",
+            "sandbox-status",
+            "thinking-effort",
+            "compaction-counter",
+            "claude-account-email",
+            "claude-status",
+            "session-name",
+            "custom-command",
+            "custom-symbol",
+            "custom-text",
+            "link",
+            "current-working-dir",
+            "free-memory",
+            "terminal-width",
+            "skills",
+            "voice-status",
+            "session-cost-rate",
+            "vim-mode",
+            "worktree-branch",
+            "worktree-mode",
             "worktree-name",
+            "worktree-original-branch",
         ];
         assert_eq!(ported.len() + UNPORTED.len(), 104);
         assert!(ported.iter().all(|kind| get(kind).is_some()));

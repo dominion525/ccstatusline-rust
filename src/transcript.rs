@@ -2,7 +2,9 @@
 //! line.
 
 mod cache;
+mod effort;
 mod speed;
+mod title;
 
 use std::collections::{HashMap, HashSet};
 use std::fs::File;
@@ -18,8 +20,10 @@ use crate::js;
 use crate::json;
 
 pub use cache::{CacheUse, last_cache_use};
+pub use effort::last_chosen_effort;
 use speed::{Collector, collect_agent_ids, subagent_transcripts};
 pub use speed::{SpeedLog, SpeedMetrics};
+pub use title::session_title;
 
 const READ_BUFFER_BYTES: usize = 1024 * 1024;
 
@@ -55,19 +59,45 @@ pub struct Wanted {
 #[derive(Debug, Default)]
 pub struct Transcript {
     pub tokens: TokenMetrics,
+    pub compactions: Compactions,
     /// Only if wanted.
     pub speed: Option<SpeedLog>,
+}
+
+/// The compactions of the main conversation, by what triggered them.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Compactions {
+    pub auto: u32,
+    pub manual: u32,
+    pub unknown: u32,
+    /// How much smaller they made the context, as far as they tell.
+    pub reclaimed_tokens: f64,
+}
+
+impl Compactions {
+    pub fn count(&self) -> u32 {
+        self.auto + self.manual + self.unknown
+    }
+
+    fn add(&mut self, metadata: Option<&Value>) {
+        let get = |key| metadata.and_then(|metadata| metadata.get(key));
+        match get("trigger").and_then(Value::as_str) {
+            Some("auto") => self.auto += 1,
+            Some("manual") => self.manual += 1,
+            _ => self.unknown += 1,
+        }
+        let tokens = |key| get(key).and_then(Value::as_f64);
+        if let (Some(before), Some(after)) = (tokens("preTokens"), tokens("postTokens")) {
+            self.reclaimed_tokens += (before - after).max(0.0);
+        }
+    }
 }
 
 /// Reads a session's transcript once for all that is wanted. One that is
 /// missing or can't be read to its end counts as empty.
 pub fn read(path: &Path, wanted: Wanted) -> Transcript {
     if !wanted.speed {
-        let tokens = open(path).and_then(count_tokens).unwrap_or_default();
-        return Transcript {
-            tokens,
-            speed: None,
-        };
+        return open(path).and_then(count_tokens).unwrap_or_default();
     }
     read_with_speed(path, wanted.speed_windows).unwrap_or_else(|_| Transcript {
         speed: Some(SpeedLog::default()),
@@ -80,7 +110,7 @@ fn open(path: &Path) -> io::Result<impl BufRead + use<>> {
     Ok(BufReader::with_capacity(READ_BUFFER_BYTES, file))
 }
 
-fn count_tokens(reader: impl BufRead) -> io::Result<TokenMetrics> {
+fn count_tokens(reader: impl BufRead) -> io::Result<Transcript> {
     let mut counter = Counter::default();
     let is_relevant = has_any(&["\"usage\"", COMPACT_BOUNDARY, ESCAPE]);
     for_each_line(reader, |line| {
@@ -90,7 +120,7 @@ fn count_tokens(reader: impl BufRead) -> io::Result<TokenMetrics> {
             counter.add(record);
         }
     })?;
-    Ok(counter.finish())
+    Ok(counter.finish(None))
 }
 
 /// What a line of a user record or a response has.
@@ -123,10 +153,7 @@ fn read_with_speed(path: &Path, windows: bool) -> io::Result<Transcript> {
             speed.append(log);
         }
     }
-    Ok(Transcript {
-        tokens: counter.finish(),
-        speed: Some(speed),
-    })
+    Ok(counter.finish(Some(speed)))
 }
 
 fn read_subagent(path: &Path, windows: bool) -> io::Result<SpeedLog> {
@@ -316,6 +343,7 @@ struct Counter {
     latest: Option<(f64, f64)>,
     /// What the last compaction left.
     compacted_tokens: Option<f64>,
+    compactions: Compactions,
 }
 
 impl Counter {
@@ -323,6 +351,7 @@ impl Counter {
         let is_boundary = record.is_compact_boundary();
         if is_boundary {
             self.compacted_tokens = record.compacted_tokens();
+            self.compactions.add(record.compact_metadata.as_ref());
             self.latest = None;
             if let Some(last) = &mut self.last {
                 last.at_ms = None;
@@ -385,15 +414,19 @@ impl Counter {
         }
     }
 
-    fn finish(mut self) -> TokenMetrics {
+    fn finish(mut self, speed: Option<SpeedLog>) -> Transcript {
         // The response being written right now counts too
         if let Some(entry) = self.last.take_if(|entry| entry.is_unfinished) {
             self.count(&entry);
         }
         let latest_length = self.latest.map(|(_, length)| length);
-        TokenMetrics {
-            totals: self.totals,
-            context_length: latest_length.or(self.compacted_tokens).unwrap_or(0.0),
+        Transcript {
+            tokens: TokenMetrics {
+                totals: self.totals,
+                context_length: latest_length.or(self.compacted_tokens).unwrap_or(0.0),
+            },
+            compactions: self.compactions,
+            speed,
         }
     }
 }
@@ -583,6 +616,30 @@ fn is_truthy(value: &Value) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The cases of src/utils/__tests__/compaction.test.ts for what is here.
+    #[test]
+    fn counts_compactions_by_trigger() {
+        let boundary = |rest: &str| {
+            format!("{{\"type\":\"system\",\"subtype\":\"compact_boundary\"{rest}}}\n")
+        };
+        let transcript = [
+            boundary(r#","compactMetadata":{"trigger":"auto","preTokens":170,"postTokens":20}"#),
+            boundary(r#","compactMetadata":{"trigger":"manual","preTokens":5,"postTokens":9}"#),
+            boundary(r#","compactMetadata":{"trigger":"auto","preTokens":170}"#),
+            boundary(""),
+            boundary(r#","isSidechain":true"#),
+        ];
+        let expected = Compactions {
+            auto: 2,
+            manual: 1,
+            unknown: 1,
+            reclaimed_tokens: 150.0,
+        };
+        let found = count_tokens(transcript.concat().as_bytes()).unwrap();
+        assert_eq!(found.compactions, expected);
+        assert_eq!(expected.count(), 4);
+    }
     use crate::test_support::TempDir;
 
     fn totals(input: f64, output: f64, cache_read: f64, cache_creation: f64) -> TokenTotals {
@@ -595,12 +652,15 @@ mod tests {
     }
 
     fn count(transcript: impl AsRef<[u8]>) -> TokenTotals {
-        count_tokens(transcript.as_ref()).unwrap().totals
+        count_tokens(transcript.as_ref()).unwrap().tokens.totals
     }
 
     fn context_length(records: &[&str]) -> f64 {
         let transcript = records.join("\n");
-        count_tokens(transcript.as_bytes()).unwrap().context_length
+        count_tokens(transcript.as_bytes())
+            .unwrap()
+            .tokens
+            .context_length
     }
 
     /// A finished response written at that second, with more fields as JSON.
