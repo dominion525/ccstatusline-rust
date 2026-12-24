@@ -2,6 +2,9 @@ use std::io::{IsTerminal, Read, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use ccstatusline_rust::skills;
+use ccstatusline_rust::system::RealSystem;
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
@@ -15,8 +18,13 @@ fn main() -> ExitCode {
 fn run() -> Result<(), String> {
     let settings_path = settings_path()?;
 
+    let is_hook = std::env::args_os().skip(1).any(|arg| arg == "--hook");
+
     let mut stdin = std::io::stdin();
     if stdin.is_terminal() {
+        if is_hook {
+            return Ok(());
+        }
         return Err("The configuration TUI is not supported".into());
     }
     let mut input = Vec::new();
@@ -24,6 +32,11 @@ fn run() -> Result<(), String> {
         .read_to_end(&mut input)
         .map_err(|error| format!("Failed to read stdin: {error}"))?;
     let input = String::from_utf8_lossy(&input);
+
+    if is_hook || skills::is_hook_input(&input) {
+        skills::record(&input, &RealSystem);
+        return Ok(());
+    }
 
     let settings = std::fs::read_to_string(&settings_path)
         .map_err(|error| format!("Failed to read {}: {error}", settings_path.display()))?;

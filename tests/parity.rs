@@ -29,6 +29,8 @@ struct Case {
     files: BTreeMap<String, File>,
     #[serde(default)]
     env: BTreeMap<String, String>,
+    #[serde(default)]
+    args: Vec<String>,
     /// The script that stands in for macOS's `security`.
     security: Option<String>,
     stdout: String,
@@ -37,6 +39,9 @@ struct Case {
     security_calls: Vec<String>,
     /// The usage locks left behind, with their contents.
     locks: Vec<[String; 2]>,
+    /// The logs of used skills, if there are any.
+    #[serde(default)]
+    skills: Vec<[String; 2]>,
 }
 
 #[derive(Deserialize)]
@@ -47,7 +52,13 @@ struct File {
 }
 
 /// What a run of the port did, in the order a case records it.
-type Outcome = (String, bool, Vec<String>, Vec<[String; 2]>);
+type Outcome = (
+    String,
+    bool,
+    Vec<String>,
+    Vec<[String; 2]>,
+    Vec<[String; 2]>,
+);
 
 #[test]
 fn matches_the_original() {
@@ -84,6 +95,7 @@ fn matches_the_original() {
             case.success,
             case.security_calls.clone(),
             case.locks.clone(),
+            case.skills.clone(),
         );
         if !cfg!(target_os = "macos") {
             original.2.clear();
@@ -261,6 +273,25 @@ fn locks(home: &Path) -> Vec<[String; 2]> {
     locks
 }
 
+fn skills(home: &Path) -> Vec<[String; 2]> {
+    let Ok(entries) = fs::read_dir(home.join(".cache/ccstatusline/skills")) else {
+        return Vec::new();
+    };
+    let mut logs: Vec<_> = entries
+        .map(|entry| {
+            let path = entry.unwrap().path();
+            let log = fs::read_to_string(&path).unwrap();
+            let log = fill(&log, "\"timestamp\":\"", "\"", |time| {
+                assert!(time.len() == 24 && time.ends_with('Z'), "{time}");
+                "\"timestamp\":\"T\"".to_owned()
+            });
+            [path.file_name().unwrap().to_str().unwrap().to_owned(), log]
+        })
+        .collect();
+    logs.sort();
+    logs
+}
+
 fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let config = home.join("settings.json");
     fs::write(&config, case.settings.to_string()).unwrap();
@@ -295,6 +326,7 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let mut child = isolated(&mut Command::new(env!("CARGO_BIN_EXE_ccstatusline-rust")))
         .arg("--config")
         .arg(&config)
+        .args(&case.args)
         // The width of the terminal the tests run in must not matter
         .env("COLUMNS", "500")
         .env_remove("CCSTATUSLINE_WIDTH")
@@ -332,5 +364,6 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         output.status.success(),
         security_calls(home),
         locks(home),
+        skills(home),
     )
 }

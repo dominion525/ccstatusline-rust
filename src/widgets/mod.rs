@@ -24,6 +24,7 @@ mod model;
 mod reset_timer;
 mod session_clock;
 mod session_cost;
+mod skills;
 pub mod speed;
 mod spend_limit;
 mod thinking_effort;
@@ -138,6 +139,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "weekly-sonnet-usage" => Some(&usage_percent::WEEKLY_SONNET),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
         "fast-mode" => Some(&claude_session::FastMode),
+        "skills" => Some(&skills::Skills),
         "thinking-effort" => Some(&thinking_effort::ThinkingEffort),
         "vim-mode" => Some(&claude_session::VimMode),
         "voice-status" => Some(&claude_features::VoiceStatus),
@@ -171,7 +173,6 @@ const UNPORTED: &[&str] = &[
     "claude-account-email",
     "claude-status",
     "free-memory",
-    "skills",
     "git-pr",
 ];
 
@@ -375,6 +376,7 @@ mod tests {
             "thinking-effort",
             "compaction-counter",
             "session-name",
+            "skills",
             "voice-status",
             "session-cost-rate",
             "vim-mode",

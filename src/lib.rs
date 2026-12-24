@@ -23,6 +23,7 @@ pub mod renderer;
 mod repository_file;
 mod session_forecast;
 pub mod settings;
+pub mod skills;
 pub mod status;
 pub mod system;
 pub mod terminal;

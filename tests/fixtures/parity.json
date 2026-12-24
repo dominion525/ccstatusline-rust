@@ -62616,6 +62616,4507 @@
       "locks": []
     },
     {
+      "name": "skills with none",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {},
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 0\u001b[39m\n\u001b[0m\u001b[38;5;96m0\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "skills with one",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"commit\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 1\u001b[39m\n\u001b[0m\u001b[38;5;96m1\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 1\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: commit\u001b[39m\n\u001b[0m\u001b[38;5;96mcommit\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: commit\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"commit\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills with several",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"b\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"c\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"b\",\"source\":\"PreToolUse\"}\n",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: b\u001b[39m\n\u001b[0m\u001b[38;5;96mb\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: b\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 5\u001b[39m\n\u001b[0m\u001b[38;5;96m5\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 5\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mb, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b\u001b[39m\n\u001b[0m\u001b[38;5;96mb\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c\u001b[39m\n\u001b[0m\u001b[38;5;96mb, c\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mb, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mb, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c\u001b[39m\n\u001b[0m\u001b[38;5;96mb, c\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mb, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: b, c, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: b\u001b[39m\n\u001b[0m\u001b[38;5;96mb\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: b\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"b\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"c\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"b\",\"source\":\"PreToolUse\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "skills with an empty log",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 0\u001b[39m\n\u001b[0m\u001b[38;5;96m0\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          ""
+        ]
+      ]
+    },
+    {
+      "name": "skills with empty names",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 2\u001b[39m\n\u001b[0m\u001b[38;5;96m2\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 2\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills with only empty names",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 1\u001b[39m\n\u001b[0m\u001b[38;5;96m1\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 1\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills with broken lines",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{ x\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\nnull\n5\n \n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":5,\"source\":\"PreToolUse\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":null,\"skill\":\"b\",\"source\":\"PreToolUse\"}\n{\"skill\":\"c\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"other\",\"skill\":\"d\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"e\",\"source\":\"PreToolUse\"}\r",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: e\u001b[39m\n\u001b[0m\u001b[38;5;96me\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: e\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 3\u001b[39m\n\u001b[0m\u001b[38;5;96m3\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 3\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96me, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e\u001b[39m\n\u001b[0m\u001b[38;5;96me\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d\u001b[39m\n\u001b[0m\u001b[38;5;96me, d\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96me, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96me, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d\u001b[39m\n\u001b[0m\u001b[38;5;96me, d\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96me, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: e, d, a\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: e\u001b[39m\n\u001b[0m\u001b[38;5;96me\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: e\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{ x\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\nnull\n5\n \n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":5,\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":null,\"skill\":\"b\",\"source\":\"PreToolUse\"}\n{\"skill\":\"c\"}\n{\"timestamp\":\"T\",\"session_id\":\"other\",\"skill\":\"d\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"e\",\"source\":\"PreToolUse\"}\r"
+        ]
+      ]
+    },
+    {
+      "name": "skills with another session",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-other.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 0\u001b[39m\n\u001b[0m\u001b[38;5;96m0\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;96mnone\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-other.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills with names with codes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {}
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {},
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "count",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "0",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "-1",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "2x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x"
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "list",
+                "listLimit": "x",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L "
+              },
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "skills",
+              "metadata": {
+                "mode": "other",
+                "label": "L ",
+                "hide": "empty"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\\u001b[31mb\\nc\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 1\u001b[39m\n\u001b[0m\u001b[38;5;96m1\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: 1\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkills: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96ma\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;96mSkill: a\u001b[31mb\nc\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\\u001b[31mb\\nc\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills of the session nil",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills of the session \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills of the session \"x/../skills-s\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"x/../skills-s\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills of the session \"s \"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"s \"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "skills of the session \"é\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "skills"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"version\":\"1\",\"session_id\":\"é\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: \"commit\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":\"commit\"}}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"commit\",\"source\":\"PreToolUse\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: \"commit\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":\"commit\"}}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"commit\",\"source\":\"PreToolUse\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: \"plugin:修正 \\\"q\\\"\\n\\u2028\\u007F\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":\"plugin:修正 \\\"q\\\"\\n \"}}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"plugin:修正 \\\"q\\\"\\n \",\"source\":\"PreToolUse\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: \"plugin:修正 \\\"q\\\"\\n\\u2028\\u007F\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":\"plugin:修正 \\\"q\\\"\\n \"}}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"plugin:修正 \\\"q\\\"\\n \",\"source\":\"PreToolUse\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: \"\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":\"\"}}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: \"\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":\"\"}}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: nil}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":null}}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: {skill: nil}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":{\"skill\":null}}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Bash\", tool_input: {skill: \"x\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Bash\",\"tool_input\":{\"skill\":\"x\"}}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Bash\", tool_input: {skill: \"x\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Bash\",\"tool_input\":{\"skill\":\"x\"}}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":null}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"PreToolUse\", tool_name: \"Skill\", tool_input: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Skill\",\"tool_input\":null}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/a_b:c-1 more\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/a_b:c-1 more\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a_b:c-1\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/a_b:c-1 more\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/a_b:c-1 more\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a_b:c-1\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\\ny\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\\ny\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\\ny\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\\ny\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x　\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x　\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x　\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x　\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x/y\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x/y\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x/y\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x/y\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \" /x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\" /x\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \" /x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\" /x\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"x\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"x\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/é\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/é\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/é\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/é\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":null}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: nil}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":null}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"../x\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"../x\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"../x\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"../x\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: nil, hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":null,\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: nil, hook_event_name: \"UserPromptSubmit\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":null,\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"Stop\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"Stop\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"Stop\", prompt: \"/x\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"Stop\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\", version: \"1\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\",\"version\":\"1\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", hook_event_name: \"UserPromptSubmit\", prompt: \"/x\", version: \"1\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
+      "name": "hook of {session_id: \"s\", version: \"1\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of {session_id: \"s\", version: \"1\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of \"{ x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{ x",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of \"{ x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{ x",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of \"null\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "null",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of \"null\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "null",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of \"[]\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "[]",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of \"[]\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "[]",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "",
+      "jj": false,
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook without the option of \"\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "",
+      "jj": false,
+      "stdout": "",
+      "success": false,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "hook of a session with a log",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"session_id\":\"s\",\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"/x\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/skills/skills-s.jsonl": {
+          "content": "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n",
+          "age": 0
+        }
+      },
+      "args": [
+        "--hook"
+      ],
+      "stdout": "",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "skills": [
+        [
+          "skills-s.jsonl",
+          "{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"a\",\"source\":\"PreToolUse\"}\n{\"timestamp\":\"T\",\"session_id\":\"s\",\"skill\":\"x\",\"source\":\"UserPromptSubmit\"}\n"
+        ]
+      ]
+    },
+    {
       "name": "cache timer with -60 seconds left",
       "settings": {
         "version": 4,

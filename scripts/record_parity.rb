@@ -59,9 +59,9 @@ def at_run_time(text, root, home)
       .gsub(/\{utc([+-]\d+)\}/) { (now + $1.to_i + 0.9r).utc.iso8601(3) }
 end
 
-def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, **settings)
+def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, args: nil, **settings)
   lines = lines.map { |line| line.each_with_index.map { |item, i| { id: i.to_s, **item } } }
-  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security: }.compact
+  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security:, args: }.compact
 end
 
 def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
@@ -436,6 +436,22 @@ boundary = ->(trigger = nil, pre = nil, post = nil, **other) { { type: 'system',
   add "compaction-counter of #{name}", counters, input: in_transcript, transcript: transcript
   add "compaction-counter of #{name} beside a speed", [*counters.first(1), [{ type: 'total-speed', metadata: { windowSeconds: '60' } }], [{ type: 'tokens-total' }]], input: in_transcript, transcript: transcript
 end
+
+# The skills that hooks log
+skill_log = ->(*lines, id: 's') { { ".cache/ccstatusline/skills/skills-#{id}.jsonl" => file(lines.map { |l| l.is_a?(String) ? l : JSON.generate(l) }.join("\n")) } }
+used = ->(skill, session_id = 's') { { timestamp: '2026-01-01T00:00:00.000Z', session_id:, skill:, source: 'PreToolUse' } }
+skill_items = [{}, { mode: 'count' }, { mode: 'list' }, *%w[1 2 0 -1 2x x].map { |listLimit| { mode: 'list', listLimit: } }, { mode: 'other', label: 'L ' }].flat_map { |m| [{ metadata: m }, { metadata: m, rawValue: true }, { metadata: { **m, hide: 'empty' } }] }.map { |o| [{ type: 'skills', **o }] } + [[version]]
+{
+  'none' => {}, 'one' => skill_log.(used.('commit')), 'several' => skill_log.(*%w[a b a c b].map(&used), ''), 'an empty log' => skill_log.(''), 'empty names' => skill_log.(used.('a'), used.('')), 'only empty names' => skill_log.(used.('')),
+  'broken lines' => skill_log.('{ x', used.('a'), 'null', '5', ' ', used.(5), used.('b', nil), { skill: 'c' }, used.('d', 'other'), "#{JSON.generate(used.('e'))}\r"), 'another session' => skill_log.(used.('a'), id: 'other'), 'names with codes' => skill_log.(used.("a\e[31mb\nc"))
+}.each { |name, files| add "skills with #{name}", skill_items, input: { version: '1', session_id: 's' }, files: }
+[nil, '', 'x/../skills-s', 's ', 'é'].each { |id| add "skills of the session #{id.inspect}", [[{ type: 'skills' }], [version]], input: { version: '1', session_id: id }.compact, files: skill_log.(used.('a')) }
+prompt = ->(prompt, **other) { { session_id: 's', hook_event_name: 'UserPromptSubmit', prompt:, **other } }
+tool = ->(skill, **other) { { session_id: 's', hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: }, **other } }
+[tool.('commit'), tool.("plugin:修正 \"q\"\n\u2028\u007f"), tool.(''), tool.(nil), tool.('x', tool_name: 'Bash'), tool.('x', tool_input: nil), *['/x', '/a_b:c-1 more', "/x\ny", "/x\u3000", '/x/y', '/', ' /x', 'x', '/é', '', nil].map(&prompt), prompt.('/x', session_id: '../x'), prompt.('/x', session_id: ''), prompt.('/x', session_id: nil), prompt.('/x', hook_event_name: 'Stop'), prompt.('/x', version: '1'), { session_id: 's', version: '1' }, '{ x', 'null', '[]', ''].each do |input|
+  [['--hook'], nil].each { |args| add "hook#{' without the option' unless args} of #{input.inspect}", [[version]], input:, args: }
+end
+add 'hook of a session with a log', [[version]], input: prompt.('/x'), args: ['--hook'], files: skill_log.(used.('a'), '')
 
 # How long the cache lasts, and what an expired one costs
 timer_kinds = [{}, { compact: 'true' }, { hide: 'empty' }, { ttlSeconds: '3600' }]
@@ -1195,7 +1211,7 @@ cases = Dir.mktmpdir do |directory|
     config = File.join(home, 'settings.json')
     File.write(config, JSON.generate(c[:settings]))
     File.write("#{home}/transcript.jsonl", at_run_time(c[:transcript], root, home)) if c[:transcript]
-    stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path), 'node', DIST, '--config', config,
+    stdout, _stderr, status = Open3.capture3(env.merge(case_env, 'HOME' => home, 'PATH' => path), 'node', DIST, '--config', config, *c[:args],
                                              stdin_data: at_run_time(c[:input], root, home))
     log = "#{home}/security.log"
     security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
@@ -1205,7 +1221,8 @@ cases = Dir.mktmpdir do |directory|
     end.sort
     # git prints paths with their links resolved
     stdout = stdout.force_encoding('UTF-8').gsub(File.realpath(root), '{root}')
-    { **c, stdout:, success: status.success?, security_calls:, locks: }
+    skills = Dir["#{home}/.cache/ccstatusline/skills/*"].map { [File.basename(_1), File.read(_1).gsub(/"timestamp":"[^"]{23}Z"/, '"timestamp":"T"')] }.sort
+    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?) }.compact
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close
