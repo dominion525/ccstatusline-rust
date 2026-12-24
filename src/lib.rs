@@ -1,10 +1,12 @@
 //! Rust port of ccstatusline (https://github.com/sirmalloc/ccstatusline).
 
 mod blocks;
+mod cache_file;
 pub mod color;
 pub mod context;
 mod context_window;
 pub mod credentials;
+mod daily_spend;
 pub mod git;
 mod git_remote;
 mod gradient;
@@ -17,6 +19,7 @@ pub mod node;
 pub mod number_format;
 mod powerline;
 pub mod renderer;
+mod session_forecast;
 pub mod settings;
 pub mod status;
 pub mod system;
@@ -26,6 +29,7 @@ mod terminal_width;
 mod test_support;
 pub mod transcript;
 pub mod usage;
+mod usage_account;
 pub mod usage_api;
 pub mod usage_cache;
 pub mod widgets;

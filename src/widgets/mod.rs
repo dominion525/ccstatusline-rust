@@ -1,7 +1,9 @@
 //! The widgets a status line is made of.
 
+mod block_forecast;
 mod block_timer;
 mod context_usage;
+mod extra_usage;
 mod git_branch;
 mod git_changes;
 mod git_conflicts;
@@ -10,17 +12,21 @@ mod git_remote;
 mod git_root_dir;
 mod git_status;
 mod git_worktree;
+mod limit_timer;
 mod model;
+mod reset_timer;
 mod session_clock;
 mod session_cost;
 pub mod speed;
+mod spend_limit;
 mod token_count;
 mod usage_bar;
 mod usage_percent;
 mod usage_time;
 mod version;
-mod weekly_reset_timer;
 mod worktree_name;
+
+use extra_usage::ExtraUsageWidget;
 
 use crate::context::Context;
 use crate::js;
@@ -39,10 +45,19 @@ pub trait Widget {
 
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
+        "block-forecast" => Some(&block_forecast::BlockForecast),
+        "block-limit-timer" => Some(&limit_timer::SESSION),
         "block-timer" => Some(&block_timer::BlockTimer),
         "context-bar" => Some(&context_usage::ContextBar),
         "context-length" => Some(&context_usage::ContextLength),
         "context-percentage" => Some(&context_usage::ContextPercentage),
+        "extra-usage-daily-budget" => Some(&ExtraUsageWidget::DailyBudget),
+        "extra-usage-limit" => Some(&ExtraUsageWidget::Limit),
+        "extra-usage-remaining" => Some(&ExtraUsageWidget::Remaining),
+        "extra-usage-today" => Some(&ExtraUsageWidget::Today),
+        "extra-usage-used" => Some(&ExtraUsageWidget::Used),
+        "extra-usage-utilization" => Some(&ExtraUsageWidget::Utilization),
+        "fable-weekly-limit-timer" => Some(&limit_timer::FABLE_WEEKLY),
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-ahead-behind" => Some(&git_history::GitAheadBehind),
         "git-branch" => Some(&git_branch::GitBranch),
@@ -71,15 +86,22 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "input-speed" => Some(&speed::INPUT),
         "model" => Some(&model::Model),
         "output-speed" => Some(&speed::OUTPUT),
+        "reset-timer" => Some(&reset_timer::SESSION),
         "session-clock" => Some(&session_clock::SessionClock),
         "session-cost" => Some(&session_cost::SessionCost),
+        "session-usage" => Some(&usage_percent::SESSION),
+        "spend-limit-amount" => Some(&spend_limit::SpendLimit::Amount),
+        "spend-limit-usage" => Some(&spend_limit::SpendLimit::Usage),
         "tokens-cached" => Some(&token_count::CACHED),
         "tokens-input" => Some(&token_count::INPUT),
         "tokens-output" => Some(&token_count::OUTPUT),
         "tokens-total" => Some(&token_count::TOTAL),
         "total-speed" => Some(&speed::TOTAL),
         "version" => Some(&version::Version),
-        "weekly-reset-timer" => Some(&weekly_reset_timer::WeeklyResetTimer),
+        "weekly-limit-timer" => Some(&limit_timer::WEEKLY),
+        "weekly-opus-usage" => Some(&usage_percent::WEEKLY_OPUS),
+        "weekly-reset-timer" => Some(&reset_timer::WEEKLY),
+        "weekly-sonnet-usage" => Some(&usage_percent::WEEKLY_SONNET),
         "weekly-usage" => Some(&usage_percent::WEEKLY),
         "worktree-name" => Some(&worktree_name::WorktreeName),
         _ => None,
@@ -118,22 +140,6 @@ const UNPORTED: &[&str] = &[
     "sandbox-status",
     "session-name",
     "free-memory",
-    "session-usage",
-    "block-forecast",
-    "block-limit-timer",
-    "weekly-limit-timer",
-    "extra-usage-utilization",
-    "extra-usage-remaining",
-    "extra-usage-used",
-    "extra-usage-limit",
-    "extra-usage-daily-budget",
-    "extra-usage-today",
-    "weekly-sonnet-usage",
-    "weekly-opus-usage",
-    "fable-weekly-limit-timer",
-    "spend-limit-usage",
-    "spend-limit-amount",
-    "reset-timer",
     "skills",
     "thinking-effort",
     "vim-mode",
@@ -213,7 +219,7 @@ fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
 }
 
 /// Whether the item's comma-separated `hide` list has the state.
-fn is_hidden(item: &WidgetItem, state: &str) -> bool {
+pub fn is_hidden(item: &WidgetItem, state: &str) -> bool {
     item.metadata
         .get("hide")
         .is_some_and(|states| states.split(',').any(|key| js::trim(key) == state))
@@ -267,10 +273,19 @@ mod tests {
     fn every_original_widget_is_either_ported_or_listed_as_unported() {
         // 103 widgets, and the old name git-pr
         let ported = [
+            "block-forecast",
+            "block-limit-timer",
             "block-timer",
             "context-bar",
             "context-length",
             "context-percentage",
+            "extra-usage-daily-budget",
+            "extra-usage-limit",
+            "extra-usage-remaining",
+            "extra-usage-today",
+            "extra-usage-used",
+            "extra-usage-utilization",
+            "fable-weekly-limit-timer",
             "fable-weekly-usage",
             "git-ahead-behind",
             "git-branch",
@@ -299,15 +314,22 @@ mod tests {
             "input-speed",
             "model",
             "output-speed",
+            "reset-timer",
             "session-clock",
             "session-cost",
+            "session-usage",
+            "spend-limit-amount",
+            "spend-limit-usage",
             "tokens-cached",
             "tokens-input",
             "tokens-output",
             "tokens-total",
             "total-speed",
             "version",
+            "weekly-limit-timer",
+            "weekly-opus-usage",
             "weekly-reset-timer",
+            "weekly-sonnet-usage",
             "weekly-usage",
             "worktree-name",
         ];

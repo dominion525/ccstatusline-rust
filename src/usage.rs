@@ -3,11 +3,15 @@
 use std::path::Path;
 
 use crate::Error;
+use crate::daily_spend;
+use crate::number_format::Currency;
+use crate::session_forecast::{self, Forecast};
 use crate::settings::{Settings, WidgetItem};
 use crate::status::{RateLimit, StatusJson};
 use crate::system::System;
 use crate::transcript;
-use crate::usage_cache;
+use crate::usage_cache::{self, Answer};
+use crate::widgets::is_hidden;
 
 /// How long a session's limit lasts, which the original calls a block.
 pub const SESSION_MS: f64 = 5.0 * 60.0 * 60.0 * 1000.0;
@@ -21,9 +25,15 @@ const SAME_WINDOW_MS: f64 = 60.0 * 1000.0;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Usage {
-    pub session: Limit,
-    pub weekly: Limit,
-    pub fable: Limit,
+    pub limits: Limits,
+    /// The session's used share by the API alone, unless its answer is old. The
+    /// status's is from the session's last response, so it can stop short of a
+    /// limit that other sessions reached.
+    pub api_session_percent: Option<f64>,
+    /// Where the session's usage is heading, if a widget shows it.
+    pub forecast: Option<Forecast>,
+    /// The extra usage since the day began, if a widget shows it and it is known.
+    pub spent_today_cents: Option<f64>,
     /// Why something needed is missing.
     pub error: Option<UsageError>,
 }
@@ -57,6 +67,88 @@ impl UsageError {
     }
 }
 
+/// The windows of time that the plan limits usage in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Window {
+    Session,
+    Weekly,
+    // The week's usage of one model
+    Sonnet,
+    Opus,
+    Fable,
+}
+
+impl Window {
+    const ALL: [Window; 5] = [
+        Window::Session,
+        Window::Weekly,
+        Window::Sonnet,
+        Window::Opus,
+        Window::Fable,
+    ];
+
+    fn is_for_one_model(self) -> bool {
+        matches!(self, Window::Sonnet | Window::Opus | Window::Fable)
+    }
+}
+
+/// The limit of each window, and that of the spending beyond them.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Limits {
+    pub session: Limit,
+    pub weekly: Limit,
+    pub sonnet: Limit,
+    pub opus: Limit,
+    pub fable: Limit,
+    pub extra: ExtraUsage,
+}
+
+/// The spending beyond the plan's limits, by month.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct ExtraUsage {
+    pub is_enabled: Option<bool>,
+    pub limit_cents: Option<f64>,
+    pub used_cents: Option<f64>,
+    /// The used share of the limit, in percent.
+    pub utilization: Option<f64>,
+    pub currency: Option<Currency>,
+}
+
+impl Limits {
+    /// Without extra usage.
+    pub fn from_fn(mut limit: impl FnMut(Window) -> Limit) -> Self {
+        Limits {
+            session: limit(Window::Session),
+            weekly: limit(Window::Weekly),
+            sonnet: limit(Window::Sonnet),
+            opus: limit(Window::Opus),
+            fable: limit(Window::Fable),
+            extra: ExtraUsage::default(),
+        }
+    }
+
+    pub fn get(&self, window: Window) -> Limit {
+        match window {
+            Window::Session => self.session,
+            Window::Weekly => self.weekly,
+            Window::Sonnet => self.sonnet,
+            Window::Opus => self.opus,
+            Window::Fable => self.fable,
+        }
+    }
+
+    /// When the window ends. One model's ends with the week of all models when
+    /// it has no time of its own.
+    pub fn resets_at_ms(&self, window: Window) -> Option<f64> {
+        let own = self.get(window).resets_at_ms;
+        if window.is_for_one_model() {
+            own.or(self.weekly.resets_at_ms)
+        } else {
+            own
+        }
+    }
+}
+
 /// One usage limit.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Limit {
@@ -66,22 +158,15 @@ pub struct Limit {
     pub resets_at_ms: Option<f64>,
 }
 
-impl Limit {
-    /// The elapsed share of the limit's week, in percent.
-    pub fn elapsed_percent_of_week(&self, now_ms: f64) -> Option<f64> {
-        let start_ms = self.resets_at_ms.filter(|ms| !ms.is_nan())? - WEEK_MS;
-        Some((now_ms - start_ms).clamp(0.0, WEEK_MS) / WEEK_MS * 100.0)
-    }
-}
-
-/// A value that widgets show, by the limit it belongs to.
+/// A value that widgets show.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Field {
-    SessionReset,
-    WeeklyPercent,
-    WeeklyReset,
-    FablePercent,
-    FableReset,
+    Percent(Window),
+    Reset(Window),
+    ExtraEnabled,
+    ExtraLimit,
+    ExtraUsed,
+    ExtraUtilization,
 }
 
 /// A value an item needs.
@@ -91,38 +176,84 @@ struct Need {
     is_essential: bool,
 }
 
-fn needs(item: &WidgetItem, reported: &Usage) -> Vec<Need> {
+/// The window whose used share the widget shows.
+fn percent_window(kind: &str) -> Option<Window> {
+    Some(match kind {
+        "session-usage" => Window::Session,
+        "weekly-usage" => Window::Weekly,
+        "weekly-sonnet-usage" => Window::Sonnet,
+        "weekly-opus-usage" => Window::Opus,
+        "fable-weekly-usage" => Window::Fable,
+        _ => return None,
+    })
+}
+
+fn needs(item: &WidgetItem, reported: &Limits) -> Vec<Need> {
     let need = |field, is_essential| Need {
         field,
         is_essential,
     };
-    let mut needs = Vec::new();
-    match item.kind.as_str() {
-        "weekly-usage" => {
-            needs.push(need(Field::WeeklyPercent, true));
-            if shows_cursor(item) {
-                needs.push(need(Field::WeeklyReset, true));
-            }
+    if let Some(window) = percent_window(&item.kind) {
+        let mut needs = vec![need(Field::Percent(window), true)];
+        if shows_cursor(item) && reported.resets_at_ms(window).is_none() {
+            needs.push(need(Field::Reset(window), true));
         }
-        "fable-weekly-usage" => {
-            needs.push(need(Field::FablePercent, true));
-            // The weekly limit's stands in for it
-            if shows_cursor(item) && reported.weekly.resets_at_ms.is_none() {
-                needs.push(need(Field::FableReset, true));
-            }
-        }
-        "weekly-reset-timer" => needs.push(need(Field::WeeklyReset, false)),
-        "block-timer" => needs.push(need(Field::SessionReset, false)),
-        _ => {}
+        return needs;
     }
-    needs
+    match item.kind.as_str() {
+        "weekly-limit-timer" => vec![
+            need(Field::Percent(Window::Weekly), false),
+            need(Field::Reset(Window::Weekly), false),
+        ],
+        "fable-weekly-limit-timer" => {
+            let mut needs = vec![need(Field::Percent(Window::Fable), false)];
+            if reported.resets_at_ms(Window::Fable).is_none() {
+                needs.push(need(Field::Reset(Window::Fable), false));
+            }
+            needs
+        }
+        "weekly-reset-timer" => vec![need(Field::Reset(Window::Weekly), false)],
+        "block-forecast" | "block-limit-timer" => vec![
+            need(Field::Percent(Window::Session), false),
+            need(Field::Reset(Window::Session), false),
+        ],
+        "block-timer" | "reset-timer" => vec![need(Field::Reset(Window::Session), false)],
+        "extra-usage-utilization" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraUtilization, true),
+        ],
+        "extra-usage-used" | "extra-usage-today" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraUsed, true),
+        ],
+        "extra-usage-limit" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraLimit, true),
+        ],
+        "extra-usage-remaining" | "extra-usage-daily-budget" => vec![
+            need(Field::ExtraEnabled, true),
+            need(Field::ExtraLimit, true),
+            need(Field::ExtraUsed, true),
+        ],
+        _ => Vec::new(),
+    }
 }
 
 fn is_usage_widget(item: &WidgetItem) -> bool {
+    // Those of the spend limit show only what the status has
     matches!(
         item.kind.as_str(),
-        "weekly-usage" | "fable-weekly-usage" | "weekly-reset-timer" | "block-timer"
-    )
+        "spend-limit-usage" | "spend-limit-amount"
+    ) || !needs(item, &Limits::default()).is_empty()
+}
+
+/// Whether the item shows or hides by whether the session's limit is reached.
+fn follows_session_limit(item: &WidgetItem) -> bool {
+    match item.kind.as_str() {
+        "session-usage" => is_hidden(item, "at-limit"),
+        "reset-timer" => is_hidden(item, "under-limit"),
+        _ => false,
+    }
 }
 
 /// The usage the lines' widgets show, or `None` when none shows any.
@@ -140,54 +271,145 @@ pub fn load(
     }
 
     let now_ms = system.now_ms();
-    let reported = reported_usage(status)?;
+    let reported = reported_limits(status)?;
     let needs: Vec<_> = items().flat_map(|item| needs(item, &reported)).collect();
-    let shows_percent = needs.iter().any(|need| need.field == Field::WeeklyPercent);
-    let idle_since_ms = if shows_percent && reported.weekly.used_percent.is_some() {
-        idle_since_ms(status, now_ms)
-    } else {
+    let follows_session_limit = items().any(follows_session_limit);
+    let is_needed = |field| {
+        needs.iter().any(|need| need.field == field)
+            || follows_session_limit && field == Field::Percent(Window::Session)
+    };
+    // The percents the status supplies, which are out of date once it is idle
+    let supplied: Vec<_> = Window::ALL
+        .into_iter()
+        .filter(|&window| reported.get(window).used_percent.is_some())
+        .map(Field::Percent)
+        .filter(|&field| is_needed(field))
+        .collect();
+    let idle_since_ms = if supplied.is_empty() {
         None
+    } else {
+        idle_since_ms(status, now_ms)
     };
     let missing: Vec<_> = needs
         .iter()
         .filter(|need| match need.field {
-            Field::SessionReset => reported.session.resets_at_ms.is_none(),
-            Field::WeeklyPercent => reported.weekly.used_percent.is_none(),
-            Field::WeeklyReset => reported.weekly.resets_at_ms.is_none(),
-            Field::FablePercent | Field::FableReset => true,
+            Field::Percent(window) => reported.get(window).used_percent.is_none(),
+            Field::Reset(window) => reported.get(window).resets_at_ms.is_none(),
+            // Only the API knows them
+            Field::ExtraEnabled
+            | Field::ExtraLimit
+            | Field::ExtraUsed
+            | Field::ExtraUtilization => true,
         })
         .collect();
     let mut fields: Vec<_> = missing.iter().map(|need| need.field).collect();
     if idle_since_ms.is_some() {
-        fields.push(Field::WeeklyPercent);
+        fields.extend(supplied);
+    }
+    let shows_forecast =
+        items().any(|item| matches!(item.kind.as_str(), "block-forecast" | "block-limit-timer"));
+    if follows_session_limit {
+        fields.push(Field::Percent(Window::Session));
     }
     if fields.is_empty() {
-        return Ok(Some(reported));
+        let mut usage = Usage {
+            limits: reported,
+            ..Usage::default()
+        };
+        if shows_forecast {
+            usage.forecast = forecast(status, system, &usage, None)?;
+        }
+        return Ok(Some(usage));
     }
 
     let answer = usage_cache::read(system, &fields)?;
-    let answered = answer.limits;
     let is_answer_newer = answer.error.is_none()
         && idle_since_ms
             .is_some_and(|idle_since_ms| answer.fetched_at_ms.is_some_and(|ms| ms > idle_since_ms));
-    let merge = |reported: Limit, answered: Limit| {
-        if is_answer_newer && says_more(&reported, &answered, now_ms) {
+    let is_newer = |window| {
+        is_answer_newer && says_more(&reported.get(window), &answer.limits.get(window), now_ms)
+    };
+    let mut limits = Limits::from_fn(|window| {
+        let (reported, answered) = (reported.get(window), answer.limits.get(window));
+        if is_newer(window) {
             return answered;
         }
         Limit {
             used_percent: reported.used_percent.or(answered.used_percent),
             resets_at_ms: reported.resets_at_ms.or(answered.resets_at_ms),
         }
+    });
+    limits.extra = answer.limits.extra;
+    // Without a newer percent, the status's still stands
+    let is_error_shown = missing.iter().any(|need| need.is_essential);
+    let session = answer.limits.session;
+    // The API sends no reset time for a window nothing has used yet
+    let is_session_current = session
+        .resets_at_ms
+        .is_none_or(|ms| ms.is_nan() || ms > now_ms);
+    let is_usable = is_session_current
+        && !answer.has_outlived_refresh
+        && (answer.error.is_none() || is_error_shown);
+    let mut usage = Usage {
+        limits,
+        api_session_percent: session
+            .used_percent
+            .filter(|_| follows_session_limit && is_usable),
+        forecast: None,
+        spent_today_cents: None,
+        error: answer.error.filter(|_| is_error_shown),
     };
-    Ok(Some(Usage {
-        session: merge(reported.session, answered.session),
-        weekly: merge(reported.weekly, answered.weekly),
-        fable: answered.fable,
-        // Without a newer percent, the status's still stands
-        error: answer
-            .error
-            .filter(|_| missing.iter().any(|need| need.is_essential)),
-    }))
+    if items().any(|item| item.kind == "extra-usage-today")
+        && let Some(used_cents) = limits.extra.used_cents
+        && let (Some(login), Some(fetched_at_ms)) = (&answer.login, answer.fetched_at_ms)
+    {
+        usage.spent_today_cents = daily_spend::observe(system, login, used_cents, fetched_at_ms);
+    }
+    if shows_forecast {
+        let is_percent_answered =
+            reported.session.used_percent.is_none() || is_newer(Window::Session);
+        let source = (&answer, is_percent_answered);
+        usage.forecast = forecast(status, system, &usage, Some(source))?;
+    }
+    Ok(Some(usage))
+}
+
+/// Forecasts the session's usage. `answer` is the API's, if it was asked, and
+/// whether the session's percent is from it.
+fn forecast(
+    status: &StatusJson,
+    system: &dyn System,
+    usage: &Usage,
+    answer: Option<(&Answer, bool)>,
+) -> Result<Option<Forecast>, Error> {
+    let session = usage.limits.session;
+    let (Some(percent), Some(resets_at_ms)) = (session.used_percent, session.resets_at_ms) else {
+        return Ok(None);
+    };
+    if resets_at_ms.is_nan() || resets_at_ms <= system.now_ms() {
+        return Ok(None);
+    }
+    let login = match answer {
+        // Looking for it can take several programs
+        Some((answer, _)) => answer.login.clone(),
+        None => usage_cache::login(system)?,
+    };
+    let seen_at_ms = || match answer {
+        Some((answer, true)) => answer.fetched_at_ms,
+        _ => transcript::last_response_at_ms(Path::new(status.transcript_path.as_deref()?)),
+    };
+    let forecast = session_forecast::record_and_forecast(
+        system,
+        login.map(|login| login.hash).as_deref(),
+        percent,
+        resets_at_ms,
+        seen_at_ms,
+    );
+    // The API can know that the limit is reached before this session does
+    let is_at_limit = usage
+        .api_session_percent
+        .is_some_and(|percent| percent >= 100.0);
+    Ok(forecast.filter(|_| !is_at_limit))
 }
 
 /// Whether the API's limit says more than what the status reported before the
@@ -216,11 +438,15 @@ pub fn shows_cursor(item: &WidgetItem) -> bool {
         .is_some_and(|value| value == "true")
 }
 
-fn reported_usage(status: &StatusJson) -> Result<Usage, Error> {
-    Ok(Usage {
+fn reported_limits(status: &StatusJson) -> Result<Limits, Error> {
+    Ok(Limits {
         session: reported_limit(status.session_limit())?,
         weekly: reported_limit(status.weekly_limit())?,
-        ..Usage::default()
+        sonnet: reported_limit(status.sonnet_limit())?,
+        opus: reported_limit(status.opus_limit())?,
+        // Only the API knows it
+        fable: Limit::default(),
+        extra: ExtraUsage::default(),
     })
 }
 
@@ -289,8 +515,12 @@ mod tests {
     }
 
     fn from_status(weekly: Limit) -> Result<Option<Usage>, Error> {
-        Ok(Some(Usage {
+        let limits = Limits {
             weekly,
+            ..Limits::default()
+        };
+        Ok(Some(Usage {
+            limits,
             ..Usage::default()
         }))
     }
@@ -428,12 +658,47 @@ mod tests {
         const TIMER: &str = r#"{"type":"block-timer"}"#;
         let status = r#"{"rate_limits":{"five_hour":{"used_percentage":5,"resets_at":9}}}"#;
         let usage = load_at_now(TIMER, status).unwrap().unwrap();
-        assert_eq!(usage.session.resets_at_ms, Some(9000.0));
+        assert_eq!(usage.limits.session.resets_at_ms, Some(9000.0));
         assert!(asks(TIMER, "{}"));
         let system = logged_in();
         system.fail_request();
         let usage = load_with(&system, TIMER, "{}");
         assert_eq!(usage, Ok(Some(Usage::default())));
+    }
+
+    #[test]
+    fn reads_the_limits_of_one_model() {
+        const SONNET: &str = r#"{"type":"weekly-sonnet-usage"}"#;
+        const SONNET_CURSOR: &str =
+            r#"{"type":"weekly-sonnet-usage","metadata":{"cursor":"true"}}"#;
+        const OPUS: &str = r#"{"type":"weekly-opus-usage"}"#;
+        let status = r#"{"rate_limits":{
+            "seven_day_sonnet":{"used_percentage":8,"resets_at":9},
+            "seven_day_opus":{"used_percentage":2,"resets_at":10}
+        }}"#;
+        let usage = load_at_now(&format!("{SONNET_CURSOR},{OPUS}"), status);
+        let limits = usage.unwrap().unwrap().limits;
+        let limit = |percent, resets_at_ms| Limit {
+            used_percent: Some(percent),
+            resets_at_ms: Some(resets_at_ms),
+        };
+        assert_eq!(limits.sonnet, limit(8.0, 9000.0));
+        assert_eq!(limits.opus, limit(2.0, 10_000.0));
+
+        // A null limit may be out of date, so the API decides
+        for limit in ["null", "{}"] {
+            let status = format!(r#"{{"rate_limits":{{"seven_day_sonnet":{limit}}}}}"#);
+            assert!(asks(SONNET, &status), "{limit}");
+        }
+        // The week's reset time stands in for the model's
+        let with_week = |week: &str| {
+            format!(
+                r#"{{"rate_limits":{{"seven_day":{week},"seven_day_sonnet":{{"used_percentage":8}}}}}}"#
+            )
+        };
+        assert!(!asks(SONNET_CURSOR, &with_week(r#"{"resets_at":9}"#)));
+        assert!(asks(SONNET_CURSOR, &with_week("{}")));
+        assert!(!asks(SONNET, &with_week("{}")));
     }
 
     /// Loads for a session idle for 20 minutes, with 50% reported and an API
@@ -478,7 +743,7 @@ mod tests {
         let usage = load_with(&system, WEEKLY, &status.to_string());
         let usage = usage.unwrap().unwrap();
         assert_eq!(usage.error, None);
-        usage.weekly
+        usage.limits.weekly
     }
 
     #[test]
@@ -525,20 +790,57 @@ mod tests {
         assert_eq!(load_with(&system, WEEKLY, &status), from_status(weekly));
         // The cursor's reset time is missing for real
         let usage = load_with(&system, WITH_CURSOR, &status).unwrap().unwrap();
-        assert_eq!(usage.weekly, weekly);
+        assert_eq!(usage.limits.weekly, weekly);
         assert_eq!(usage.error, Some(UsageError::NoCredentials));
     }
 
+    /// Loads with 97% reported for the session and the API's percent cached.
+    fn load_at_limit(items: &str, age: u64, percent: f64, resets_in: i64) -> Usage {
+        let system = logged_in();
+        let home = system.home_dir().unwrap();
+        let now_seconds = NOW_MS as u64 / 1000;
+        let reset_ms = NOW_MS as i64 + resets_in * 1000;
+        let cache = serde_json::json!({
+            "sessionUsage": percent,
+            "sessionResetAt": crate::js::to_iso_string(reset_ms as f64),
+            "tokenHash": node::sha256_hex("token", 16),
+        });
+        let name = node::sha256_hex(home.join(".claude").to_str().unwrap(), 16);
+        let directory = system.cache_dir().unwrap();
+        fs::create_dir(&directory).unwrap();
+        let path = directory.join(format!("usage-{name}.json"));
+        fs::write(&path, cache.to_string()).unwrap();
+        set_mtime(&path, Duration::from_secs(now_seconds - age));
+        let lock = format!(r#"{{"blockedUntil":{}}}"#, now_seconds + 10);
+        fs::write(directory.join(format!("usage-{name}.lock")), lock).unwrap();
+        let status = r#"{"rate_limits":{"five_hour":{"used_percentage":97,"resets_at":9}}}"#;
+        load_with(&system, items, status).unwrap().unwrap()
+    }
+
     #[test]
-    fn measures_the_elapsed_share_of_the_week() {
-        for (resets_in_ms, expected) in [(WEEK_MS / 4.0, 75.0), (-1.0, 100.0), (WEEK_MS * 2.0, 0.0)]
-        {
-            let limit = Limit {
-                used_percent: None,
-                resets_at_ms: Some(NOW_MS + resets_in_ms),
-            };
-            assert_eq!(limit.elapsed_percent_of_week(NOW_MS), Some(expected));
+    fn asks_the_api_whether_the_session_limit_is_reached() {
+        const HIDDEN: &str = r#"{"type":"session-usage","metadata":{"hide":"at-limit"}}"#;
+        const SHOWN: &str = r#"{"type":"reset-timer","metadata":{"hide":"under-limit"}}"#;
+        for item in [HIDDEN, SHOWN] {
+            let usage = load_at_limit(item, 60, 100.0, 600);
+            assert_eq!(usage.api_session_percent, Some(100.0));
+            assert_eq!(usage.limits.session.used_percent, Some(97.0));
+            // Another render may be refreshing it
+            let usage = load_at_limit(item, 200, 100.0, 600);
+            assert_eq!(usage.api_session_percent, Some(100.0));
+            // Out of date, or from an earlier session
+            for (age, resets_in) in [(210, 600), (60, 0), (60, -600)] {
+                let usage = load_at_limit(item, age, 100.0, resets_in);
+                assert_eq!(usage.api_session_percent, None, "{age} {resets_in}");
+                assert_eq!(usage.error, None);
+            }
         }
-        assert_eq!(Limit::default().elapsed_percent_of_week(NOW_MS), None);
+        for item in [
+            r#"{"type":"session-usage"}"#,
+            r#"{"type":"session-usage","metadata":{"hide":"under-limit"}}"#,
+        ] {
+            let usage = load_at_limit(item, 60, 100.0, 600);
+            assert_eq!(usage.api_session_percent, None);
+        }
     }
 }

@@ -88,6 +88,7 @@ fn matches_the_original() {
         if !cfg!(target_os = "macos") {
             original.2.clear();
         }
+        drop_repeated_lookup(&mut original.2);
         let port = run(case, &root, &home);
         if port != original {
             mismatches.push(format!(
@@ -119,6 +120,9 @@ fn at_run_time(text: &str, root: &Path, home: &Path) -> String {
     let text = fill(&text, "{sha8:", "}", |text| sha256_hex(text, 4));
     let time = |offset: &str| now + offset.parse::<i64>().unwrap();
     let text = fill(&text, "\"{now", "}\"", |offset| time(offset).to_string());
+    let text = fill(&text, "{day", "}", |offset| {
+        iso_8601(time(offset))[..10].to_owned()
+    });
     fill(&text, "{iso", "}", |offset| iso_8601(time(offset)))
 }
 
@@ -192,6 +196,15 @@ fn security_calls(home: &Path) -> Vec<String> {
     log.lines()
         .map(|line| without_service_hash(&line.replace(&account, " -a {user} ")))
         .collect()
+}
+
+/// The original looks for the login again for a forecast. This port reuses what
+/// it found.
+fn drop_repeated_lookup(calls: &mut Vec<String>) {
+    let (first, second) = calls.split_at(calls.len() / 2);
+    if first == second {
+        calls.truncate(first.len());
+    }
 }
 
 /// Drops the hash that ends a keychain service, as it differs with the home

@@ -1,9 +1,9 @@
+use super::usage_time::Progress;
 use super::{Widget, is_flag_enabled, is_hidden, raw_or_labeled, usage_bar, usage_time};
-use crate::blocks;
 use crate::context::Context;
 use crate::number_format::NumberFormat;
 use crate::settings::WidgetItem;
-use crate::usage::SESSION_MS;
+use crate::usage::Window;
 
 /// The time since the session limit's five hours began.
 pub struct BlockTimer;
@@ -14,13 +14,13 @@ impl Widget for BlockTimer {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let elapsed_ms = elapsed_ms(context);
-        if elapsed_ms.is_none() && is_hidden(item, "no-data") {
+        let progress = Progress::of(Window::Session, context);
+        if progress.is_none() && is_hidden(item, "no-data") {
             return None;
         }
         if usage_bar::is_shown(item) {
-            let percent = elapsed_ms.map_or(0.0, |ms| {
-                let elapsed_percent = ms / SESSION_MS * 100.0;
+            let percent = progress.map_or(0.0, |progress| {
+                let elapsed_percent = progress.elapsed_percent();
                 if is_flag_enabled(item, "invert") {
                     100.0 - elapsed_percent
                 } else {
@@ -32,22 +32,13 @@ impl Widget for BlockTimer {
             return Some(raw_or_labeled(item, "Block ", &bar));
         }
         let is_compact = is_flag_enabled(item, "compact");
-        let value = match elapsed_ms {
-            Some(ms) => usage_time::format_duration(ms, is_compact, true),
+        let value = match progress {
+            Some(progress) => usage_time::format_duration(progress.elapsed_ms, is_compact, true),
             None if is_compact => "0h".to_owned(),
             None => "0hr 0m".to_owned(),
         };
         Some(raw_or_labeled(item, "Block: ", &value))
     }
-}
-
-fn elapsed_ms(context: &Context) -> Option<f64> {
-    let resets_at_ms = context.usage?.session.resets_at_ms;
-    let start_ms = match resets_at_ms.filter(|ms| !ms.is_nan()) {
-        Some(ms) => ms - SESSION_MS,
-        None => blocks::current_start_ms(context.system)?,
-    };
-    Some((context.system.now_ms() - start_ms).clamp(0.0, SESSION_MS))
 }
 
 /// Ported from src/widgets/__tests__/BlockTimer.test.ts, except the TUI.

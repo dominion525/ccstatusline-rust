@@ -68,6 +68,38 @@ struct RateLimits {
     five_hour: Option<RateLimit>,
     #[serde(default, deserialize_with = "non_null_object")]
     seven_day: Option<RateLimit>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    seven_day_sonnet: Option<RateLimit>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    seven_day_opus: Option<RateLimit>,
+    #[serde(default, deserialize_with = "nullable_object")]
+    spend_limit: Option<SpendLimit>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct SpendLimit {
+    used_percentage: Option<CoercedNumber>,
+    used_usd: Option<CoercedNumber>,
+    limit_usd: Option<CoercedNumber>,
+    // Not used, but the original rejects a wrong type
+    #[serde(rename = "resets_at")]
+    _resets_at: Option<CoercedNumber>,
+    #[serde(rename = "period")]
+    _period: Option<String>,
+}
+
+impl SpendLimit {
+    pub fn used_percentage(&self) -> Option<f64> {
+        self.used_percentage.map(|CoercedNumber(percent)| percent)
+    }
+
+    pub fn used_usd(&self) -> Option<f64> {
+        self.used_usd.map(|CoercedNumber(dollars)| dollars)
+    }
+
+    pub fn limit_usd(&self) -> Option<f64> {
+        self.limit_usd.map(|CoercedNumber(dollars)| dollars)
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -271,6 +303,18 @@ impl StatusJson {
 
     pub fn weekly_limit(&self) -> Option<&RateLimit> {
         self.rate_limits.as_ref()?.seven_day.as_ref()
+    }
+
+    pub fn sonnet_limit(&self) -> Option<&RateLimit> {
+        self.rate_limits.as_ref()?.seven_day_sonnet.as_ref()
+    }
+
+    pub fn opus_limit(&self) -> Option<&RateLimit> {
+        self.rate_limits.as_ref()?.seven_day_opus.as_ref()
+    }
+
+    pub fn spend_limit(&self) -> Option<&SpendLimit> {
+        self.rate_limits.as_ref()?.spend_limit.as_ref()
     }
 
     pub fn parse(input: &str) -> Result<Self, Error> {

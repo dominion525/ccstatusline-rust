@@ -6,7 +6,7 @@
 #
 # In an input or a transcript, "{now+60}" with its quotes stands for the time a
 # minute from now in seconds since the Unix epoch, and {iso-60} for the time a
-# minute ago in ISO 8601.
+# minute ago in ISO 8601. {day-60} is the date of that, in UTC.
 #
 # files: are written to the case's home directory, {home}, with an age in
 # seconds. {sha16:text} and {sha8:text} stand for the start of the text's
@@ -51,6 +51,7 @@ def at_run_time(text, root, home)
   text.gsub('{root}', root).gsub('{home}', home)
       .gsub(/\{sha(8|16):([^}]*)\}/) { Digest::SHA256.hexdigest($2)[0, $1.to_i] }
       .gsub(/"\{now([+-]\d+)\}"/) { (now.to_i + $1.to_i).to_s }
+      .gsub(/\{day([+-]\d+)\}/) { (now + $1.to_i).utc.strftime('%F') }
       .gsub(/\{iso([+-]\d+)\}/) { (now + $1.to_i).utc.iso8601(3) }
 end
 
@@ -477,6 +478,31 @@ flags = [{}, { compact: on }, { hour12: on }, { weekday: on }, { compact: on, ho
 dates = flags.map { |m| [timer.(absolute: on, **m)] }
 [1_709_251_140, 1_793_455_200, 1_793_448_300, 1_893_456_000, 951_868_800, -3600, -62_198_755_200].each { |at| add_usage "timer date at #{at}", dates, input: limit(5, at) }
 
+# The week's usage of one model
+one = ->(model, display = nil, **metadata) { { type: "weekly-#{model}-usage", metadata: { display:, **metadata }.compact } }
+models = %w[sonnet opus]
+model_lines = [[one.('sonnet'), sep, one.('opus')], *models.map { |m| [one.(m, 'slider', cursor: on)] }, [one.('sonnet', hide: 'no-data'), sep, version]]
+model_limits = ->(**limits) { { rate_limits: limits, version: '1' } }
+sonnet = { used_percentage: 8, resets_at: '{now+302448}' }
+opus = { used_percentage: 42.06, resets_at: '{now+90000}' }
+week = { used_percentage: 5, resets_at: '{now+217728}' }
+add_usage 'model displays', models.flat_map { |m| displays.flat_map { |d| [[one.(m, d)], [one.(m, d, invert: on, cursor: on)]] } }, input: model_limits.(seven_day_sonnet: sonnet, seven_day_opus: opus)
+add_usage 'model labels', models.flat_map { |m| [[one.(m, label: 'M ')], [one.(m).merge(rawValue: true)], [one.(m).merge(numberFormat: { style: 'whole' })]] }, input: model_limits.(seven_day_sonnet: sonnet, seven_day_opus: opus)
+add_usage 'models with the reset of the week', model_lines, input: model_limits.(seven_day: week, seven_day_sonnet: { used_percentage: 8 }, seven_day_opus: { used_percentage: 0, resets_at: nil })
+[nil, {}, [], 1, { used_percentage: 'x' }, { used_percentage: 5, resets_at: 1e20 }].each { |l| add_usage "models with a limit of #{JSON.generate(l)}", model_lines, input: model_limits.(seven_day_sonnet: l, seven_day_opus: opus) }
+add_usage 'models from a cache', model_lines, files: { **LOGIN, **cached(**reset, weeklySonnetUsage: 8, weeklySonnetResetAt: '{iso+302448}', weeklyOpusUsage: 0) }
+add_usage 'models null in the status, from a cache', model_lines, input: model_limits.(seven_day_sonnet: nil, seven_day_opus: nil), files: { **LOGIN, **cached(weeklySonnetUsage: 8, weeklyOpusUsage: 9) }
+add_usage 'models locked, with a cache without them', model_lines, files: { **LOGIN, **locked, **cached }
+add_usage 'models locked, with a cache of one', model_lines, files: { **LOGIN, **locked, **cached(weeklySonnetUsage: 8) }
+add_usage 'models locked, with an ended window', model_lines, files: { **LOGIN, **locked, **cached(9999, **reset, weeklySonnetUsage: 8, weeklySonnetResetAt: '{iso-60}', weeklyOpusUsage: 9) }
+add_usage 'models without a login', model_lines
+add_usage 'models with the API out of reach', model_lines, files: LOGIN
+[['more', 9, '{iso+302448}'], ['less', 7, '{iso+302448}'], ['another window', 9, '{iso+999}']].each do |name, percent, at|
+  input = { rate_limits: { seven_day: week, seven_day_sonnet: sonnet, seven_day_opus: opus }, transcript_path: '{home}/transcript.jsonl' }
+  add_usage "models idle, with a cache that has #{name}", [[one.('sonnet'), sep, one.('opus'), sep, weekly]], input:, transcript: '{"type":"assistant","timestamp":"{iso-1200}"}',
+                                                      files: { **LOGIN, **cached(60, weeklyUsage: 6, **reset, weeklySonnetUsage: percent, weeklySonnetResetAt: at, weeklyOpusUsage: 99, weeklyOpusResetAt: '{iso+90000}') }
+end
+
 # The status's percent, with a reset time only the API knows
 add_cached 'taking only the reset time from a cache', input: limit(50, nil), files: { **LOGIN, **cached(weeklyResetAt: '{iso+217728}') }
 add_cached 'taking no reset time without a login', input: limit(50, nil)
@@ -531,6 +557,177 @@ add_usage 'block without a recent request', [[block.()]], files: { '.claude/proj
 [['the same window', '{now+3630}', '{iso+3630}', 9], ['the next window', '{now-60}', '{iso+4530}', 1], ['less', '{now+3630}', '{iso+3600}', 1]].each do |name, resets_at, answered_at, percent|
   input = { rate_limits: { five_hour: { used_percentage: 5, resets_at: }, seven_day: { used_percentage: 5, resets_at: '{now+217728}' } }, transcript_path: '{home}/transcript.jsonl' }
   add_usage "block beside weekly, idle, with #{name}", [[block.(), sep, weekly]], input:, transcript: idle, files: { **LOGIN, **cached(60, **reset, sessionUsage: percent, sessionResetAt: answered_at) }
+end
+
+# The time until the week's limits at the current pace
+until_limit = ->(**metadata) { { type: 'weekly-limit-timer', metadata: } }
+until_fable = ->(**metadata) { { type: 'fable-weekly-limit-timer', metadata: } }
+limit_lines = [until_limit, until_fable].flat_map { |w| [[w.(), sep, version], [w.(compact: on)], [w.(label: 'L ')], [w.().merge(rawValue: true)]] }
+two_days = '{now+172750}'
+[72, 50, 0, -1, 99.99999, 100, 120, '72', nil].each { |percent| add_usage "limit timer at #{percent.inspect}", limit_lines.first(4), input: limit(percent, two_days) }
+[nil, 0, '{now-60}', '{now+60}', '{now+518340}', '{now+518500}', '{now+999999}'].each { |at| add_usage "limit timer resetting at #{at.inspect}", limit_lines.first(4), input: limit(95, at) }
+two_days = '{iso+172750}'
+add_usage 'limit timers from a cache', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72, fableResetAt: '{iso+86350}') }
+add_usage 'limit timers from a cache without a reset for Fable', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72) }
+add_usage 'limit timers from a cache with no date', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72, fableResetAt: 'never') }
+add_usage 'limit timers from a cache without Fable', limit_lines, files: { **LOGIN, **cached(weeklyUsage: 80, weeklyResetAt: two_days) }
+add_usage 'limit timer for Fable with a status', limit_lines, input: limit(80, '{now+172750}'), files: { **LOGIN, **cached(fableUsage: 72) }
+add_usage 'limit timers without a login', limit_lines
+add_usage 'limit timers with the API out of reach', limit_lines, files: LOGIN
+add_usage 'limit timer beside weekly without a login', [[until_limit.(), sep, weekly]]
+add_usage 'limit timers locked, with an ended window', limit_lines, files: { **LOGIN, **locked, **cached(9999, weeklyUsage: 80, weeklyResetAt: two_days, fableUsage: 72, fableResetAt: '{iso-60}') }
+add_usage 'limit timer idle, with a cache that has more', [[until_limit.()]], input: { **limit(72, '{now+172750}'), transcript_path: '{home}/transcript.jsonl' }, transcript: idle, files: { **LOGIN, **cached(60, weeklyUsage: 80, weeklyResetAt: two_days) }
+
+# The spending beyond the plan. What remains for each day depends on the date,
+# so cases have that only where nothing remains.
+extra = ->(name, display = nil, **metadata) { { type: "extra-usage-#{name}", metadata: { display:, **metadata }.compact } }
+amounts = %w[used remaining limit]
+extras = [*amounts, 'utilization', 'daily-budget']
+extra_cache = ->(age = 10, **values) { { **LOGIN, **cached(age, **values.transform_keys { |key| :"extraUsage#{key}" }) } }
+all_extra = extras.map { |name| [extra.(name)] }
+costs_of = ->(names) { [{ rawValue: true }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 4 } }].flat_map { |o| names.map { |name| [extra.(name).merge(o)] } } }
+on_extra = { Enabled: true, Limit: 400_000, Used: 10_600, Utilization: 2.6, Currency: 'USD' }
+add_usage 'extra usage', [*all_extra.first(4), *costs_of.(amounts), *amounts.map { |name| [extra.(name, label: 'E ')] }], files: extra_cache.(**on_extra)
+add_usage 'extra usage global format', all_extra.first(4), files: extra_cache.(**on_extra), numberFormat: { cost: { style: 'compact' }, percent: { style: 'whole' } }
+add_usage 'extra usage displays', displays.flat_map { |d| [[extra.('utilization', d)], [extra.('utilization', d, invert: on, cursor: on)]] }, files: extra_cache.(**on_extra, Utilization: 42.06)
+{ 'off' => { Enabled: false }, 'off with amounts' => { **on_extra, Enabled: false }, 'without details' => { Enabled: true }, 'without a limit' => { Enabled: true, Used: 542 }, 'without an amount' => { Enabled: true, Limit: 400_000 },
+  'used up' => { Enabled: true, Limit: 50_000, Used: 52_000 }, 'exactly used up' => { Enabled: true, Limit: 50_000, Used: 50_000 }, 'with no limit left to use' => { Enabled: true, Limit: 0, Used: 0 },
+  'with only amounts' => { Limit: 50_000, Used: 52_000 }, 'without anything' => {} }.each do |name, values|
+  hidden = extras.map { |extra_name| [extra.(extra_name, hide: 'disabled,no-data'), sep, version] }
+  add_usage "extra usage #{name}", [*all_extra, *hidden], files: { **extra_cache.(**values), **locked }
+end
+[-250, 2.6, 0].each { |utilization| add_usage "extra usage of #{utilization}%", [[extra.('utilization')]], files: extra_cache.(**on_extra, Utilization: utilization) }
+[0, 0.4, 12.5, 100.5, 99_999.5, -0.1, -123_456, 123_456_789_012, 1e23, 1e-9].each do |cents|
+  add_usage "extra usage of #{cents} cents", [[extra.('used')], [extra.('limit')], [extra.('remaining')], *costs_of.(['used'])], files: extra_cache.(Enabled: true, Limit: cents, Used: cents / 3.0)
+end
+%w[AUD BRL CAD CNY EUR GBP HKD ILS INR JPY KRW MXN NZD PHP TWD VND XAF XCD XCG XOF XPF XXX CHF KWD ZZZ eur US USDT U$D].push('', nil).each do |code|
+  add_usage "extra usage in #{code.inspect}", [[extra.('used')], [extra.('used').merge(numberFormat: { style: 'compact' })]], files: extra_cache.(Enabled: true, Limit: 1, Used: -123_450, Currency: code)
+end
+add_usage 'extra usage locked, with an ended week', all_extra.first(4), files: { **extra_cache.(9999, **on_extra), **locked, **cached(9999, weeklyResetAt: '{iso-60}', **on_extra.transform_keys { |key| :"extraUsage#{key}" }) }
+add_usage 'extra usage with a status', [*all_extra.first(4), [weekly]], input: limit(9), files: extra_cache.(**on_extra)
+add_usage 'extra usage without a login', all_extra
+add_usage 'extra usage with the API out of reach', all_extra, files: LOGIN
+
+# What was spent today. What earlier renders saw is dated today, as the first of
+# a month doesn't go by the day before.
+# Times in these files are in milliseconds.
+ms = ->(offset) { %("{now#{format('%+d', offset)}}"000) }
+spend_record = lambda do |baseline, used, seen_at = -60, day = '{day+0}'|
+  %({"day":"#{day}","baselineUsed":#{baseline},"lastSeenDay":"#{day}","lastSeenUsed":#{used},"lastSeenAt":#{ms.(seen_at)}})
+end
+daily = ->(version: 1, **records) { { '.cache/ccstatusline/daily.json' => file(%({"version":#{version},"spend":{#{records.map { |key, record| "\"#{key}\":#{record}" }.join(',')}}})) } }
+own = :'{sha16:refresh}'
+account = { '.cache/ccstatusline/usage-account.json' => file([{ tokenHash: '{sha16:refresh}', accountKey: 'account:a' }, { tokenHash: 'before', accountKey: 'account:a' }, { tokenHash: 'other', accountKey: 'account:b' }]) }
+today_lines = [[extra.('today'), sep, extra.('used'), sep, version], [extra.('today', label: 'T ')], *costs_of.(['today']), [extra.('today', hide: 'disabled,no-data')]]
+add_usage 'today', today_lines, files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5990, 10_000)) }
+add_usage 'today by login', today_lines, files: { **extra_cache.(0, **on_extra), **daily.(own => spend_record.(5990, 10_000)) }
+add_usage 'today with a refund', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(12_000, 13_000)) }
+add_usage 'today in yen', today_lines.first(1), files: { **extra_cache.(0, **on_extra, Currency: 'JPY'), **account, **daily.('account:a': spend_record.(5990, 10_000)) }
+add_usage 'today with the records of logins', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5000, 6000, -90), before: spend_record.(3000, 4000, -120), own => spend_record.(8000, 9000), other: spend_record.(1, 2)) }
+add_usage 'today with a record from a wrong clock', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5000, 6000), before: spend_record.(3000, 4000, 3600)) }
+add_usage 'today with a newer record', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5000, 11_000, 30)) }
+add_usage 'today said later than now', today_lines, files: { **extra_cache.(-120, **on_extra), **account }
+add_usage 'today from an old cache', today_lines, files: { **extra_cache.(200_000, **on_extra), **locked, **account }
+[0, 60].each { |age| add_usage "today with a lock of #{age} seconds", today_lines.first(1), files: { **extra_cache.(0, **on_extra), **account, **daily.('account:a': spend_record.(5990, 10_000)), '.cache/ccstatusline/daily.json.lock' => file('', age) } }
+add_usage 'today with the account held off', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **daily.(own => spend_record.(5990, 10_000)), '.cache/ccstatusline/account-email-{sha16:refresh}.lock' => file('{"blockedUntil":"{now+20}","tokenHash":"{sha16:refresh}","kept":1}') }
+add_usage 'today with the account asked for', today_lines.first(1), files: { **extra_cache.(0, **on_extra), **daily.(own => spend_record.(5990, 10_000)), '.cache/ccstatusline/account-email-{sha16:refresh}.inflight' => file('{"owner":"x","expiresAt":"{now+20}"}') }
+{ 'off' => { Enabled: false }, 'without details' => { Enabled: true }, 'with only an amount' => { Used: 5 }, 'without anything' => {} }.each do |name, values|
+  add_usage "today #{name}", today_lines, files: { **extra_cache.(0, **values), **locked, **account, **daily.('account:a': spend_record.(1, 2)) }
+end
+add_usage 'today without a login', today_lines
+add_usage 'today with the API out of reach', today_lines, files: LOGIN
+
+# The spend limit, which only the status has
+spent = ->(display = nil, **metadata) { { type: 'spend-limit-usage', metadata: { display:, **metadata }.compact } }
+spending = ->(**metadata) { { type: 'spend-limit-amount', metadata: } }
+spend_status = ->(limit, **others) { { rate_limits: { spend_limit: limit, **others }, version: '1' } }
+spend_lines = [[spent.(), sep, spending.(), sep, version], [spent.(hide: 'no-data'), sep, spending.(hide: 'no-data')]]
+full_spend = { used_percentage: 62.8, used_usd: 314.12, limit_usd: 5000, period: 'monthly', resets_at: 1 }
+add_usage 'spend limit displays', displays.flat_map { |d| [[spent.(d)], [spent.(d, invert: on, cursor: on)]] }, input: spend_status.(full_spend)
+add_usage 'spend limit texts', [spent, spending].flat_map { |w| [{ rawValue: true }, { metadata: { label: 'S ' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 3 } }].map { |o| [w.().merge(o)] } }, input: spend_status.(full_spend)
+[nil, {}, [], 1, { used_percentage: 112.4 }, { used_percentage: -3 }, { used_percentage: '5', used_usd: '1.005', limit_usd: '2' }, { used_percentage: 'x' }, { used_usd: 1 }, { limit_usd: 1 }, { used_usd: nil, limit_usd: 1 },
+ { used_usd: true }, { used_usd: -1.5, limit_usd: 0 }, { **full_spend, period: 5 }, { **full_spend, period: nil }, { **full_spend, resets_at: 1e20 }, { **full_spend, resets_at: 'x' }].each do |l|
+  add_usage "spend limit of #{JSON.generate(l)}", spend_lines, input: spend_status.(l)
+end
+add_usage 'spend limit without rate limits', spend_lines
+add_usage 'spend limit with a session reset out of range', spend_lines, input: spend_status.(full_spend, five_hour: { resets_at: 1e20 })
+add_usage 'spend limit beside extra usage without a login', [[spent.(), sep, spending.(), sep, extra.('used')]], input: spend_status.(full_spend)
+add_usage 'no spend limit beside extra usage without a login', [[spent.(), sep, spending.(), sep, extra.('used')]]
+
+# Where the usage of the session's block is heading. Percents are such that a few
+# seconds don't change how they are rounded.
+heading = ->(**metadata) { { type: 'block-forecast', metadata: } }
+until_session = ->(**metadata) { { type: 'block-limit-timer', metadata: } }
+forecast_lines = [[heading.(), sep, until_session.(), sep, version], [heading.(invert: on)], [heading.(label: 'H ')], [heading.().merge(rawValue: true)], [heading.().merge(numberFormat: { style: 'whole' })], [until_session.(compact: on)], [until_session.(label: 'L ')], [until_session.().merge(rawValue: true)]]
+login_key = '{home}/.claude#{sha16:refresh}'
+history = lambda do |readings, reset: 6180, key: login_key, version: 1|
+  readings = readings.map { |first, last, percent| "[#{ms.(first)},#{ms.(last)},#{percent}]" }.join(',')
+  { '.cache/ccstatusline/session-usage-history.json' => file(%({"version":#{version},"profiles":{"#{key}":[{"resetAt":#{ms.(reset)},"readings":[#{readings}]}]}})) }
+end
+climb = [[-3420, -1500, 30], [-1440, -60, 42]]
+session_at = ->(percent, reset = 6180) { five_hours.("{now#{format('%+d', reset)}}", percent) }
+[42, 35, 61, 99, 100, 120, 0, nil, '42'].each { |percent| add_usage "forecast at #{percent.inspect}", forecast_lines, input: session_at.(percent), files: { **LOGIN, **history.(climb) } }
+[[-3420, -1500, 45], [-1440, -60, 61]].then { |steep| add_usage 'forecast of reaching the limit', forecast_lines, input: session_at.(61), files: { **LOGIN, **history.(steep) } }
+{ 'over a gap' => [[-5820, -4020, 30], [-420, -60, 42]], 'without a rise' => [[-3420, -60, 42]], 'from a wrong clock' => [*climb, [780, 840, 99]], 'without readings' => [] }.each do |name, readings|
+  add_usage "forecast #{name}", forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(readings) }
+end
+add_usage 'forecast without a history', forecast_lines, input: session_at.(42), files: LOGIN
+add_usage 'forecast without a login', forecast_lines, input: session_at.(42), files: history.(climb, key: '{home}/.claude')
+add_usage 'forecast with the history of another login', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, key: '{home}/.claude#other') }
+add_usage 'forecast with the history of another version', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, version: 2) }
+add_usage 'forecast with the history of another window', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, reset: 6780) }
+add_usage 'forecast with a broken history', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, '.cache/ccstatusline/session-usage-history.json' => file('{') }
+[17_700, 17_300, 60, 0, -60].each { |reset| add_usage "forecast with #{reset} seconds left", forecast_lines.first(1), input: session_at.(5, reset), files: LOGIN }
+[0, 60].each { |age| add_usage "forecast with a lock of #{age} seconds", forecast_lines.first(1), input: session_at.(47), files: { **LOGIN, **history.(climb), '.cache/ccstatusline/session-usage-history.json.lock' => file('', age) } }
+add_usage 'forecast from a cache', forecast_lines, files: { **LOGIN, **history.(climb), **cached(120, sessionUsage: 47, sessionResetAt: '{iso+6180}') }
+add_usage 'forecast from a cache without a login', forecast_lines, files: { **history.(climb, key: '{home}/.claude'), **cached(120, sessionUsage: 47, sessionResetAt: '{iso+6180}') }
+add_usage 'forecast with the API out of reach', forecast_lines, files: LOGIN
+add_usage 'forecast with the limit reached by the API', [[*forecast_lines[0], sep, { type: 'session-usage', metadata: { hide: 'at-limit' } }]], input: session_at.(99), files: { **LOGIN, **history.(climb), **cached(60, sessionUsage: 100, sessionResetAt: '{iso+6180}') }
+add_usage 'forecast after a response', forecast_lines.first(1), input: { **session_at.(42), transcript_path: '{home}/transcript.jsonl' }, transcript: '{"type":"assistant","timestamp":"{iso-120}"}', files: { **LOGIN, **history.([[-3420, -1500, 30]]) }
+[['more', 47], ['less', 20], ['as much', 42]].each do |name, percent|
+  add_usage "forecast idle, with a cache that has #{name}", forecast_lines.first(1), input: { **session_at.(42), transcript_path: '{home}/transcript.jsonl' }, transcript: '{"type":"assistant","timestamp":"{iso-1200}"}',
+                                                                  files: { **LOGIN, **history.([[-3420, -1500, 30]]), **cached(60, sessionUsage: percent, sessionResetAt: '{iso+6180}') }
+end
+
+# The usage of the session's block and the time until its reset
+used = ->(display = nil, **metadata) { { type: 'session-usage', metadata: { display:, **metadata }.compact } }
+until_reset = ->(display = nil, **metadata) { { type: 'reset-timer', metadata: { display:, **metadata }.compact } }
+session_displays = displays.flat_map { |d| [used, until_reset].flat_map { |w| [[w.(d)], [w.(d, invert: on, cursor: on)]] } }
+session_texts = [used, until_reset].flat_map { |w| [[w.(label: 'S ')], [w.().merge(rawValue: true)], [w.('slider').merge(numberFormat: { style: 'whole' })], [w.(hide: 'no-data'), sep, version]] } + [[until_reset.(compact: on)], [until_reset.(hours: on)]]
+session_dates = flags.map { |m| [until_reset.(absolute: on, **m)] }
+both_session = [[used.(), sep, until_reset.()], [used.('slider', cursor: on)], [until_reset.('line')], [until_reset.(absolute: on)]]
+swap = [[used.(hide: 'at-limit'), sep, until_reset.(hide: 'under-limit'), sep, version], [until_reset.(hide: 'no-data,under-limit')], [used.(hide: 'no-data,at-limit')], [used.(), sep, until_reset.()]]
+['{now+4530}', '{now+17970}', '{now-60}', '{now+99999}', 0].each { |at| add_usage "session displays resetting at #{at}", session_displays + session_texts, input: five_hours.(at, 23.45) }
+[1_793_455_200, 1_793_448_300, 951_868_800, -3600].each { |at| add_usage "session dates at #{at}", session_dates, input: five_hours.(at) }
+[nil, 1e20, 'x'].each { |at| add_usage "session resetting at #{at.inspect}", [[used.(), sep, version]], input: five_hours.(at) }
+[0, -5, 60, 99.7, 100, 100.4, 120, '100', nil].each { |percent| add_usage "session swap at #{percent.inspect}", swap, input: five_hours.('{now+4530}', percent) }
+# With a login, whether the limit is reached is up to the API's percent
+[['the limit reached', 60, 100, '{iso+4530}'], ['the limit reached earlier', 9999, 100, '{iso+4530}'], ['the limit of a block that ended', 60, 100, '{iso-60}'], ['the limit reached without a reset', 60, 100, nil],
+ ['the limit reached and no date', 60, 100, 'never'], ['the limit not reached', 60, 2, '{iso+4530}'], ['no percent of the session', 60, nil, nil]].each do |name, age, percent, at|
+  files = { **LOGIN, **locked, **cached(age, sessionUsage: percent, sessionResetAt: at) }
+  add_usage("session swap with a cache of #{name}", swap.first(3), input: five_hours.('{now+4530}', 97), files:)
+  add_usage("session swap at the limit with a cache of #{name}", swap.first(3), input: five_hours.('{now+4530}', 100), files:)
+  add_usage "session with only a cache of #{name}", both_session.first(3) + swap.first(1), files: { **files, **block_cache.(startTime: '{iso-5430}') }
+end
+add_usage 'session swap beside a model the cache lacks', [[*swap[0], sep, one.('sonnet')]], input: five_hours.('{now+4530}', 97), files: { **LOGIN, **locked, **cached(60, sessionUsage: 100, sessionResetAt: '{iso+4530}') }
+add_usage 'session without a login', both_session + swap
+add_usage 'session swap with the API out of reach', swap, input: five_hours.('{now+4530}', 100), files: LOGIN
+add_usage 'session alone with the API out of reach', both_session, files: LOGIN
+add_usage 'timer of the session alone without a login', [[until_reset.()], [until_reset.('slider')], [until_reset.(hide: 'no-data')]]
+add_usage 'session from a cache with no date', both_session, files: { **LOGIN, **cached(sessionUsage: 5, sessionResetAt: 'never'), **block_cache.(startTime: '{iso-5430}') }
+add_usage 'session in the block of its transcripts', both_session.first(3), files: { **LOGIN, **cached(sessionUsage: 5), **block_cache.(startTime: '{iso-5430}') }
+[['the same block', '{now+3630}', '{iso+3630}', 9], ['the next block', '{now-60}', '{iso+4530}', 1], ['less', '{now+3630}', '{iso+3600}', 1]].each do |name, resets_at, answered_at, percent|
+  input = { **five_hours.(resets_at), transcript_path: '{home}/transcript.jsonl' }
+  add_usage "session idle, with #{name}", both_session.first(3) + swap.first(1), input:, transcript: idle, files: { **LOGIN, **cached(60, sessionUsage: percent, sessionResetAt: answered_at) }
+end
+# Without a widget that shows the percent
+{ 'the timer at the limit' => [[until_reset.(hide: 'under-limit')]], 'the timers' => [[until_reset.(hide: 'under-limit')], [{ type: 'block-timer' }]], 'the timer always shown' => [[until_reset.()]] }.each do |name, lines|
+  { 'at the limit' => { **LOGIN, **cached(60, sessionUsage: 100, sessionResetAt: '{iso+10830}') }, 'under the limit' => { **LOGIN, **cached(60, sessionUsage: 9, sessionResetAt: '{iso+10830}') },
+    'from before the session' => { **LOGIN, **locked, **cached(7200, sessionUsage: 100, sessionResetAt: '{iso+10830}') }, 'out of reach' => LOGIN }.each do |cache_name, files|
+    [97, 100, nil].each do |percent|
+      add_usage "session idle, with only #{name}, #{percent.inspect} reported and the API #{cache_name}", lines, input: { **five_hours.('{now-60}', percent), transcript_path: '{home}/transcript.jsonl' }, transcript: idle, files:
+    end
+  end
 end
 
 # The session's cost and duration, and its worktree

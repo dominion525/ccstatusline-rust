@@ -11,8 +11,9 @@ use crate::credentials::{Credentials, Store};
 use crate::js;
 use crate::json;
 use crate::node;
+use crate::number_format::Currency;
 use crate::system::System;
-use crate::usage::{Field, Limit, UsageError};
+use crate::usage::{ExtraUsage, Field, Limit, Limits, UsageError, Window};
 use crate::usage_api::{self, Reply};
 
 // In seconds, as the original counts in its files
@@ -20,24 +21,52 @@ use crate::usage_api::{self, Reply};
 /// How long an answer is used without asking again.
 const MAX_AGE: f64 = 180.0;
 /// How long a failure holds off the next attempt.
-const BACKOFF: f64 = 30.0;
+pub const BACKOFF: f64 = 30.0;
 /// A lock further ahead was written by a wrong clock.
-const MAX_LOCK_HORIZON: f64 = 24.0 * 60.0 * 60.0;
+pub const MAX_LOCK_HORIZON: f64 = 24.0 * 60.0 * 60.0;
 
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub struct Limits {
-    pub session: Limit,
-    pub weekly: Limit,
-    pub fable: Limit,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Answer {
     pub limits: Limits,
     /// Why something needed is missing.
     pub error: Option<UsageError>,
     /// When the API sent the limits, in milliseconds since the Unix epoch.
     pub fetched_at_ms: Option<f64>,
+    /// Whether it is so old that a refresh must have failed.
+    pub has_outlived_refresh: bool,
+    pub login: Option<Login>,
+}
+
+/// The login that the usage is of.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Login {
+    /// Tells it from others. Claude Code's refreshes of the access token alone
+    /// don't change it.
+    pub hash: String,
+    pub access_token: String,
+}
+
+impl Login {
+    fn new(credentials: &Credentials) -> Self {
+        Login {
+            hash: login_hash(credentials),
+            access_token: credentials.access_token.clone(),
+        }
+    }
+}
+
+pub fn login(system: &dyn System) -> Result<Option<Login>, Error> {
+    let now = (system.now_ms() / 1000.0).floor();
+    let store = Store::locate(system)?;
+    let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
+    let credentials = find_credentials(system, &store, &files, now);
+    Ok(credentials.as_ref().map(Login::new))
+}
+
+fn login_hash(credentials: &Credentials) -> String {
+    let refresh_token = credentials.refresh_token.as_ref();
+    let token = refresh_token.unwrap_or(&credentials.access_token);
+    node::sha256_hex(token, 16)
 }
 
 /// The cached answer or a new one, or why there is none.
@@ -46,64 +75,81 @@ pub fn read(system: &dyn System, needs: &[Field]) -> Result<Answer, Error> {
     let store = Store::locate(system)?;
     let files = Files::new(system, &store).ok_or(Error::UnsupportedConfigDir)?;
     let credentials = find_credentials(system, &store, &files, now);
+    Ok(Answer {
+        login: credentials.as_ref().map(Login::new),
+        ..find_answer(system, &files, credentials.as_ref(), needs, now)
+    })
+}
 
-    let cached = files.read_answer(credentials.as_ref());
+/// Without the login.
+fn find_answer(
+    system: &dyn System,
+    files: &Files,
+    credentials: Option<&Credentials>,
+    needs: &[Field],
+    now: f64,
+) -> Answer {
+    let cached = files.read_answer(credentials);
     if let Some(cached) = &cached
         && (now - (cached.fetched_at_ms / 1000.0).floor()).abs() < MAX_AGE
-        && cached.limits.settles_all(needs)
+        && settles_all(&cached.limits, needs)
     {
-        return Ok(cached.answer(None));
+        return cached.answer(None);
     }
 
-    let error = match &credentials {
+    let error = match credentials {
         None => UsageError::NoCredentials,
         Some(credentials) => match files.active_lock(now) {
             Some(error) => error,
             None => match files.refresh(system, credentials, needs, now) {
-                Ok(answer) => return Ok(answer),
+                Ok(answer) => return answer,
                 Err(error) => error,
             },
         },
     };
-    // Another render may have written one meanwhile
-    let cached = files.read_answer(credentials.as_ref());
-    Ok(
-        match cached.map(|cached| cached.without_ended_windows(now)) {
-            Some(stale) if stale.limits.settles_all(needs) => stale.answer(None),
-            Some(stale) if needs.iter().any(|&field| stale.limits.settles(field)) => {
-                stale.answer(Some(error))
-            }
-            _ => Answer {
-                error: Some(error),
-                ..Answer::default()
-            },
+    // Another render may have written one meanwhile. One that is refreshing it
+    // holds the lock for a while.
+    let cached = files.read_answer(credentials);
+    let mut answer = match cached.map(|cached| cached.without_ended_windows(now)) {
+        Some(stale) if settles_all(&stale.limits, needs) => stale.answer(None),
+        Some(stale) if needs.iter().any(|&field| settles(&stale.limits, field)) => {
+            stale.answer(Some(error))
+        }
+        _ => Answer {
+            error: Some(error),
+            ..Answer::default()
         },
-    )
+    };
+    answer.has_outlived_refresh = answer
+        .fetched_at_ms
+        .is_some_and(|ms| (now - (ms / 1000.0).floor()).abs() >= MAX_AGE + BACKOFF);
+    answer
 }
 
-impl Limits {
-    /// Whether it says all the API has to say about the field.
-    fn settles(&self, field: Field) -> bool {
+/// Whether the limits say all the API has to say about the field.
+fn settles(limits: &Limits, field: Field) -> bool {
+    // Not every plan has a limit for Fable, and the API leaves it out then
+    let is_without_fable =
+        || (limits.session.used_percent.or(limits.weekly.used_percent)).is_some();
+    match field {
+        Field::Percent(Window::Fable) | Field::Reset(Window::Fable) if is_without_fable() => true,
+        Field::Percent(window) => limits.get(window).used_percent.is_some(),
         // An API that sent a percent without a reset time has none to send
-        let has_reset = |limit: Limit| limit.resets_at_ms.or(limit.used_percent).is_some();
-        // Nor does every plan have a limit for this model
-        let has_answered = self
-            .session
-            .used_percent
-            .or(self.weekly.used_percent)
-            .is_some();
-        match field {
-            Field::SessionReset => has_reset(self.session),
-            Field::WeeklyPercent => self.weekly.used_percent.is_some(),
-            Field::WeeklyReset => has_reset(self.weekly),
-            Field::FablePercent => self.fable.used_percent.is_some() || has_answered,
-            Field::FableReset => has_reset(self.fable) || has_answered,
+        Field::Reset(window) => {
+            let limit = limits.get(window);
+            limit.resets_at_ms.or(limit.used_percent).is_some()
         }
+        Field::ExtraEnabled => limits.extra.is_enabled.is_some(),
+        // Nor does every account have a limit to its extra usage
+        _ if limits.extra.is_enabled.is_some() => true,
+        Field::ExtraLimit => limits.extra.limit_cents.is_some(),
+        Field::ExtraUsed => limits.extra.used_cents.is_some(),
+        Field::ExtraUtilization => limits.extra.utilization.is_some(),
     }
+}
 
-    fn settles_all(&self, fields: &[Field]) -> bool {
-        fields.iter().all(|&field| self.settles(field))
-    }
+fn settles_all(limits: &Limits, fields: &[Field]) -> bool {
+    fields.iter().all(|&field| settles(limits, field))
 }
 
 /// The files for one config directory.
@@ -206,7 +252,7 @@ impl Files {
     ) -> Result<Answer, UsageError> {
         // Holds off other renders meanwhile, and after a failure
         let own_lock = self.write_lock(now + BACKOFF, "timeout");
-        let body = match usage_api::ask(system, &credentials.access_token) {
+        let body = match usage_api::ask(system, usage_api::USAGE_URL, &credentials.access_token) {
             Reply::Body(body) => body,
             Reply::RateLimited(seconds) => {
                 self.write_lock(now + seconds, "rate-limited");
@@ -225,19 +271,18 @@ impl Files {
             return Err(UsageError::ParseError);
         };
 
-        let refresh_token = credentials.refresh_token.as_ref();
-        let token = refresh_token.unwrap_or(&credentials.access_token);
-        answer.insert("tokenHash".into(), node::sha256_hex(token, 16).into());
+        answer.insert("tokenHash".into(), login_hash(credentials).into());
         let _ = fs::write(self.path("json"), Value::Object(answer).to_string());
         // Another render may have been told to wait meanwhile
         let lock = self.path("lock");
-        if limits.settles_all(needs) && node::read_text(&lock).as_ref() == Some(&own_lock) {
+        if settles_all(&limits, needs) && node::read_text(&lock).as_ref() == Some(&own_lock) {
             let _ = fs::remove_file(lock);
         }
         Ok(Answer {
             limits,
             error: None,
             fetched_at_ms: Some(system.now_ms()),
+            ..Answer::default()
         })
     }
 
@@ -272,17 +317,19 @@ impl CachedAnswer {
             limits: self.limits,
             error,
             fetched_at_ms: Some(self.fetched_at_ms),
+            ..Answer::default()
         }
     }
 
     /// Once a window has ended, its usage says nothing about the next one.
     fn without_ended_windows(mut self, now: f64) -> Self {
-        let limits = &mut self.limits;
-        for limit in [&mut limits.session, &mut limits.weekly, &mut limits.fable] {
-            if limit.resets_at_ms.is_some_and(|ms| ms <= now * 1000.0) {
-                *limit = Limit::default();
-            }
-        }
+        let extra = self.limits.extra;
+        self.limits = Limits::from_fn(|window| {
+            let limit = self.limits.get(window);
+            let has_ended = limit.resets_at_ms.is_some_and(|ms| ms <= now * 1000.0);
+            if has_ended { Limit::default() } else { limit }
+        });
+        self.limits.extra = extra;
         self
     }
 }
@@ -351,10 +398,21 @@ fn parse_limits(cache: &Map<String, Value>) -> Option<Limits> {
             resets_at_ms: resets_at.map(|text| js::parse_date(text).unwrap_or(f64::NAN)),
         }
     };
+    let number = |key: &str| cache.get(key).and_then(Value::as_f64);
+    let currency = cache.get("extraUsageCurrency").and_then(Value::as_str);
     Some(Limits {
         session: limit("sessionUsage", "sessionResetAt"),
         weekly: limit("weeklyUsage", "weeklyResetAt"),
+        sonnet: limit("weeklySonnetUsage", "weeklySonnetResetAt"),
+        opus: limit("weeklyOpusUsage", "weeklyOpusResetAt"),
         fable: limit("fableUsage", "fableResetAt"),
+        extra: ExtraUsage {
+            is_enabled: cache.get("extraUsageEnabled").and_then(Value::as_bool),
+            limit_cents: number("extraUsageLimit"),
+            used_cents: number("extraUsageUsed"),
+            utilization: number("extraUsageUtilization"),
+            currency: currency.and_then(Currency::parse),
+        },
     })
 }
 
@@ -370,8 +428,8 @@ mod tests {
     const NOW_MS: f64 = 1_793_196_000_500.0;
     const NOW: i64 = 1_793_196_000;
 
-    const PERCENT: &[Field] = &[Field::WeeklyPercent];
-    const BOTH: &[Field] = &[Field::WeeklyPercent, Field::WeeklyReset];
+    const PERCENT: &[Field] = &[Field::Percent(Window::Weekly)];
+    const BOTH: &[Field] = &[Field::Percent(Window::Weekly), Field::Reset(Window::Weekly)];
 
     /// A machine logged in with the tokens `access` and `refresh`.
     fn logged_in() -> FakeSystem {
@@ -492,8 +550,13 @@ mod tests {
     }
 
     fn failure(error: UsageError) -> Result<Answer, Error> {
+        let is_logged_in = error != UsageError::NoCredentials;
         Ok(Answer {
             error: Some(error),
+            login: is_logged_in.then(|| Login {
+                hash: node::sha256_hex("refresh", 16),
+                access_token: "access".to_owned(),
+            }),
             ..Answer::default()
         })
     }
@@ -563,7 +626,11 @@ mod tests {
             let system = logged_in();
             cache(&system, answer, "refresh", 1);
             system.fail_request();
-            read(&system, &[Field::FablePercent, Field::FableReset]).unwrap();
+            read(
+                &system,
+                &[Field::Percent(Window::Fable), Field::Reset(Window::Fable)],
+            )
+            .unwrap();
             assert_eq!(system.requests().is_empty(), is_settled, "{answer}");
         }
     }
