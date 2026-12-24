@@ -222654,6 +222654,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222670,6 +222674,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 1\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222686,6 +222694,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 0.5\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222702,6 +222714,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222718,6 +222734,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222754,6 +222774,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"a\\nb\",\n    \"remaining\": 2\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222770,6 +222794,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"\\ttab  spaces \",\n    \"remaining\": 2\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222786,6 +222814,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"\\u001b[31mred\\u001b[0m \\u001b[2Jgone\",\n    \"remaining\": 2\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222802,6 +222834,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"日本🎉\",\n    \"remaining\": 2\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222828,6 +222864,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"red\",\n        \"bold\": true,\n        \"dim\": \"parens\",\n        \"numberFormat\": {\n          \"style\": \"whole\"\n        },\n        \"merge\": \"no-padding\",\n        \"metadata\": {\n          \"z\": \"1\",\n          \"a\": \"2\"\n        }\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"git-review\",\n        \"maxWidth\": 5\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"left\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"numberFormat\": {\n    \"token\": {\n      \"style\": \"compact\",\n      \"decimals\": 2\n    },\n    \"cost\": {\n      \"decimals\": 1\n    }\n  },\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"theme\": \"nord\",\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": true\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"pinned\",\n    \"installedVersion\": \"1\"\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222848,6 +222888,10 @@
         [
           "settings.json.v3.bak",
           "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":3}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222880,6 +222924,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222896,6 +222944,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222912,6 +222964,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222938,6 +222994,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"self-managed\",\n    \"packageManager\": \"unknown\"\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222954,6 +223014,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"unknown\",\n    \"packageManager\": \"bun\"\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222970,6 +223034,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"auto-update\",\n    \"packageManager\": \"npm\"\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -222986,6 +223054,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": true,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -223002,6 +223074,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"x\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -223018,6 +223094,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      true\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -223034,6 +223114,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [\n      \"a\"\n    ],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -223050,6 +223134,10 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
     },
@@ -223066,8 +223154,1208 @@
         [
           "settings.json",
           "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": true,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
         ]
       ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config {home}/settings.json\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"a\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"z\": 2\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config {home}/settings.json\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"bash ~/.claude/statusline.sh\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"bash ~/.claude/statusline.sh\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"a\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"bash ~/.claude/statusline.sh\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"z\": 2\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"bash ~/.claude/statusline.sh\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"bash ~/.claude/statusline.sh\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"bash ~/.claude/statusline.sh\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"bash ~/.claude/statusline.sh\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"bash ~/.claude/statusline.sh\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"npx -y ccstatusline@latest --config '{home}/settings.json'\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"npx -y ccstatusline@latest --config '{home}/settings.json'\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"a\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"npx -y ccstatusline@latest --config '{home}/settings.json'\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx -y ccstatusline@latest --config '{home}/settings.json' --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx -y ccstatusline@latest --config '{home}/settings.json' --hook\"\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"z\": 2\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"npx -y ccstatusline@latest --config '{home}/settings.json'\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"npx -y ccstatusline@latest --config '{home}/settings.json'\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"npx -y ccstatusline@latest --config '{home}/settings.json'\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"npx -y ccstatusline@latest --config '{home}/settings.json'\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx -y ccstatusline@latest --config '{home}/settings.json' --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx -y ccstatusline@latest --config '{home}/settings.json' --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"npx -y ccstatusline@latest --config '{home}/settings.json'\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config ~/settings.json\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config ~/settings.json\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"a\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config ~/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config ~/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config ~/settings.json --hook\"\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"z\": 2\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config ~/settings.json\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config ~/settings.json\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config ~/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config ~/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config ~/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config ~/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config ~/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"a\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config \\\"$HOME/x/../settings.json\\\" --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      },\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config \\\"$HOME/x/../settings.json\\\" --hook\"\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"z\": 2\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config \\\"$HOME/x/../settings.json\\\" --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config \\\"$HOME/x/../settings.json\\\" --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config \\\"$HOME/x/../settings.json\\\"\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config ${HOME}/other.json\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config ${HOME}/other.json\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config ${HOME}/other.json\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config ${HOME}/other.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config --x\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config --x\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"ccstatusline --config --x\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config --x\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"bash -c 'head -1 | ccstatusline --config {home}/settings.json'\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"bash -c 'head -1 | ccstatusline --config {home}/settings.json'\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"bash -c 'head -1 | ccstatusline --config {home}/settings.json'\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"bash -c 'head -1 | ccstatusline --config {home}/settings.json'\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command nil",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":null,\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"a\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": null,\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"z\": 2\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":null,\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command nil and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":null,\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": null,\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":null,\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command 5",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":5,\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command 5 and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":5,\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"a\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"z\": 2\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"a\":1,\"statusLine\":{\"type\":\"command\",\"command\":\"\",\"padding\":0},\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"z\":2.0}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with the command \"\" and no hooks",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings without skills",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Skill\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"keep\"\n          }\n        ]\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --hooks\"\n          }\n        ]\n      },\n      {\n        \"hooks\": []\n      },\n      {\n        \"matcher\": \"x\"\n      },\n      \"x\",\n      null,\n      [],\n      {\n        \"hooks\": \"x\"\n      },\n      {\n        \"hooks\": [\n          null,\n          5,\n          {\n            \"command\": 5\n          }\n        ]\n      }\n    ],\n    \"Odd\": \"x\",\n    \"Nothing\": null\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"hooks\":{\"PreToolUse\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"keep\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"}]},{\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"npx ccstatusline --hook\"},{\"type\":\"command\",\"command\":\"keep\"}]}],\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}],\"Empty\":[],\"UserPromptSubmit\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hooks\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"ccstatusline --hook\\tx\"}]},{\"hooks\":[]},{\"matcher\":\"x\"},\"x\",null,[],{\"hooks\":\"x\"},{\"hooks\":[null,5,{\"command\":5}]}],\"Odd\":\"x\",\"Nothing\":null},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with only our hooks, without skills",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"model\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":{\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}]},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"hooks\":{\"Stop\":[{\"_tag\":\"ccstatusline-managed\",\"matcher\":\"Skill\",\"hooks\":[{\"type\":\"command\",\"command\":\"old --hook\"}]}]},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with an older backup",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        },
+        ".claude/settings.json.bak": {
+          "content": "x",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings whose backup fails",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        },
+        ".claude/settings.json.bak/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"{\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"null\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "null",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"{}\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"{\\\"statusLine\\\":null}\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":null}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": null\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":null}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"{\\\"statusLine\\\":\\\"x\\\"}\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":\"x\"}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": \"x\"\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":\"x\"}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"{\\\"hooks\\\":null}\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":null}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"hooks\":null}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings of \"﻿{}\"",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "﻿{}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with hooks nil",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":null,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"hooks\":null,\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with hooks {}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":{},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"hooks\":{},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with hooks {PreToolUse: nil}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":{\"PreToolUse\":null},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"hooks\":{\"PreToolUse\":null},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with hooks {PreToolUse: []}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":{\"PreToolUse\":[]},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"hooks\":{\"PreToolUse\":[]},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with hooks {PreToolUse: \"x\"}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":{\"PreToolUse\":\"x\"},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file with an update and Claude settings with hooks {PreToolUse: {}}",
+      "settings": "{\"version\":4,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"},{\"id\":\"2\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"hooks\":{\"PreToolUse\":{}},\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\u001b[38;5;96mSkill: none\u001b[39m\nupdated\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"skills\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"skills\"\n      }\n    ]\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"updated\",\n    \"remaining\": 11\n  }\n}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 3 with an update, without a backup, and skills",
+      "settings": "{\"version\":3,\"lines\":[[{\"id\":\"1\",\"type\":\"skills\"}]],\"updatemessage\":{\"message\":\"updated\",\"remaining\":12}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        "settings.json.v3.bak/x": {
+          "content": "",
+          "age": 0
+        },
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;96mSkill: none\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
     },
     {
       "name": "claude-account-email without a login",

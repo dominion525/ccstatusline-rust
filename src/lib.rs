@@ -2,6 +2,7 @@
 
 mod blocks;
 mod cache_file;
+mod claude_hooks;
 pub mod claude_settings;
 pub mod color;
 pub mod context;
@@ -28,7 +29,7 @@ mod repository_file;
 mod service_status;
 mod session_forecast;
 pub mod settings;
-mod settings_file;
+pub mod settings_file;
 pub mod skills;
 pub mod status;
 pub mod system;
@@ -94,10 +95,15 @@ pub struct Rendered {
 }
 
 impl Rendered {
-    /// Saves that the message about an update was shown, if there is one.
+    /// Saves that the message about an update was shown, if there is one. As the
+    /// original does with each save, this also brings the hooks up to date.
     pub fn finish(&self, settings_path: &Path) -> io::Result<()> {
         match &self.update {
-            Some(update) => update.count_down(settings_path),
+            Some(update) => {
+                update.count_down(settings_path)?;
+                claude_hooks::sync(update.settings(), settings_path, &RealSystem);
+                Ok(())
+            }
             None => Ok(()),
         }
     }

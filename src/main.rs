@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use ccstatusline_rust::git_review;
+use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
 
@@ -70,5 +71,5 @@ fn settings_path() -> Result<PathBuf, String> {
         }
     }
     let home = std::env::home_dir().ok_or("Could not determine the home directory")?;
-    Ok(home.join(".config/ccstatusline/settings.json"))
+    Ok(settings_file::default_path(&home))
 }

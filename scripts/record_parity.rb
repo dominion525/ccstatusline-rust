@@ -1319,6 +1319,31 @@ add_file.('with an update and an invalid value', JSON.generate({ **one_item, upd
 [{ method: 'self-managed' }, { method: 'unknown', packageManager: 'bun', x: 1 }, { packageManager: 'npm', installedVersion: '1', method: 'auto-update' }].each { |installation| add_file.("with an update and installation #{installation}", JSON.generate({ **one_item, updatemessage: update, installation: })) }
 %w[enabled separators separatorInvertBackground startCaps endCaps autoAlign].zip([true, ['x'], [true], ['a'], [], true]) { |key, value| add_file.("with an update and powerline.#{key}", JSON.generate({ **one_item, updatemessage: update, powerline: { key => value } })) }
 
+# Each save also brings the hooks in Claude Code's settings up to date
+add_hooks = lambda do |name, claude, lines: [[{ id: '1', type: 'skills' }, { id: '2', type: 'skills' }]], files: {}|
+  add_file.("with an update and Claude settings #{name}", JSON.generate({ version: 4, lines:, updatemessage: update }), files: { '.claude/settings.json' => file(claude), **files })
+end
+ours = { _tag: 'ccstatusline-managed', matcher: 'Skill', hooks: [{ type: 'command', command: 'old --hook' }] }
+older = ->(*commands, **entry) { { **entry, hooks: commands.map { { type: 'command', command: _1 } } } }
+used = 'ccstatusline --config {home}/settings.json'
+status_line = ->(command) { { statusLine: { type: 'command', command:, padding: 0 } } }
+mixed = {
+  PreToolUse: [ours, older.('keep'), older.('npx ccstatusline --hook'), older.('npx ccstatusline --hook', 'keep', matcher: 'Skill')], Stop: [ours], Empty: [],
+  UserPromptSubmit: [older.('ccstatusline --hooks'), older.("ccstatusline --hook\tx"), older.(), { matcher: 'x' }, 'x', nil, [], { hooks: 'x' }, { hooks: [nil, 5, { command: 5 }] }], Odd: 'x', Nothing: nil
+}
+[used, 'ccstatusline', 'bash ~/.claude/statusline.sh', "npx -y ccstatusline@latest --config '{home}/settings.json'", 'ccstatusline --config ~/settings.json', 'ccstatusline --config "$HOME/x/../settings.json"', 'ccstatusline --config ${HOME}/other.json', 'ccstatusline --config', 'ccstatusline --config --x',
+ "bash -c 'head -1 | ccstatusline --config {home}/settings.json'", nil, 5, ''].each do |command|
+  add_hooks.("with the command #{command.inspect}", { a: 1, **status_line.(command), hooks: mixed, z: 2.0 })
+  add_hooks.("with the command #{command.inspect} and no hooks", status_line.(command))
+end
+add_hooks.('without skills', { hooks: mixed, **status_line.(used) }, lines: [[{ id: '1', type: 'model' }]])
+add_hooks.('with only our hooks, without skills', { hooks: { Stop: [ours] }, **status_line.(used) }, lines: [[{ id: '1', type: 'model' }]])
+add_hooks.('with an older backup', status_line.(used), files: { '.claude/settings.json.bak' => file('x') })
+add_hooks.('whose backup fails', status_line.(used), files: { '.claude/settings.json.bak/x' => file('') })
+['{', '', 'null', '{}', '{"statusLine":null}', '{"statusLine":"x"}', '{"hooks":null}', "\uFEFF{}"].each { |text| add_hooks.("of #{text.inspect}", text) }
+[nil, {}, { PreToolUse: nil }, { PreToolUse: [] }, { PreToolUse: 'x' }, { PreToolUse: {} }].each { |hooks| add_hooks.("with hooks #{hooks.inspect}", { hooks:, **status_line.(used) }) }
+add_file.('of version 3 with an update, without a backup, and skills', JSON.generate({ version: 3, lines: [[{ id: '1', type: 'skills' }]], updatemessage: update }), files: { 'settings.json.v3.bak/x' => file(''), '.claude/settings.json' => file(status_line.(used)) })
+
 # The email address of the account, of the login or else of the last one
 email = { type: 'claude-account-email' }
 email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]
@@ -1599,6 +1624,11 @@ cases = Dir.mktmpdir do |directory|
                                              stdin_data: at_run_time(c[:input], root, home))
     saved = Dir["#{config}*"].select { File.file?(_1) }.sort.map { [File.basename(_1), File.read(_1)] }
     saved.delete(['settings.json', settings])
+    before = c.dig(:files, '.claude/settings.json')&.then { at_run_time(_1[:content], root, home) }
+    Dir["#{home}/.claude/settings.json*"].select { File.file?(_1) }.sort.each do |path|
+      content = File.read(path)
+      saved << [".claude/#{File.basename(path)}", content.gsub(home, '{home}')] if content != before || path.end_with?('.bak')
+    end
     log = "#{home}/security.log"
     security_calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
     security_calls.map! { _1.sub(" -a #{Etc.getpwuid.name} ", ' -a {user} ').sub(SERVICE_HASH, 'H') }

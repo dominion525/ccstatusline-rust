@@ -2,7 +2,7 @@
 
 use std::fs;
 use std::io::{self, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value, json};
@@ -59,9 +59,18 @@ impl Update {
         })
     }
 
+    pub fn settings(&self) -> &Value {
+        &self.counted_down
+    }
+
     pub fn count_down(&self, path: &Path) -> io::Result<()> {
         replace(path, &json::stringify_pretty(&self.counted_down))
     }
+}
+
+/// The file that ccstatusline uses unless it is told another.
+pub fn default_path(home: &Path) -> PathBuf {
+    home.join(".config/ccstatusline/settings.json")
 }
 
 /// Writes the defaults when there is no file. One of an older format is replaced,
@@ -125,7 +134,7 @@ fn from_valid(mut settings: Value) -> Result<Settings, Error> {
 }
 
 /// Copies the settings byte for byte, readable by no more users than they are.
-fn back_up(path: &Path, backup: &Path, original: &[u8]) -> io::Result<()> {
+pub fn back_up(path: &Path, backup: &Path, original: &[u8]) -> io::Result<()> {
     // A file that exists would keep its own permissions
     match fs::remove_file(backup) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
@@ -134,7 +143,7 @@ fn back_up(path: &Path, backup: &Path, original: &[u8]) -> io::Result<()> {
 }
 
 /// Goes through a temporary file, so that no other render reads half of it.
-fn replace(path: &Path, content: &str) -> io::Result<()> {
+pub fn replace(path: &Path, content: &str) -> io::Result<()> {
     let directory = path.parent().unwrap_or(path);
     fs::create_dir_all(directory)?;
     // A link stays a link, also one that leads nowhere yet

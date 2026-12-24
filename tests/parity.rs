@@ -24,6 +24,7 @@ struct Case {
     #[serde(default)]
     settings: Value,
     /// The names and contents of the file, unless it is as it was, and its backups.
+    /// Also those of Claude Code's settings.
     #[serde(default)]
     saved: Vec<[String; 2]>,
     input: String,
@@ -364,7 +365,12 @@ fn review(case: &Case, home: &Path) -> Review {
     }
 }
 
-fn saved(home: &Path, settings: Option<&str>) -> Vec<[String; 2]> {
+fn saved(
+    files_before: &BTreeMap<String, File>,
+    settings: Option<&str>,
+    root: &Path,
+    home: &Path,
+) -> Vec<[String; 2]> {
     let files = fs::read_dir(home).unwrap().map(|entry| entry.unwrap());
     let mut saved: Vec<_> = files
         .filter(|file| file.file_type().unwrap().is_file())
@@ -374,6 +380,20 @@ fn saved(home: &Path, settings: Option<&str>) -> Vec<[String; 2]> {
         .filter(|[name, content]| name != "settings.json" || Some(content.as_str()) != settings)
         .collect();
     saved.sort();
+    // Claude Code's settings, which saving ours changes too
+    let before = files_before.get(".claude/settings.json");
+    let before = before.map(|file| at_run_time(&file.content, root, home));
+    for name in [".claude/settings.json", ".claude/settings.json.bak"] {
+        let path = home.join(name);
+        if !path.is_file() {
+            continue;
+        }
+        let content = fs::read_to_string(path).unwrap();
+        if Some(&content) != before.as_ref() || name.ends_with(".bak") {
+            let content = content.replace(home.to_str().unwrap(), "{home}");
+            saved.push([name.to_owned(), content]);
+        }
+    }
     saved
 }
 
@@ -468,6 +488,6 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         locks(home),
         skills(home),
         review(case, home),
-        saved(home, settings.as_deref()),
+        saved(&case.files, settings.as_deref(), root, home),
     )
 }
