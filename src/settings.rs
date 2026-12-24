@@ -240,8 +240,13 @@ mod tests {
 
     #[test]
     fn names_an_unsupported_option_with_its_widget() {
-        let error = error(r#"{"version":4,"lines":[[{"type":"git-branch","maxWidth":9}]]}"#);
-        assert_eq!(error.to_string(), "Unsupported option: git-branch maxWidth");
+        let error = error(
+            r#"{"version":4,"lines":[[{"type":"reset-timer","metadata":{"absolute":"true","timezone":"Asia/Tokyo"}}]]}"#,
+        );
+        assert_eq!(
+            error.to_string(),
+            "Unsupported option: reset-timer timezone"
+        );
     }
 
     #[test]

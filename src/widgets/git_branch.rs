@@ -1,8 +1,10 @@
 use std::path::Path;
 
-use super::{Widget, is_flag_enabled, is_hidden, symbol_prefix};
+use super::{Widget, apply_max_width, is_flag_enabled, is_hidden, symbol_prefix};
 use crate::context::Context;
+use crate::git_remote::Remote;
 use crate::settings::WidgetItem;
+use crate::{hyperlink, width};
 
 pub struct GitBranch;
 
@@ -11,45 +13,67 @@ impl Widget for GitBranch {
         "magenta"
     }
 
-    fn unsupported_option(&self, item: &WidgetItem) -> Option<&'static str> {
-        let is_link = is_flag_enabled(item, "linkToRepo")
-            || (!item.metadata.contains_key("linkToRepo") && is_flag_enabled(item, "linkToGitHub"));
-        if is_link {
-            Some("linkToRepo")
-        } else if is_flag_enabled(item, "fishStyle") {
-            Some("fishStyle")
-        } else if item.max_width.is_some_and(|width| width > 0.0) {
-            Some("maxWidth")
-        } else {
-            None
-        }
-    }
-
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let prefix = symbol_prefix(item, "⎇");
-        match current_ref(context) {
-            Some(name) if item.raw_value => Some(name),
-            Some(name) => Some(format!("{prefix}{name}")),
-            None if is_hidden(item, "no-git") => None,
-            None => Some(format!("{prefix}no git")),
-        }
+        let Some(head) = current_head(context) else {
+            return (!is_hidden(item, "no-git")).then(|| format!("{prefix}no git"));
+        };
+        let name = match &head {
+            Head::Branch(name) if is_flag_enabled(item, "fishStyle") => shorten(name),
+            Head::Branch(name) => name.clone(),
+            Head::Detached(sha) => format!("({sha})"),
+        };
+        let prefix = if item.raw_value { "" } else { &prefix };
+        let text = apply_max_width(item, &format!("{prefix}{name}"));
+        let remote = is_link(item)
+            .then(|| Remote::origin(&context.git))
+            .flatten();
+        Some(match remote {
+            Some(remote) => {
+                let (Head::Branch(name) | Head::Detached(name)) = &head;
+                hyperlink::render(&remote.tree_url(name), &text)
+            }
+            None => text,
+        })
     }
 }
 
-/// The branch, or the commit in parentheses on a detached HEAD.
-fn current_ref(context: &Context) -> Option<String> {
+fn is_link(item: &WidgetItem) -> bool {
+    is_flag_enabled(item, "linkToRepo")
+        // The option's older name
+        || (!item.metadata.contains_key("linkToRepo") && is_flag_enabled(item, "linkToGitHub"))
+}
+
+/// Shortens all names but the last to a letter, as the fish shell does with
+/// directories, and a branch without slashes too.
+fn shorten(branch: &str) -> String {
+    let first = |name| width::split_grapheme(name).0;
+    let Some((start, last)) = branch.rsplit_once('/') else {
+        return first(branch).to_owned();
+    };
+    let start: Vec<_> = start.split('/').map(first).collect();
+    format!("{}/{last}", start.join("/"))
+}
+
+enum Head {
+    Branch(String),
+    /// Its commit.
+    Detached(String),
+}
+
+fn current_head(context: &Context) -> Option<Head> {
     if !context.git.is_inside_work_tree() {
         return None;
     }
     if let Some(name) = context.git.current_branch() {
-        return Some(name);
+        return Some(Head::Branch(name));
     }
     // jj keeps git's HEAD detached in a colocated repository, on a commit the
     // user never checked out
     if is_colocated_jj_repository(context) {
         return None;
     }
-    context.git.short_sha().map(|sha| format!("({sha})"))
+    context.git.short_sha().map(Head::Detached)
 }
 
 /// Whether the work tree itself holds the .jj. `jj root` alone also succeeds in
@@ -62,8 +86,7 @@ fn is_colocated_jj_repository(context: &Context) -> bool {
             .is_some_and(|top_level| Path::new(&top_level).join(".jj").is_dir())
 }
 
-/// Ported from src/widgets/__tests__/GitBranch.test.ts, except the TUI and the
-/// options in `unsupported_option`.
+/// Ported from src/widgets/__tests__/GitBranch.test.ts, except the TUI.
 #[cfg(test)]
 mod tests {
     use std::fs;
@@ -184,22 +207,109 @@ mod tests {
         assert_eq!(render("", &system).as_deref(), Some("⎇ no git"));
     }
 
+    fn render_branch(options: &str, branch: &str, remote: &str) -> String {
+        let outputs = [Some("true"), Some(branch), Some(remote)];
+        render(options, &FakeSystem::new(outputs)).unwrap()
+    }
+
+    fn link(url: &str, text: &str) -> String {
+        format!("\x1b]8;;{url}\x1b\\{text}\x1b]8;;\x1b\\")
+    }
+
     #[test]
-    fn reports_options_that_are_not_supported() {
-        for (options, expected) in [
-            (r#""maxWidth":10"#, Some("maxWidth")),
-            (r#""maxWidth":0"#, None),
-            (r#""metadata":{"fishStyle":"true"}"#, Some("fishStyle")),
-            (r#""metadata":{"fishStyle":"false"}"#, None),
-            (r#""metadata":{"linkToRepo":"true"}"#, Some("linkToRepo")),
-            (r#""metadata":{"linkToGitHub":"true"}"#, Some("linkToRepo")),
+    fn links_to_the_branch_of_the_origin() {
+        const LINK: &str = r#","metadata":{"linkToRepo":"true"}"#;
+        for (remote, branch, url) in [
             (
-                r#""metadata":{"linkToRepo":"false","linkToGitHub":"true"}"#,
-                None,
+                "ssh://git@github.com/owner/repo.git",
+                "feature/issue#1",
+                "https://github.com/owner/repo/tree/feature/issue%231",
+            ),
+            (
+                "git@gitlab.com:owner/repo.git",
+                "日本",
+                "https://gitlab.com/owner/repo/tree/%E6%97%A5%E6%9C%AC",
+            ),
+            (
+                "http://git.example.lan:3000/team/app.git",
+                "main",
+                "http://git.example.lan:3000/team/app/tree/main",
             ),
         ] {
-            let item = item(&format!(r#"{{"type":"git-branch",{options}}}"#));
-            assert_eq!(GitBranch.unsupported_option(&item), expected, "{options}");
+            assert_eq!(
+                render_branch(LINK, &format!("refs/heads/{branch}"), remote),
+                link(url, &format!("⎇ {branch}"))
+            );
+        }
+        assert_eq!(
+            render_branch(LINK, "refs/heads/main", "not-a-url"),
+            "⎇ main"
+        );
+    }
+
+    #[test]
+    fn links_to_the_commit_of_a_detached_head() {
+        let remote = Some("git@github.com:owner/repo.git");
+        let system = FakeSystem::new([Some("true"), None, None, Some("ddfb2de"), remote]);
+        let options = r#","rawValue":true,"metadata":{"linkToRepo":"true","fishStyle":"true"}"#;
+        assert_eq!(
+            render(options, &system).unwrap(),
+            link("https://github.com/owner/repo/tree/ddfb2de", "(ddfb2de)")
+        );
+    }
+
+    #[test]
+    fn reads_the_older_name_of_the_link_option() {
+        let remote = "git@github.com:owner/repo.git";
+        for (metadata, expected) in [
+            (
+                r#"{"linkToGitHub":"true"}"#,
+                link("https://github.com/owner/repo/tree/main", "⎇ main"),
+            ),
+            (
+                r#"{"linkToRepo":"false","linkToGitHub":"true"}"#,
+                "⎇ main".into(),
+            ),
+        ] {
+            let options = format!(r#","metadata":{metadata}"#);
+            assert_eq!(render_branch(&options, "refs/heads/main", remote), expected);
+        }
+    }
+
+    #[test]
+    fn limits_the_width_of_the_text_but_not_of_the_link() {
+        let (branch, remote) = ("refs/heads/feature/worktree", "git@github.com:o/r.git");
+        for (options, expected) in [
+            (r#","maxWidth":10"#, "⎇ featu..."),
+            (r#","maxWidth":10,"rawValue":true"#, "feature..."),
+            (r#","maxWidth":100,"rawValue":true"#, "feature/worktree"),
+            (r#","maxWidth":0"#, "⎇ feature/worktree"),
+        ] {
+            assert_eq!(render_branch(options, branch, remote), expected);
+        }
+        let options = r#","maxWidth":10,"rawValue":true,"metadata":{"linkToRepo":"true"}"#;
+        assert_eq!(
+            render_branch(options, branch, remote),
+            link("https://github.com/o/r/tree/feature/worktree", "feature...")
+        );
+    }
+
+    #[test]
+    fn shortens_names_as_fish_does() {
+        for (branch, expected) in [
+            ("main", "m"),
+            ("feature/worktree", "f/worktree"),
+            ("fix/np/story", "f/n/story"),
+            ("🇨🇳release", "🇨🇳"),
+            ("👍🏽fix/topic", "👍🏽/topic"),
+            ("❤️health/topic", "❤️/topic"),
+            (
+                "🇨🇳release/👩‍💻tools/e\u{301}quipe/topic",
+                "🇨🇳/👩‍💻/e\u{301}/topic",
+            ),
+            ("feature/👩‍💻tools", "f/👩‍💻tools"),
+        ] {
+            assert_eq!(shorten(branch), expected);
         }
     }
 }

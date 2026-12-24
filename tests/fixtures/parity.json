@@ -215058,6 +215058,1927 @@
       "locks": []
     },
     {
+      "name": "git-branch options in branch-slash",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "2",
+              "type": "git-branch",
+              "metadata": {
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "false",
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-branch",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-branch",
+              "rawValue": true,
+              "character": "x",
+              "metadata": {
+                "fishStyle": "true",
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-branch",
+              "maxWidth": 1
+            },
+            {
+              "id": "7",
+              "type": "git-branch",
+              "maxWidth": 2
+            },
+            {
+              "id": "8",
+              "type": "git-branch",
+              "maxWidth": 3
+            },
+            {
+              "id": "9",
+              "type": "git-branch",
+              "maxWidth": 4
+            },
+            {
+              "id": "10",
+              "type": "git-branch",
+              "maxWidth": 8
+            },
+            {
+              "id": "11",
+              "type": "git-branch",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "12",
+              "type": "git-branch",
+              "maxWidth": 0
+            },
+            {
+              "id": "13",
+              "type": "git-branch",
+              "maxWidth": -1
+            },
+            {
+              "id": "14",
+              "type": "git-branch",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "15",
+              "type": "git-branch",
+              "maxWidth": 5,
+              "metadata": {
+                "fishStyle": "true",
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/branch-slash\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ feature/日本語#1\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/feature/%E6%97%A5%E6%9C%AC%E8%AA%9E%231\u001b\\⎇ feature/日本語#1\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/feature/%E6%97%A5%E6%9C%AC%E8%AA%9E%231\u001b\\⎇ feature/日本語#1\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ feature/日本語#1\u001b[39m | \u001b[38;5;96m⎇ f/日本語#1\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/feature/%E6%97%A5%E6%9C%AC%E8%AA%9E%231\u001b\\f/日本語#1\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m.\u001b[39m | \u001b[38;5;96m..\u001b[39m | \u001b[38;5;96m...\u001b[39m | \u001b[38;5;96m⎇...\u001b[39m | \u001b[38;5;96m⎇ fea...\u001b[39m | \u001b[38;5;96m⎇ feat...\u001b[39m | \u001b[38;5;96m⎇ feature/日本語#1\u001b[39m | \u001b[38;5;96m⎇ feature/日本語#1\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/feature/%E6%97%A5%E6%9C%AC%E8%AA%9E%231\u001b\\⎇ fea...\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ ...\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch options in branch-detached",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "2",
+              "type": "git-branch",
+              "metadata": {
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "false",
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-branch",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-branch",
+              "rawValue": true,
+              "character": "x",
+              "metadata": {
+                "fishStyle": "true",
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-branch",
+              "maxWidth": 1
+            },
+            {
+              "id": "7",
+              "type": "git-branch",
+              "maxWidth": 2
+            },
+            {
+              "id": "8",
+              "type": "git-branch",
+              "maxWidth": 3
+            },
+            {
+              "id": "9",
+              "type": "git-branch",
+              "maxWidth": 4
+            },
+            {
+              "id": "10",
+              "type": "git-branch",
+              "maxWidth": 8
+            },
+            {
+              "id": "11",
+              "type": "git-branch",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "12",
+              "type": "git-branch",
+              "maxWidth": 0
+            },
+            {
+              "id": "13",
+              "type": "git-branch",
+              "maxWidth": -1
+            },
+            {
+              "id": "14",
+              "type": "git-branch",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "15",
+              "type": "git-branch",
+              "maxWidth": 5,
+              "metadata": {
+                "fishStyle": "true",
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/branch-detached\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ (80fe94c)\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/80fe94c\u001b\\⎇ (80fe94c)\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/80fe94c\u001b\\⎇ (80fe94c)\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ (80fe94c)\u001b[39m | \u001b[38;5;96m⎇ (80fe94c)\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/80fe94c\u001b\\(80fe94c)\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m.\u001b[39m | \u001b[38;5;96m..\u001b[39m | \u001b[38;5;96m...\u001b[39m | \u001b[38;5;96m⎇...\u001b[39m | \u001b[38;5;96m⎇ (80...\u001b[39m | \u001b[38;5;96m⎇ (80f...\u001b[39m | \u001b[38;5;96m⎇ (80fe94c)\u001b[39m | \u001b[38;5;96m⎇ (80fe94c)\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/80fe94c\u001b\\⎇ (80...\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ ...\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch options in branch-emoji",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "2",
+              "type": "git-branch",
+              "metadata": {
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "false",
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-branch",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-branch",
+              "rawValue": true,
+              "character": "x",
+              "metadata": {
+                "fishStyle": "true",
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-branch",
+              "maxWidth": 1
+            },
+            {
+              "id": "7",
+              "type": "git-branch",
+              "maxWidth": 2
+            },
+            {
+              "id": "8",
+              "type": "git-branch",
+              "maxWidth": 3
+            },
+            {
+              "id": "9",
+              "type": "git-branch",
+              "maxWidth": 4
+            },
+            {
+              "id": "10",
+              "type": "git-branch",
+              "maxWidth": 8
+            },
+            {
+              "id": "11",
+              "type": "git-branch",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "12",
+              "type": "git-branch",
+              "maxWidth": 0
+            },
+            {
+              "id": "13",
+              "type": "git-branch",
+              "maxWidth": -1
+            },
+            {
+              "id": "14",
+              "type": "git-branch",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "15",
+              "type": "git-branch",
+              "maxWidth": 5,
+              "metadata": {
+                "fishStyle": "true",
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/branch-emoji\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ 👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/%F0%9F%91%A9%E2%80%8D%F0%9F%92%BBtools/%F0%9F%87%A8%F0%9F%87%B3x/%C3%A9(1)!%25/%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D\u001b\\⎇ 👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/%F0%9F%91%A9%E2%80%8D%F0%9F%92%BBtools/%F0%9F%87%A8%F0%9F%87%B3x/%C3%A9(1)!%25/%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D\u001b\\⎇ 👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ 👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前\u001b[39m | \u001b[38;5;96m⎇ 👩‍💻/🇨🇳/é/とても長い名前\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/%F0%9F%91%A9%E2%80%8D%F0%9F%92%BBtools/%F0%9F%87%A8%F0%9F%87%B3x/%C3%A9(1)!%25/%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D\u001b\\👩‍💻/🇨🇳/é/とても長い名前\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m.\u001b[39m | \u001b[38;5;96m..\u001b[39m | \u001b[38;5;96m...\u001b[39m | \u001b[38;5;96m⎇...\u001b[39m | \u001b[38;5;96m⎇ 👩‍💻t...\u001b[39m | \u001b[38;5;96m⎇ 👩‍💻to...\u001b[39m | \u001b[38;5;96m⎇ 👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前\u001b[39m | \u001b[38;5;96m⎇ 👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/%F0%9F%91%A9%E2%80%8D%F0%9F%92%BBtools/%F0%9F%87%A8%F0%9F%87%B3x/%C3%A9(1)!%25/%E3%81%A8%E3%81%A6%E3%82%82%E9%95%B7%E3%81%84%E5%90%8D%E5%89%8D\u001b\\⎇ 👩‍💻t...\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ ...\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch options in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "2",
+              "type": "git-branch",
+              "metadata": {
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "false",
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-branch",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-branch",
+              "rawValue": true,
+              "character": "x",
+              "metadata": {
+                "fishStyle": "true",
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-branch",
+              "maxWidth": 1
+            },
+            {
+              "id": "7",
+              "type": "git-branch",
+              "maxWidth": 2
+            },
+            {
+              "id": "8",
+              "type": "git-branch",
+              "maxWidth": 3
+            },
+            {
+              "id": "9",
+              "type": "git-branch",
+              "maxWidth": 4
+            },
+            {
+              "id": "10",
+              "type": "git-branch",
+              "maxWidth": 8
+            },
+            {
+              "id": "11",
+              "type": "git-branch",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "12",
+              "type": "git-branch",
+              "maxWidth": 0
+            },
+            {
+              "id": "13",
+              "type": "git-branch",
+              "maxWidth": -1
+            },
+            {
+              "id": "14",
+              "type": "git-branch",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "15",
+              "type": "git-branch",
+              "maxWidth": 5,
+              "metadata": {
+                "fishStyle": "true",
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ m\u001b[39m | \u001b[38;5;96mm\u001b[39m | \u001b[38;5;96m.\u001b[39m | \u001b[38;5;96m..\u001b[39m | \u001b[38;5;96m...\u001b[39m | \u001b[38;5;96m⎇...\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch options in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "2",
+              "type": "git-branch",
+              "metadata": {
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "false",
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-branch",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-branch",
+              "rawValue": true,
+              "character": "x",
+              "metadata": {
+                "fishStyle": "true",
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-branch",
+              "maxWidth": 1
+            },
+            {
+              "id": "7",
+              "type": "git-branch",
+              "maxWidth": 2
+            },
+            {
+              "id": "8",
+              "type": "git-branch",
+              "maxWidth": 3
+            },
+            {
+              "id": "9",
+              "type": "git-branch",
+              "maxWidth": 4
+            },
+            {
+              "id": "10",
+              "type": "git-branch",
+              "maxWidth": 8
+            },
+            {
+              "id": "11",
+              "type": "git-branch",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "12",
+              "type": "git-branch",
+              "maxWidth": 0
+            },
+            {
+              "id": "13",
+              "type": "git-branch",
+              "maxWidth": -1
+            },
+            {
+              "id": "14",
+              "type": "git-branch",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "15",
+              "type": "git-branch",
+              "maxWidth": 5,
+              "metadata": {
+                "fishStyle": "true",
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96mx no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m | \u001b[38;5;96m⎇ no git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch options in remotes-both",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch"
+            },
+            {
+              "id": "1",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "2",
+              "type": "git-branch",
+              "metadata": {
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "false",
+                "linkToGitHub": "true"
+              }
+            },
+            {
+              "id": "4",
+              "type": "git-branch",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "5",
+              "type": "git-branch",
+              "rawValue": true,
+              "character": "x",
+              "metadata": {
+                "fishStyle": "true",
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "6",
+              "type": "git-branch",
+              "maxWidth": 1
+            },
+            {
+              "id": "7",
+              "type": "git-branch",
+              "maxWidth": 2
+            },
+            {
+              "id": "8",
+              "type": "git-branch",
+              "maxWidth": 3
+            },
+            {
+              "id": "9",
+              "type": "git-branch",
+              "maxWidth": 4
+            },
+            {
+              "id": "10",
+              "type": "git-branch",
+              "maxWidth": 8
+            },
+            {
+              "id": "11",
+              "type": "git-branch",
+              "maxWidth": 9.5
+            },
+            {
+              "id": "12",
+              "type": "git-branch",
+              "maxWidth": 0
+            },
+            {
+              "id": "13",
+              "type": "git-branch",
+              "maxWidth": -1
+            },
+            {
+              "id": "14",
+              "type": "git-branch",
+              "maxWidth": 8,
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            },
+            {
+              "id": "15",
+              "type": "git-branch",
+              "maxWidth": 5,
+              "metadata": {
+                "fishStyle": "true",
+                "hide": "no-git"
+              }
+            }
+          ]
+        ],
+        "defaultSeparator": "|"
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/main\u001b\\⎇ main\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/main\u001b\\⎇ main\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ m\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/main\u001b\\m\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m.\u001b[39m | \u001b[38;5;96m..\u001b[39m | \u001b[38;5;96m...\u001b[39m | \u001b[38;5;96m⎇...\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m⎇ main\u001b[39m | \u001b[38;5;96m\u001b]8;;https://github.com/me/repo/tree/main\u001b\\⎇ main\u001b]8;;\u001b\\\u001b[39m | \u001b[38;5;96m⎇ m\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-1",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-2",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-2\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/Owner/Repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-3",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-3\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;http://git.example.lan:3000/team/app/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-4",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-4\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://git.example.com/team/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-5",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-5\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://GitHub.com/~me/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-6",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-6\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-7",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-7\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://xn--r8jz45g.jp/%E6%89%80%E6%9C%89%E8%80%85/%E3%83%AA%E3%83%9D/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-8",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-8\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://%E4%BE%8B%E3%81%88.jp/%E6%89%80%E6%9C%89%E8%80%85/%E3%83%AA%E3%83%9D/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-9",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-9\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://xn--fa-hia.de/a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-10",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-10\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/b/d/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-11",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-11\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-12",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-12\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/a\\b/c%20d/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-13",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-13\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://https/github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-14",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-14\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-15",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-15\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://127.0.0.1/a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-16",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-16\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://[::1]:8080/a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-17",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-17\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://[::1]/a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-18",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-18\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-19",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-19\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://hoast/a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-20",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-20\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-21",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-21\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-22",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-22\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-23",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-23\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/a%22b%3Cc%3E%60%7Bd%7D%5E|'/e/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-24",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-24\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/a%22b%3Cc%3E%60%7Bd%7D%5E|'/e/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-25",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-25\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-26",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-26\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https:///a/b/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-27",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-27\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://a_b.com/o/r/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-28",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-28\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/%zz/%E6%97%A5%E6%9C%AC%20%E8%AA%9E/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-29",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-29\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-30",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-30\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-31",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-31\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://ssh/a/b/c/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-32",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-32\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/ab/c/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-33",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-33\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-34",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-34\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-35",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-35\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-36",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-36\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-37",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-37\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-38",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-38\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://a/b@c/d/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-39",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-39\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://a@/b/c/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-40",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-40\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-41",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-41\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-42",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-42\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://host/srv/git/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-43",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-43\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-44",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-44\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-45",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-45\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-46",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-46\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-47",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-47\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-48",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-48\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-49",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-49\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-50",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-50\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo.git/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-51",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-51\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m⎇ unborn\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-52",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-52\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;https://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-branch link in remote-url-53",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-branch",
+              "metadata": {
+                "linkToRepo": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remote-url-53\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;96m\u001b]8;;http://github.com/owner/repo/tree/unborn\u001b\\⎇ unborn\u001b]8;;\u001b\\\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "claude-account-email without a login",
       "settings": {
         "version": 4,
