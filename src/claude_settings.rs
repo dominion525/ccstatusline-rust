@@ -83,10 +83,10 @@ pub fn auto_compact(status: &StatusJson, system: &dyn System) -> AutoCompact {
             return found;
         }
     }
-    // Where older versions kept it
+    // Where older versions kept it. Claude Code's own file has no limit in size.
     found.is_enabled = found
         .is_enabled
-        .or_else(|| enabled(&read(&state_path(system)?)?));
+        .or_else(|| enabled(&json::parse(&node::read_text(&state_path(system)?)?).ok()?));
     found
 }
 
@@ -260,6 +260,9 @@ mod tests {
         assert_eq!(setup.auto_compact(), (Some(false), None));
         let setup = Setup::new(&[(OLD, DISABLED), (USER, r#"{"autoCompactEnabled":true}"#)]);
         assert_eq!(setup.auto_compact(), (Some(true), None));
+        let padding = " ".repeat(repository_file::MAX_BYTES as usize);
+        let setup = Setup::new(&[(OLD, &(DISABLED.to_owned() + &padding))]);
+        assert_eq!(setup.auto_compact(), (Some(false), None));
     }
 
     #[test]

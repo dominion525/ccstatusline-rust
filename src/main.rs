@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use ccstatusline_rust::git_review;
+use ccstatusline_rust::node;
 use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
@@ -72,7 +73,10 @@ fn settings_path() -> Result<PathBuf, String> {
         if arg == "--config" {
             return match args.next() {
                 Some(path) if !path.is_empty() && !path.to_string_lossy().starts_with("--") => {
-                    Ok(path.into())
+                    // Without the `..` that would lead elsewhere once a missing
+                    // directory before it is made
+                    let current = std::env::current_dir().unwrap_or_default();
+                    Ok(node::resolve(&current, path))
                 }
                 _ => Err("--config requires a file path argument".into()),
             };

@@ -11,7 +11,7 @@ use sha2::{Digest, Sha256};
 
 /// `path.resolve(base, path)`: absolute, with `.` and `..` folded without
 /// looking at the file system.
-pub fn resolve(base: &Path, path: &str) -> PathBuf {
+pub fn resolve(base: &Path, path: impl AsRef<Path>) -> PathBuf {
     let mut resolved = PathBuf::new();
     for component in base.join(path).components() {
         match component {

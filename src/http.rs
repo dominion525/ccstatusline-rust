@@ -5,6 +5,7 @@ use std::time::Duration;
 use ureq::Agent;
 use ureq::Proxy;
 use ureq::config::AutoHeaderValue;
+use url::Url;
 
 pub struct Request<'a> {
     pub url: &'a str,
@@ -25,7 +26,8 @@ pub struct Response {
 /// The response, whatever its status, or `None` when none came in time.
 pub fn get(request: &Request) -> Option<Response> {
     let proxy = match request.proxy {
-        Some(url) => Some(Proxy::new(url).ok()?),
+        // Which encodes what ureq rejects in a password, as Node does
+        Some(url) => Some(Proxy::new(Url::parse(url).ok()?.as_str()).ok()?),
         None => None,
     };
     let agent: Agent = Agent::config_builder()
@@ -133,16 +135,25 @@ mod tests {
 
     #[test]
     fn asks_the_proxy_for_a_tunnel() {
-        let (proxy, server) = serve(Some("HTTP/1.1 502 No\r\nContent-Length: 0\r\n\r\n"));
-        let proxy = proxy.replace("http://", "http://user:p%40ss@");
-        let request = request("https://host.invalid/path", Some(&proxy));
-        assert_eq!(get(&request), None);
-        let received = server.join().unwrap();
-        assert!(received.starts_with("CONNECT host.invalid:443 HTTP/1.1\r\n"));
-        // user:p@ss
-        assert!(received.contains("\r\nProxy-Authorization: Basic dXNlcjpwQHNz\r\n"));
-        // The token is for the host only
-        assert!(!received.contains("Bearer"));
+        for (password, encoded) in [
+            // user:p@ss
+            ("p%40ss", "dXNlcjpwQHNz"),
+            // user:p^|{s
+            ("p^|{s", "dXNlcjpwXnx7cw=="),
+        ] {
+            let (proxy, server) = serve(Some("HTTP/1.1 502 No\r\nContent-Length: 0\r\n\r\n"));
+            let proxy = proxy.replace("http://", &format!("http://user:{password}@"));
+            let request = request("https://host.invalid/path", Some(&proxy));
+            assert_eq!(get(&request), None);
+            // Not to wait for a connection that never comes
+            let _ = std::net::TcpStream::connect(proxy.rsplit('@').next().unwrap());
+            let received = server.join().unwrap();
+            assert!(received.starts_with("CONNECT host.invalid:443 HTTP/1.1\r\n"));
+            let header = format!("\r\nProxy-Authorization: Basic {encoded}\r\n");
+            assert!(received.contains(&header), "{password}");
+            // The token is for the host only
+            assert!(!received.contains("Bearer"));
+        }
     }
 
     #[test]

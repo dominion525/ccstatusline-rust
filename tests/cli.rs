@@ -26,13 +26,28 @@ fn reads_the_default_settings_file() {
     fs::create_dir_all(&config).unwrap();
     fs::write(
         config.join("settings.json"),
-        r#"{"version":4,"lines":[[{"type":"version"}]]}"#,
+        r#"{"version":4,"lines":[[{"id":"1","type":"version"}]]}"#,
     )
     .unwrap();
 
     let output = run(&[], &home);
     fs::remove_dir_all(&home).unwrap();
     assert!(output.status.success());
+    assert_eq!(output.stdout, b"\x1b[0m\x1b[38;5;59mv1\x1b[39m\n");
+}
+
+#[test]
+fn keeps_the_settings_behind_a_missing_directory() {
+    let home = std::env::temp_dir().join(format!("ccstatusline-rust-dots-{}", std::process::id()));
+    fs::create_dir_all(&home).unwrap();
+    let settings = r#"{"version":4,"lines":[[{"id":"1","type":"version"}]]}"#;
+    fs::write(home.join("settings.json"), settings).unwrap();
+    let path = home.join("missing/../settings.json");
+
+    let output = run(&["--config", path.to_str().unwrap()], &home);
+    let left = fs::read_to_string(home.join("settings.json")).unwrap();
+    fs::remove_dir_all(&home).unwrap();
+    assert_eq!(left, settings);
     assert_eq!(output.stdout, b"\x1b[0m\x1b[38;5;59mv1\x1b[39m\n");
 }
 
@@ -44,10 +59,6 @@ fn reports_errors_on_stderr_only() {
         (
             &["--config", "--hook"],
             "--config requires a file path argument",
-        ),
-        (
-            &["--config", "/nonexistent/settings.json"],
-            "Failed to read /nonexistent/settings.json",
         ),
     ] {
         let output = run(args, missing);

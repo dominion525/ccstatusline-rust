@@ -110,7 +110,8 @@ fn profile_service(system: &dyn System) -> Result<Option<String>, Error> {
     if directory.is_empty() {
         return Ok(None);
     }
-    if !directory.chars().all(is_surely_composed) {
+    // Elsewhere, the name only tells one profile from another
+    if system.is_macos() && !directory.chars().all(is_surely_composed) {
         return Err(Error::UnsupportedConfigDir);
     }
     let suffix = node::sha256_hex(&directory, 8);
@@ -468,6 +469,7 @@ mod tests {
     fn names_the_service_after_the_variables() {
         let service = |variables: &[(&'static str, &str)]| {
             let mut system = FakeSystem::new([]);
+            system.set_macos("user");
             for (name, value) in variables {
                 system.set_env(name, value);
             }
@@ -503,6 +505,10 @@ mod tests {
             service(&[("CLAUDE_CONFIG_DIR", "/カ\u{3099}")]),
             Err(Error::UnsupportedConfigDir)
         );
+        // There is no keychain to ask
+        let mut elsewhere = FakeSystem::new([]);
+        elsewhere.set_env("CLAUDE_CONFIG_DIR", "/カ\u{3099}");
+        assert!(profile_service(&elsewhere).is_ok());
     }
 
     #[test]
