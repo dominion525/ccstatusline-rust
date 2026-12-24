@@ -1,7 +1,9 @@
 //! What Node's `path`, `fs` and `crypto` modules return, where file names and
 //! contents shared with the original depend on it.
 
+use std::collections::hash_map::RandomState;
 use std::fs;
+use std::hash::{BuildHasher, Hasher};
 use std::path::{Component, Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
@@ -34,6 +36,12 @@ pub fn mtime_ms(path: &Path) -> Option<f64> {
 /// `fs.readFileSync(path, 'utf8')`.
 pub fn read_text(path: &Path) -> Option<String> {
     Some(String::from_utf8_lossy(&fs::read(path).ok()?).into_owned())
+}
+
+/// 16 random digits.
+pub fn random_hex() -> String {
+    // The standard library seeds its hash maps with random numbers
+    format!("{:016x}", RandomState::new().build_hasher().finish())
 }
 
 /// The first digits of the text's SHA-256 in hexadecimal.

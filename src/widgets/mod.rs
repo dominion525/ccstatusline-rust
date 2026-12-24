@@ -7,6 +7,7 @@ mod cache_misses;
 mod cache_tokens;
 mod claude_features;
 mod claude_session;
+pub mod claude_status;
 mod claude_worktree;
 mod compaction_counter;
 mod context_usage;
@@ -142,6 +143,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "remote-control-status" => Some(&claude_features::RemoteControlStatus),
         "sandbox-status" => Some(&claude_features::SandboxStatus),
         "claude-account-email" => Some(&claude_session::AccountEmail),
+        "claude-status" => Some(&claude_status::ClaudeStatus),
         "session-name" => Some(&claude_session::SessionName),
         "session-cost" => Some(&session_cost::SessionCost),
         "session-cost-rate" => Some(&session_cost::SessionCostRate),
@@ -185,7 +187,6 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "claude-status",
     "git-pr",
 ];
 
@@ -389,6 +390,7 @@ mod tests {
             "thinking-effort",
             "compaction-counter",
             "claude-account-email",
+            "claude-status",
             "session-name",
             "custom-command",
             "custom-symbol",

@@ -27,7 +27,7 @@ pub enum Reply {
 }
 
 pub fn ask(system: &dyn System, url: &str, access_token: &str) -> Reply {
-    let proxy = proxy_url(system);
+    let proxy = proxy_url(system, HOST);
     let response = system.http_get(&Request {
         url,
         headers: &[
@@ -61,11 +61,12 @@ fn retry_after_seconds(value: &str, now_ms: f64) -> Option<f64> {
     (seconds > 0.0).then_some(seconds)
 }
 
-fn proxy_url(system: &dyn System) -> Option<String> {
+/// The proxy the environment names for requests to the host.
+pub fn proxy_url(system: &dyn System, host: &str) -> Option<String> {
     let url = system.env("HTTPS_PROXY")?;
     let url = js::trim(&url);
     let exclusions = [system.env("NO_PROXY"), system.env("no_proxy")];
-    if url.is_empty() || exclusions.iter().flatten().any(|list| excludes_host(list)) {
+    if url.is_empty() || exclusions.iter().flatten().any(|list| excludes(list, host)) {
         return None;
     }
     let is_scheme = |scheme: &str| {
@@ -82,8 +83,8 @@ fn proxy_url(system: &dyn System) -> Option<String> {
     })
 }
 
-/// Whether a NO_PROXY list has the API's host or a domain it is in.
-fn excludes_host(list: &str) -> bool {
+/// Whether a NO_PROXY list has the host or a domain it is in.
+fn excludes(list: &str, host: &str) -> bool {
     list.split(|c| c == ',' || js::is_whitespace(c))
         .any(|entry| {
             let entry = entry.to_ascii_lowercase();
@@ -99,7 +100,7 @@ fn excludes_host(list: &str) -> bool {
                 .strip_prefix("*.")
                 .or_else(|| domain.strip_prefix('.'))
                 .unwrap_or(domain);
-            let subdomain = HOST.strip_suffix(domain);
+            let subdomain = host.strip_suffix(domain);
             !domain.is_empty() && subdomain.is_some_and(|sub| sub.is_empty() || sub.ends_with('.'))
         })
 }
@@ -277,7 +278,7 @@ mod tests {
         for (name, value) in variables {
             system.set_env(name, value);
         }
-        proxy_url(&system)
+        proxy_url(&system, HOST)
     }
 
     #[test]

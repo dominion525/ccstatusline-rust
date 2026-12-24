@@ -1260,6 +1260,41 @@ add_usage 'claude-account-email beside the usage, of a login in the keychain', [
 add_usage 'claude-account-email beside the spending of today', [[email, sep, extra.('today')]], files: { **extra_cache.(0, **on_extra), **account, **own_email.(known), **daily.('account:a': spend_record.(5990, 10_000)) }
 add_power.call 'claude-account-email', [[email, version]], columns: 60
 
+# Whether Claude is up, from the cache of its status page
+claude = ->(**metadata) { { type: 'claude-status', metadata: metadata.transform_values(&:to_s) } }
+strip = claude.(history: true)
+status_lines = [[claude.(), sep, version], [claude.().merge(rawValue: true)], [claude.(label: 'C ')], [claude.(linkToStatusPage: true)], [strip, sep, version], [strip.merge(rawValue: true)],
+                [claude.(history: true, linkToStatusPage: true, label: 'C ')], [strip.merge(color: 'red', backgroundColor: 'bgBlue', bold: true)], [strip.merge(dim: true)], *[5, 12, 14].map { |maxWidth| [strip.merge(maxWidth:), version] }]
+plain_lines = status_lines.first(4)
+incident = ->(impact, from, to = nil) { %({"impact":"#{impact}","startMs":#{ms.(-from)},"endMs":#{to ? ms.(-to) : 'null'}}) }
+page = lambda do |indicator, incidents = nil, age: 10, queried: true, **rest|
+  { '.cache/ccstatusline/claude-status.json' => file(%({"fetchedAt":#{ms.(-age)},"indicator":#{JSON.generate(indicator)},"incidents":#{incidents ? "[#{incidents.join(',')}]" : 'null'},"incidentsQueried":#{queried}}), **rest) }
+end
+hour = 3600
+seen = [incident.('minor', 13 * hour, 8 * hour), incident.('major', 4 * hour), incident.('critical', 40 * hour, 39 * hour), incident.('minor', 41 * hour, 32 * hour)]
+['none', 'minor', 'major', 'critical', 'maintenance', 'strange', '', "a\e[31mb 日本", nil].each { |indicator| add_usage "claude-status #{indicator.inspect}", status_lines, files: page.(indicator, seen) }
+[0, 1, 3].each { |colorLevel| %w[none major critical maintenance].each { |indicator| add_usage "claude-status #{indicator} at color level #{colorLevel}", status_lines, files: page.(indicator, seen), colorLevel: } }
+add_usage 'claude-status overridden', status_lines, files: page.('minor', seen), overrideForegroundColor: 'green', overrideBackgroundColor: 'bgBlue', globalBold: true
+add_usage 'claude-status in a gradient', status_lines, files: page.('minor', seen), overrideForegroundColor: 'gradient:ff0000,0000ff', defaultPadding: ' '
+{ 'no incidents' => [], 'an incident ahead' => [incident.('major', -hour)], 'an old incident' => [incident.('major', 99 * hour, 49 * hour)], 'an endless incident' => [incident.('critical', 99 * hour)], 'an incident that ended before it began' => [incident.('major', hour, 9 * hour)],
+  'an unknown impact' => [incident.('none', hour)], 'an incident without an end' => ['{"impact":"minor","startMs":1}'], 'an incident that is no object' => ['["minor",1,2]'], 'an incident with more' => ['{"impact":"minor","startMs":1,"endMs":null,"x":1}'] }.each { |name, incidents| add_usage "claude-status with #{name}", status_lines.first(6), files: page.('none', incidents) }
+[200, 400, 3000, 4000, -200, -400, -4000].each { |age| add_usage "claude-status of #{age} seconds ago", status_lines.first(6), files: page.('minor', seen, age:) }
+add_usage 'claude-status without incidents asked for', status_lines.first(6), files: page.('minor', queried: false)
+add_usage 'claude-status without incidents needed', plain_lines, files: page.('minor', queried: false)
+add_usage 'claude-status with the page out of reach', status_lines
+['{', '[]', '{}', '{"fetchedAt":"x","incidentsQueried":true}'].each { |content| add_usage "claude-status from a cache of #{content}", plain_lines, files: { '.cache/ccstatusline/claude-status.json' => file(content) } }
+[0, 20, 60, -20, -60].each do |age|
+  add_usage "claude-status #{age} seconds after a failure", plain_lines, files: { **page.('minor', age: 400), '.cache/ccstatusline/claude-status.lock' => file('old', age) }
+  add_usage "claude-status asked for #{age} seconds ago", plain_lines, files: { **page.('minor', age: 400), '.cache/ccstatusline/claude-status.inflight/x' => file('', age) }
+end
+add_usage 'claude-status asked for by a file', plain_lines, files: { '.cache/ccstatusline/claude-status.inflight' => file('') }
+%w[none major].each do |indicator|
+  on_page = { input: { version: '1' }, files: page.(indicator, seen), env: { 'COLUMNS' => '60' } }
+  add "powerline claude-status #{indicator}", status_lines, **on_page, powerline: { enabled: true }
+  add "powerline claude-status #{indicator}, in a theme", status_lines, **on_page, powerline: { enabled: true, theme: 'nord', autoAlign: true }
+  add "powerline claude-status #{indicator}, overridden", status_lines, **on_page, powerline: { enabled: true }, overrideForegroundColor: 'gradient:ff0000,0000ff', globalBold: true
+end
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }

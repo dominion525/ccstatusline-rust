@@ -7,6 +7,7 @@ use crate::Error;
 use crate::claude_settings;
 use crate::custom_command::{Outcome, Request, Results};
 use crate::git::Git;
+use crate::service_status::{self, ServiceStatus};
 use crate::settings::Settings;
 use crate::status::StatusJson;
 use crate::system::System;
@@ -15,7 +16,7 @@ use crate::transcript::{self, Compactions, SpeedLog, TokenMetrics, Transcript, W
 use crate::usage::{self, Usage};
 use crate::usage_account;
 use crate::usage_cache::{self, Login};
-use crate::widgets::speed;
+use crate::widgets::{claude_status, speed};
 
 pub struct Context<'a> {
     pub status: &'a StatusJson,
@@ -28,6 +29,8 @@ pub struct Context<'a> {
     pub usage: Option<Usage>,
     /// The email address of the account, if a widget shows it and it is known.
     pub account_email: Option<String>,
+    /// Whether Claude is up, if a widget shows it and it is known.
+    pub service_status: Option<ServiceStatus>,
     transcript: OnceCell<Option<Transcript>>,
     terminal_columns: OnceCell<Option<usize>>,
     command_results: RefCell<Results>,
@@ -49,6 +52,7 @@ impl<'a> Context<'a> {
             git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
             usage: usage::load(settings, status, system, &login)?,
             account_email: account_email(settings, system, &login)?,
+            service_status: service_status(settings, system),
             transcript: OnceCell::new(),
             terminal_columns: OnceCell::new(),
             command_results: RefCell::default(),
@@ -115,4 +119,11 @@ fn account_email(
         Some(login) => usage_account::look_up_email(system, login),
         None => claude_settings::last_login_email(system),
     })
+}
+
+fn service_status(settings: &Settings, system: &dyn System) -> Option<ServiceStatus> {
+    let items = settings.lines.iter().flatten();
+    let mut items = items.filter(|item| item.kind == "claude-status").peekable();
+    items.peek()?;
+    service_status::load(system, items.any(claude_status::shows_history))
 }

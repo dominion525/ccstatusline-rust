@@ -1,9 +1,7 @@
 //! Which account a login is to. Claude Code gets new tokens a few times a day,
 //! while the account stays the same.
 
-use std::collections::hash_map::RandomState;
 use std::fs;
-use std::hash::{BuildHasher, Hasher};
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
@@ -275,9 +273,7 @@ impl<'a> Lookup<'a> {
         if is_stale {
             let _ = fs::remove_file(&path);
         }
-        // The standard library seeds its hash maps with random numbers
-        let random = || RandomState::new().build_hasher().finish();
-        let owner = format!("{:016x}{:016x}", random(), random());
+        let owner = node::random_hex() + &node::random_hex();
         let lease = format!(
             r#"{{"owner":"{owner}","expiresAt":{}}}"#,
             json::number(now + BACKOFF)
