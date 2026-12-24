@@ -12395,6 +12395,2110 @@
       "locks": []
     },
     {
+      "name": "cache misses reported",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"warm\":true,\"caching_observed\":true,\"ttl\":\"1h\",\"expires_at\":\"{now+3000}\",\"expected_rebuilds\":1,\"hit_ratio\":0.91,\"cache_write_tokens\":352000,\"miss_causes\":{\"tools_changed\":2},\"recache_tokens_if_cold\":45000,\"requests\":14,\"misses\":2,\"miss_recache_tokens\":310200,\"last_miss_at\":\"{now-210}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":2,\"tools_removed\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 2/14\u001b[39m\n\u001b[0m\u001b[38;5;178mMisses: 2/14\u001b[39m\n\u001b[0m\u001b[38;5;178mLast miss: 3m ago, tools changed (+2)\u001b[39m\n\u001b[0m\u001b[38;5;178mLast miss: 3m ago, tools changed (+2)\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 310.2k\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 310.2k\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses with {\"rawValue\":true}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "rawValue": true
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "rawValue": true
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"requests\":14,\"misses\":2,\"miss_recache_tokens\":310200,\"last_miss_at\":\"{now-210}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":2,\"tools_removed\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178m2/14\u001b[39m\n\u001b[0m\u001b[38;5;178m3m ago, tools changed (+2)\u001b[39m\n\u001b[0m\u001b[38;5;178m310.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses with {\"metadata\":{\"label\":\"M \"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "label": "M "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "label": "M "
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "label": "M "
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"requests\":14,\"misses\":2,\"miss_recache_tokens\":310200,\"last_miss_at\":\"{now-210}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":2,\"tools_removed\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mM 2/14\u001b[39m\n\u001b[0m\u001b[38;5;178mM 3m ago, tools changed (+2)\u001b[39m\n\u001b[0m\u001b[38;5;178mM 310.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses with {\"numberFormat\":{\"style\":\"compact\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "numberFormat": {
+                "style": "compact"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"requests\":14,\"misses\":2,\"miss_recache_tokens\":310200,\"last_miss_at\":\"{now-210}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":2,\"tools_removed\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 2/14\u001b[39m\n\u001b[0m\u001b[38;5;178mLast miss: 3m ago, tools changed (+2)\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 310.2k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses with {\"numberFormat\":{\"style\":\"whole\"}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "numberFormat": {
+                "style": "whole"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"requests\":14,\"misses\":2,\"miss_recache_tokens\":310200,\"last_miss_at\":\"{now-210}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":2,\"tools_removed\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 2/14\u001b[39m\n\u001b[0m\u001b[38;5;178mLast miss: 3m ago, tools changed (+2)\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 310k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses with {\"numberFormat\":{\"decimals\":3}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "numberFormat": {
+                "decimals": 3
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"requests\":14,\"misses\":2,\"miss_recache_tokens\":310200,\"last_miss_at\":\"{now-210}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":2,\"tools_removed\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 2/14\u001b[39m\n\u001b[0m\u001b[38;5;178mLast miss: 3m ago, tools changed (+2)\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 310.200k\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses without any",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"requests\":6,\"misses\":0,\"miss_recache_tokens\":0,\"last_miss_at\":null,\"last_miss_cause\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 0/6\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":null,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":[],\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of 5",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":5,\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of \"x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":\"x\",\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":2}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":2},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 2\u001b[39m\n\u001b[0m\u001b[38;5;178mMisses: 2\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"requests\":14}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"requests\":14},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"miss_recache_tokens\":5}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"miss_recache_tokens\":5},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMiss recache: 5\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 5\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":\"2\",\"requests\":\" 14 \"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":\"2\",\"requests\":\" 14 \"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 2/14\u001b[39m\n\u001b[0m\u001b[38;5;178mMisses: 2/14\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":2,\"requests\":\"many\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":2,\"requests\":\"many\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 2\u001b[39m\n\u001b[0m\u001b[38;5;178mMisses: 2\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":\"x\",\"requests\":14,\"miss_recache_tokens\":7}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":\"x\",\"requests\":14,\"miss_recache_tokens\":7},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMiss recache: 7\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 7\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":true}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":true},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":[],\"miss_recache_tokens\":{}}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":[],\"miss_recache_tokens\":{}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":0.5,\"requests\":1.25}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":0.5,\"requests\":1.25},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 0.5/1.25\u001b[39m\n\u001b[0m\u001b[38;5;178mMisses: 0.5/1.25\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":-1,\"requests\":-2,\"miss_recache_tokens\":-1500}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":-1,\"requests\":-2,\"miss_recache_tokens\":-1500},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: -1/-2\u001b[39m\n\u001b[0m\u001b[38;5;178mMisses: -1/-2\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: -1500\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: -1500\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":0}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":0},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 0\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses of {\"misses\":0,\"miss_recache_tokens\":9}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"misses\":0,\"miss_recache_tokens\":9},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mMisses: 0\u001b[39m\n\u001b[0m\u001b[38;5;178mMiss recache: 9\u001b[39m\n\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses -60 seconds ago",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now+60}\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses 30 seconds ago",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses 90 seconds ago",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-90}\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: 1m ago, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses 3630 seconds ago",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-3630}\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: 1h ago, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses 7320 seconds ago",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-7320}\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: 2h2m ago, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses 90030 seconds ago",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-90030}\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: 1d1h ago, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses 180090 seconds ago",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-180090}\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: 2d2h1m ago, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses at \"x\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"x\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses at true",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "cache-misses"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-misses",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens"
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "cache-miss-tokens",
+              "metadata": {
+                "hide": "zero"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "version"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":true},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;59mv1\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":null},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by []",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":[]},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by 5",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":5},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by \"tools_changed\"",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":\"tools_changed\"},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[]}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[]}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":null}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":null}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":\"tools_changed\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":\"tools_changed\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"tools_changed\",5]}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\",5]}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, cause unknown\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"tools_changed\"]}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"]}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, tools changed\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"tools_changed\"],\"tools_added\":1,\"tools_removed\":3}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":1,\"tools_removed\":3}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, tools changed (+1, −3)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"tools_changed\"],\"tools_added\":0,\"tools_removed\":3}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":0,\"tools_removed\":3}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, tools changed (−3)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"tools_changed\"],\"tools_added\":-1,\"tools_removed\":\"2.5\"}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":-1,\"tools_removed\":\"2.5\"}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, tools changed (+-1, −2.5)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"tools_changed\"],\"tools_added\":\"x\",\"tools_removed\":null}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"tools_changed\"],\"tools_added\":\"x\",\"tools_removed\":null}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, tools changed\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"system_prompt_changed\"]}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"system_prompt_changed\"]}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, system prompt changed\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"system_prompt_changed\"],\"system_char_delta\":120}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"system_prompt_changed\"],\"system_char_delta\":120}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, system prompt changed (+120 chars)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"system_prompt_changed\"],\"system_char_delta\":-120.5}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"system_prompt_changed\"],\"system_char_delta\":-120.5}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, system prompt changed (−120.5 chars)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"system_prompt_changed\"],\"system_char_delta\":0}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"system_prompt_changed\"],\"system_char_delta\":0}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, system prompt changed\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"ttl_expired_5m\",\"system_prompt_changed\",\"likely_server_side\",\"ttl_expired_1h\"],\"tools_added\":5}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"ttl_expired_5m\",\"system_prompt_changed\",\"likely_server_side\",\"ttl_expired_1h\"],\"tools_added\":5}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, 5m TTL expired, system prompt changed, likely server side, 1h TTL expired\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "cache misses caused by {\"causes\":[\"ttl_expired_\",\"ttl_expired\",\"a__b\",\"\",\"日本_語\",\"ttl_expired_a\\nb\"]}",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "last-cache-miss"
+            }
+          ]
+        ]
+      },
+      "input": "{\"prompt_cache\":{\"last_miss_at\":\"{now-30}\",\"last_miss_cause\":{\"causes\":[\"ttl_expired_\",\"ttl_expired\",\"a__b\",\"\",\"日本_語\",\"ttl_expired_a\\nb\"]}},\"version\":\"1\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;178mLast miss: just now, ttl expired , ttl expired, a  b, , 日本 語, ttl expired a\nb\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "context displays of 0",
       "settings": {
         "version": 4,

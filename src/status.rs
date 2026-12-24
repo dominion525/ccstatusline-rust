@@ -27,6 +27,39 @@ pub struct StatusJson {
     cost: Option<Cost>,
     #[serde(default, deserialize_with = "nullable_object")]
     worktree: Option<Worktree>,
+    #[serde(default, deserialize_with = "tolerant_object")]
+    pub prompt_cache: Option<PromptCache>,
+}
+
+/// What Claude Code says of the main conversation's prompt cache. The original
+/// ignores any of it that has an unknown form, instead of the whole status.
+#[derive(Debug, Deserialize)]
+pub struct PromptCache {
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub requests: Option<f64>,
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub misses: Option<f64>,
+    /// What the misses wrote to the cache.
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub miss_recache_tokens: Option<f64>,
+    /// In seconds since the Unix epoch.
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub last_miss_at: Option<f64>,
+    #[serde(default, deserialize_with = "tolerant_object")]
+    pub last_miss_cause: Option<MissCause>,
+}
+
+/// The likely causes of a cache miss, and by how much some things changed.
+#[derive(Debug, Deserialize)]
+pub struct MissCause {
+    #[serde(default, deserialize_with = "tolerant")]
+    pub causes: Vec<String>,
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub tools_added: Option<f64>,
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub tools_removed: Option<f64>,
+    #[serde(default, deserialize_with = "tolerant_number")]
+    pub system_char_delta: Option<f64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -272,6 +305,30 @@ where
         .map(|object| serde_json::from_value(Value::Object(object)))
         .transpose()
         .map_err(D::Error::custom)
+}
+
+/// The default for a value of another type.
+fn tolerant<'de, D, T>(deserializer: D) -> Result<T, D::Error>
+where
+    D: Deserializer<'de>,
+    T: DeserializeOwned + Default,
+{
+    let value = Value::deserialize(deserializer)?;
+    Ok(serde_json::from_value(value).unwrap_or_default())
+}
+
+fn tolerant_number<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<f64>, D::Error> {
+    let number: Option<CoercedNumber> = tolerant(deserializer)?;
+    Ok(number.map(|CoercedNumber(number)| number))
+}
+
+fn tolerant_object<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: DeserializeOwned,
+{
+    let value = Value::deserialize(deserializer)?;
+    Ok(nullable_object(value).unwrap_or_default())
 }
 
 impl StatusJson {

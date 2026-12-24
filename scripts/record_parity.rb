@@ -269,6 +269,26 @@ add 'cache tokens of several responses', caches.(), input: in_transcript, transc
   add "cache tokens of the status #{JSON.generate(status)}", [*caches.(), *caches.(hide: 'empty'), [version]], input: { **status, version: '1' }
 end
 
+# The cache misses that Claude Code reports
+misses = %w[cache-misses last-cache-miss cache-miss-tokens]
+miss_lines = misses.flat_map { |type| [[{ type: }], [{ type:, metadata: { hide: 'zero' } }]] }
+missed = { requests: 14, misses: 2, miss_recache_tokens: 310_200, last_miss_at: '{now-210}', last_miss_cause: { causes: ['tools_changed'], tools_added: 2, tools_removed: 0 } }
+add_misses = ->(name, cache, lines = [*miss_lines, [version]]) { add "cache misses #{name}", lines, input: { prompt_cache: cache, version: '1' } }
+add_misses.('reported', { warm: true, caching_observed: true, ttl: '1h', expires_at: '{now+3000}', expected_rebuilds: 1, hit_ratio: 0.91, cache_write_tokens: 352_000, miss_causes: { tools_changed: 2 }, recache_tokens_if_cold: 45_000, **missed })
+[{ rawValue: true }, { metadata: { label: 'M ' } }, { numberFormat: { style: 'compact' } }, { numberFormat: { style: 'whole' } }, { numberFormat: { decimals: 3 } }].each do |options|
+  add_misses.("with #{JSON.generate(options)}", missed, misses.map { |type| [{ type:, **options }] })
+end
+add_misses.('without any', { requests: 6, misses: 0, miss_recache_tokens: 0, last_miss_at: nil, last_miss_cause: nil })
+[nil, {}, [], 5, 'x', { misses: 2 }, { requests: 14 }, { miss_recache_tokens: 5 }, { misses: '2', requests: ' 14 ' }, { misses: 2, requests: 'many' }, { misses: 'x', requests: 14, miss_recache_tokens: 7 }, { misses: true }, { misses: [], miss_recache_tokens: {} },
+ { misses: 0.5, requests: 1.25 }, { misses: -1, requests: -2, miss_recache_tokens: -1500 }, { misses: 0 }, { misses: 0, miss_recache_tokens: 9 }].each { |cache| add_misses.("of #{JSON.generate(cache)}", cache) }
+[-60, 30, 90, 3630, 7320, 90_030, 180_090].each { |age| add_misses.("#{age} seconds ago", { last_miss_at: "{now#{format('%+d', -age)}}" }, [[{ type: 'last-cache-miss' }]]) }
+['x', true].each { |time| add_misses.("at #{time.inspect}", { last_miss_at: time }) }
+[nil, [], {}, 5, 'tools_changed', { causes: [] }, { causes: nil }, { causes: 'tools_changed' }, { causes: ['tools_changed', 5] }, { causes: ['tools_changed'] }, { causes: ['tools_changed'], tools_added: 1, tools_removed: 3 }, { causes: ['tools_changed'], tools_added: 0, tools_removed: 3 },
+ { causes: ['tools_changed'], tools_added: -1, tools_removed: '2.5' }, { causes: ['tools_changed'], tools_added: 'x', tools_removed: nil }, { causes: ['system_prompt_changed'] }, { causes: ['system_prompt_changed'], system_char_delta: 120 }, { causes: ['system_prompt_changed'], system_char_delta: -120.5 },
+ { causes: ['system_prompt_changed'], system_char_delta: 0 }, { causes: %w[ttl_expired_5m system_prompt_changed likely_server_side ttl_expired_1h], tools_added: 5 }, { causes: ['ttl_expired_', 'ttl_expired', 'a__b', '', '日本_語', "ttl_expired_a\nb"] }].each do |cause|
+  add_misses.("caused by #{JSON.generate(cause)}", { last_miss_at: '{now-30}', last_miss_cause: cause }, [[{ type: 'last-cache-miss' }]])
+end
+
 # The context
 context = %w[bar length percentage].map { |kind| ->(**metadata) { { type: "context-#{kind}", metadata: } } }
 plain = context.map { |widget| [widget.()] }
