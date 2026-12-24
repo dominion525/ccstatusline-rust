@@ -5,6 +5,7 @@ use crate::blocks;
 use crate::context::Context;
 use crate::js;
 use crate::settings::WidgetItem;
+use crate::time_zone::local_time;
 use crate::usage::{SESSION_MS, WEEK_MS, Window};
 
 /// How far a window has run.
@@ -66,27 +67,29 @@ pub fn format_duration(ms: f64, is_compact: bool, has_days: bool) -> String {
 
 /// The option of `format_date` on the item that this port can't follow yet.
 pub fn unsupported_date_option(item: &WidgetItem) -> Option<&'static str> {
-    let is_set = |key: &str, default: &str| {
-        let value = item.metadata.get(key);
-        value.is_some_and(|value| !value.is_empty() && value != default)
-    };
-    if is_set("timezone", "UTC") {
-        Some("timezone")
-    } else if is_set("locale", "") {
-        Some("locale")
-    } else {
-        None
-    }
+    let locale = item.metadata.get("locale");
+    locale
+        .is_some_and(|locale| !locale.is_empty())
+        .then_some("locale")
 }
 
-/// The date and time in UTC, in the form the item's flags ask for.
+/// The date and time in the item's time zone, in the form its flags ask for.
 pub fn format_date(item: &WidgetItem, ms: f64, can_name_weekday: bool) -> String {
     const WEEKDAYS: [&str; 7] = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
+    let is_compact = is_flag_enabled(item, "compact");
+    let zone = item.metadata.get("timezone").map_or("", String::as_str);
+    // UTC also stands in for a zone that doesn't exist
+    let is_utc = matches!(zone, "" | "UTC");
+    let local = (!is_utc).then(|| local_time(ms, zone)).flatten();
+    let (ms, suffix) = match local {
+        Some(local) if is_compact => (local.ms, String::new()),
+        Some(local) => (local.ms, format!(" {}", local.zone_name)),
+        None => (ms, if is_compact { "Z" } else { " UTC" }.to_owned()),
+    };
     let minutes = (ms / 60_000.0).floor() as i64;
     let days = minutes.div_euclid(24 * 60);
     let (hour, minute) = (minutes.rem_euclid(24 * 60) / 60, minutes.rem_euclid(60));
 
-    let is_compact = is_flag_enabled(item, "compact");
     let time = if is_flag_enabled(item, "hour12") {
         let period = if hour >= 12 { "PM" } else { "AM" };
         format!("{}:{minute:02} {period}", (hour + 11) % 12 + 1)
@@ -104,7 +107,7 @@ pub fn format_date(item: &WidgetItem, ms: f64, can_name_weekday: bool) -> String
             format!("{year}-{month:02}-{day:02}")
         }
     };
-    format!("{date} {time}{}", if is_compact { "Z" } else { " UTC" })
+    format!("{date} {time}{suffix}")
 }
 
 #[cfg(test)]

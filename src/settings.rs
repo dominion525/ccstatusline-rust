@@ -196,12 +196,9 @@ mod tests {
     #[test]
     fn names_an_unsupported_option_with_its_widget() {
         let error = error(
-            r#"{"version":4,"lines":[[{"type":"reset-timer","metadata":{"absolute":"true","timezone":"Asia/Tokyo"}}]]}"#,
+            r#"{"version":4,"lines":[[{"type":"reset-timer","metadata":{"absolute":"true","locale":"ja-JP"}}]]}"#,
         );
-        assert_eq!(
-            error.to_string(),
-            "Unsupported option: reset-timer timezone"
-        );
+        assert_eq!(error.to_string(), "Unsupported option: reset-timer locale");
     }
 
     #[test]

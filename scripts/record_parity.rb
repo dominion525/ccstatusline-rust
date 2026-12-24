@@ -837,6 +837,20 @@ flags = [{}, { compact: on }, { hour12: on }, { weekday: on }, { compact: on, ho
 dates = flags.map { |m| [timer.(absolute: on, **m)] }
 [1_709_251_140, 1_793_455_200, 1_793_448_300, 1_893_456_000, 951_868_800, -3600, -62_198_755_200].each { |at| add_usage "timer date at #{at}", dates, input: limit(5, at) }
 
+# In December and July. The clocks of some zones changed in 2026, so that their time
+# in December differs with the age of the system's data
+changed_zones = %w[Africa/Casablanca Africa/El_Aaiun America/Edmonton America/Havana America/Inuvik America/Rainy_River America/Vancouver America/Winnipeg America/Yellowknife Canada/Central Canada/Mountain Canada/Pacific Cuba]
+in_zone = ->(zone, **options) { [timer.(absolute: on, timezone: zone, **options)] }
+summer = 1_783_123_500
+all_zones = File.read(File.join(__dir__, '../src/time-zones.txt')).split("\n\n").last.lines.map { _1[/[^ =\n]+/] } - changed_zones
+[1_798_000_500, summer].each do |at|
+  add_usage "timer date in all zones at #{at}", all_zones.map { in_zone.(_1) }, input: limit(5, at)
+  add_usage "timer date in some zones at #{at}", %w[Asia/Tokyo America/New_York Asia/Kolkata Pacific/Kiritimati UTC utc +09:00 +0930 -03 -00:00 local].flat_map { |zone| flags.take(8).map { in_zone.(zone, **_1) } }, input: limit(5, at), env: { 'TZ' => 'Europe/Berlin' }
+end
+add_usage 'timer date in unknown zones', ['Not/A_Real_Zone', '', ' UTC', '+9:00', '+24:00', '+09:60', 'Factory', 'asia/tokyo', 'LOCAL'].flat_map { |zone| flags.take(4).map { in_zone.(zone, **_1) } }, input: limit(5, summer)
+['Asia/Tokyo', ':Asia/Tokyo', 'UTC', 'US/Eastern', 'Etc/GMT+5'].each { |zone| add_usage "timer date in the system's zone #{zone}", flags.take(4).map { in_zone.('local', **_1) }, input: limit(5, summer), env: { 'TZ' => zone } }
+add_usage 'reset date in zones', ['Asia/Tokyo', 'America/New_York', 'x'].flat_map { |zone| flags.take(4).map { [{ type: 'reset-timer', metadata: { absolute: on, timezone: zone, **_1 } }] } }, input: { rate_limits: { five_hour: { used_percentage: 5, resets_at: summer } }, version: '1' }
+
 # The week's usage of one model
 one = ->(model, display = nil, **metadata) { { type: "weekly-#{model}-usage", metadata: { display:, **metadata }.compact } }
 models = %w[sonnet opus]
