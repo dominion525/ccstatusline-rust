@@ -226387,6 +226387,1538 @@
       "locks": []
     },
     {
+      "name": "git-review looked up on GitHub",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up over an old answer",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":41,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 60
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #41\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up over an old answer from an older version",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"number\":41,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"}",
+          "age": 60
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #41\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up over a broken file",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{",
+          "age": 60
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up not at all with a current answer",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}",
+          "age": 0
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #42\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up not at all during another lookup",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json.lock": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [],
+        "files": [
+          [
+            "json.lock",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up after one that never ended",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json.lock": {
+          "content": "",
+          "age": 60
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh fails",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh prints nothing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh prints no JSON",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh prints null",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\nnull\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh has no number",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh has no URL",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":1,\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh has nothing else",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"\",\"state\":\"\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh has other types",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":1,\"state\":null,\"reviewDecision\":[]}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"\",\"state\":\"\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh needs escapes",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"\\\"\\\\\\u0001 <é🚀\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"\\\"\\\\\\u0001 <é🚀\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh is missing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "exit 127"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh fails, over an old answer",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":{\"number\":41,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}",
+          "age": 60
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m\u001b]8;;https://github.com/me/repo/pull/42\u001b\\PR #41\u001b]8;;\u001b\\ OPEN Example PR title\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":41,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up when gh fails, over an old answer without a review",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {
+        ".cache/ccstatusline/git-review/git-review-{sha16:{root}/remotes-both\u0000branch:main}.json": {
+          "content": "{\"version\":1,\"data\":null,\"checksQueried\":true}",
+          "age": 60
+        }
+      },
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up in the fork",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/me/repo --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up in the fork on a detached HEAD",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/detached\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "glab --version []"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up in the fork on another branch",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-branch\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/o/r --json url,number,title,state,reviewDecision -- --web [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up without a remote",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\nexit 1",
+        "glab": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"opened\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on GitLab opened",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-gitlab\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "glab": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"opened\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on GitLab closed",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-gitlab\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "glab": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"closed\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"CLOSED\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on GitLab merged",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-gitlab\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "glab": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"merged\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"MERGED\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on GitLab locked",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-gitlab\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "glab": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"locked\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"LOCKED\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on GitLab other",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-gitlab\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "glab": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"other\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"OTHER\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on GitLab in the fork",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-gitlab\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "glab": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"opened\",\"reviewDecision\":\"x\"}'"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no MR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab --version []",
+          "glab mr view --output json [2]",
+          "glab mr view --output json --repo https://gitlab.com/group/sub/repo -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on an unknown host logged in to neither",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-port\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "exit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab auth status --hostname code.example:8443 []",
+          "gh auth status --hostname code.example:8443 []"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on an unknown host logged in to gh",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-port\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "exit 1",
+        "gh": "[ \"$1\" = auth ] && exit 0\n[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab auth status --hostname code.example:8443 []",
+          "gh auth status --hostname code.example:8443 []",
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on an unknown host logged in to glab",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-port\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "exit 1",
+        "glab": "[ \"$1\" = auth ] && exit 0\n[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"opened\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab auth status --hostname code.example:8443 []",
+          "gh auth status --hostname code.example:8443 []",
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on an unknown host logged in to both",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-port\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "exit 1",
+        "gh": "[ \"$1\" = auth ] && exit 0\n[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND",
+        "glab": "[ \"$1\" = auth ] && exit 0\n[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"iid\":3,\"web_url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"opened\",\"reviewDecision\":\"x\"}\nEND"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab auth status --hostname code.example:8443 []",
+          "gh auth status --hostname code.example:8443 []",
+          "glab --version []",
+          "glab mr view --output json [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":3,\"url\":\"https://gitlab.com/o/r/-/merge_requests/3\",\"title\":\"Merge\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"glab\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up on an unknown host logged in to both, of which one fails",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-port\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "exit 1",
+        "gh": "[ \"$1\" = auth ] && exit 0\n[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND",
+        "glab": "[ \"$1\" = --version ] && exit 0\n[ \"$1\" = auth ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "glab auth status --hostname code.example:8443 []",
+          "gh auth status --hostname code.example:8443 []",
+          "glab --version []",
+          "glab mr view --output json [2]",
+          "glab mr view --output json --repo https://code.example:8443/o/r -- main [2]",
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up through an SSH name for github",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-ssh\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "echo user git\necho 'HostName  SSH.GitHub.com '",
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'",
+        "glab": "[ \"$1\" = --version ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "ssh -G -- work []",
+          "ssh -G -- work []",
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://ssh.github.com/o/r --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up through an SSH name for gitlab",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-ssh\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "printf 'hostname gitlab.example\\r\\nhostname github.com\\r\\n'",
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'",
+        "glab": "[ \"$1\" = --version ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "ssh -G -- work []",
+          "ssh -G -- work []",
+          "glab --version []",
+          "glab mr view --output json [2]",
+          "glab mr view --output json --repo https://gitlab.example/o/r -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up through an SSH name for itself",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-ssh\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "echo hostname work",
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'",
+        "glab": "[ \"$1\" = --version ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "ssh -G -- work []",
+          "ssh -G -- work []",
+          "glab auth status --hostname work []",
+          "gh auth status --hostname work []"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up through an SSH name for nothing",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-ssh\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "exit 1",
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'",
+        "glab": "[ \"$1\" = --version ] && exit 0\nexit 1"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "ssh -G -- work []",
+          "ssh -G -- work []",
+          "glab auth status --hostname work []",
+          "gh auth status --hostname work []"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":null,\"checksQueried\":true}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up through an SSH name like an option",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/review-option\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "ssh": "echo hostname github.com",
+        "gh": "[ \"$1\" = --version ] && exit 0\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}'"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "ssh -G -- -oproxycommand=x []",
+          "ssh -G -- -oproxycommand=x []",
+          "gh --version []",
+          "gh pr view --json url,number,title,state,reviewDecision [2]",
+          "gh pr view --repo https://github.com/o/r --json url,number,title,state,reviewDecision -- main [2]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "git-review looked up with config in the environment",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-review"
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/remotes-both\"}",
+      "jj": false,
+      "files": {},
+      "tools": {
+        "gh": "[ \"$1\" = --version ] && exit 0\ncat <<'END'\n{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\"}\nEND"
+      },
+      "env": {
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": "x.y",
+        "GIT_CONFIG_VALUE_0": "z"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;30m(no PR)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "review": {
+        "calls": [
+          "gh --version [1]",
+          "gh pr view --json url,number,title,state,reviewDecision [3]"
+        ],
+        "files": [
+          [
+            "json",
+            "{\"version\":1,\"data\":{\"number\":42,\"url\":\"https://github.com/me/repo/pull/42\",\"title\":\"Example PR title\",\"state\":\"OPEN\",\"reviewDecision\":\"\",\"provider\":\"gh\"},\"checksQueried\":false}"
+          ]
+        ]
+      }
+    },
+    {
       "name": "powerline git-review",
       "settings": {
         "version": 4,

@@ -11,7 +11,7 @@ mod custom_command;
 mod daily_spend;
 pub mod git;
 mod git_remote;
-mod git_review;
+pub mod git_review;
 mod gradient;
 pub mod http;
 mod hyperlink;

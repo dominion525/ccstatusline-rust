@@ -2,6 +2,7 @@ use std::io::{IsTerminal, Read, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use ccstatusline_rust::git_review;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
 
@@ -16,6 +17,13 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
+    // Started by an earlier render
+    let mut args = std::env::args_os().map(|arg| arg.to_string_lossy().into_owned());
+    if args.any(|arg| arg == git_review::REFRESH_FLAG) {
+        git_review::refresh(&args.collect::<Vec<_>>(), &RealSystem);
+        return Ok(());
+    }
+
     let settings_path = settings_path()?;
 
     let is_hook = std::env::args_os().skip(1).any(|arg| arg == "--hook");

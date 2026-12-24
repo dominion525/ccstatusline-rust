@@ -12,7 +12,7 @@ use crate::http::{self, Request, Response};
 
 /// A program that blocks (a slow network filesystem, a held lock) must not hold
 /// up the status line.
-const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
+pub const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
 
 /// How long a program that is told to stop may take to clean up.
 const STOP_TIMEOUT: Duration = Duration::from_secs(1);
@@ -30,6 +30,7 @@ pub struct Invocation<'a> {
     /// The current directory when `None`.
     pub cwd: Option<&'a str>,
     pub max_output_bytes: usize,
+    pub timeout: Duration,
 }
 
 impl<'a> Invocation<'a> {
@@ -41,6 +42,7 @@ impl<'a> Invocation<'a> {
             removed_env: &[],
             cwd: None,
             max_output_bytes: MAX_OUTPUT_BYTES,
+            timeout: COMMAND_TIMEOUT,
         }
     }
 }
@@ -55,6 +57,9 @@ pub enum RunError {
 pub trait System: Sync {
     /// The program's standard output.
     fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError>;
+    /// Starts this program again with other arguments and doesn't wait for it.
+    /// Whether that worked.
+    fn start_self(&self, args: &[&str]) -> bool;
     /// `None` when no response came.
     fn http_get(&self, request: &Request) -> Option<Response>;
     /// The same for several, in their order.
@@ -101,7 +106,24 @@ impl System for RealSystem {
         if let Some(cwd) = invocation.cwd {
             command.current_dir(cwd);
         }
-        run_with_timeout(command, COMMAND_TIMEOUT, invocation.max_output_bytes)
+        run_with_timeout(command, invocation.timeout, invocation.max_output_bytes)
+    }
+
+    fn start_self(&self, args: &[&str]) -> bool {
+        let Ok(program) = std::env::current_exe() else {
+            return false;
+        };
+        let mut command = Command::new(program);
+        // Whoever reads the status line waits until nobody has its output open
+        command
+            .args(args)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null());
+        // What stops this program must not stop the other
+        #[cfg(unix)]
+        std::os::unix::process::CommandExt::process_group(&mut command, 0);
+        command.spawn().is_ok()
     }
 
     fn http_get(&self, request: &Request) -> Option<Response> {

@@ -159,6 +159,15 @@ impl System for FakeSystem {
             .map(String::into_bytes)
     }
 
+    fn start_self(&self, args: &[&str]) -> bool {
+        self.calls.lock().unwrap().push(Call {
+            command: format!("self {}", args.join(" ")),
+            cwd: None,
+            env: Vec::new(),
+        });
+        true
+    }
+
     fn http_get(&self, request: &Request) -> Option<Response> {
         let headers = request.headers.iter();
         let headers: Vec<_> = headers.map(|(k, v)| format!("{k}: {v}")).collect();

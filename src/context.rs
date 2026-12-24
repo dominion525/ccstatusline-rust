@@ -199,6 +199,10 @@ mod tests {
             self.system.run_bytes(invocation)
         }
 
+        fn start_self(&self, _: &[&str]) -> bool {
+            false
+        }
+
         fn http_get(&self, _: &http::Request) -> Option<http::Response> {
             let mut arrived = self.arrived.lock().unwrap();
             *arrived += 1;

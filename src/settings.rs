@@ -43,7 +43,7 @@ pub struct Settings {
     updatemessage: Option<Value>,
 }
 
-fn default_git_cache_ttl_seconds() -> f64 {
+pub fn default_git_cache_ttl_seconds() -> f64 {
     5.0
 }
 

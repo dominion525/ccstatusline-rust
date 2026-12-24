@@ -33,6 +33,9 @@ struct Case {
     args: Vec<String>,
     /// The script that stands in for macOS's `security`.
     security: Option<String>,
+    /// Those that stand in for `gh`, `glab` and `ssh`, which fail without one.
+    #[serde(default)]
+    tools: BTreeMap<String, String>,
     stdout: String,
     success: bool,
     /// The arguments of each call of `security`.
@@ -42,6 +45,17 @@ struct Case {
     /// The logs of used skills, if there are any.
     #[serde(default)]
     skills: Vec<[String; 2]>,
+    /// What looking for a review did, in a case with tools.
+    #[serde(default)]
+    review: Review,
+}
+
+#[derive(Deserialize, Default, Debug, PartialEq)]
+struct Review {
+    /// The calls of the tools, with how much config they pass on to git.
+    calls: Vec<String>,
+    /// The files left behind, by their extensions.
+    files: Vec<[String; 2]>,
 }
 
 #[derive(Deserialize)]
@@ -58,6 +72,7 @@ type Outcome = (
     Vec<String>,
     Vec<[String; 2]>,
     Vec<[String; 2]>,
+    Review,
 );
 
 #[test]
@@ -81,8 +96,9 @@ fn matches_the_original() {
     // git prints paths with their links resolved
     let real_root = root.canonicalize().unwrap();
 
+    let count = recording.cases.len();
     let mut mismatches = Vec::new();
-    for (index, case) in recording.cases.iter().enumerate() {
+    for (index, case) in recording.cases.into_iter().enumerate() {
         // Only macOS has the keychain
         if case.security.is_some() && !cfg!(target_os = "macos") {
             continue;
@@ -96,12 +112,20 @@ fn matches_the_original() {
             case.security_calls.clone(),
             case.locks.clone(),
             case.skills.clone(),
+            Review {
+                calls: (case.review.calls.iter())
+                    .map(|call| call.replace("{root}", root.to_str().unwrap()))
+                    .collect(),
+                files: case.review.files.clone(),
+            },
         );
+        // The original asks ssh twice in a row
+        original.5.calls.dedup();
         if !cfg!(target_os = "macos") {
             original.2.clear();
         }
         drop_repeated_lookup(&mut original.2);
-        let port = run(case, &root, &home);
+        let port = run(&case, &root, &home);
         if port != original {
             mismatches.push(format!(
                 "{}\n  original: {original:?}\n  port:     {port:?}",
@@ -111,12 +135,11 @@ fn matches_the_original() {
     }
     fs::remove_dir_all(&directory).unwrap();
 
-    println!("{} cases compared", recording.cases.len());
+    println!("{count} cases compared");
     assert!(
         mismatches.is_empty(),
-        "{} of {} cases differ:\n{}",
+        "{} of {count} cases differ:\n{}",
         mismatches.len(),
-        recording.cases.len(),
         mismatches.join("\n")
     );
 }
@@ -291,6 +314,39 @@ fn skills(home: &Path) -> Vec<[String; 2]> {
     logs
 }
 
+fn review(case: &Case, home: &Path) -> Review {
+    if case.tools.is_empty() {
+        return Review::default();
+    }
+    let read = || {
+        let entries = fs::read_dir(home.join(".cache/ccstatusline/git-review"));
+        let mut files: Vec<_> = (entries.into_iter().flatten())
+            .map(|entry| entry.unwrap().path())
+            .map(|path| {
+                let name = path.file_name().unwrap().to_str().unwrap();
+                let extension = name.split_once('.').unwrap().1.to_owned();
+                [extension, fs::read_to_string(&path).unwrap_or_default()]
+            })
+            .collect();
+        files.sort();
+        files
+    };
+    // The refresh goes on after the render. It removes its lock at the end
+    let has_lock = |files: &[[String; 2]]| files.iter().any(|[name, _]| name == "json.lock");
+    let is_held = |(path, file): (&String, &File)| path.ends_with(".lock") && file.age <= 30;
+    let deadline = SystemTime::now() + Duration::from_secs(15);
+    let mut files = read();
+    while !case.files.iter().any(is_held) && has_lock(&files) && SystemTime::now() < deadline {
+        std::thread::sleep(Duration::from_millis(5));
+        files = read();
+    }
+    let calls = fs::read_to_string(home.join("tools.log")).unwrap_or_default();
+    Review {
+        calls: calls.lines().map(str::to_owned).collect(),
+        files,
+    }
+}
+
 fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     let config = home.join("settings.json");
     fs::write(&config, case.settings.to_string()).unwrap();
@@ -319,7 +375,9 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
     fs::create_dir(&stubs).unwrap();
     write_stub(&stubs, "security", &at_run_time(script, root, home));
     for program in ["gh", "glab", "ssh"] {
-        write_stub(&stubs, program, "exit 1");
+        let script = case.tools.get(program).map_or("exit 1", String::as_str);
+        let log = format!(r#"echo "{program} $* [$GIT_CONFIG_COUNT]" >> "$HOME/tools.log""#);
+        write_stub(&stubs, program, &format!("{log}\n{script}"));
     }
     let mut path = format!("{}:{}", stubs.display(), std::env::var("PATH").unwrap());
     if case.jj {
@@ -368,5 +426,6 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         security_calls(home),
         locks(home),
         skills(home),
+        review(case, home),
     )
 }

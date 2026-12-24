@@ -19,7 +19,7 @@ impl Widget for GitReview {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let (review, missing_state) = if context.git.is_inside_work_tree() {
-            (git_review::cached(context), "no-data")
+            (git_review::find(context), "no-data")
         } else {
             (None, "no-git")
         };

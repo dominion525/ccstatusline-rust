@@ -1,6 +1,6 @@
 //! Runs git and caches what it prints, in the cache files the original uses.
 
-mod hardening;
+pub mod hardening;
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -1248,6 +1248,10 @@ mod tests {
         }
 
         impl System for Isolated<'_> {
+            fn start_self(&self, _: &[&str]) -> bool {
+                false
+            }
+
             fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
                 let config = self.root.join("global");
                 let mut env = invocation.env.to_vec();
