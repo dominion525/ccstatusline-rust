@@ -1,10 +1,10 @@
 use std::path::Path;
 
-use super::{Widget, apply_max_width, is_flag_enabled, is_hidden, symbol_prefix};
+use super::{Widget, apply_max_width, is_flag_enabled, is_hidden, shorten_ref, symbol_prefix};
 use crate::context::Context;
 use crate::git_remote::Remote;
+use crate::hyperlink;
 use crate::settings::WidgetItem;
-use crate::{hyperlink, width};
 
 pub struct GitBranch;
 
@@ -19,7 +19,7 @@ impl Widget for GitBranch {
             return (!is_hidden(item, "no-git")).then(|| format!("{prefix}no git"));
         };
         let name = match &head {
-            Head::Branch(name) if is_flag_enabled(item, "fishStyle") => shorten(name),
+            Head::Branch(name) if is_flag_enabled(item, "fishStyle") => shorten_ref(name),
             Head::Branch(name) => name.clone(),
             Head::Detached(sha) => format!("({sha})"),
         };
@@ -42,17 +42,6 @@ fn is_link(item: &WidgetItem) -> bool {
     is_flag_enabled(item, "linkToRepo")
         // The option's older name
         || (!item.metadata.contains_key("linkToRepo") && is_flag_enabled(item, "linkToGitHub"))
-}
-
-/// Shortens all names but the last to a letter, as the fish shell does with
-/// directories, and a branch without slashes too.
-fn shorten(branch: &str) -> String {
-    let first = |name| width::split_grapheme(name).0;
-    let Some((start, last)) = branch.rsplit_once('/') else {
-        return first(branch).to_owned();
-    };
-    let start: Vec<_> = start.split('/').map(first).collect();
-    format!("{}/{last}", start.join("/"))
 }
 
 enum Head {
@@ -292,24 +281,5 @@ mod tests {
             render_branch(options, branch, remote),
             link("https://github.com/o/r/tree/feature/worktree", "feature...")
         );
-    }
-
-    #[test]
-    fn shortens_names_as_fish_does() {
-        for (branch, expected) in [
-            ("main", "m"),
-            ("feature/worktree", "f/worktree"),
-            ("fix/np/story", "f/n/story"),
-            ("🇨🇳release", "🇨🇳"),
-            ("👍🏽fix/topic", "👍🏽/topic"),
-            ("❤️health/topic", "❤️/topic"),
-            (
-                "🇨🇳release/👩‍💻tools/e\u{301}quipe/topic",
-                "🇨🇳/👩‍💻/e\u{301}/topic",
-            ),
-            ("feature/👩‍💻tools", "f/👩‍💻tools"),
-        ] {
-            assert_eq!(shorten(branch), expected);
-        }
     }
 }

@@ -1115,6 +1115,9 @@ worktree = ->(**options) { { type: 'git-worktree', **options } }
 %w[main main/sub worktree unborn detached outside missing main/malformed main/.git planted/repo.git/refs].each do |directory|
   add "git-worktree in #{directory}", [[worktree.()], [worktree.(rawValue: true)], [worktree.(metadata: { hide: 'no-git' })], [worktree.(character: 'W')], [worktree.(character: '')]], input: { cwd: "{root}/#{directory}" }
 end
+%w[main worktree 👩‍💻worktree outside].each do |directory|
+  add "git-worktree shortened in #{directory}", [[worktree.(metadata: { fishStyle: 'true' }), sep, worktree.(rawValue: true, metadata: { fishStyle: 'true' }), sep, worktree.(metadata: { fishStyle: 'false' })]], input: { cwd: "{root}/#{directory}" }
+end
 add 'git-worktree beside git-branch', [[branch, sep, worktree.()]], input: { cwd: '{root}/worktree' }
 
 # Powerline

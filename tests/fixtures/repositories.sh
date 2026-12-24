@@ -198,6 +198,8 @@ branch_of_remote detached detached
 branch_of_remote main emoji
 git -C branch-emoji checkout -q -b '👩‍💻tools/🇨🇳x/é(1)!%/とても長い名前'
 
+git -C main worktree add -q -b emoji '../👩‍💻worktree'
+
 # What follows needs jj itself. Cases that use it are skipped without it
 command -v jj > /dev/null || exit 0
 export JJ_CONFIG="$PWD/jj.toml" JJ_TIMESTAMP=2025-01-01T00:00:00Z JJ_OP_TIMESTAMP=2025-01-01T00:00:00Z

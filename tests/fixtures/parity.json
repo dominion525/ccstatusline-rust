@@ -170621,6 +170621,190 @@
       "locks": []
     },
     {
+      "name": "git-worktree shortened in main",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-worktree",
+              "rawValue": true,
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "false"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26m𖠰 m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mm\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m𖠰 main\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-worktree shortened in worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-worktree",
+              "rawValue": true,
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "false"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26m𖠰 w\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26mw\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m𖠰 worktree\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-worktree shortened in 👩‍💻worktree",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-worktree",
+              "rawValue": true,
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "false"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/👩‍💻worktree\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26m𖠰 👩‍💻\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m👩‍💻\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m𖠰 👩‍💻worktree\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "git-worktree shortened in outside",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "1",
+              "type": "separator"
+            },
+            {
+              "id": "2",
+              "type": "git-worktree",
+              "rawValue": true,
+              "metadata": {
+                "fishStyle": "true"
+              }
+            },
+            {
+              "id": "3",
+              "type": "separator"
+            },
+            {
+              "id": "4",
+              "type": "git-worktree",
+              "metadata": {
+                "fishStyle": "false"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"cwd\":\"{root}/outside\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;26m𖠰 no git\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m𖠰 no git\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;26m𖠰 no git\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "git-worktree beside git-branch",
       "settings": {
         "version": 4,

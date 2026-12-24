@@ -1,4 +1,4 @@
-use super::{Widget, is_flag_enabled, is_hidden, symbol_prefix};
+use super::{Widget, is_flag_enabled, is_hidden, shorten_ref, symbol_prefix};
 use crate::context::Context;
 use crate::js;
 use crate::settings::WidgetItem;
@@ -10,18 +10,19 @@ impl Widget for GitWorktree {
         "blue"
     }
 
-    fn unsupported_option(&self, item: &WidgetItem) -> Option<&'static str> {
-        is_flag_enabled(item, "fishStyle").then_some("fishStyle")
-    }
-
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let prefix = symbol_prefix(item, "𖠰");
-        match current_worktree(context) {
-            Some(name) if item.raw_value => Some(name),
-            Some(name) => Some(format!("{prefix}{name}")),
-            None if is_hidden(item, "no-git") => None,
-            None => Some(format!("{prefix}no git")),
+        let Some(mut name) = current_worktree(context) else {
+            return (!is_hidden(item, "no-git")).then(|| format!("{prefix}no git"));
+        };
+        if is_flag_enabled(item, "fishStyle") {
+            name = shorten_ref(&name);
         }
+        Some(if item.raw_value {
+            name
+        } else {
+            format!("{prefix}{name}")
+        })
     }
 }
 
@@ -47,8 +48,7 @@ fn current_worktree(context: &Context) -> Option<String> {
     }
 }
 
-/// Ported from src/widgets/__tests__/GitWorktree.test.ts, except the TUI and
-/// the option in `unsupported_option`.
+/// Ported from src/widgets/__tests__/GitWorktree.test.ts, except the TUI.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -108,11 +108,17 @@ mod tests {
     }
 
     #[test]
-    fn reports_the_option_that_is_not_supported() {
-        for (value, expected) in [("true", Some("fishStyle")), ("false", None)] {
-            let item = format!(r#"{{"type":"git-worktree","metadata":{{"fishStyle":"{value}"}}}}"#);
-            let item = serde_json::from_str(&item).unwrap();
-            assert_eq!(GitWorktree.unsupported_option(&item), expected);
+    fn shortens_the_name() {
+        const FISH: &str = r#","metadata":{"fishStyle":"true"}"#;
+        for (directories, expected) in [
+            (".git\n/some/path\n", "𖠰 m"),
+            ("/p/.git/worktrees/dir/👩‍💻tree\n/p/.git\n", "𖠰 d/👩‍💻tree"),
+            ("/p/.git/worktrees/👩‍💻tree\n/p/.git\n", "𖠰 👩‍💻"),
+        ] {
+            let system = FakeSystem::new([Some("true"), Some(directories)]);
+            assert_eq!(render(FISH, &system).as_deref(), Some(expected));
         }
+        let system = FakeSystem::new([Some("false")]);
+        assert_eq!(render(FISH, &system).as_deref(), Some("𖠰 no git"));
     }
 }
