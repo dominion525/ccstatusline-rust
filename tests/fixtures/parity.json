@@ -224358,6 +224358,1614 @@
       "locks": []
     },
     {
+      "name": "settings file of version 1 without its number with {}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 without its number with {defaultSeparator: \"|\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\"}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\"}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 without its number with {defaultSeparator: \"\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\"}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\"}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 without its number with {defaultSeparator: 5}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":5}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {colorLevel: \"x\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":\"x\"}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {colorLevel: 9}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":9}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {globalBold: 1, defaultPadding: nil}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":1,\"defaultPadding\":null,\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {lines: []}",
+      "settings": "{\"lines\":[],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {lines: 42}",
+      "settings": "{\"lines\":42,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {lines: nil}",
+      "settings": "{\"lines\":null,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {lines: [5, [5, nil, [], {type: 5}, {type: \"model\"}]]}",
+      "settings": "{\"lines\":[5,[5,null,[],{\"type\":5},{\"type\":\"model\"}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {lines: [[{type: \"model\", id: \"a\", color: 5}]]}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"id\":\"a\",\"color\":5}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 without its number with {inheritSeparatorColors: true, overrideForegroundColor: \"red\", overrideBackgroundColor: \"blue\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\"}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m | \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m⎇ main\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mSkill: none\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": true,\n  \"overrideBackgroundColor\": \"blue\",\n  \"overrideForegroundColor\": \"red\",\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\"}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 without its number without lines",
+      "settings": "{\"colorLevel\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[90m | \u001b[39m\u001b[35m⎇ main\u001b[39m\u001b[90m | \u001b[39m\u001b[33m(+0,-0)\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 1,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"colorLevel\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 without its number without a backup",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        "settings.json.v1.bak/x": {
+          "content": "",
+          "age": 0
+        },
+        "settings.json.v2.bak/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 with {}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {defaultSeparator: \"|\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\",\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\",\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {defaultSeparator: \"\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\",\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\",\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {defaultSeparator: 5}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":5,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":5,\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {colorLevel: \"x\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":\"x\",\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;59m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;96m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;96mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":\"x\",\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {colorLevel: 9}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":9,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 with {globalBold: 1, defaultPadding: nil}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":1,\"defaultPadding\":null,\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[38;2;85;87;83m | \u001b[39m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[38;2;117;80;123mSkill: none\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":1,\"defaultPadding\":null,\"colorLevel\":3.0,\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {lines: []}",
+      "settings": "{\"lines\":[],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 with {lines: 42}",
+      "settings": "{\"lines\":42,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;196;160;0m(+0,-0)\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":42,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {lines: nil}",
+      "settings": "{\"lines\":null,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;196;160;0m(+0,-0)\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":null,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {lines: [5, [5, nil, [], {type: 5}, {type: \"model\"}]]}",
+      "settings": "{\"lines\":[5,[5,null,[],{\"type\":5},{\"type\":\"model\"}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[5,[5,null,[],{\"type\":5},{\"type\":\"model\"}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 with {lines: [[{type: \"model\", id: \"a\", color: 5}]]}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"id\":\"a\",\"color\":5}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 with {inheritSeparatorColors: true, overrideForegroundColor: \"red\", overrideBackgroundColor: \"blue\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\",\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m | \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m⎇ main\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mSkill: none\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": true,\n  \"overrideBackgroundColor\": \"blue\",\n  \"overrideForegroundColor\": \"red\",\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\",\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 without lines",
+      "settings": "{\"colorLevel\":1,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[90m | \u001b[39m\u001b[35m⎇ main\u001b[39m\u001b[90m | \u001b[39m\u001b[33m(+0,-0)\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 1,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"colorLevel\":1,\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1 without a backup",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        "settings.json.v1.bak/x": {
+          "content": "",
+          "age": 0
+        },
+        "settings.json.v2.bak/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1.0 with {}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {defaultSeparator: \"|\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\",\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\",\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {defaultSeparator: \"\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\",\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\",\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {defaultSeparator: 5}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":5,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":5,\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {colorLevel: \"x\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":\"x\",\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;59m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;96m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;5;96mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":\"x\",\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {colorLevel: 9}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":9,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1.0 with {globalBold: 1, defaultPadding: nil}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":1,\"defaultPadding\":null,\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[38;2;85;87;83m | \u001b[39m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[38;2;117;80;123mSkill: none\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":1,\"defaultPadding\":null,\"colorLevel\":3.0,\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {lines: []}",
+      "settings": "{\"lines\":[],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1.0 with {lines: 42}",
+      "settings": "{\"lines\":42,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;196;160;0m(+0,-0)\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":42,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {lines: nil}",
+      "settings": "{\"lines\":null,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;196;160;0m(+0,-0)\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":null,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {lines: [5, [5, nil, [], {type: 5}, {type: \"model\"}]]}",
+      "settings": "{\"lines\":[5,[5,null,[],{\"type\":5},{\"type\":\"model\"}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\"\n      }\n    ]\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[5,[5,null,[],{\"type\":5},{\"type\":\"model\"}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 with {lines: [[{type: \"model\", id: \"a\", color: 5}]]}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"id\":\"a\",\"color\":5}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1.0 with {inheritSeparatorColors: true, overrideForegroundColor: \"red\", overrideBackgroundColor: \"blue\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\",\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m | \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m⎇ main\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mSkill: none\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": true,\n  \"overrideBackgroundColor\": \"blue\",\n  \"overrideForegroundColor\": \"red\",\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\",\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 without lines",
+      "settings": "{\"colorLevel\":1,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[90m | \u001b[39m\u001b[35m⎇ main\u001b[39m\u001b[90m | \u001b[39m\u001b[33m(+0,-0)\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 1,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"colorLevel\":1,\"version\":1.0}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 1.0 without a backup",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":1.0}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        "settings.json.v1.bak/x": {
+          "content": "",
+          "age": 0
+        },
+        "settings.json.v2.bak/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"a\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"b\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"c\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"d\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v2.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 2 with {defaultSeparator: \"|\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\",\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m | \u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"a\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"b\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"c\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"d\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v2.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"|\",\"version\":2}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 2 with {defaultSeparator: \"\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\",\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"a\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"b\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"c\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"d\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v2.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":\"\",\"version\":2}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 2 with {defaultSeparator: 5}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"defaultSeparator\":5,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {colorLevel: \"x\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":\"x\",\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {colorLevel: 9}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":9,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {globalBold: 1, defaultPadding: nil}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":1,\"defaultPadding\":null,\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {lines: []}",
+      "settings": "{\"lines\":[],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {lines: 42}",
+      "settings": "{\"lines\":42,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {lines: nil}",
+      "settings": "{\"lines\":null,\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {lines: [5, [5, nil, [], {type: 5}, {type: \"model\"}]]}",
+      "settings": "{\"lines\":[5,[5,null,[],{\"type\":5},{\"type\":\"model\"}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {lines: [[{type: \"model\", id: \"a\", color: 5}]]}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"id\":\"a\",\"color\":5}]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[38;5;160m⚠ invalid config\u001b[39m | \u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 2 with {inheritSeparatorColors: true, overrideForegroundColor: \"red\", overrideBackgroundColor: \"blue\"}",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\",\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        ".claude/settings.json": {
+          "content": "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m | \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m⎇ main\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0mSkill: none\u001b[39m\u001b[49m\u001b[22m\u001b[1m\u001b[38;2;52;101;164m\u001b[38;2;204;0;0m \u001b[39m\u001b[49m\u001b[22m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"a\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"b\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"c\",\n        \"type\": \"git-branch\",\n        \"metadata\": {\n          \"hide\": \"no-git\"\n        }\n      },\n      {\n        \"id\": \"d\",\n        \"type\": \"skills\"\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": true,\n  \"overrideBackgroundColor\": \"blue\",\n  \"overrideForegroundColor\": \"red\",\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v2.bak",
+          "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"inheritSeparatorColors\":true,\"overrideForegroundColor\":\"red\",\"overrideBackgroundColor\":\"blue\",\"version\":2}"
+        ],
+        [
+          ".claude/settings.json",
+          "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"ccstatusline --config {home}/settings.json\",\n    \"padding\": 0\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ],\n        \"matcher\": \"Skill\"\n      }\n    ],\n    \"UserPromptSubmit\": [\n      {\n        \"_tag\": \"ccstatusline-managed\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"ccstatusline --config {home}/settings.json --hook\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+        ],
+        [
+          ".claude/settings.json.bak",
+          "{\"statusLine\":{\"type\":\"command\",\"command\":\"ccstatusline --config {home}/settings.json\",\"padding\":0}}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 2 without lines",
+      "settings": "{\"colorLevel\":1,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[36mModel: Opus 4.6\u001b[39m\u001b[90m | \u001b[39m\u001b[35m⎇ main\u001b[39m\u001b[90m | \u001b[39m\u001b[33m(+0,-0)\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 1,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v2.bak",
+          "{\"colorLevel\":1,\"version\":2}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 2 without a backup",
+      "settings": "{\"lines\":[[{\"type\":\"model\",\"color\":\"cyan\",\"id\":\"a\",\"x\":1},{\"type\":\"separator\",\"id\":\"b\"},{\"type\":\"git-branch\",\"id\":\"c\",\"metadata\":{\"hideNoGit\":\"true\"}},{\"type\":\"skills\",\"id\":\"d\"}],[]],\"flexMode\":\"full\",\"items\":[],\"globalBold\":true,\"defaultPadding\":\" \",\"colorLevel\":3.0,\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "files": {
+        "settings.json.v1.bak/x": {
+          "content": "",
+          "age": 0
+        },
+        "settings.json.v2.bak/x": {
+          "content": "",
+          "age": 0
+        }
+      },
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;6;152;154mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;85;87;83m | \u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123m⎇ main\u001b[39m\u001b[22m\u001b[0m \u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;117;80;123mSkill: none\u001b[39m\u001b[22m\u001b[0m \u001b[0m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "settings file of version 1 with later settings",
+      "settings": "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":1}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[38;2;6;152;154m(no PR)\u001b[39m\u001b[22m\u001b[0m \u001b[0m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"model\",\n        \"color\": \"red\",\n        \"bold\": true,\n        \"dim\": \"parens\",\n        \"numberFormat\": {\n          \"style\": \"whole\"\n        },\n        \"merge\": \"no-padding\",\n        \"metadata\": {\n          \"z\": \"1\",\n          \"a\": \"2\"\n        }\n      },\n      {\n        \"id\": \"{uuid}\",\n        \"type\": \"git-review\",\n        \"maxWidth\": 5\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":1}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of version 2 with later settings",
+      "settings": "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":2}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[0m \u001b[0m\u001b[1m\u001b[38;2;204;0;0mModel: Opus 4.6\u001b[39m\u001b[22m\u001b[1m\u001b[38;2;6;152;154m(no PR)\u001b[39m\u001b[22m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"red\",\n        \"bold\": true,\n        \"dim\": \"parens\",\n        \"numberFormat\": {\n          \"style\": \"whole\"\n        },\n        \"merge\": \"no-padding\",\n        \"metadata\": {\n          \"z\": \"1\",\n          \"a\": \"2\"\n        }\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"git-review\",\n        \"maxWidth\": 5\n      }\n    ],\n    []\n  ],\n  \"colorLevel\": 3,\n  \"defaultSeparator\": \"|\",\n  \"defaultPadding\": \" \",\n  \"defaultPaddingSide\": \"left\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": true,\n  \"numberFormat\": {\n    \"token\": {\n      \"style\": \"compact\",\n      \"decimals\": 2\n    },\n    \"cost\": {\n      \"decimals\": 1\n    }\n  },\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"theme\": \"nord\",\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": true\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  },\n  \"installation\": {\n    \"method\": \"pinned\",\n    \"installedVersion\": \"1\"\n  }\n}"
+        ],
+        [
+          "settings.json.v2.bak",
+          "{\"installation\":{\"packageManager\":\"npm\",\"method\":\"pinned\",\"installedVersion\":\"1\"},\"powerline\":{\"continueThemeAcrossLines\":true,\"theme\":\"nord\",\"x\":1},\"updatemessage\":{\"message\":\"updated\",\"remaining\":12},\"minimalistMode\":false,\"x\":{\"y\":1},\"numberFormat\":{\"cost\":{\"decimals\":1.0,\"x\":1},\"x\":1,\"token\":{\"decimals\":2,\"style\":\"compact\"}},\"globalBold\":true,\"defaultPaddingSide\":\"left\",\"defaultPadding\":\" \",\"defaultSeparator\":\"|\",\"colorLevel\":3.0,\"lines\":[[{\"metadata\":{\"z\":\"1\",\"a\":\"2\"},\"numberFormat\":{\"x\":1,\"style\":\"whole\"},\"merge\":\"no-padding\",\"dim\":\"parens\",\"bold\":true,\"x\":1,\"color\":\"red\",\"type\":\"model\",\"id\":\"1\"},{\"type\":\"git-pr\",\"id\":\"2\",\"maxWidth\":5.0}],[]],\"version\":2}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of only {}",
+      "settings": "{}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "settings file of only {items: [], colors: {}}",
+      "settings": "{\"items\":[],\"colors\":{}}",
+      "input": "{\"model\":{\"id\":\"claude-opus-4-6[1m]\",\"display_name\":\"Opus 4.6 (1M context)\"},\"version\":\"2.1.80\",\"cwd\":\"{root}/main\"}",
+      "jj": false,
+      "stdout": "\u001b[0m\u001b[38;5;30mModel: Opus 4.6\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;96m⎇ main\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;178m(+0,-0)\u001b[39m\nccstatusline updated to v2.0.2, 5hr block timer widget added\n",
+      "success": true,
+      "security_calls": [],
+      "locks": [],
+      "saved": [
+        [
+          "settings.json",
+          "{\n  \"version\": 4,\n  \"lines\": [\n    [\n      {\n        \"id\": \"1\",\n        \"type\": \"model\",\n        \"color\": \"cyan\"\n      },\n      {\n        \"id\": \"2\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"3\",\n        \"type\": \"context-length\",\n        \"color\": \"brightBlack\"\n      },\n      {\n        \"id\": \"4\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"5\",\n        \"type\": \"git-branch\",\n        \"color\": \"magenta\"\n      },\n      {\n        \"id\": \"6\",\n        \"type\": \"separator\"\n      },\n      {\n        \"id\": \"7\",\n        \"type\": \"git-changes\",\n        \"color\": \"yellow\"\n      }\n    ],\n    [],\n    []\n  ],\n  \"colorLevel\": 2,\n  \"defaultPaddingSide\": \"both\",\n  \"inheritSeparatorColors\": false,\n  \"globalBold\": false,\n  \"gitCacheTtlSeconds\": 5,\n  \"terminalWidthCacheTtlSeconds\": 5,\n  \"customCommandCacheTtlSeconds\": 0,\n  \"minimalistMode\": false,\n  \"powerline\": {\n    \"enabled\": false,\n    \"separators\": [\n      \"\"\n    ],\n    \"separatorInvertBackground\": [\n      false\n    ],\n    \"startCaps\": [],\n    \"endCaps\": [],\n    \"autoAlign\": false,\n    \"continueThemeAcrossLines\": false\n  },\n  \"updatemessage\": {\n    \"message\": \"ccstatusline updated to v2.0.2, 5hr block timer widget added\",\n    \"remaining\": 11\n  }\n}"
+        ],
+        [
+          "settings.json.v1.bak",
+          "{\"items\":[],\"colors\":{}}"
+        ],
+        [
+          ".claude/settings.json",
+          "{}"
+        ]
+      ]
+    },
+    {
       "name": "claude-account-email without a login",
       "settings": {
         "version": 4,

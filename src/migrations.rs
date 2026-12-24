@@ -1,9 +1,8 @@
 //! Converts settings of older formats.
 
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
-use crate::Error;
-use crate::js;
+use crate::{js, node};
 
 const CURRENT_VERSION: f64 = 4.0;
 
@@ -34,36 +33,94 @@ const HIDE_FLAGS: [&str; 9] = [
     "hideWhenNotFork",
 ];
 
-/// Converts the settings to the current format. Returns the version of the file
+/// Converts settings to the current format. Returns the version of the file
 /// if it is to be replaced with them.
-pub fn migrate(settings: &mut Value) -> Result<Option<f64>, Error> {
-    let Some(members) = settings.as_object_mut() else {
-        return Ok(None);
-    };
-    let Some(version) = members.get("version") else {
-        if !LATER_SETTINGS
-            .iter()
-            .any(|name| members.contains_key(*name))
-        {
-            return Err(Error::UnsupportedSetting("version 1"));
+pub fn migrate(settings: &mut Value) -> Option<f64> {
+    let is_version_1 = is_version_1(settings);
+    let members = settings.as_object_mut()?;
+    let version = match members.get("version") {
+        Some(version) => version.as_f64()?,
+        None if is_version_1 => 1.0,
+        None => {
+            replace_hide_flags(members);
+            return None;
         }
-        replace_hide_flags(members);
-        return Ok(None);
     };
-    let version = match version.as_f64() {
-        Some(version) if version < CURRENT_VERSION => version,
-        _ => return Ok(None),
-    };
+    if version >= CURRENT_VERSION {
+        return None;
+    }
     if version == 1.0 {
-        return Err(Error::UnsupportedSetting("version 1"));
-    } else if version == 2.0 {
-        return Err(Error::UnsupportedSetting("version 2"));
-    } else if version == 3.0 {
+        *members = from_version_1(members);
+    }
+    if version == 1.0 || version == 2.0 {
+        let update = json!({
+            "message": "ccstatusline updated to v2.0.2, 5hr block timer widget added",
+            "remaining": 12,
+        });
+        members.insert("updatemessage".into(), update);
+    }
+    if [1.0, 2.0, 3.0].contains(&version) {
         replace_hide_flags(members);
         members.insert("version".into(), 4.into());
     }
     // The original also replaces a file of a version that never was, with the same
-    Ok(Some(version))
+    Some(version)
+}
+
+/// Whether settings without a version are of the first one.
+pub fn is_version_1(settings: &Value) -> bool {
+    settings.as_object().is_some_and(|members| {
+        let mut later = LATER_SETTINGS.iter();
+        !members.contains_key("version") && !later.any(|name| members.contains_key(*name))
+    })
+}
+
+/// Keeps what version 1 had, and gives each widget an ID.
+fn from_version_1(settings: &Map<String, Value>) -> Map<String, Value> {
+    let mut converted = Map::new();
+    if let Some(lines) = settings.get("lines").and_then(Value::as_array) {
+        // The default one took the place of all separators
+        let has_default = match settings.get("defaultSeparator") {
+            None | Some(Value::Null) => false,
+            Some(Value::Bool(value)) => *value,
+            Some(Value::Number(value)) => value.as_f64() != Some(0.0),
+            Some(Value::String(value)) => !value.is_empty(),
+            Some(_) => true,
+        };
+        let convert_line = |line: &Vec<Value>| -> Value {
+            let items = line.iter().filter_map(Value::as_object);
+            let kept = items.filter(|item| {
+                let kind = item.get("type").and_then(Value::as_str);
+                kind.is_some_and(|kind| !has_default || kind != "separator")
+            });
+            let with_ids = kept.map(|item| {
+                let mut item = item.clone();
+                item.insert("id".into(), node::random_uuid().into());
+                Value::Object(item)
+            });
+            with_ids.collect()
+        };
+        let lines = lines.iter().filter_map(Value::as_array).map(convert_line);
+        converted.insert("lines".into(), lines.collect());
+    }
+    type Check = fn(&Value) -> bool;
+    let known: [(&str, Check); 7] = [
+        ("colorLevel", Value::is_number),
+        ("defaultSeparator", Value::is_string),
+        ("defaultPadding", Value::is_string),
+        ("inheritSeparatorColors", Value::is_boolean),
+        ("overrideBackgroundColor", Value::is_string),
+        ("overrideForegroundColor", Value::is_string),
+        ("globalBold", Value::is_boolean),
+    ];
+    for (name, is_valid) in known {
+        if let Some(value) = settings.get(name).filter(|value| is_valid(value)) {
+            converted.insert(name.into(), value.clone());
+        }
+    }
+    // Replaced below, but this is where the original puts it
+    converted.insert("version".into(), 2.into());
+    converted
 }
 
 /// Version 4 has one list of the states in which a widget is hidden.
@@ -194,14 +251,12 @@ impl HideRule {
 /// compared with the original in tests/parity.rs.
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
-
     use super::*;
 
     fn migrated(kind: &str, metadata: Value) -> Option<Value> {
         let item = json!({"id": "1", "type": kind, "metadata": metadata});
         let mut settings = json!({"version": 3, "lines": [[item]]});
-        assert_eq!(migrate(&mut settings), Ok(Some(3.0)));
+        assert_eq!(migrate(&mut settings), Some(3.0));
         assert_eq!(settings["version"], 4);
         settings["lines"][0][0].get("metadata").cloned()
     }
@@ -268,23 +323,82 @@ mod tests {
     fn tells_old_settings_from_those_without_a_version() {
         let line = json!([[{"type": "skills", "metadata": {"hideWhenEmpty": "true"}}]]);
         let mut settings = json!({"lines": line, "powerline": {}});
-        assert_eq!(migrate(&mut settings), Ok(None));
+        assert_eq!(migrate(&mut settings), None);
         assert_eq!(
             settings["lines"][0][0]["metadata"],
             json!({"hide": "empty"})
         );
         assert_eq!(settings.get("version"), None);
 
-        for mut settings in [
-            json!({"lines": line}),
-            json!({"version": 2, "powerline": {}}),
-        ] {
-            assert!(migrate(&mut settings).is_err(), "{settings}");
-        }
+        assert!(is_version_1(&json!({"lines": line, "x": 1})));
+        assert!(!is_version_1(&settings));
         for version in [json!(4), json!(5), json!("3"), Value::Null] {
             let mut settings = json!({"version": version, "lines": line});
-            assert_eq!(migrate(&mut settings), Ok(None));
+            assert_eq!(migrate(&mut settings), None);
             assert_eq!(settings["lines"], line);
         }
+    }
+
+    #[test]
+    fn keeps_what_version_1_had() {
+        let mut settings = json!({
+            "globalBold": true, "colorLevel": 3, "defaultSeparator": "|", "flexMode": "full",
+            "defaultPadding": 1,
+            "lines": [
+                [{"type": "model", "color": "cyan"}, {"type": "separator"}, {"id": 1, "type": "git-branch"}],
+                "x", [5, {"type": 5}, []],
+            ],
+        });
+        assert_eq!(migrate(&mut settings), Some(1.0));
+        let names: Vec<_> = settings.as_object().unwrap().keys().collect();
+        let expected = [
+            "lines",
+            "colorLevel",
+            "defaultSeparator",
+            "globalBold",
+            "version",
+            "updatemessage",
+        ];
+        assert_eq!(names, expected);
+        assert_eq!(settings["version"], 4);
+        assert_eq!(settings["updatemessage"]["remaining"], 12);
+        let ids = [0, 1].map(|index| settings["lines"][0][index]["id"].take());
+        assert_ne!(ids[0], ids[1]);
+        assert!(ids.iter().all(Value::is_string));
+        let expected = json!([
+            [{"type": "model", "color": "cyan", "id": null}, {"id": null, "type": "git-branch"}],
+            [],
+        ]);
+        assert_eq!(settings["lines"], expected);
+    }
+
+    #[test]
+    fn keeps_separators_of_version_1_without_a_default() {
+        for (default, count) in [
+            (json!(""), 1),
+            (json!(null), 1),
+            (json!(0), 1),
+            (json!("|"), 0),
+            (json!(1), 0),
+        ] {
+            let mut settings = json!({"version": 1, "lines": [[{"type": "separator"}]], "defaultSeparator": default});
+            assert_eq!(migrate(&mut settings), Some(1.0));
+            assert_eq!(
+                settings["lines"][0].as_array().unwrap().len(),
+                count,
+                "{default}"
+            );
+        }
+    }
+
+    #[test]
+    fn keeps_all_that_version_2_had() {
+        let mut settings =
+            json!({"updatemessage": {}, "version": 2, "x": 1, "powerline": {"enabled": true}});
+        assert_eq!(migrate(&mut settings), Some(2.0));
+        let update = &settings["updatemessage"];
+        assert!(update["message"].as_str().unwrap().contains("v2.0.2"));
+        let names: Vec<_> = settings.as_object().unwrap().keys().collect();
+        assert_eq!(names, ["updatemessage", "version", "x", "powerline"]);
     }
 }

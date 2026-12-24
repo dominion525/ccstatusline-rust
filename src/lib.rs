@@ -62,7 +62,6 @@ pub enum Error {
     InvalidJson(String),
     InvalidStatus(String),
     InvalidSettings(String),
-    UnsupportedSetting(&'static str),
     UnsupportedOption { kind: String, option: &'static str },
     UnsupportedConfigDir,
 }
@@ -74,7 +73,6 @@ impl fmt::Display for Error {
             Error::InvalidJson(reason) => write!(f, "Error parsing JSON: {reason}"),
             Error::InvalidStatus(reason) => write!(f, "Invalid status JSON format: {reason}"),
             Error::InvalidSettings(reason) => write!(f, "Invalid settings.json: {reason}"),
-            Error::UnsupportedSetting(name) => write!(f, "Unsupported setting: {name}"),
             Error::UnsupportedOption { kind, option } => {
                 write!(f, "Unsupported option: {kind} {option}")
             }

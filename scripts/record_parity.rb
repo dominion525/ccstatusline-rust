@@ -1344,6 +1344,20 @@ add_hooks.('whose backup fails', status_line.(used), files: { '.claude/settings.
 [nil, {}, { PreToolUse: nil }, { PreToolUse: [] }, { PreToolUse: 'x' }, { PreToolUse: {} }].each { |hooks| add_hooks.("with hooks #{hooks.inspect}", { hooks:, **status_line.(used) }) }
 add_file.('of version 3 with an update, without a backup, and skills', JSON.generate({ version: 3, lines: [[{ id: '1', type: 'skills' }]], updatemessage: update }), files: { 'settings.json.v3.bak/x' => file(''), '.claude/settings.json' => file(status_line.(used)) })
 
+# The first two versions, which get a message about an update. The first has no version
+first = { lines: [[{ type: 'model', color: 'cyan', id: 'a', x: 1 }, { type: 'separator', id: 'b' }, { type: 'git-branch', id: 'c', metadata: { hideNoGit: 'true' } }, { type: 'skills', id: 'd' }], []], flexMode: 'full', items: [], globalBold: true, defaultPadding: ' ', colorLevel: 3.0 }
+[{}, { version: 1 }, { version: 1.0 }, { version: 2 }].each do |version|
+  label = version.empty? ? '1 without its number' : version[:version]
+  [{}, { defaultSeparator: '|' }, { defaultSeparator: '' }, { defaultSeparator: 5 }, { colorLevel: 'x' }, { colorLevel: 9 }, { globalBold: 1, defaultPadding: nil }, { lines: [] }, { lines: 42 }, { lines: nil }, { lines: [5, [5, nil, [], { type: 5 }, { type: 'model' }]] },
+   { lines: [[{ type: 'model', id: 'a', color: 5 }]] }, { inheritSeparatorColors: true, overrideForegroundColor: 'red', overrideBackgroundColor: 'blue' }].each do |change|
+    add_file.("of version #{label} with #{change}", JSON.generate({ **first, **change, **version }), files: { '.claude/settings.json' => file(status_line.(used)) })
+  end
+  add_file.("of version #{label} without lines", JSON.generate({ colorLevel: 1, **version }))
+  add_file.("of version #{label} without a backup", JSON.generate({ **first, **version }), files: { 'settings.json.v1.bak/x' => file(''), 'settings.json.v2.bak/x' => file('') })
+end
+[1, 2].each { |version| add_file.("of version #{version} with later settings", JSON.generate({ **all_settings, version: })) }
+[{}, { items: [], colors: {} }].each { |settings| add_file.("of only #{settings}", JSON.generate(settings)) }
+
 # The email address of the account, of the login or else of the last one
 email = { type: 'claude-account-email' }
 email_lines = [[email, sep, version], [email.merge(rawValue: true)], [email.merge(metadata: { label: 'A ' })]]
@@ -1624,6 +1638,8 @@ cases = Dir.mktmpdir do |directory|
                                              stdin_data: at_run_time(c[:input], root, home))
     saved = Dir["#{config}*"].select { File.file?(_1) }.sort.map { [File.basename(_1), File.read(_1)] }
     saved.delete(['settings.json', settings])
+    # Converting version 1 makes up IDs
+    saved.each { _1[1] = _1[1].gsub(/"id": "\h{8}-\h{4}-4\h{3}-\h{4}-\h{12}"/, '"id": "{uuid}"') }
     before = c.dig(:files, '.claude/settings.json')&.then { at_run_time(_1[:content], root, home) }
     Dir["#{home}/.claude/settings.json*"].select { File.file?(_1) }.sort.each do |path|
       content = File.read(path)

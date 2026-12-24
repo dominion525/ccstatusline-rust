@@ -379,6 +379,13 @@ fn saved(
         .map(|(name, path)| [name, fs::read_to_string(path).unwrap()])
         .filter(|[name, content]| name != "settings.json" || Some(content.as_str()) != settings)
         .collect();
+    for [_, content] in &mut saved {
+        // Converting version 1 makes up IDs
+        *content = fill(content, "\"id\": \"", "\"", |id| {
+            let id = if is_uuid(id) { "{uuid}" } else { id };
+            format!("\"id\": \"{id}\"")
+        });
+    }
     saved.sort();
     // Claude Code's settings, which saving ours changes too
     let before = files_before.get(".claude/settings.json");
@@ -395,6 +402,12 @@ fn saved(
         }
     }
     saved
+}
+
+fn is_uuid(id: &str) -> bool {
+    let groups = id.split('-').map(str::len);
+    let is_hex = |c: char| c == '-' || c.is_ascii_digit() || ('a'..='f').contains(&c);
+    groups.eq([8, 4, 4, 4, 12]) && id.chars().all(is_hex) && id.as_bytes()[14] == b'4'
 }
 
 fn run(case: &Case, root: &Path, home: &Path) -> Outcome {

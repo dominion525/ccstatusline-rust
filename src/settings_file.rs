@@ -95,8 +95,10 @@ pub fn load(path: &Path) -> Result<Loaded, Error> {
 fn read(path: &Path) -> Result<Loaded, Error> {
     let original = fs::read(path).map_err(invalid)?;
     let mut value = json::parse(&String::from_utf8_lossy(&original)).map_err(invalid)?;
-    let replaced_version = migrations::migrate(&mut value)?;
-    if !is_valid(&value) {
+    // Converting the first version drops what isn't valid
+    let is_valid_before = !migrations::is_version_1(&value) || is_valid(&value);
+    let replaced_version = migrations::migrate(&mut value);
+    if !is_valid_before || !is_valid(&value) {
         return Err(invalid("not in a valid format"));
     }
     let content = replaced_version.map(|_| json::stringify_pretty(&value));
