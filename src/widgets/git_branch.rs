@@ -42,13 +42,8 @@ fn current_ref(context: &Context) -> Option<String> {
     if !context.git.is_inside_work_tree() {
         return None;
     }
-    // The full ref, since --short turns it into "heads/<name>" when a tag has
-    // the same name
-    if let Some(name) = context.git.run("symbolic-ref HEAD") {
-        return Some(match name.strip_prefix("refs/heads/") {
-            Some(branch) => branch.to_owned(),
-            None => name,
-        });
+    if let Some(name) = context.git.current_branch() {
+        return Some(name);
     }
     // jj keeps git's HEAD detached in a colocated repository, on a commit the
     // user never checked out

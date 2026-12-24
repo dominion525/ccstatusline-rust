@@ -14,7 +14,7 @@
 #
 # The original never gets to real credentials or the network here: its `security`
 # is a stand-in that finds nothing or runs the case's security: script, and its
-# proxy a closed port.
+# proxy a closed port. gh, glab and ssh are stand-ins that fail.
 #
 # Usage: ruby scripts/record_parity.rb <path to ccstatusline's dist/ccstatusline.js>
 require 'digest'
@@ -59,9 +59,9 @@ def at_run_time(text, root, home)
       .gsub(/\{utc([+-]\d+)\}/) { (now + $1.to_i + 0.9r).utc.iso8601(3) }
 end
 
-def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, args: nil, **settings)
+def add(name, lines, input: STATUS, jj: false, transcript: nil, files: nil, env: nil, security: nil, tools: nil, args: nil, **settings)
   lines = lines.map { |line| line.each_with_index.map { |item, i| { id: i.to_s, **item } } }
-  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security:, args: }.compact
+  CASES << { name:, settings: { version: 4, lines:, **settings }, input: input.is_a?(String) ? input : JSON.generate(input), jj:, transcript:, files:, env:, security:, tools:, args: }.compact
 end
 
 def file(content, age = 0) = { content: content.is_a?(String) ? content : JSON.generate(content), age: }
@@ -1295,6 +1295,121 @@ add_usage 'claude-status asked for by a file', plain_lines, files: { '.cache/ccs
   add "powerline claude-status #{indicator}, overridden", status_lines, **on_page, powerline: { enabled: true }, overrideForegroundColor: 'gradient:ff0000,0000ff', globalBold: true
 end
 
+# Pull and merge requests
+def review(**options) = { type: 'git-review', **options }
+def review_file(directory, checked_out, content, age = 0)
+  { ".cache/ccstatusline/git-review/git-review-{sha16:{root}/#{directory}\0#{checked_out}}.json" => file(content, age) }
+end
+PULL = { number: 42, url: 'https://github.com/me/repo/pull/42', title: 'Example PR title', state: 'OPEN', reviewDecision: '', provider: 'gh' }.freeze
+stored = ->(data, checks: true) { { version: 1, data:, checksQueried: checks } }
+add_review = lambda do |name, content, directory: 'remotes-both', checked_out: 'branch:main', lines: nil|
+  lines ||= [[review], [review(rawValue: true)], [review(metadata: { hide: 'status' })], [review(metadata: { hide: 'title' })], [review(metadata: { hide: 'no-data' }), version]]
+  add "git-review #{name}", lines, input: { cwd: "{root}/#{directory}", version: '1' }, files: review_file(directory, checked_out, content)
+end
+add_review.call 'open', stored.call(PULL)
+add_review.call 'by its old name', stored.call(PULL), lines: [[{ type: 'git-pr' }, sep, { type: 'git-pr', rawValue: true }]]
+add_review.call 'styled', stored.call(PULL), lines: [[review(color: 'red', bold: true, backgroundColor: 'bgWhite'), sep, version]]
+%w[OPEN MERGED CLOSED LOCKED other].product(['', 'APPROVED', 'CHANGES_REQUESTED', 'REVIEW_REQUIRED']).each do |state, decision|
+  add_review.call "#{state} #{decision}", stored.call({ **PULL, state:, reviewDecision: decision }), lines: [[review]]
+end
+{ 'empty' => '', 'of 30 columns' => 'x' * 30, 'of 31 columns' => 'x' * 31, 'wide' => 'とても長い名前のプルリクエストの題です', 'with emoji' => "#{'x' * 28}👨‍👩‍👧‍👦yz",
+  'with control sequences' => "\e[31mred\e[39m \e]52;c;AAAA\a\e[2Jtitle\nnext line which is long", 'with spaces' => ' a  b ' }.each do |name, title|
+  add_review.call "title #{name}", stored.call({ **PULL, title: })
+end
+{ 'gitlab.com' => 'https://gitlab.com/o/r/-/merge_requests/3', 'an unknown host' => 'https://code.example/o/r/-/merge_requests/3', 'another path' => 'https://code.example/o/r/3',
+  'unsafe characters' => "https://github.com/a b\a", 'nothing' => '' }.each do |name, url|
+  [nil, 'gh', 'glab', 'other'].each do |provider|
+    add_review.call "link to #{name} by #{provider.inspect}", stored.call({ **PULL, url:, provider: }.compact), lines: [[review]]
+  end
+end
+[1.5, 0, -1].each { |number| add_review.call "number #{number}", stored.call({ **PULL, number: }), lines: [[review]] }
+add_review.call 'missing', stored.call(nil)
+add_review.call 'missing in an empty file', " \n"
+add_review.call 'in an old file', PULL.except(:provider)
+add_review.call 'missing on GitLab', stored.call(nil), directory: 'remote-url-36', checked_out: 'branch:unborn'
+add_review.call 'on another branch', stored.call(PULL), directory: 'slash', checked_out: 'branch:feature/日本語#1'
+add_review.call 'on a branch with the name of a tag', stored.call(PULL), directory: 'tagged', checked_out: 'branch:release'
+add_review.call 'on another ref', stored.call(PULL), directory: 'other', checked_out: 'branch:refs/other/x'
+add_review.call 'on a detached HEAD', stored.call(PULL), directory: 'detached', checked_out: 'head:80fe94c'
+[nil, 'no-git', 'no-data'].each do |hide|
+  add "git-review outside a repository hiding #{hide.inspect}", [[review(metadata: { hide: }.compact), sep, version]], input: outside
+end
+# Looking for them, which goes on after the render
+INSTALLED = '[ "$1" = --version ] && exit 0'
+answering = ->(answer) { "#{INSTALLED}\ncat <<'END'\n#{answer.is_a?(String) ? answer : JSON.generate(answer)}\nEND" }
+gh_pull = PULL.except(:provider)
+gl_merge = { iid: 3, web_url: 'https://gitlab.com/o/r/-/merge_requests/3', title: 'Merge', state: 'opened', reviewDecision: 'x' }
+add_lookup = lambda do |name, directory: 'remotes-both', checked_out: 'branch:main', known: nil, age: 60, lock: nil, **tools|
+  files = known ? review_file(directory, checked_out, known, age) : {}
+  files = files.merge(review_file(directory, checked_out, '', lock).transform_keys { "#{_1}.lock" }) if lock
+  add "git-review looked up #{name}", [[review]], input: { cwd: "{root}/#{directory}" }, files:, tools:
+end
+add_lookup.call 'on GitHub', gh: answering.call(gh_pull)
+add_lookup.call 'over an old answer', known: stored.call({ **PULL, number: 41 }), gh: answering.call(gh_pull)
+add_lookup.call 'over an old answer from an older version', known: { **PULL, number: 41 }, gh: answering.call(gh_pull)
+add_lookup.call 'over a broken file', known: '{', gh: answering.call(gh_pull)
+add_lookup.call 'not at all with a current answer', known: stored.call(PULL, checks: false), age: 0, gh: answering.call(gh_pull)
+add_lookup.call 'not at all during another lookup', lock: 0, gh: answering.call(gh_pull)
+add_lookup.call 'after one that never ended', lock: 60, gh: answering.call(gh_pull)
+{ 'fails' => "#{INSTALLED}\nexit 1", 'prints nothing' => INSTALLED, 'prints no JSON' => answering.call('{'), 'prints null' => answering.call('null'),
+  'has no number' => answering.call(gh_pull.except(:number)), 'has no URL' => answering.call({ **gh_pull, url: 1 }), 'has nothing else' => answering.call(gh_pull.slice(:number, :url)),
+  'has other types' => answering.call({ **gh_pull, title: 1, state: nil, reviewDecision: [] }), 'needs escapes' => answering.call({ **gh_pull, title: "\"\\\u0001\u007f\u2028<é🚀" }), 'is missing' => 'exit 127' }.each do |name, gh|
+  add_lookup.call "when gh #{name}", gh: gh
+end
+add_lookup.call 'when gh fails, over an old answer', known: stored.call({ **PULL, number: 41 }), gh: "#{INSTALLED}\nexit 1"
+add_lookup.call 'when gh fails, over an old answer without a review', known: stored.call(nil), gh: "#{INSTALLED}\nexit 1"
+# What only the fork has
+pinned = "#{INSTALLED}\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '#{JSON.generate(gh_pull)}'"
+add_lookup.call 'in the fork', gh: pinned
+add_lookup.call 'in the fork on a detached HEAD', directory: 'detached', checked_out: 'head:80fe94c', gh: pinned
+add_lookup.call 'in the fork on another branch', directory: 'review-branch', checked_out: 'branch:--web', gh: pinned
+add_lookup.call 'without a remote', directory: 'main', gh: "#{INSTALLED}\nexit 1", glab: answering.call(gl_merge)
+%w[opened closed merged locked other].each do |state|
+  add_lookup.call "on GitLab #{state}", directory: 'review-gitlab', glab: answering.call({ **gl_merge, state: })
+end
+add_lookup.call 'on GitLab in the fork', directory: 'review-gitlab', glab: "#{INSTALLED}\ncase \"$*\" in *--repo*) ;; *) exit 1 ;; esac\necho '#{JSON.generate(gl_merge)}'"
+logged_in = "[ \"$1\" = auth ] && exit 0"
+fails = "#{INSTALLED}\n[ \"$1\" = auth ] && exit 0\nexit 1"
+{ 'neither' => {}, 'gh' => { gh: "#{logged_in}\n#{answering.call(gh_pull)}" }, 'glab' => { glab: "#{logged_in}\n#{answering.call(gl_merge)}" },
+  'both' => { gh: "#{logged_in}\n#{answering.call(gh_pull)}", glab: "#{logged_in}\n#{answering.call(gl_merge)}" }, 'both, of which one fails' => { gh: "#{logged_in}\n#{answering.call(gh_pull)}", glab: fails } }.each do |name, tools|
+  add_lookup.call "on an unknown host logged in to #{name}", directory: 'review-port', ssh: 'exit 1', **tools
+end
+{ 'github' => "echo user git\necho 'HostName  SSH.GitHub.com '", 'gitlab' => "printf 'hostname gitlab.example\\r\\nhostname github.com\\r\\n'", 'itself' => 'echo hostname work', 'nothing' => 'exit 1' }.each do |name, ssh|
+  add_lookup.call "through an SSH name for #{name}", directory: 'review-ssh', ssh:, gh: pinned, glab: "#{INSTALLED}\nexit 1"
+end
+add_lookup.call 'with config in the environment', gh: answering.call(gh_pull)
+CASES.last[:env] = { 'GIT_CONFIG_COUNT' => '1', 'GIT_CONFIG_KEY_0' => 'x.y', 'GIT_CONFIG_VALUE_0' => 'z' }
+# CI
+def ci(**options) = { type: 'git-ci-status', **options }
+checked = ->(state, failing, pending, success) { { **PULL, checks: { state:, failing:, pending:, success: } } }
+CI_LINES = [[ci], [ci(rawValue: true)], [ci(metadata: { hide: 'no-data' }), version], [ci(metadata: { hide: 'no-git' }), version]].freeze
+{ 'failing' => checked.call('failing', 1, 1, 5), 'only failing' => checked.call('failing', 2, 0, 0), 'pending' => checked.call('pending', 0, 3, 1), 'passing' => checked.call('passing', 0, 0, 12),
+  'skipped' => checked.call('passing', 0, 0, 0), 'none' => PULL, 'without a pull request' => nil }.each do |name, data|
+  add_review.call "and CI #{name}", stored.call(data), lines: CI_LINES
+end
+add_review.call 'and CI in an old file', checked.call('failing', 1, 0, 0), lines: CI_LINES
+add 'git-ci-status outside a repository', CI_LINES, input: outside
+add_review.call 'and CI together', stored.call(checked.call('pending', 0, 1, 2)), lines: [[review, sep, ci(color: 'red', bold: true)]]
+add_ci = lambda do |name, known: nil, age: 60, lines: [[review], [ci]], directory: 'remotes-both', **tools|
+  add "git-ci-status looked up #{name}", lines, input: { cwd: "{root}/#{directory}" }, files: (known ? review_file(directory, 'branch:main', known, age) : {}), tools:
+end
+run = ->(status, conclusion = nil) { { __typename: 'CheckRun', status:, conclusion: }.compact }
+{ 'passing' => [run.call('COMPLETED', 'SUCCESS'), { state: 'SUCCESS' }], 'failing' => %w[FAILURE CANCELLED TIMED_OUT ACTION_REQUIRED].map { run.call('COMPLETED', _1) } + [{ state: 'ERROR' }, { state: 'FAILURE' }, run.call('QUEUED')],
+  'pending' => [run.call('IN_PROGRESS', ''), { state: 'PENDING' }, { state: 'EXPECTED' }, run.call('COMPLETED', 'SUCCESS')], 'skipped' => %w[NEUTRAL SKIPPED].map { run.call('COMPLETED', _1) },
+  'in lower case' => [run.call('completed', 'success'), { state: 'pending' }], 'odd' => [nil, 1, 'x', [], {}, { status: 1, state: 'SUCCESS' }, run.call('COMPLETED')], 'of no use' => [nil, 1], 'missing' => [], 'not a list' => {} }.each do |name, rollup|
+  add_ci.call name, gh: answering.call({ **gh_pull, statusCheckRollup: rollup })
+end
+add_ci.call 'without a git-review', lines: [[ci]], gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
+add_ci.call 'when gh fails', gh: "#{INSTALLED}\nexit 1"
+add_ci.call 'when gh may not read checks', gh: "#{INSTALLED}\ncase \"$*\" in *statusCheckRollup*) echo 'Resource not accessible by integration' >&2; exit 1 ;; esac\necho '#{JSON.generate(gh_pull)}'"
+add_ci.call 'when gh prints no JSON', gh: answering.call('{')
+add_ci.call 'over a current answer that lacks them', known: stored.call(PULL, checks: false), age: 0, gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
+add_ci.call 'over a current answer from an older version', known: PULL, age: 0, gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
+add_ci.call 'not at all with a current answer', known: stored.call(PULL), age: 0, gh: answering.call(gh_pull)
+add_ci.call 'not at all without a pull request', known: stored.call(nil, checks: false), age: 0, gh: answering.call(gh_pull)
+add_ci.call 'on GitLab', directory: 'review-gitlab', glab: answering.call({ **gl_merge, statusCheckRollup: [{ state: 'SUCCESS' }] })
+add 'powerline git-review', [[review, version]], input: in_main, files: review_file('main', 'branch:main', stored.call(PULL)), env: { 'COLUMNS' => '60' }, powerline: { enabled: true, separators: ["\uE0B0"] }
+
 # Where the login is
 profile = { 'CLAUDE_CONFIG_DIR' => '{home}/profile' }
 add_cached 'in a profile without a login', env: profile, files: { **LOGIN, **cached }
@@ -1355,6 +1470,9 @@ cases = Dir.mktmpdir do |directory|
     FileUtils.mkdir_p(stubs)
     script = at_run_time(c[:security] || 'exit 44', root, home)
     File.write("#{stubs}/security", %(#!/bin/sh\necho "$*" >> "$HOME/security.log"\n#{script}\n), perm: 0o755)
+    { gh: 'exit 1', glab: 'exit 1', ssh: 'exit 1', **(c[:tools] || {}) }.each do |program, body|
+      File.write("#{stubs}/#{program}", %(#!/bin/sh\necho "#{program} $* [$GIT_CONFIG_COUNT]" >> "$HOME/tools.log"\n#{body}\n), perm: 0o755)
+    end
     (c[:files] || {}).each do |path, file|
       path = File.join(home, at_run_time(path, root, home))
       FileUtils.mkdir_p(File.dirname(path))
@@ -1377,7 +1495,16 @@ cases = Dir.mktmpdir do |directory|
     # git prints paths with their links resolved
     stdout = stdout.force_encoding('UTF-8').gsub(File.realpath(root), '{root}')
     skills = Dir["#{home}/.cache/ccstatusline/skills/*"].map { [File.basename(_1), File.read(_1).gsub(/"timestamp":"[^"]{23}Z"/, '"timestamp":"T"')] }.sort
-    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?) }.compact
+    if c[:tools]
+      # The refresh goes on after the render. It removes its lock at the end
+      is_held = c[:files]&.any? { |path, file| path.end_with?('.lock') && file[:age] <= 30 }
+      deadline = Time.now + 15
+      sleep 0.01 while !is_held && Dir["#{home}/.cache/ccstatusline/git-review/*.lock"].any? && Time.now < deadline
+      calls = File.exist?("#{home}/tools.log") ? File.readlines("#{home}/tools.log", chomp: true) : []
+      calls.map! { _1.gsub(root, '{root}') }
+      review = { calls:, files: Dir["#{home}/.cache/ccstatusline/git-review/*"].map { [File.basename(_1).split('.', 2).last, File.read(_1)] }.sort }
+    end
+    { **c, stdout:, success: status.success?, security_calls:, locks:, skills: (skills if skills.any?), review: }.compact
   end
 
   queue = Queue.new(CASES.each_with_index.to_a).close

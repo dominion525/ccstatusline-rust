@@ -9,6 +9,7 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
+use crate::js;
 use crate::node::resolve;
 
 /// For every command. They turn off fsmonitor, stop git from using a bare
@@ -22,6 +23,22 @@ pub const ARGS: [&str; 6] = [
     "-c",
     "diff.autoRefreshIndex=false",
 ];
+
+/// The same for the git that other programs run, as environment variables after
+/// those that `GIT_CONFIG_COUNT` already counts.
+pub fn env(count: Option<&str>) -> Vec<(String, String)> {
+    let settings = [("core.fsmonitor", ""), ("safe.bareRepository", "explicit")];
+    let start = count.and_then(js::parse_int).unwrap_or(0).max(0) as usize;
+    let mut env = vec![(
+        "GIT_CONFIG_COUNT".to_owned(),
+        (start + settings.len()).to_string(),
+    )];
+    for (index, (key, value)) in (start..).zip(settings) {
+        env.push((format!("GIT_CONFIG_KEY_{index}"), key.to_owned()));
+        env.push((format!("GIT_CONFIG_VALUE_{index}"), value.to_owned()));
+    }
+    env
+}
 
 /// The options that keep a command that reads the work tree from running external
 /// diff tools or going into submodules, whose own config isn't checked. `None` for
@@ -215,12 +232,40 @@ fn may_be_inside(program: &str, work_tree: &Path) -> bool {
         .any(|ancestor| identity(ancestor).is_ok_and(|ancestor| ancestor == work_tree))
 }
 
-/// Ported from src/utils/__tests__/git-hardening.test.ts. The environment for git
-/// that gh and glab run belongs to widgets this port doesn't have yet.
+/// Ported from src/utils/__tests__/git-hardening.test.ts.
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::test_support::TempDir;
+
+    #[test]
+    fn adds_to_the_config_in_the_environment() {
+        for (count, first) in [
+            (None, 0),
+            (Some(""), 0),
+            (Some("x"), 0),
+            (Some("-1"), 0),
+            (Some("2"), 2),
+        ] {
+            let expected = [
+                ("GIT_CONFIG_COUNT".to_owned(), (first + 2).to_string()),
+                (
+                    format!("GIT_CONFIG_KEY_{first}"),
+                    "core.fsmonitor".to_owned(),
+                ),
+                (format!("GIT_CONFIG_VALUE_{first}"), String::new()),
+                (
+                    format!("GIT_CONFIG_KEY_{}", first + 1),
+                    "safe.bareRepository".to_owned(),
+                ),
+                (
+                    format!("GIT_CONFIG_VALUE_{}", first + 1),
+                    "explicit".to_owned(),
+                ),
+            ];
+            assert_eq!(env(count), expected, "{count:?}");
+        }
+    }
 
     fn overrides(entries: &[(&str, &str, &str)]) -> Option<Vec<String>> {
         let output: String = entries

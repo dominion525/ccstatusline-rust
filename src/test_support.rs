@@ -58,6 +58,7 @@ pub struct Call {
     pub command: String,
     pub cwd: Option<String>,
     pub env: Vec<(String, String)>,
+    pub removed_env: Vec<String>,
 }
 
 /// Answers commands with prepared results, in order, and records them.
@@ -149,6 +150,9 @@ impl System for FakeSystem {
                 .iter()
                 .map(|(name, value)| (name.to_string(), value.to_string()))
                 .collect(),
+            removed_env: (invocation.removed_env.iter())
+                .map(|name| name.to_string())
+                .collect(),
         });
         *self.now_ms.lock().unwrap() += *self.run_duration_ms.lock().unwrap();
         self.results
@@ -157,6 +161,16 @@ impl System for FakeSystem {
             .pop_front()
             .expect("a result for every command")
             .map(String::into_bytes)
+    }
+
+    fn start_self(&self, args: &[&str]) -> bool {
+        self.calls.lock().unwrap().push(Call {
+            command: format!("self {}", args.join(" ")),
+            cwd: None,
+            env: Vec::new(),
+            removed_env: Vec::new(),
+        });
+        true
     }
 
     fn http_get(&self, request: &Request) -> Option<Response> {

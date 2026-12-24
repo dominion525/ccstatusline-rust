@@ -174,3 +174,16 @@ tracks remotes-nested team/up
 # The remote named upstream leads to no repository, so the tracked one counts
 remotes unreadable origin me/repo upstream nothing
 tracks remotes-unreadable origin
+
+# review <name> <url of origin>
+review() {
+    repository "review-$1" main
+    git -C "review-$1" config remote.origin.url "$2"
+}
+review gitlab https://gitlab.com/group/sub/repo.git
+review port https://Code.Example:8443/o/r.git
+review ssh git@Work:o/r.git
+review branch https://github.com/o/r.git
+# A name that looks like an option, which git branch refuses
+git -C review-branch update-ref refs/heads/--web HEAD
+git -C review-branch symbolic-ref HEAD refs/heads/--web

@@ -18,9 +18,11 @@ mod environment;
 mod extra_usage;
 mod git_branch;
 mod git_changes;
+mod git_ci_status;
 mod git_conflicts;
 mod git_history;
 mod git_remote;
+mod git_review;
 mod git_root_dir;
 mod git_status;
 mod git_worktree;
@@ -112,6 +114,7 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-ahead-behind" => Some(&git_history::GitAheadBehind),
         "git-branch" => Some(&git_branch::GitBranch),
         "git-changes" => Some(&git_changes::GitChanges::Both),
+        "git-ci-status" => Some(&git_ci_status::GitCiStatus),
         "git-clean-status" => Some(&git_status::GitCleanStatus),
         "git-conflicts" => Some(&git_conflicts::GitConflicts),
         "git-deletions" => Some(&git_changes::GitChanges::Deletions),
@@ -120,6 +123,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-origin-owner" => Some(&git_remote::ORIGIN_OWNER),
         "git-origin-owner-repo" => Some(&git_remote::ORIGIN_OWNER_REPO),
         "git-origin-repo" => Some(&git_remote::ORIGIN_REPO),
+        // git-pr is its old name
+        "git-review" | "git-pr" => Some(&git_review::GitReview),
         "git-root-dir" => Some(&git_root_dir::GitRootDir),
         "git-sha" => Some(&git_history::GitSha),
         "git-staged" => Some(&git_status::STAGED),
@@ -174,11 +179,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     }
 }
 
-/// The original's widgets that this port doesn't have yet, with `git-pr`, its
-/// old name for `git-review`. Porting a widget moves it from here to `get`.
+/// The original's widgets that this port doesn't have yet. Porting a widget moves it from here to `get`.
 const UNPORTED: &[&str] = &[
-    "git-review",
-    "git-ci-status",
     "jj-bookmarks",
     "jj-workspace",
     "jj-root-dir",
@@ -187,7 +189,6 @@ const UNPORTED: &[&str] = &[
     "jj-deletions",
     "jj-description",
     "jj-revision",
-    "git-pr",
 ];
 
 /// Whether the original would render this widget and this port can't. Kinds
@@ -339,6 +340,7 @@ mod tests {
             "git-ahead-behind",
             "git-branch",
             "git-changes",
+            "git-ci-status",
             "git-clean-status",
             "git-conflicts",
             "git-deletions",
@@ -347,6 +349,8 @@ mod tests {
             "git-origin-owner",
             "git-origin-owner-repo",
             "git-origin-repo",
+            "git-pr",
+            "git-review",
             "git-root-dir",
             "git-sha",
             "git-staged",

@@ -11,7 +11,9 @@ use crate::js;
 pub struct Remote {
     /// Whether its pages are served over plain HTTP, as git reads it.
     is_plain_http: bool,
-    host: String,
+    /// Whether git reaches it through SSH, whose config can give hosts other names.
+    pub is_ssh: bool,
+    pub host: String,
     /// With slashes for nested groups.
     pub owner: String,
     pub repo: String,
@@ -36,15 +38,22 @@ impl Remote {
         let is_plain_http = url
             .get(..7)
             .is_some_and(|start| start.eq_ignore_ascii_case("http://"));
+        let is_ssh = !url.contains("://") || url.to_ascii_lowercase().starts_with("ssh://");
         let (host, path) = split_scp_url(url).or_else(|| split_url(url))?;
         let mut names: Vec<&str> = path.split('/').filter(|name| !name.is_empty()).collect();
         let repo = names.pop()?.to_owned();
         (!names.is_empty()).then(|| Remote {
             is_plain_http,
+            is_ssh,
             host,
             owner: names.join("/"),
             repo,
         })
+    }
+
+    /// Going by the name of the host.
+    pub fn is_on_gitlab(&self) -> bool {
+        self.host.to_lowercase().contains("gitlab")
     }
 
     /// The address of the repository's web page.

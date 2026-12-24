@@ -1,6 +1,6 @@
 //! Runs git and caches what it prints, in the cache files the original uses.
 
-mod hardening;
+pub mod hardening;
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -181,6 +181,18 @@ impl<'a> Git<'a> {
         let output = self.run("rev-list --left-right --count HEAD...@{upstream}")?;
         let (ahead, behind) = output.split_once(js::is_whitespace)?;
         Some((ahead.parse().ok()?, behind.parse().ok()?))
+    }
+
+    /// The branch that is checked out, or the full ref when HEAD is at another one.
+    /// `None` on a detached HEAD.
+    pub fn current_branch(&self) -> Option<String> {
+        // The full ref, since --short turns it into "heads/<name>" when a tag has
+        // the same name
+        let name = self.run("symbolic-ref HEAD")?;
+        match name.strip_prefix("refs/heads/") {
+            Some(branch) => Some(branch.to_owned()).filter(|branch| !branch.is_empty()),
+            None => Some(name),
+        }
     }
 
     pub fn short_sha(&self) -> Option<String> {
@@ -1236,6 +1248,10 @@ mod tests {
         }
 
         impl System for Isolated<'_> {
+            fn start_self(&self, _: &[&str]) -> bool {
+                false
+            }
+
             fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
                 let config = self.root.join("global");
                 let mut env = invocation.env.to_vec();
