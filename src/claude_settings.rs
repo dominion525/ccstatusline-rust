@@ -6,10 +6,25 @@ use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
-use crate::credentials::config_dir;
 use crate::status::StatusJson;
 use crate::system::System;
 use crate::{json, node, repository_file};
+
+/// Claude Code's config directory.
+pub fn config_dir(system: &dyn System) -> Option<PathBuf> {
+    let current = std::env::current_dir().unwrap_or_default();
+    if let Some(configured) = system.env("CLAUDE_CONFIG_DIR")
+        && !configured.is_empty()
+    {
+        let resolved = node::resolve(&current, &configured);
+        // One yet to be made counts, but not a file
+        if resolved.is_dir() || !resolved.exists() {
+            return Some(resolved);
+        }
+    }
+    let home = system.home_dir()?;
+    Some(node::resolve(&current, home.to_str()?).join(".claude"))
+}
 
 /// The settings files that can hold a setting, from the one that counts most:
 /// the project's, then the user's.
@@ -83,17 +98,17 @@ pub fn auto_compact(status: &StatusJson, system: &dyn System) -> AutoCompact {
             return found;
         }
     }
-    // Where older versions kept it
+    // Where older versions kept it. Claude Code's own file has no limit in size.
     found.is_enabled = found
         .is_enabled
-        .or_else(|| enabled(&read(&state_path(system)?)?));
+        .or_else(|| enabled(&json::read(&state_path(system)?)?));
     found
 }
 
 /// The email address of the account at the last login. It stays when the
 /// credentials change underneath.
 pub fn last_login_email(system: &dyn System) -> Option<String> {
-    let state = json::parse(&node::read_text(&state_path(system)?)?).ok()?;
+    let state = json::read(&state_path(system)?)?;
     let email = state.get("oauthAccount")?.get("emailAddress")?.as_str()?;
     (!email.is_empty()).then(|| email.to_owned())
 }
@@ -128,7 +143,7 @@ pub fn is_remote_controlled(session_id: &str, system: &dyn System) -> Option<boo
     // As Node lists them
     paths.sort();
     paths.iter().find_map(|path| {
-        let session = json::parse(&node::read_text(path)?).ok()?;
+        let session = json::read(path)?;
         if session.get("sessionId")? != session_id {
             return None;
         }
@@ -260,6 +275,9 @@ mod tests {
         assert_eq!(setup.auto_compact(), (Some(false), None));
         let setup = Setup::new(&[(OLD, DISABLED), (USER, r#"{"autoCompactEnabled":true}"#)]);
         assert_eq!(setup.auto_compact(), (Some(true), None));
+        let padding = " ".repeat(repository_file::MAX_BYTES as usize);
+        let setup = Setup::new(&[(OLD, &(DISABLED.to_owned() + &padding))]);
+        assert_eq!(setup.auto_compact(), (Some(false), None));
     }
 
     #[test]
@@ -311,5 +329,22 @@ mod tests {
         }
         drop(setup.directory);
         assert_eq!(is_remote_controlled("on", &setup.system), None);
+    }
+
+    #[test]
+    fn finds_the_config_directory() {
+        let mut system = FakeSystem::new([]);
+        let home = system.home_dir().unwrap();
+        let default = home.join(".claude");
+        std::fs::write(home.join("file"), "").unwrap();
+        for (configured, expected) in [
+            (String::new(), default.clone()),
+            (format!("{}/x/../new/", home.display()), home.join("new")),
+            (home.display().to_string(), home.clone()),
+            (home.join("file").display().to_string(), default.clone()),
+        ] {
+            system.set_env("CLAUDE_CONFIG_DIR", &configured);
+            assert_eq!(config_dir(&system), Some(expected), "{configured}");
+        }
     }
 }

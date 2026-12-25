@@ -13,7 +13,7 @@ impl Widget for GitRootDir {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let is_inside = context.git.is_inside_work_tree();
-        let root = is_inside.then(|| context.git.run("rev-parse --show-toplevel"));
+        let root = is_inside.then(|| context.git.top_level());
         let Some(root) = root.flatten() else {
             return (!is_hidden(item, "no-git")).then(|| "no git".to_owned());
         };

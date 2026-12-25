@@ -1,5 +1,6 @@
-use super::{Widget, git_error, is_hidden, render_in_work_tree, slot_symbol};
+use super::{Widget, is_hidden, render_git_changes, slot_symbol};
 use crate::context::Context;
+use crate::git::Git;
 use crate::settings::WidgetItem;
 
 /// Shows how many files have merge conflicts.
@@ -11,10 +12,7 @@ impl Widget for GitConflicts {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        render_in_work_tree(item, context, || {
-            let Some(count) = context.git.conflict_count() else {
-                return git_error();
-            };
+        render_git_changes(item, context, Git::conflict_count, |count| {
             if count == 0 && is_hidden(item, "zero") {
                 return None;
             }

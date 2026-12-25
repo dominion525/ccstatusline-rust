@@ -26,14 +26,10 @@ impl Element<'_> {
 }
 
 /// The text of each item.
-pub fn widget_texts(
-    items: &[WidgetItem],
-    settings: &Settings,
-    context: &Context,
-) -> Vec<Option<String>> {
+pub fn widget_texts(items: &[WidgetItem], context: &Context) -> Vec<Option<String>> {
     let mut texts: Vec<_> = items
         .iter()
-        .map(|item| widget_text(item, settings, context))
+        .map(|item| widget_text(item, context))
         .collect();
     hide_decorations(items, &mut texts);
     texts
@@ -98,7 +94,8 @@ pub fn render_line(
 
 /// The widget's text; `None` for separators, unknown widgets and widgets with
 /// nothing to show.
-fn widget_text(item: &WidgetItem, settings: &Settings, context: &Context) -> Option<String> {
+fn widget_text(item: &WidgetItem, context: &Context) -> Option<String> {
+    let settings = context.settings;
     let widget = widgets::get(&item.kind)?;
     let item = if settings.minimalist_mode {
         Cow::Owned(WidgetItem {

@@ -10,8 +10,7 @@ use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::cache_file::{self, with_suffix};
 use crate::context::Context;
@@ -236,36 +235,6 @@ impl Answer {
     }
 }
 
-/// The answer as JSON, with its members in the original's order.
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct StoredAnswer<'a> {
-    version: u8,
-    data: Option<StoredReview<'a>>,
-    checks_queried: bool,
-}
-
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct StoredReview<'a> {
-    number: Value,
-    url: &'a str,
-    title: &'a str,
-    state: &'a str,
-    review_decision: &'a str,
-    provider: Option<&'a str>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    checks: Option<StoredChecks<'a>>,
-}
-
-#[derive(Serialize)]
-struct StoredChecks<'a> {
-    state: &'a str,
-    failing: Value,
-    pending: Value,
-    success: Value,
-}
-
 /// What an earlier lookup found. `None` when it found nothing, or without one.
 /// Starts the next lookup if it is time for that.
 pub fn find(context: &Context) -> Option<Review> {
@@ -277,8 +246,7 @@ pub fn find(context: &Context) -> Option<Review> {
     let system = context.system;
     let branch = context.git.current_branch();
     let path = cache_path(system, &cwd, &context.git, branch.as_deref())?;
-    let mut items = context.settings.lines.iter().flatten();
-    let needs_checks = items.any(|item| item.kind == "git-ci-status");
+    let needs_checks = context.settings.shows("git-ci-status");
     let answer = read(&path, system.now_ms());
     if !(answer.as_ref()).is_some_and(|answer| answer.is_current(needs_checks)) {
         start_refresh(system, &cwd, needs_checks, &path);
@@ -337,31 +305,29 @@ fn parse_cache(content: &str) -> Option<(Option<Review>, bool)> {
 }
 
 fn write(path: &Path, review: Option<&Review>, has_checks: bool, now_ms: f64) {
-    let data = review.map(|review| StoredReview {
-        number: json::number(review.number),
-        url: &review.url,
-        title: &review.title,
-        state: &review.state,
-        review_decision: &review.review_decision,
-        provider: review.forge.map(Forge::tool),
-        checks: review.checks.as_ref().map(|checks| StoredChecks {
-            state: &checks.state,
-            failing: json::number(checks.failing),
-            pending: json::number(checks.pending),
-            success: json::number(checks.success),
-        }),
+    // With the members in the original's order
+    let data = review.map(|review| {
+        let mut data = json!({
+            "number": json::number(review.number),
+            "url": review.url,
+            "title": review.title,
+            "state": review.state,
+            "reviewDecision": review.review_decision,
+            "provider": review.forge.map(Forge::tool),
+        });
+        if let Some(checks) = &review.checks {
+            data["checks"] = json!({
+                "state": checks.state,
+                "failing": json::number(checks.failing),
+                "pending": json::number(checks.pending),
+                "success": json::number(checks.success),
+            });
+        }
+        data
     });
-    let answer = StoredAnswer {
-        version: 1,
-        checks_queried: has_checks || data.is_none(),
-        data,
-    };
-    let directory = path.parent().map_or(Ok(()), fs::create_dir_all);
-    if directory.is_ok()
-        && let Ok(content) = serde_json::to_string(&answer)
-    {
-        cache_file::replace(path, &content, now_ms);
-    }
+    let has_checks = has_checks || data.is_none();
+    let answer = json!({ "version": 1, "data": data, "checksQueried": has_checks });
+    cache_file::replace(path, &answer.to_string(), now_ms);
 }
 
 /// Starts this program to look the review up, unless it already does.
@@ -428,6 +394,9 @@ struct Lookup<'a> {
     /// The address of origin's web page.
     repository: Option<String>,
     needs_checks: bool,
+    /// Whether the repository has a config file for glab. It could send glab to any
+    /// host, along with the user's token, so glab isn't started there.
+    configures_glab: bool,
     /// When the tools must be done.
     deadline_ms: f64,
 }
@@ -449,6 +418,7 @@ impl<'a> Lookup<'a> {
             cwd,
             branch,
             host,
+            configures_glab: git.may_have_file("glab-cli/config.yml"),
             repository,
             needs_checks,
             deadline_ms: system.now_ms() + COMMAND_TIMEOUT.as_millis() as f64,
@@ -471,22 +441,22 @@ impl<'a> Lookup<'a> {
     /// Where the review can be. When the host's name doesn't tell, what the user is
     /// logged in to does.
     fn forges(&self) -> Vec<Forge> {
-        let Some(host) = &self.host else {
-            return vec![Forge::GitHub, Forge::GitLab];
+        let may_ask = |forge: &Forge| *forge != Forge::GitLab || !self.configures_glab;
+        let (mut forges, unknown_host) = match &self.host {
+            None => (vec![Forge::GitHub, Forge::GitLab], None),
+            Some(host) => match Forge::by_host(host) {
+                Some(forge) => (vec![forge], None),
+                None => (vec![Forge::GitLab, Forge::GitHub], Some(host)),
+            },
         };
-        if let Some(forge) = Forge::by_host(host) {
-            return vec![forge];
-        }
-        let is_logged_in = |forge: &Forge| {
+        forges.retain(may_ask);
+        if let Some(host) = unknown_host {
             let args = ["auth", "status", "--hostname", host];
-            let invocation = Invocation {
-                removed_env: self.withheld_env(*forge),
-                ..Invocation::new(forge.tool(), &args)
-            };
-            self.system.run_bytes(&invocation).is_ok()
-        };
-        let mut forges = vec![Forge::GitLab, Forge::GitHub];
-        forges.retain(is_logged_in);
+            forges.retain(|forge| {
+                let invocation = self.invocation(*forge, &args);
+                self.system.run_bytes(&invocation).is_ok()
+            });
+        }
         forges
     }
 
@@ -494,8 +464,9 @@ impl<'a> Lookup<'a> {
     fn ask(&self, forge: Forge, target: Option<(&str, &str)>) -> Option<Review> {
         if forge == Forge::GitHub && self.needs_checks {
             match self.ask_for(forge, FIELDS_WITH_CHECKS, target) {
-                // Not every token may read checks
-                Err(RunError::Failed) => {}
+                // Not every token may read checks. After any other failure, an answer
+                // would only seem to say that there are none.
+                Err((RunError::Failed, message)) if is_about_checks(&message) => {}
                 answer => return answer.ok()?,
             }
         }
@@ -508,7 +479,7 @@ impl<'a> Lookup<'a> {
         forge: Forge,
         fields: &str,
         target: Option<(&str, &str)>,
-    ) -> Result<Option<Review>, RunError> {
+    ) -> Result<Option<Review>, (RunError, String)> {
         let mut args = match forge {
             Forge::GitHub => vec!["pr", "view"],
             Forge::GitLab => vec!["mr", "view", "--output", "json"],
@@ -555,31 +526,51 @@ impl<'a> Lookup<'a> {
         }
     }
 
+    /// Every start of a tool goes through this, so that none gets the tokens above.
+    fn invocation<'b>(&'b self, forge: Forge, args: &'b [&'b str]) -> Invocation<'b> {
+        Invocation {
+            removed_env: self.withheld_env(forge),
+            cwd: Some(self.cwd),
+            ..Invocation::new(forge.tool(), args)
+        }
+    }
+
     fn run_until_deadline(
         &self,
         forge: Forge,
         args: &[&str],
         env: &[(&str, &str)],
-    ) -> Result<String, RunError> {
+    ) -> Result<String, (RunError, String)> {
         let left_ms = self.deadline_ms - self.system.now_ms();
         if left_ms <= 0.0 {
-            return Err(RunError::TimedOut);
+            return Err((RunError::TimedOut, String::new()));
         }
         let invocation = Invocation {
             env,
-            removed_env: self.withheld_env(forge),
-            cwd: Some(self.cwd),
             timeout: Duration::from_millis(left_ms as u64).min(COMMAND_TIMEOUT),
-            ..Invocation::new(forge.tool(), args)
+            ..self.invocation(forge, args)
         };
-        self.system.run(&invocation)
+        self.system.run_explained(&invocation)
     }
+}
+
+/// Whether gh failed because the token may not read checks.
+fn is_about_checks(message: &str) -> bool {
+    let message = message.to_lowercase();
+    [
+        "statuscheckrollup",
+        "resource not accessible by integration",
+    ]
+    .iter()
+    .any(|part| message.contains(part))
 }
 
 /// The host of the web page, in lower case.
 fn web_host(system: &dyn System, remote: &Remote) -> String {
     let host = remote.host.to_lowercase();
-    if !remote.is_ssh || Forge::by_host(&host).is_some() || !is_plain_name(&host) {
+    let forge = Forge::by_host(&host);
+    let is_known = forge.is_some_and(|forge| forge.is_trusted(&host, system));
+    if !remote.is_ssh || is_known || !is_plain_name(&host) {
         return host;
     }
     let args = ["-G", "--", &host];
@@ -592,7 +583,9 @@ fn web_host(system: &dyn System, remote: &Remote) -> String {
                 .then(|| value.to_lowercase())
         })
     });
-    name.unwrap_or(host)
+    // A name like a forge's can be a host as well, with another one for SSH only
+    let is_web_host = |name: &String| forge.is_none_or(|forge| forge.is_trusted(name, system));
+    name.filter(is_web_host).unwrap_or(host)
 }
 
 /// Whether the name is safe to give to SSH. The user's config can put it in a shell
@@ -764,6 +757,67 @@ mod tests {
     }
 
     #[test]
+    fn never_starts_glab_where_the_repository_configures_it() {
+        for origin in [
+            Some("https://gitlab.com/o/r\n"),
+            Some("https://code.example/o/r\n"),
+            None,
+        ] {
+            for has_config in [false, true] {
+                let outputs = [Some("refs/heads/main\n"), origin];
+                let outputs = outputs.into_iter().chain([None; 6]);
+                let (system, directory) = machine(outputs);
+                if has_config {
+                    let config = directory.join(".git/glab-cli");
+                    fs::create_dir(&config).unwrap();
+                    fs::write(config.join("config.yml"), "").unwrap();
+                }
+                refresh_in(&directory, Path::new("x"), &system);
+                let commands = system.commands();
+                let starts_glab = commands.iter().any(|c| c.starts_with("glab "));
+                assert_eq!(starts_glab, !has_config, "{origin:?} {commands:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn finds_the_forge_behind_a_name_for_ssh() {
+        let tokens = Forge::GitLab.token_variables();
+        for (name, answer, host, withheld) in [
+            (
+                "gitlab-work",
+                "hostname gitlab.com\n",
+                "gitlab.com",
+                &[][..],
+            ),
+            // Where the web pages aren't
+            (
+                "gitlab.example",
+                "hostname 10.0.0.5\n",
+                "gitlab.example",
+                tokens,
+            ),
+        ] {
+            let origin = format!("git@{name}:o/r.git\n");
+            let outputs = [
+                Some("refs/heads/main\n"),
+                Some(&*origin),
+                Some(answer),
+                Some(""),
+                None,
+                None,
+            ];
+            let (system, directory) = machine(outputs);
+            refresh_in(&directory, Path::new("x"), &system);
+            let calls = system.calls();
+            assert_eq!(calls[2].command, format!("ssh -G -- {name}"));
+            assert_eq!(calls[4].removed_env, withheld, "{name}");
+            let page = format!("--repo https://{host}/o/r ");
+            assert!(calls[5].command.contains(&page), "{}", calls[5].command);
+        }
+    }
+
+    #[test]
     fn gives_ssh_only_plain_names() {
         for (host, is_plain) in [
             ("work", true),
@@ -794,19 +848,26 @@ mod tests {
     }
 
     #[test]
-    fn asks_again_without_checks_unless_time_is_up() {
+    fn asks_again_without_checks_only_when_they_are_denied() {
         let origin = "https://github.com/o/r\n";
         let (with, without) = (
             format!("gh pr view --json {FIELDS_WITH_CHECKS}"),
             format!("gh pr view --json {FIELDS}"),
         );
-        for (error, expected) in [
-            (RunError::Failed, vec![with.clone(), without]),
-            (RunError::TimedOut, vec![with.clone()]),
+        let denied = "GraphQL: Resource not accessible by integration (statusCheckRollup)";
+        for (error, message, expected) in [
+            (RunError::Failed, denied, vec![with.clone(), without]),
+            (
+                RunError::Failed,
+                "no pull requests found",
+                vec![with.clone()],
+            ),
+            (RunError::TimedOut, denied, vec![with.clone()]),
         ] {
             let failures = [Err(error), Err(error), Err(error), Err(error)];
             let results = [Ok("refs/heads/main\n"), Ok(origin), Ok("")];
-            let system = FakeSystem::with_results(results.into_iter().chain(failures));
+            let mut system = FakeSystem::with_results(results.into_iter().chain(failures));
+            system.error_message = message.to_owned();
             system.set_now(NOW_MS);
             let (_, directory) = machine([]);
             let args = [directory.str(), "checks", "x"];

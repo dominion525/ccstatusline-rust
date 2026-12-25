@@ -849,7 +849,7 @@ all_zones = File.read(File.join(__dir__, '../src/time-zones.txt')).split("\n\n")
   add_usage "timer date in some zones at #{at}", %w[Asia/Tokyo America/New_York Asia/Kolkata Pacific/Kiritimati UTC utc +09:00 +0930 -03 -00:00 local].flat_map { |zone| flags.take(8).map { in_zone.(zone, **_1) } }, input: limit(5, at), env: { 'TZ' => 'Europe/Berlin' }
 end
 add_usage 'timer date in unknown zones', ['Not/A_Real_Zone', '', ' UTC', '+9:00', '+24:00', '+09:60', 'Factory', 'asia/tokyo', 'LOCAL'].flat_map { |zone| flags.take(4).map { in_zone.(zone, **_1) } }, input: limit(5, summer)
-['Asia/Tokyo', ':Asia/Tokyo', 'UTC', 'US/Eastern', 'Etc/GMT+5'].each { |zone| add_usage "timer date in the system's zone #{zone}", flags.take(4).map { in_zone.('local', **_1) }, input: limit(5, summer), env: { 'TZ' => zone } }
+['Asia/Tokyo', ':Asia/Tokyo', 'UTC', 'US/Eastern', 'Etc/GMT+5', 'GMT', 'Etc/GMT0'].each { |zone| add_usage "timer date in the system's zone #{zone}", flags.take(4).map { in_zone.('local', **_1) }, input: limit(5, summer), env: { 'TZ' => zone } }
 offered, _, zone_lines = File.read(File.join(__dir__, '../src/time-zones.txt')).split("\n\n")
 # One zone of those with the same abbreviations
 kinds = zone_lines.lines(chomp: true).uniq { _1.split(' ', 2)[1] }.map { _1[/[^ =]+/] } - changed_zones
@@ -1066,7 +1066,7 @@ add_usage 'forecast with the history of another login', forecast_lines.first(1),
 add_usage 'forecast with the history of another version', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, version: 2) }
 add_usage 'forecast with the history of another window', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, **history.(climb, reset: 6780) }
 add_usage 'forecast with a broken history', forecast_lines.first(1), input: session_at.(42), files: { **LOGIN, '.cache/ccstatusline/session-usage-history.json' => file('{') }
-[17_700, 17_300, 60, 0, -60].each { |reset| add_usage "forecast with #{reset} seconds left", forecast_lines.first(1), input: session_at.(5, reset), files: LOGIN }
+[17_700, 17_280, 60, 0, -60].each { |reset| add_usage "forecast with #{reset} seconds left", forecast_lines.first(1), input: session_at.(5, reset), files: LOGIN }
 [0, 60].each { |age| add_usage "forecast with a lock of #{age} seconds", forecast_lines.first(1), input: session_at.(47), files: { **LOGIN, **history.(climb), '.cache/ccstatusline/session-usage-history.json.lock' => file('', age) } }
 add_usage 'forecast from a cache', forecast_lines, files: { **LOGIN, **history.(climb), **cached(120, sessionUsage: 47, sessionResetAt: '{iso+6180}') }
 add_usage 'forecast from a cache without a login', forecast_lines, files: { **history.(climb, key: '{home}/.claude'), **cached(120, sessionUsage: 47, sessionResetAt: '{iso+6180}') }
@@ -1577,7 +1577,7 @@ run = ->(status, conclusion = nil) { { __typename: 'CheckRun', status:, conclusi
   add_ci.call name, gh: answering.call({ **gh_pull, statusCheckRollup: rollup })
 end
 add_ci.call 'without a git-review', lines: [[ci]], gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })
-add_ci.call 'when gh fails', gh: "#{INSTALLED}\nexit 1"
+# Not when gh fails otherwise: the original then asks again without checks
 add_ci.call 'when gh may not read checks', gh: "#{INSTALLED}\ncase \"$*\" in *statusCheckRollup*) echo 'Resource not accessible by integration' >&2; exit 1 ;; esac\necho '#{JSON.generate(gh_pull)}'"
 add_ci.call 'when gh prints no JSON', gh: answering.call('{')
 add_ci.call 'over a current answer that lacks them', known: stored.call(PULL, checks: false), age: 0, gh: answering.call({ **gh_pull, statusCheckRollup: [{ state: 'SUCCESS' }] })

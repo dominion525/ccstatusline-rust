@@ -2,7 +2,7 @@
 
 use crate::color::{ColorLevel, Rgb, foreground_code, parse_hex};
 use crate::js;
-use crate::terminal::split_allowed_sequence;
+use crate::terminal::{Part, characters, split_allowed_sequence};
 use crate::width;
 
 const PREFIX: &str = "gradient:";
@@ -160,24 +160,6 @@ fn goes_on_colored(sequence: &str, was_colored: bool) -> bool {
         is_foreground.then_some(())
     };
     was_colored || sets_foreground().is_some()
-}
-
-enum Part {
-    Sequence(String),
-    Character(char),
-}
-
-fn characters(text: &str) -> impl Iterator<Item = Part> {
-    let mut rest = text;
-    std::iter::from_fn(move || {
-        if let Some((sequence, after)) = split_allowed_sequence(rest) {
-            rest = after;
-            return Some(Part::Sequence(sequence));
-        }
-        let c = rest.chars().next()?;
-        rest = &rest[c.len_utf8()..];
-        Some(Part::Character(c))
-    })
 }
 
 fn to_linear(channel: u8) -> f64 {

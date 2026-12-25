@@ -8,7 +8,8 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::credentials;
+use crate::cache_file;
+use crate::claude_settings;
 use crate::js;
 use crate::json;
 use crate::node;
@@ -37,7 +38,7 @@ struct Cache {
 
 /// The start of the current block, in milliseconds since the Unix epoch.
 pub fn current_start_ms(system: &dyn System) -> Option<f64> {
-    let config_dir = credentials::config_dir(system)?;
+    let config_dir = claude_settings::config_dir(system)?;
     let name = config_dir.to_string_lossy();
     let hash = node::sha256_hex(&name, 16);
     let path = system.cache_dir()?.join(format!("block-cache-{hash}.json"));
@@ -71,15 +72,14 @@ pub fn current_start_ms(system: &dyn System) -> Option<f64> {
         None => cache.empty_until = js::to_iso_string(now_ms + EMPTY_MS).into(),
     }
     // Failing to only costs another search
-    let _ = path
-        .parent()
-        .map_or(Ok(()), fs::create_dir_all)
-        .and_then(|()| fs::write(&path, serde_json::to_string(&cache)?));
+    if let Ok(cache) = serde_json::to_string(&cache) {
+        cache_file::replace(&path, &cache, now_ms);
+    }
     start_ms
 }
 
 fn read_cache(path: &Path) -> Option<Cache> {
-    let cache = json::parse(&node::read_text(path)?).ok()?;
+    let cache = json::read(path)?;
     serde_json::from_value(cache).ok()
 }
 

@@ -6,8 +6,9 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use super::{ESCAPE, ReverseLines, has_any, is_truthy};
-use crate::{js, json};
+use super::{ESCAPE, find_last, parse_line};
+use crate::js;
+use crate::json::is_truthy;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum CacheUse {
@@ -25,34 +26,27 @@ pub fn last_cache_use(path: &Path) -> Option<CacheUse> {
 }
 
 fn find_last_use(file: impl io::Read + io::Seek) -> io::Result<Option<CacheUse>> {
-    let is_relevant = has_any(&["\"assistant\"", "\"user\"", ESCAPE]);
-    let mut lines = ReverseLines::new(file)?;
     // Once the last turn is known to be over, older prompts were answered too
     let mut is_turn_over = false;
-    while let Some(line) = lines.next()? {
-        if !is_relevant(&line) {
-            continue;
-        }
-        let Ok(record) = json::parse(js::trim(&String::from_utf8_lossy(&line))) else {
-            continue;
-        };
+    find_last(file, &["\"assistant\"", "\"user\"", ESCAPE], |line| {
+        let record = parse_line(line)?;
         // Subagents have a cache of their own
         if record.get("isSidechain") == Some(&Value::Bool(true)) {
-            continue;
+            return None;
         }
-        match record.get("type").and_then(Value::as_str) {
-            Some("assistant") => {
+        match record.get("type")?.as_str()? {
+            "assistant" => {
                 is_turn_over = true;
-                if let Some(at_ms) = cache_used_at_ms(&record) {
-                    return Ok(Some(CacheUse::LastAt(at_ms)));
-                }
+                cache_used_at_ms(&record).map(CacheUse::LastAt)
             }
-            Some("user") if sends_nothing(&record) => is_turn_over = true,
-            Some("user") if !is_turn_over => return Ok(Some(CacheUse::InFlight)),
-            _ => {}
+            "user" if sends_nothing(&record) => {
+                is_turn_over = true;
+                None
+            }
+            "user" if !is_turn_over => Some(CacheUse::InFlight),
+            _ => None,
         }
-    }
-    Ok(None)
+    })
 }
 
 /// When a response was written, if it used the cache. One that doesn't tell

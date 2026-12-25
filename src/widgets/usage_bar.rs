@@ -30,8 +30,8 @@ pub fn render(
     beside(display(item), percent, &text, cursor).unwrap_or(text)
 }
 
-/// The used share of a limit, or the remaining one if the item asks for it. That
-/// one runs down, and so does the time left it is shown against.
+/// The used share of a limit or the elapsed one of a time, or what remains if the
+/// item asks for that. It runs down, and so does the time left it is shown against.
 pub fn render_used(
     item: &WidgetItem,
     used_percent: f64,

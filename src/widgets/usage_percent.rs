@@ -69,7 +69,7 @@ impl Widget for UsagePercent {
 
 /// Whether the session's limit is reached. The percent shown can be older.
 pub fn is_at_session_limit(context: &Context) -> bool {
-    let reported = || context.status.session_limit()?.used_percentage();
+    let reported = || context.status.session_limit()?.used_percentage;
     context
         .usage
         .and_then(|usage| usage.api_session_percent)

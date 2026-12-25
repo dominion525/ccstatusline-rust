@@ -1,7 +1,6 @@
 //! What a widget can draw on.
 
 use std::cell::{OnceCell, RefCell};
-use std::path::Path;
 use std::thread;
 
 use crate::Error;
@@ -80,14 +79,14 @@ impl<'a> Context<'a> {
     /// a long session's takes a while.
     fn transcript(&self) -> Option<&Transcript> {
         let read = || {
-            let path = self.status.transcript_path.as_deref()?;
-            let items = self.settings.lines.iter().flatten();
+            let path = self.status.transcript_path()?;
+            let items = self.settings.items();
             let mut speeds = items.filter(|item| speed::is_speed(&item.kind)).peekable();
             let wanted = Wanted {
                 speed: speeds.peek().is_some(),
                 speed_windows: speeds.any(|item| speed::window_seconds(item).is_some()),
             };
-            (!path.is_empty()).then(|| transcript::read(Path::new(path), wanted))
+            Some(transcript::read(path, wanted))
         };
         self.transcript.get_or_init(read).as_ref()
     }
@@ -115,11 +114,10 @@ type Fetched = (Option<Usage>, Option<String>, Option<ServiceStatus>);
 /// and whether Claude is up. Asks for them at the same time, as each can take
 /// seconds, but starts no thread for what earlier renders were told.
 fn fetch(status: &StatusJson, settings: &Settings, system: &dyn System) -> Result<Fetched, Error> {
-    let shows = |kind| (settings.lines.iter().flatten()).any(move |item| item.kind == kind);
     let known_login = KnownLogin::new();
     // While its email address can't be had, not the last login's, which may be
     // to another account
-    let (login, last_email) = match shows("claude-account-email") {
+    let (login, last_email) = match settings.shows("claude-account-email") {
         false => (None, None),
         true => match usage_cache::login_once(system, &known_login)? {
             None => (None, claude_settings::last_login_email(system)),
@@ -130,15 +128,16 @@ fn fetch(status: &StatusJson, settings: &Settings, system: &dyn System) -> Resul
     let unknown_login = login.filter(|_| known_email.is_none());
     let ask_email = || usage_account::look_up_email(system, unknown_login?);
     // That is in the answer to what today's spending asks, too
-    let asks_email_later = shows("extra-usage-today");
+    let asks_email_later = settings.shows("extra-usage-today");
 
-    let mut items = settings.lines.iter().flatten();
+    let mut items = settings.items();
     let shows_history =
         items.any(|item| item.kind == "claude-status" && claude_status::shows_history(item));
-    let known_status = shows("claude-status")
+    let known_status = settings
+        .shows("claude-status")
         .then(|| service_status::known(system, shows_history))
         .flatten();
-    let asks_status = shows("claude-status") && known_status.is_none();
+    let asks_status = settings.shows("claude-status") && known_status.is_none();
 
     let (usage, asked_email, asked_status) = thread::scope(|scope| {
         let status_thread =

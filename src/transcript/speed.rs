@@ -5,8 +5,9 @@ use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
-use super::{Record, is_truthy, parse_usage};
+use super::{Record, parse_usage};
 use crate::js;
+use crate::json::is_truthy;
 
 /// From a user record to the response to it, in milliseconds since the Unix
 /// epoch.

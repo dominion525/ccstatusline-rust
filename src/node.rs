@@ -11,7 +11,7 @@ use sha2::{Digest, Sha256};
 
 /// `path.resolve(base, path)`: absolute, with `.` and `..` folded without
 /// looking at the file system.
-pub fn resolve(base: &Path, path: &str) -> PathBuf {
+pub fn resolve(base: &Path, path: impl AsRef<Path>) -> PathBuf {
     let mut resolved = PathBuf::new();
     for component in base.join(path).components() {
         match component {
@@ -64,6 +64,17 @@ pub fn sha256_hex(text: &str, digits: usize) -> String {
     let mut hex: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
     hex.truncate(digits);
     hex
+}
+
+/// Whether it is a Windows path with a drive, such as `C:\x`.
+pub fn is_drive_path(path: &str) -> bool {
+    matches!(path.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic())
+}
+
+/// Whether it is a Windows path to a share, such as `\\server\x`.
+pub fn is_share(path: &str) -> bool {
+    path.strip_prefix(r"\\")
+        .is_some_and(|rest| !rest.is_empty() && !rest.starts_with('\\'))
 }
 
 #[cfg(test)]

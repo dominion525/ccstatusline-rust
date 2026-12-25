@@ -4,10 +4,8 @@ use std::fs::File;
 use std::io;
 use std::path::Path;
 
-use serde_json::Value;
-
-use super::{ESCAPE, ReverseLines, has_any};
-use crate::{js, json, terminal};
+use super::{ESCAPE, find_last, parse_line};
+use crate::{js, terminal};
 
 /// How the outputs of `/effort` and `/model` start.
 const SET_EFFORT: &str = "<local-command-stdout>Set effort level to ";
@@ -20,21 +18,11 @@ pub fn last_chosen_effort(path: &Path) -> Option<String> {
 }
 
 fn find_last_choice(file: impl io::Read + io::Seek) -> io::Result<Option<String>> {
-    let is_relevant = has_any(&["Set effort level to ", "Set model to ", ESCAPE]);
-    let mut lines = ReverseLines::new(file)?;
-    while let Some(line) = lines.next()? {
-        if !is_relevant(&line) {
-            continue;
-        }
-        let Ok(record) = json::parse(js::trim(&String::from_utf8_lossy(&line))) else {
-            continue;
-        };
-        let content = record.get("message").and_then(|m| m.get("content"));
-        if let Some(choice) = content.and_then(Value::as_str).and_then(parse_choice) {
-            return Ok(choice);
-        }
-    }
-    Ok(None)
+    let texts = ["Set effort level to ", "Set model to ", ESCAPE];
+    let choice = find_last(file, &texts, |line| {
+        parse_choice(parse_line(line)?.get("message")?.get("content")?.as_str()?)
+    })?;
+    Ok(choice.flatten())
 }
 
 /// The effort in a command's output; `Some(None)` if it chose a model without one.

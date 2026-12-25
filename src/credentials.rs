@@ -1,12 +1,11 @@
 //! The login that Claude Code saved: in the keychain on macOS, else in a file.
 
-use std::cmp::Reverse;
-use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use serde_json::Value;
 
 use crate::Error;
+use crate::claude_settings::config_dir;
 use crate::js;
 use crate::json;
 use crate::node;
@@ -84,22 +83,6 @@ impl Store {
     }
 }
 
-/// Claude Code's config directory.
-pub fn config_dir(system: &dyn System) -> Option<PathBuf> {
-    let current = std::env::current_dir().unwrap_or_default();
-    if let Some(configured) = system.env("CLAUDE_CONFIG_DIR")
-        && !configured.is_empty()
-    {
-        let resolved = node::resolve(&current, &configured);
-        // One yet to be made counts, but not a file
-        if resolved.is_dir() || !resolved.exists() {
-            return Some(resolved);
-        }
-    }
-    let home = system.home_dir()?;
-    Some(node::resolve(&current, home.to_str()?).join(".claude"))
-}
-
 /// Claude Code names the service after the variable's value as it stands, in
 /// Unicode's composed form (NFC).
 fn profile_service(system: &dyn System) -> Result<Option<String>, Error> {
@@ -110,7 +93,8 @@ fn profile_service(system: &dyn System) -> Result<Option<String>, Error> {
     if directory.is_empty() {
         return Ok(None);
     }
-    if !directory.chars().all(is_surely_composed) {
+    // Elsewhere, the name only tells one profile from another
+    if system.is_macos() && !directory.chars().all(is_surely_composed) {
         return Err(Error::UnsupportedConfigDir);
     }
     let suffix = node::sha256_hex(&directory, 8);
@@ -145,10 +129,9 @@ fn read_service(
 fn parse_credentials(text: &str) -> Option<Credentials> {
     let root = json::parse(text).ok()?;
     let login = root.as_object()?.get("claudeAiOauth")?.as_object()?;
-    let token = |key| match login.get(key) {
-        None | Some(Value::Null) => Some(None),
-        Some(Value::String(token)) => Some(Some(token.clone()).filter(|t| !t.is_empty())),
-        Some(_) => None,
+    let token = |key| {
+        let token = json::optional(login, key, Value::as_str)?;
+        Some(token.filter(|token| !token.is_empty()).map(str::to_owned))
     };
     let refresh_token = token("refreshToken")?;
     Some(Credentials {
@@ -160,26 +143,22 @@ fn parse_credentials(text: &str) -> Option<Credentials> {
 /// The services of other profiles in what `security dump-keychain` prints, the
 /// last modified first.
 fn profile_services(dump: &str) -> Vec<String> {
-    // By service, when it was modified and where it was listed
-    let mut found: HashMap<&str, (Reverse<Option<String>>, usize)> = HashMap::new();
-    let mut count = 0;
-    for item in keychain_items(dump) {
-        let Some(service) = attribute_values(item, "\"svce\"<blob>=").find_map(quoted) else {
-            continue;
-        };
-        if !service.starts_with(KEYCHAIN_SERVICE) || service == KEYCHAIN_SERVICE {
-            continue;
+    let mut found: Vec<_> = keychain_items(dump)
+        .filter_map(|item| {
+            let service = attribute_values(item, "\"svce\"<blob>=").find_map(quoted)?;
+            let is_profile = service.starts_with(KEYCHAIN_SERVICE) && service != KEYCHAIN_SERVICE;
+            is_profile.then(|| (modified_at(item), service))
+        })
+        .collect();
+    // Keeps the order of the dump for the same time
+    found.sort_by(|(a, _), (b, _)| b.cmp(a));
+    let mut services: Vec<String> = Vec::new();
+    for (_, service) in found {
+        if !services.iter().any(|known| known == service) {
+            services.push(service.to_owned());
         }
-        let rank = (Reverse(modified_at(item)), count);
-        count += 1;
-        found
-            .entry(service)
-            .and_modify(|best| *best = rank.clone().min(best.clone()))
-            .or_insert(rank);
     }
-    let mut services: Vec<_> = found.into_iter().collect();
-    services.sort_by(|(_, a), (_, b)| a.cmp(b));
-    services.into_iter().map(|(s, _)| s.to_owned()).collect()
+    services
 }
 
 /// The dump, cut before each line that starts with `keychain:` and a space.
@@ -255,6 +234,8 @@ fn parse_time(text: &str) -> Option<String> {
 /// Ported from src/utils/__tests__/usage-token.test.ts.
 #[cfg(test)]
 mod tests {
+    use std::path::PathBuf;
+
     use super::*;
     use crate::test_support::FakeSystem;
 
@@ -468,6 +449,7 @@ mod tests {
     fn names_the_service_after_the_variables() {
         let service = |variables: &[(&'static str, &str)]| {
             let mut system = FakeSystem::new([]);
+            system.set_macos("user");
             for (name, value) in variables {
                 system.set_env(name, value);
             }
@@ -503,23 +485,10 @@ mod tests {
             service(&[("CLAUDE_CONFIG_DIR", "/カ\u{3099}")]),
             Err(Error::UnsupportedConfigDir)
         );
-    }
-
-    #[test]
-    fn finds_the_config_directory() {
-        let mut system = FakeSystem::new([]);
-        let home = system.home_dir().unwrap();
-        let default = home.join(".claude");
-        std::fs::write(home.join("file"), "").unwrap();
-        for (configured, expected) in [
-            (String::new(), default.clone()),
-            (format!("{}/x/../new/", home.display()), home.join("new")),
-            (home.display().to_string(), home.clone()),
-            (home.join("file").display().to_string(), default.clone()),
-        ] {
-            system.set_env("CLAUDE_CONFIG_DIR", &configured);
-            assert_eq!(config_dir(&system), Some(expected), "{configured}");
-        }
+        // There is no keychain to ask
+        let mut elsewhere = FakeSystem::new([]);
+        elsewhere.set_env("CLAUDE_CONFIG_DIR", "/カ\u{3099}");
+        assert!(profile_service(&elsewhere).is_ok());
     }
 
     #[test]

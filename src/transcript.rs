@@ -17,7 +17,7 @@ use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
 use crate::js;
-use crate::json;
+use crate::json::{self, is_truthy};
 
 pub use cache::{CacheUse, last_cache_use};
 pub use effort::last_chosen_effort;
@@ -496,19 +496,7 @@ pub fn last_response_at_ms(path: &Path) -> Option<f64> {
 }
 
 fn last_response_at(file: impl Read + Seek) -> io::Result<Option<f64>> {
-    let assistant = Finder::new("\"assistant\"");
-    let escape = Finder::new("\\u");
-    let mut lines = ReverseLines::new(file)?;
-    while let Some(line) = lines.next()? {
-        if assistant.find(&line).is_none() && escape.find(&line).is_none() {
-            continue;
-        }
-        let line = line.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&line);
-        if let Some(timestamp) = parse_response(line) {
-            return Ok(Some(timestamp));
-        }
-    }
-    Ok(None)
+    find_last(file, &["\"assistant\"", ESCAPE], parse_response)
 }
 
 #[derive(Deserialize)]
@@ -546,6 +534,30 @@ fn parse_response(line: &[u8]) -> Option<f64> {
         return None;
     }
     js::parse_date(response.timestamp?.as_str()?)
+}
+
+/// What `f` finds in the last line that has any of the texts and what it looks for.
+fn find_last<T>(
+    file: impl Read + Seek,
+    texts: &[&str],
+    mut f: impl FnMut(&[u8]) -> Option<T>,
+) -> io::Result<Option<T>> {
+    let is_relevant = has_any(texts);
+    let mut lines = ReverseLines::new(file)?;
+    while let Some(line) = lines.next()? {
+        if is_relevant(&line) {
+            let found = f(line.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&line));
+            if found.is_some() {
+                return Ok(found);
+            }
+        }
+    }
+    Ok(None)
+}
+
+/// All of a line's record.
+fn parse_line(line: &[u8]) -> Option<Value> {
+    json::parse(js::trim(&String::from_utf8_lossy(line))).ok()
 }
 
 /// The lines of a file from its last to its first, without the line feeds.
@@ -597,17 +609,6 @@ impl<R: Read + Seek> ReverseLines<R> {
             chunk.append(&mut self.unread);
             self.unread = chunk;
         }
-    }
-}
-
-/// Whether JavaScript takes the value for true in a condition.
-fn is_truthy(value: &Value) -> bool {
-    match value {
-        Value::Null => false,
-        Value::Bool(value) => *value,
-        Value::Number(number) => number.as_f64() != Some(0.0),
-        Value::String(text) => !text.is_empty(),
-        Value::Array(_) | Value::Object(_) => true,
     }
 }
 

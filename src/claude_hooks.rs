@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value, json};
 
-use crate::credentials::config_dir;
+use crate::claude_settings::config_dir;
 use crate::system::System;
 use crate::{cache_file, js, json, node, settings_file};
 
@@ -22,7 +22,7 @@ const SKILLS_HOOKS: [(&str, Option<&str>); 2] =
 pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Option<()> {
     let path = config_dir(system)?.join("settings.json");
     let original = match path.exists() {
-        true => Some(String::from_utf8_lossy(&fs::read(&path).ok()?).into_owned()),
+        true => Some(node::read_text(&path)?),
         false => None,
     };
     let mut claude = json::parse(original.as_deref().unwrap_or("{}")).ok()?;

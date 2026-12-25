@@ -1,6 +1,6 @@
 //! Writing files that several renders, of this port and the original, share.
 
-use std::fs;
+use std::fs::{self, TryLockError};
 use std::io::{self, ErrorKind, Write};
 use std::path::{Path, PathBuf};
 
@@ -19,24 +19,46 @@ pub fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
 }
 
 /// Replaces the file, so that no other render reads half of it. Failing to only
-/// costs what was new. Also removes the temporary files of renders that ended
-/// before they could.
+/// costs what was new. Also makes its directory, and removes the temporary files of
+/// renders that ended before they could.
 pub fn replace(path: &Path, content: &str, now_ms: f64) {
+    create_directory_of(path);
     replace_by(path, now_ms, |temporary| fs::write(temporary, content));
 }
 
-/// The same for a file that only the user can read.
+/// The same for a file, and a directory, that only the user can read.
 pub fn replace_private(path: &Path, content: &str, now_ms: f64) {
+    if let Some(directory) = path.parent() {
+        let _ = create_private_directory(directory);
+    }
     replace_by(path, now_ms, |temporary| create_private(temporary, content));
 }
 
-fn replace_by(path: &Path, now_ms: f64, write: impl Fn(&Path) -> io::Result<()>) {
+fn replace_by(path: &Path, now_ms: f64, write: impl FnOnce(&Path) -> io::Result<()>) {
     let temporary = with_suffix(path, &format!(".{}.tmp", std::process::id()));
-    let written = write(&temporary).and_then(|()| fs::rename(&temporary, path));
-    if written.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
+    let _ = replace_through(&temporary, path, write);
     remove_orphans(path, now_ms);
+}
+
+/// Replaces the file by one written under a temporary name, which doesn't stay
+/// when that fails.
+pub fn replace_through(
+    temporary: &Path,
+    path: &Path,
+    write: impl FnOnce(&Path) -> io::Result<()>,
+) -> io::Result<()> {
+    let written = write(temporary).and_then(|()| fs::rename(temporary, path));
+    if written.is_err() {
+        let _ = fs::remove_file(temporary);
+    }
+    written
+}
+
+/// Failing to shows when the file can't be written.
+fn create_directory_of(path: &Path) {
+    if let Some(directory) = path.parent() {
+        let _ = fs::create_dir_all(directory);
+    }
 }
 
 fn remove_orphans(path: &Path, now_ms: f64) {
@@ -58,29 +80,55 @@ fn remove_orphans(path: &Path, now_ms: f64) {
 /// Runs the update unless another render is at one of the same file. Without a
 /// way to lock, it runs all the same.
 pub fn update<T>(path: &Path, now_ms: f64, update: impl FnOnce() -> T) -> Option<T> {
+    update_where(path, now_ms, |age_ms| age_ms > STALE_LOCK_MS, update)
+}
+
+/// The same, where `is_stale` tells by its age whether a lock was left behind.
+pub fn update_where<T>(
+    path: &Path,
+    now_ms: f64,
+    is_stale: impl Fn(f64) -> bool,
+    update: impl FnOnce() -> T,
+) -> Option<T> {
+    create_directory_of(path);
     let lock = with_suffix(path, ".lock");
-    let create = || fs::File::create_new(&lock);
+    // Tells the lock from that of a render that took this one for stale
+    let owner = node::random_hex();
+    let create = || fs::File::create_new(&lock)?.write_all(owner.as_bytes());
     let has_lock = match create() {
-        Ok(_) => true,
+        Ok(()) => true,
         Err(error) if error.kind() == ErrorKind::AlreadyExists => {
-            let is_stale = node::mtime_ms(&lock).is_some_and(|ms| now_ms - ms > STALE_LOCK_MS);
-            if !is_stale || fs::remove_file(&lock).and_then(|()| create()).is_err() {
-                return None;
-            }
+            let _guard = guard_stale(&lock, |ms| is_stale(now_ms - ms))?;
+            fs::remove_file(&lock).and_then(|()| create()).ok()?;
             true
         }
         Err(_) => false,
     };
     let result = update();
-    if has_lock {
+    if has_lock && node::read_text(&lock).as_ref() == Some(&owner) {
         let _ = fs::remove_file(lock);
     }
     Some(result)
 }
 
+/// Lets only one render replace a lock that was left behind. While it has the
+/// file locked, the others can't, and later they find the lock that replaced it.
+fn guard_stale(lock: &Path, is_stale_since: impl Fn(f64) -> bool) -> Option<fs::File> {
+    let is_stale = || node::mtime_ms(lock).is_some_and(&is_stale_since);
+    if !is_stale() {
+        return None;
+    }
+    let file = fs::File::open(lock).ok()?;
+    // Some file systems have no such locks
+    if matches!(file.try_lock(), Err(TryLockError::WouldBlock)) {
+        return None;
+    }
+    is_stale().then_some(file)
+}
+
 /// Creates a directory that only the user can use, and those above it, unless it
 /// exists.
-pub fn create_private_directory(path: &Path) -> io::Result<()> {
+fn create_private_directory(path: &Path) -> io::Result<()> {
     let mut builder = fs::DirBuilder::new();
     builder.recursive(true);
     #[cfg(unix)]
@@ -166,8 +214,46 @@ mod tests {
         assert_eq!(update(&path, NOW + 1.0, || ()), Some(()));
         assert!(files(&directory).is_empty());
 
-        // Where there can be no lock
+        // One that took this lock for stale has its own now
+        let lock = directory.join("daily.json.lock");
+        update(&path, NOW, || fs::write(&lock, "other").unwrap());
+        assert_eq!(files(&directory), ["daily.json.lock"]);
+        fs::remove_file(lock).unwrap();
         let missing = directory.join("missing/daily.json");
-        assert_eq!(update(&missing, NOW, || ()), Some(()));
+        update(&missing, NOW, || fs::write(&missing, "").unwrap());
+        // Where there can be no lock
+        assert_eq!(update(&missing.join("x"), NOW, || ()), Some(()));
+    }
+
+    #[test]
+    fn lets_one_render_replace_a_stale_lock() {
+        use std::sync::Barrier;
+        use std::sync::atomic::{AtomicU32, Ordering};
+        use std::time::{SystemTime, UNIX_EPOCH};
+
+        let directory = TempDir::new();
+        let path = directory.join("daily.json");
+        for _ in 0..200 {
+            leave(&directory, "daily.json.lock", 0.0);
+            let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+            let now_ms = now.as_millis() as f64;
+            let (running, most) = (AtomicU32::new(0), AtomicU32::new(0));
+            let start = Barrier::new(4);
+            std::thread::scope(|scope| {
+                for _ in 0..4 {
+                    scope.spawn(|| {
+                        start.wait();
+                        update(&path, now_ms, || {
+                            let count = running.fetch_add(1, Ordering::SeqCst) + 1;
+                            most.fetch_max(count, Ordering::SeqCst);
+                            std::thread::sleep(Duration::from_micros(200));
+                            running.fetch_sub(1, Ordering::SeqCst);
+                        });
+                    });
+                }
+            });
+            assert_eq!(most.load(Ordering::SeqCst), 1);
+            assert!(files(&directory).is_empty());
+        }
     }
 }

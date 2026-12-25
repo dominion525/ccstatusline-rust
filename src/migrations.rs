@@ -2,7 +2,7 @@
 
 use serde_json::{Map, Value, json};
 
-use crate::{js, node};
+use crate::{js, json, node};
 
 const CURRENT_VERSION: f64 = 4.0;
 
@@ -80,13 +80,9 @@ fn from_version_1(settings: &Map<String, Value>) -> Map<String, Value> {
     let mut converted = Map::new();
     if let Some(lines) = settings.get("lines").and_then(Value::as_array) {
         // The default one took the place of all separators
-        let has_default = match settings.get("defaultSeparator") {
-            None | Some(Value::Null) => false,
-            Some(Value::Bool(value)) => *value,
-            Some(Value::Number(value)) => value.as_f64() != Some(0.0),
-            Some(Value::String(value)) => !value.is_empty(),
-            Some(_) => true,
-        };
+        let has_default = settings
+            .get("defaultSeparator")
+            .is_some_and(json::is_truthy);
         let convert_line = |line: &Vec<Value>| -> Value {
             let items = line.iter().filter_map(Value::as_object);
             let kept = items.filter(|item| {

@@ -1,40 +1,23 @@
 //! The widgets that show how many lines the jj change adds and removes.
 
-use super::{Widget, is_hidden, slot_symbol};
+use super::git_changes::GitChanges;
+use super::{Widget, is_hidden};
 use crate::context::Context;
-use crate::git::LineChanges;
 use crate::settings::WidgetItem;
 
-pub enum JjChanges {
-    Both,
-    Insertions,
-    Deletions,
-}
+/// Shows them as the widget for git does.
+pub struct JjChanges(pub GitChanges);
 
 impl Widget for JjChanges {
     fn default_color(&self) -> &'static str {
-        match self {
-            JjChanges::Both => "yellow",
-            JjChanges::Insertions => "green",
-            JjChanges::Deletions => "red",
-        }
+        self.0.default_color()
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         if context.jj.root().is_none() {
             return (!is_hidden(item, "no-jj")).then(|| "(no jj)".to_owned());
         }
-        let LineChanges {
-            insertions,
-            deletions,
-        } = context.jj.line_changes();
-        let inserted = slot_symbol(item, "symbolInsertions", "+");
-        let deleted = slot_symbol(item, "symbolDeletions", "-");
-        Some(match self {
-            JjChanges::Both => format!("({inserted}{insertions},{deleted}{deletions})"),
-            JjChanges::Insertions => format!("{inserted}{insertions}"),
-            JjChanges::Deletions => format!("{deleted}{deletions}"),
-        })
+        Some(self.0.text(item, &context.jj.line_changes()))
     }
 }
 
@@ -48,9 +31,14 @@ mod tests {
     /// What each widget shows for what `jj root` and `jj diff` print.
     fn render(options: &str, outputs: &[Option<&str>]) -> [Option<String>; 3] {
         let item = serde_json::from_str(&format!(r#"{{"type":"x"{options}}}"#)).unwrap();
-        [JjChanges::Both, JjChanges::Insertions, JjChanges::Deletions].map(|widget| {
+        [
+            GitChanges::Both,
+            GitChanges::Insertions,
+            GitChanges::Deletions,
+        ]
+        .map(|part| {
             let system = FakeSystem::new(outputs.iter().copied());
-            render_widget(&widget, &item, "{}", &system)
+            render_widget(&JjChanges(part), &item, "{}", &system)
         })
     }
 

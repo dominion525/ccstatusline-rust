@@ -4,7 +4,6 @@ pub mod hardening;
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::ffi::OsStr;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -13,6 +12,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use self::hardening::{filter_overrides, parse_config};
+use crate::cache_file;
 use crate::js;
 use crate::json;
 use crate::node::{self, mtime_ms, resolve};
@@ -35,6 +35,9 @@ const ENV: [(&str, &str); 3] = [
 const REMOVED_ENV: [&str; 1] = ["GIT_CONFIG"];
 
 const CACHE_VERSION: u8 = 1;
+
+/// How long a failure is kept where entries have no end. It can be over by then.
+const FAILURE_TTL_MS: f64 = 5000.0;
 
 /// What the keys of cached remote URLs start with.
 const REMOTE_URL_KEY: &str = "remote get-url -- ";
@@ -199,6 +202,42 @@ impl<'a> Git<'a> {
         self.run("rev-parse --short HEAD")
     }
 
+    /// The work tree's top directory.
+    pub fn top_level(&self) -> Option<String> {
+        self.run("rev-parse --show-toplevel")
+    }
+
+    /// The name of the linked worktree, or `main` in the main one.
+    pub fn worktree_name(&self) -> Option<String> {
+        let output = self.run("rev-parse --git-dir --git-common-dir")?;
+        let mut lines = output
+            .split('\n')
+            .map(|line| js::trim(line).replace('\\', "/"));
+        let git_dir = lines.next().filter(|line| !line.is_empty())?;
+        // A linked worktree's own directory is in the one all worktrees share
+        let linked = lines
+            .next()
+            .filter(|line| !line.is_empty())
+            .and_then(|common_dir| git_dir.strip_prefix(&format!("{common_dir}/worktrees/")));
+        match linked {
+            Some("") => None,
+            Some(name) => Some(name.to_owned()),
+            None => Some("main".to_owned()),
+        }
+    }
+
+    /// The branch that the current one tracks.
+    pub fn upstream_ref(&self) -> Option<String> {
+        // The full ref, since --abbrev-ref turns it into "remotes/<remote>/<name>"
+        // when a branch or tag is named "<remote>/<name>"
+        self.run("rev-parse --symbolic-full-name @{upstream}")
+    }
+
+    /// The names of the remotes, one on each line.
+    pub fn remote_names(&self) -> Option<String> {
+        self.run("remote")
+    }
+
     /// How many files have conflicts. `None` when git fails.
     pub fn conflict_count(&self) -> Option<usize> {
         // One entry for each version of a file, `<mode> <object> <stage>\t<path>`.
@@ -231,9 +270,22 @@ impl<'a> Git<'a> {
         })
     }
 
+    /// Whether the repository has a file with that name in its .git, or that can't be
+    /// told.
+    pub fn may_have_file(&self, name: &str) -> bool {
+        let overrides = ["GIT_DIR", "GIT_COMMON_DIR"];
+        let start = self.cwd.and_then(|cwd| fs::canonicalize(cwd).ok());
+        let directories = start.and_then(|start| config_directories(&start));
+        overrides.iter().any(|name| self.system.has_env(name))
+            || directories.is_none_or(|all| {
+                all.iter()
+                    .any(|directory| fs::symlink_metadata(directory.join(name)).is_ok())
+            })
+    }
+
     /// The output of a space-separated git command, without trailing
     /// whitespace. `None` when it fails or prints nothing.
-    pub fn run(&self, command: &str) -> Option<String> {
+    fn run(&self, command: &str) -> Option<String> {
         self.cached(command, || self.execute_line(command))
     }
 
@@ -277,7 +329,12 @@ impl<'a> Git<'a> {
             return Some(output.unwrap_or_default());
         }
         let failure = format!("failed\0{key}");
-        if self.find(&failure, repository.as_ref()).is_some() {
+        let ttl_ms = match self.cache_ttl_ms {
+            0.0 => FAILURE_TTL_MS,
+            ttl_ms => ttl_ms,
+        };
+        let known = self.find_within(ttl_ms, &failure, repository.as_ref());
+        if known.is_some() {
             return None;
         }
         let output = run();
@@ -300,13 +357,25 @@ impl<'a> Git<'a> {
 
     /// The output cached under the key, if there is an entry that is still good.
     fn find(&self, key: &str, repository: Option<&Repository>) -> Option<Option<String>> {
+        self.find_within(self.cache_ttl_ms, key, repository)
+    }
+
+    fn find_within(
+        &self,
+        ttl_ms: f64,
+        key: &str,
+        repository: Option<&Repository>,
+    ) -> Option<Option<String>> {
         let now = self.system.now_ms();
         if let Some(entry) = self.memory.borrow().get(key)
-            && self.is_fresh(entry, repository, now)
+            && is_fresh(entry, repository, ttl_ms, now)
         {
             return Some(entry.output.clone());
         }
-        let entry = self.read_cached(repository, key, now)?;
+        let entry = read_entries(&repository?.cache_path, self.cwd?)?.remove(key)?;
+        if !is_fresh(&entry, repository, ttl_ms, now) {
+            return None;
+        }
         let output = entry.output.clone();
         self.memory.borrow_mut().insert(key.to_owned(), entry);
         Some(output)
@@ -365,8 +434,7 @@ impl<'a> Git<'a> {
         let current = || std::env::current_dir().unwrap_or_default();
         let start = self.cwd.map_or_else(current, PathBuf::from);
         let start = fs::canonicalize(start).ok()?;
-        let overrides = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"];
-        let directories = if overrides.iter().any(|name| self.system.has_env(name)) {
+        let directories = if self.is_located_by_env() {
             None
         } else {
             config_directories(&start)
@@ -409,6 +477,12 @@ impl<'a> Git<'a> {
         Some(String::from_utf8_lossy(&output).into_owned())
     }
 
+    /// Whether the environment says where the repository is.
+    fn is_located_by_env(&self) -> bool {
+        let variables = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"];
+        variables.iter().any(|name| self.system.has_env(name))
+    }
+
     fn repository(&self) -> Option<Repository> {
         let cwd = self.cwd?;
         let git_dir = discover_git_dir(&existing_directory(cwd)?)?;
@@ -423,8 +497,7 @@ impl<'a> Git<'a> {
     /// starting it can be skipped. Any sign of a repository above the physical
     /// path counts as one, even a malformed .git file or a bare repository.
     fn is_definitely_outside_repository(&self, cwd: &str) -> bool {
-        let overrides = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"];
-        if overrides.iter().any(|name| self.system.has_env(name)) {
+        if self.is_located_by_env() {
             return false;
         }
         let Ok(directory) = fs::canonicalize(cwd) else {
@@ -437,24 +510,14 @@ impl<'a> Git<'a> {
                     .any(|marker| fs::symlink_metadata(ancestor.join(marker)).is_ok())
             })
     }
+}
 
-    fn is_fresh(&self, entry: &CacheEntry, repository: Option<&Repository>, now: f64) -> bool {
-        repository.is_none_or(|repository| {
-            entry.head_mtime_ms == repository.head_mtime_ms
-                && entry.index_mtime_ms == repository.index_mtime_ms
-        }) && (self.cache_ttl_ms == 0.0 || now - entry.created_at <= self.cache_ttl_ms)
-    }
-
-    fn read_cached(
-        &self,
-        repository: Option<&Repository>,
-        command: &str,
-        now: f64,
-    ) -> Option<CacheEntry> {
-        read_entries(&repository?.cache_path, self.cwd?)?
-            .remove(command)
-            .filter(|entry| self.is_fresh(entry, repository, now))
-    }
+/// Whether the output still holds. A TTL of 0 has no end.
+fn is_fresh(entry: &CacheEntry, repository: Option<&Repository>, ttl_ms: f64, now: f64) -> bool {
+    repository.is_none_or(|repository| {
+        entry.head_mtime_ms == repository.head_mtime_ms
+            && entry.index_mtime_ms == repository.index_mtime_ms
+    }) && (ttl_ms == 0.0 || now - entry.created_at <= ttl_ms)
 }
 
 /// Every directory whose config git could use from `start`, a physical path, or
@@ -526,7 +589,7 @@ fn cache_path(cache_dir: &Path, git_dir: &Path, cwd: &str) -> PathBuf {
 /// or for another directory. Without users in URLs, so that writing the
 /// entries back removes them from the file.
 fn read_entries(path: &Path, cwd: &str) -> Option<BTreeMap<String, CacheEntry>> {
-    let mut cache = json::parse(&String::from_utf8_lossy(&fs::read(path).ok()?)).ok()?;
+    let mut cache = json::read(path)?;
     if cache["version"].as_f64() != Some(f64::from(CACHE_VERSION)) || cache["cwd"] != cwd {
         return None;
     }
@@ -553,16 +616,10 @@ fn write_cached(path: &Path, cwd: &str, command: &str, entry: CacheEntry) {
     entries.insert(command.to_owned(), entry);
     let content = json!({ "version": CACHE_VERSION, "cwd": cwd, "entries": entries }).to_string();
 
-    let mut temporary = path.as_os_str().to_owned();
-    temporary.push(".tmp");
-    let written = path
-        .parent()
-        .map_or(Ok(()), fs::create_dir_all)
-        .and_then(|()| fs::write(&temporary, content))
-        .and_then(|()| fs::rename(&temporary, path));
-    if written.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
+    let _ = path.parent().map(fs::create_dir_all);
+    let temporary = cache_file::with_suffix(path, ".tmp");
+    let _ =
+        cache_file::replace_through(&temporary, path, |temporary| fs::write(temporary, content));
 }
 
 fn existing_directory(cwd: &str) -> Option<PathBuf> {
@@ -575,7 +632,7 @@ fn existing_directory(cwd: &str) -> Option<PathBuf> {
 
 fn discover_git_dir(start: &Path) -> Option<PathBuf> {
     for directory in start.ancestors() {
-        let git_path = directory.join(OsStr::new(".git"));
+        let git_path = directory.join(".git");
         match fs::metadata(&git_path) {
             Ok(metadata) if metadata.is_dir() => return Some(git_path),
             Ok(metadata) if metadata.is_file() => return read_git_file(&git_path, directory),
@@ -1055,6 +1112,23 @@ mod tests {
             let key = "status --porcelain -z";
             assert_eq!(entries.contains_key(key), expected.is_some());
         }
+    }
+
+    #[test]
+    fn tries_again_after_a_failure_without_a_ttl() {
+        let root = create_repository();
+        let system = FakeSystem::new([None, Some("")]);
+        for (now, expected) in [
+            (0.0, None),
+            (5000.0, None),
+            (5001.0, Some(0)),
+            (1e9, Some(0)),
+        ] {
+            system.set_now(now);
+            let git = Git::new(&system, Some(root.str()), 0.0);
+            assert_eq!(git.conflict_count(), expected, "{now}");
+        }
+        assert_eq!(system.calls().len(), 2);
     }
 
     #[test]

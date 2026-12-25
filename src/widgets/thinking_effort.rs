@@ -1,8 +1,6 @@
 //! How much Claude thinks before it answers.
 
-use std::path::Path;
-
-use super::{Widget, raw_or_labeled};
+use super::{Widget, is_flag_enabled, raw_or_labeled};
 use crate::color::{ColorLevel, ansi_code};
 use crate::context::Context;
 use crate::settings::WidgetItem;
@@ -36,10 +34,7 @@ fn find_effort(context: &Context) -> String {
         Some(Some(level)) => normalize(level),
         None => None,
     };
-    let from_transcript = || {
-        let path = status.transcript_path.as_deref()?;
-        normalize(&transcript::last_chosen_effort(Path::new(path))?)
-    };
+    let from_transcript = || normalize(&transcript::last_chosen_effort(status.transcript_path()?)?);
     let from_settings = || normalize(&claude_settings::effort_level(context.system)?);
     reported
         .or_else(from_transcript)
@@ -62,9 +57,7 @@ fn normalize(effort: &str) -> Option<String> {
 }
 
 fn has_level_colors(item: &WidgetItem) -> bool {
-    item.metadata
-        .get("levelColors")
-        .is_some_and(|v| v == "true")
+    is_flag_enabled(item, "levelColors")
 }
 
 fn format(item: &WidgetItem, effort: &str, level: Option<&str>, color_level: ColorLevel) -> String {

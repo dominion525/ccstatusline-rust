@@ -82,7 +82,7 @@ mod tests {
             render(
                 "cat",
                 "",
-                r#" { "version" : "1", "cost":{"total_cost_usd":1.50}, "a":[1.0] } "#
+                r#" { "version" : "0", "cost":{"total_cost_usd":1.50}, "a":[1.0], "version":"1" } "#
             )
             .as_deref(),
             Some(r#"{"version":"1","cost":{"total_cost_usd":1.5},"a":[1],"terminal_width":142}"#)

@@ -50,10 +50,12 @@ use claude_worktree::{ClaudeWorktree, WorktreeMode};
 use context_usage::ContextPercentage;
 use custom::Custom;
 use extra_usage::ExtraUsageWidget;
+use git_changes::GitChanges;
 use jj::JjWidget;
 use jj_changes::JjChanges;
 
 use crate::context::Context;
+use crate::git::Git;
 use crate::js;
 use crate::settings::WidgetItem;
 use crate::width;
@@ -118,12 +120,12 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "fable-weekly-usage" => Some(&usage_percent::FABLE_WEEKLY),
         "git-ahead-behind" => Some(&git_history::GitAheadBehind),
         "git-branch" => Some(&git_branch::GitBranch),
-        "git-changes" => Some(&git_changes::GitChanges::Both),
+        "git-changes" => Some(&GitChanges::Both),
         "git-ci-status" => Some(&git_ci_status::GitCiStatus),
         "git-clean-status" => Some(&git_status::GitCleanStatus),
         "git-conflicts" => Some(&git_conflicts::GitConflicts),
-        "git-deletions" => Some(&git_changes::GitChanges::Deletions),
-        "git-insertions" => Some(&git_changes::GitChanges::Insertions),
+        "git-deletions" => Some(&GitChanges::Deletions),
+        "git-insertions" => Some(&GitChanges::Insertions),
         "git-is-fork" => Some(&git_remote::GitIsFork),
         "git-origin-owner" => Some(&git_remote::ORIGIN_OWNER),
         "git-origin-owner-repo" => Some(&git_remote::ORIGIN_OWNER_REPO),
@@ -145,9 +147,9 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "git-worktree" => Some(&git_worktree::GitWorktree),
         "input-speed" => Some(&speed::INPUT),
         "jj-bookmarks" => Some(&JjWidget::Bookmarks),
-        "jj-changes" => Some(&JjChanges::Both),
-        "jj-deletions" => Some(&JjChanges::Deletions),
-        "jj-insertions" => Some(&JjChanges::Insertions),
+        "jj-changes" => Some(&JjChanges(GitChanges::Both)),
+        "jj-deletions" => Some(&JjChanges(GitChanges::Deletions)),
+        "jj-insertions" => Some(&JjChanges(GitChanges::Insertions)),
         "jj-description" => Some(&JjWidget::Description),
         "jj-revision" => Some(&JjWidget::Revision),
         "jj-root-dir" => Some(&JjWidget::RootDir),
@@ -238,9 +240,17 @@ fn render_in_work_tree(
     }
 }
 
-/// Shown when git fails to say what changed, which must not pass for no changes.
-fn git_error() -> Option<String> {
-    Some("(git error)".to_owned())
+/// Renders what git says of the changes. Its failure must not pass for no changes.
+fn render_git_changes<'a, 'b, T>(
+    item: &WidgetItem,
+    context: &'b Context<'a>,
+    read: impl FnOnce(&'b Git<'a>) -> Option<T>,
+    render: impl FnOnce(T) -> Option<String>,
+) -> Option<String> {
+    render_in_work_tree(item, context, || match read(&context.git) {
+        Some(changes) => render(changes),
+        None => Some("(git error)".to_owned()),
+    })
 }
 
 /// The last name in a path. One of separators alone stays as it is.
@@ -268,7 +278,7 @@ fn apply_max_width(item: &WidgetItem, text: &str) -> String {
     }
 }
 
-fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
+pub fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
     item.metadata.get(key).is_some_and(|value| value == "true")
 }
 

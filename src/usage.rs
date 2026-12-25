@@ -1,7 +1,5 @@
 //! How much of the plan's usage limits is used.
 
-use std::path::Path;
-
 use crate::Error;
 use crate::daily_spend;
 use crate::number_format::Currency;
@@ -11,7 +9,7 @@ use crate::status::{RateLimit, StatusJson};
 use crate::system::System;
 use crate::transcript;
 use crate::usage_cache::{self, Answer, KnownLogin};
-use crate::widgets::is_hidden;
+use crate::widgets::{is_flag_enabled, is_hidden};
 
 /// How long a session's limit lasts, which the original calls a block.
 pub const SESSION_MS: f64 = 5.0 * 60.0 * 60.0 * 1000.0;
@@ -58,12 +56,26 @@ impl UsageError {
         }
     }
 
-    /// Whether the original's cache can name an error so.
-    pub fn is_name(name: &str) -> bool {
-        matches!(
-            name,
-            "no-credentials" | "timeout" | "rate-limited" | "api-error" | "parse-error"
-        )
+    /// How the original's files name it.
+    pub fn name(self) -> &'static str {
+        match self {
+            UsageError::NoCredentials => "no-credentials",
+            UsageError::Timeout => "timeout",
+            UsageError::RateLimited => "rate-limited",
+            UsageError::ApiError => "api-error",
+            UsageError::ParseError => "parse-error",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        let all = [
+            UsageError::NoCredentials,
+            UsageError::Timeout,
+            UsageError::RateLimited,
+            UsageError::ApiError,
+            UsageError::ParseError,
+        ];
+        all.into_iter().find(|error| error.name() == name)
     }
 }
 
@@ -266,7 +278,7 @@ pub fn load(
     system: &dyn System,
     login: &KnownLogin,
 ) -> Result<Option<Usage>, Error> {
-    let items = || settings.lines.iter().flatten();
+    let items = || settings.items();
     if !items().any(is_usage_widget) {
         return Ok(None);
     }
@@ -312,18 +324,12 @@ pub fn load(
     if follows_session_limit {
         fields.push(Field::Percent(Window::Session));
     }
-    if fields.is_empty() {
-        let mut usage = Usage {
-            limits: reported,
-            ..Usage::default()
-        };
-        if shows_forecast {
-            usage.forecast = forecast(status, system, &usage, None, login)?;
-        }
-        return Ok(Some(usage));
-    }
 
-    let answer = usage_cache::read(system, &fields, login)?;
+    let answer = if fields.is_empty() {
+        Answer::default()
+    } else {
+        usage_cache::read(system, &fields, login)?
+    };
     let is_answer_newer = answer.error.is_none()
         && idle_since_ms
             .is_some_and(|idle_since_ms| answer.fetched_at_ms.is_some_and(|ms| ms > idle_since_ms));
@@ -370,19 +376,19 @@ pub fn load(
     if shows_forecast {
         let is_percent_answered =
             reported.session.used_percent.is_none() || is_newer(Window::Session);
-        let source = (&answer, is_percent_answered);
-        usage.forecast = forecast(status, system, &usage, Some(source), login)?;
+        let answered_at_ms = is_percent_answered.then_some(answer.fetched_at_ms);
+        usage.forecast = forecast(status, system, &usage, answered_at_ms, login)?;
     }
     Ok(Some(usage))
 }
 
-/// Forecasts the session's usage. `answer` is the API's, if it was asked, and
-/// whether the session's percent is from it.
+/// Forecasts the session's usage. `answered_at_ms` is of the API's answer, if the
+/// session's percent is from it.
 fn forecast(
     status: &StatusJson,
     system: &dyn System,
     usage: &Usage,
-    answer: Option<(&Answer, bool)>,
+    answered_at_ms: Option<Option<f64>>,
     login: &KnownLogin,
 ) -> Result<Option<Forecast>, Error> {
     let session = usage.limits.session;
@@ -393,9 +399,9 @@ fn forecast(
         return Ok(None);
     }
     let login = usage_cache::login_once(system, login)?;
-    let seen_at_ms = || match answer {
-        Some((answer, true)) => answer.fetched_at_ms,
-        _ => transcript::last_response_at_ms(Path::new(status.transcript_path.as_deref()?)),
+    let seen_at_ms = || match answered_at_ms {
+        Some(answered_at_ms) => answered_at_ms,
+        None => transcript::last_response_at_ms(status.transcript_path()?),
     };
     let forecast = session_forecast::record_and_forecast(
         system,
@@ -432,9 +438,7 @@ fn says_more(reported: &Limit, answered: &Limit, now_ms: f64) -> bool {
 
 /// Whether the item marks the elapsed time, which needs the reset time.
 pub fn shows_cursor(item: &WidgetItem) -> bool {
-    item.metadata
-        .get("cursor")
-        .is_some_and(|value| value == "true")
+    is_flag_enabled(item, "cursor")
 }
 
 fn reported_limits(status: &StatusJson) -> Result<Limits, Error> {
@@ -453,7 +457,7 @@ fn reported_limit(limit: Option<&RateLimit>) -> Result<Limit, Error> {
     let Some(limit) = limit else {
         return Ok(Limit::default());
     };
-    let resets_at_ms = match limit.resets_at() {
+    let resets_at_ms = match limit.resets_at {
         // The range of a JavaScript Date, outside which the original fails
         Some(seconds) if (seconds * 1000.0).abs() > 8.64e15 => {
             let reason = "a resets_at in rate_limits is out of range";
@@ -462,7 +466,7 @@ fn reported_limit(limit: Option<&RateLimit>) -> Result<Limit, Error> {
         seconds => seconds.map(|seconds| (seconds * 1000.0).trunc()),
     };
     Ok(Limit {
-        used_percent: limit.used_percentage(),
+        used_percent: limit.used_percentage,
         resets_at_ms,
     })
 }
@@ -470,8 +474,7 @@ fn reported_limit(limit: Option<&RateLimit>) -> Result<Limit, Error> {
 /// When the session's last response came, and the status's percents with it, if
 /// that is long ago. Without a response to date them by, they stand.
 fn idle_since_ms(status: &StatusJson, now_ms: f64) -> Option<f64> {
-    let path = status.transcript_path.as_deref()?;
-    transcript::last_response_at_ms(Path::new(path))
+    transcript::last_response_at_ms(status.transcript_path()?)
         .filter(|responded_at_ms| now_ms - responded_at_ms > STATUS_TRUSTED_MS)
 }
 

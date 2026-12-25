@@ -3,15 +3,13 @@
 
 use std::cell::LazyCell;
 use std::collections::BTreeMap;
-use std::fs;
 use std::path::PathBuf;
 
 use serde_json::{Value, json};
 
 use crate::cache_file;
-use crate::credentials;
+use crate::claude_settings;
 use crate::json;
-use crate::node;
 use crate::system::System;
 use crate::usage::SESSION_MS;
 
@@ -71,7 +69,7 @@ pub fn record_and_forecast(
     resets_at_ms: f64,
     seen_at_ms: impl FnOnce() -> Option<f64>,
 ) -> Option<Forecast> {
-    let config_dir = credentials::config_dir(system)?;
+    let config_dir = claude_settings::config_dir(system)?;
     let mut profile = config_dir.to_string_lossy().into_owned();
     if let Some(login) = login {
         profile = format!("{profile}#{login}");
@@ -169,16 +167,20 @@ impl History {
     ) -> Vec<Reading> {
         let add = || self.add(self.read(), profile, resets_at_ms, percent, &seen_at_ms);
         let (_, readings, has_changed) = add();
-        if !has_changed || !self.lock() {
+        if !has_changed {
             return readings;
         }
-        // Another render may have written it meanwhile
-        let (profiles, readings, has_changed) = add();
-        if has_changed {
-            self.write(&profiles);
-        }
-        let _ = fs::remove_file(self.lock_path());
-        readings
+        // One from the future is from a clock that has since moved back
+        let is_stale = |age_ms: f64| age_ms.abs() >= STALE_LOCK_MS;
+        let updated = cache_file::update_where(&self.path, self.now_ms, is_stale, || {
+            // Another render may have written it meanwhile
+            let (profiles, readings, has_changed) = add();
+            if has_changed {
+                self.write(&profiles);
+            }
+            readings
+        });
+        updated.unwrap_or(readings)
     }
 
     fn add(
@@ -251,7 +253,7 @@ impl History {
     /// What can be read of it.
     fn read(&self) -> Profiles {
         let parse = || {
-            let mut history = json::parse(&node::read_text(&self.path)?).ok()?;
+            let mut history = json::read(&self.path)?;
             if history.get("version")?.as_f64()? != VERSION as f64 {
                 return None;
             }
@@ -274,25 +276,6 @@ impl History {
             .collect();
         let history = json!({ "version": VERSION, "profiles": profiles });
         cache_file::replace(&self.path, &history.to_string(), self.now_ms);
-    }
-
-    /// Unless another render holds the lock.
-    fn lock(&self) -> bool {
-        let path = self.lock_path();
-        let create = || fs::File::create_new(&path).is_ok();
-        if let Some(directory) = self.path.parent() {
-            let _ = fs::create_dir_all(directory);
-        }
-        if create() {
-            return true;
-        }
-        let is_stale =
-            node::mtime_ms(&path).is_some_and(|ms| (self.now_ms - ms).abs() >= STALE_LOCK_MS);
-        is_stale && fs::remove_file(&path).is_ok() && create()
-    }
-
-    fn lock_path(&self) -> PathBuf {
-        cache_file::with_suffix(&self.path, ".lock")
     }
 }
 
@@ -328,6 +311,7 @@ fn window_to_json(window: &Window) -> Value {
 #[cfg(test)]
 mod tests {
     use std::cell::Cell;
+    use std::fs;
     use std::time::Duration;
 
     use super::*;
@@ -680,7 +664,7 @@ mod tests {
         let path = system.cache_dir().unwrap();
         let path = path.join("session-usage-history.json");
         let profiles = History { path, now_ms: NOW }.read();
-        let directory = credentials::config_dir(&system).unwrap();
+        let directory = claude_settings::config_dir(&system).unwrap();
         let directory = directory.to_str().unwrap();
         let expected = ["", "#a", "#b"].map(|login| format!("{directory}{login}"));
         assert!(profiles.keys().eq(&expected));

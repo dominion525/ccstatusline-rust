@@ -1,7 +1,5 @@
 //! What Claude Code tells of the session and its modes.
 
-use std::path::Path;
-
 use super::claude_features::on_or_off;
 use super::{Widget, display_format, is_flag_enabled, is_hidden, raw_or_labeled};
 use crate::context::Context;
@@ -32,8 +30,7 @@ impl Widget for SessionName {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let path = context.status.transcript_path.as_deref()?;
-        let title = transcript::session_title(Path::new(path))?;
+        let title = transcript::session_title(context.status.transcript_path()?)?;
         Some(raw_or_labeled(item, "Session: ", &title))
     }
 }

@@ -70,6 +70,8 @@ pub struct FakeSystem {
     now_ms: Mutex<f64>,
     run_duration_ms: Mutex<f64>,
     env: HashMap<&'static str, String>,
+    /// What programs that fail say.
+    pub error_message: String,
     /// On macOS, where a test asks for it.
     username: Option<String>,
     home: TempDir,
@@ -92,6 +94,7 @@ impl FakeSystem {
             now_ms: Mutex::new(1000.0),
             run_duration_ms: Mutex::new(0.0),
             env: HashMap::new(),
+            error_message: String::new(),
             username: None,
             home: TempDir::new(),
         }
@@ -161,6 +164,11 @@ impl System for FakeSystem {
             .pop_front()
             .expect("a result for every command")
             .map(String::into_bytes)
+    }
+
+    fn run_explained(&self, invocation: &Invocation) -> Result<String, (RunError, String)> {
+        self.run(invocation)
+            .map_err(|error| (error, self.error_message.clone()))
     }
 
     fn start_self(&self, args: &[&str]) -> bool {

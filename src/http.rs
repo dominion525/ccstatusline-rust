@@ -5,6 +5,10 @@ use std::time::Duration;
 use ureq::Agent;
 use ureq::Proxy;
 use ureq::config::AutoHeaderValue;
+use url::Url;
+
+use crate::js;
+use crate::system::System;
 
 pub struct Request<'a> {
     pub url: &'a str,
@@ -25,7 +29,8 @@ pub struct Response {
 /// The response, whatever its status, or `None` when none came in time.
 pub fn get(request: &Request) -> Option<Response> {
     let proxy = match request.proxy {
-        Some(url) => Some(Proxy::new(url).ok()?),
+        // Which encodes what ureq rejects in a password, as Node does
+        Some(url) => Some(Proxy::new(Url::parse(url).ok()?.as_str()).ok()?),
         None => None,
     };
     let agent: Agent = Agent::config_builder()
@@ -55,6 +60,50 @@ pub fn get(request: &Request) -> Option<Response> {
     })
 }
 
+/// The proxy the environment names for requests to the host.
+pub fn proxy_url(system: &dyn System, host: &str) -> Option<String> {
+    let url = system.env("HTTPS_PROXY")?;
+    let url = js::trim(&url);
+    let exclusions = [system.env("NO_PROXY"), system.env("no_proxy")];
+    if url.is_empty() || exclusions.iter().flatten().any(|list| excludes(list, host)) {
+        return None;
+    }
+    let is_scheme = |scheme: &str| {
+        scheme.starts_with(|c: char| c.is_ascii_alphabetic())
+            && scheme
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"+.-".contains(&b))
+    };
+    Some(match url.split_once("://") {
+        Some((scheme, _)) if scheme.eq_ignore_ascii_case("https") => url.to_owned(),
+        // The original speaks HTTP to any other kind, SOCKS included
+        Some((scheme, rest)) if is_scheme(scheme) => format!("http://{rest}"),
+        _ => format!("http://{url}"),
+    })
+}
+
+/// Whether a NO_PROXY list has the host or a domain it is in.
+fn excludes(list: &str, host: &str) -> bool {
+    list.split(|c| c == ',' || js::is_whitespace(c))
+        .any(|entry| {
+            let entry = entry.to_ascii_lowercase();
+            let domain = match entry.rsplit_once(':') {
+                Some((domain, "443")) => domain,
+                Some(_) => return false,
+                None => &entry,
+            };
+            if domain == "*" {
+                return true;
+            }
+            let domain = domain
+                .strip_prefix("*.")
+                .or_else(|| domain.strip_prefix('.'))
+                .unwrap_or(domain);
+            let subdomain = host.strip_suffix(domain);
+            !domain.is_empty() && subdomain.is_some_and(|sub| sub.is_empty() || sub.ends_with('.'))
+        })
+}
+
 #[cfg(test)]
 mod tests {
     use std::io::{Read, Write};
@@ -63,6 +112,15 @@ mod tests {
     use std::time::Instant;
 
     use super::*;
+    use crate::test_support::FakeSystem;
+
+    fn proxy(variables: &[(&'static str, &str)]) -> Option<String> {
+        let mut system = FakeSystem::new([]);
+        for (name, value) in variables {
+            system.set_env(name, value);
+        }
+        proxy_url(&system, "api.anthropic.com")
+    }
 
     /// A server that takes one connection, and what it was sent there. Without
     /// a reply, it keeps the connection open until the client closes it.
@@ -133,16 +191,25 @@ mod tests {
 
     #[test]
     fn asks_the_proxy_for_a_tunnel() {
-        let (proxy, server) = serve(Some("HTTP/1.1 502 No\r\nContent-Length: 0\r\n\r\n"));
-        let proxy = proxy.replace("http://", "http://user:p%40ss@");
-        let request = request("https://host.invalid/path", Some(&proxy));
-        assert_eq!(get(&request), None);
-        let received = server.join().unwrap();
-        assert!(received.starts_with("CONNECT host.invalid:443 HTTP/1.1\r\n"));
-        // user:p@ss
-        assert!(received.contains("\r\nProxy-Authorization: Basic dXNlcjpwQHNz\r\n"));
-        // The token is for the host only
-        assert!(!received.contains("Bearer"));
+        for (password, encoded) in [
+            // user:p@ss
+            ("p%40ss", "dXNlcjpwQHNz"),
+            // user:p^|{s
+            ("p^|{s", "dXNlcjpwXnx7cw=="),
+        ] {
+            let (proxy, server) = serve(Some("HTTP/1.1 502 No\r\nContent-Length: 0\r\n\r\n"));
+            let proxy = proxy.replace("http://", &format!("http://user:{password}@"));
+            let request = request("https://host.invalid/path", Some(&proxy));
+            assert_eq!(get(&request), None);
+            // Not to wait for a connection that never comes
+            let _ = std::net::TcpStream::connect(proxy.rsplit('@').next().unwrap());
+            let received = server.join().unwrap();
+            assert!(received.starts_with("CONNECT host.invalid:443 HTTP/1.1\r\n"));
+            let header = format!("\r\nProxy-Authorization: Basic {encoded}\r\n");
+            assert!(received.contains(&header), "{password}");
+            // The token is for the host only
+            assert!(!received.contains("Bearer"));
+        }
     }
 
     #[test]
@@ -160,6 +227,51 @@ mod tests {
             assert_eq!(get(&request), None);
             assert!(started.elapsed() < Duration::from_secs(5));
             server.join().unwrap();
+        }
+    }
+
+    #[test]
+    fn reads_the_proxy_as_the_original_does() {
+        for (value, expected) in [
+            ("http://proxy:1", Some("http://proxy:1")),
+            ("HTTPS://proxy:1", Some("HTTPS://proxy:1")),
+            ("proxy:1", Some("http://proxy:1")),
+            ("socks5://proxy:1", Some("http://proxy:1")),
+            ("://bad-proxy", Some("http://://bad-proxy")),
+            ("  ", None),
+        ] {
+            assert_eq!(proxy(&[("HTTPS_PROXY", value)]).as_deref(), expected);
+        }
+        assert_eq!(proxy(&[]), None);
+        let others = ["https_proxy", "ALL_PROXY", "HTTP_PROXY"];
+        assert_eq!(proxy(&others.map(|name| (name, "http://proxy:1"))), None);
+    }
+
+    #[test]
+    fn heeds_no_proxy() {
+        for (list, is_excluded) in [
+            ("*", true),
+            ("api.anthropic.com", true),
+            ("anthropic.com", true),
+            (".anthropic.com", true),
+            ("*.anthropic.com", true),
+            ("API.Anthropic.COM", true),
+            ("api.anthropic.com:443", true),
+            ("localhost, api.anthropic.com", true),
+            ("localhost,,anthropic.com", true),
+            ("localhost anthropic.com", true),
+            ("", false),
+            ("localhost", false),
+            ("example.com", false),
+            ("pi.anthropic.com", false),
+            ("notanthropic.com", false),
+            ("api.anthropic.com:8443", false),
+            (".", false),
+        ] {
+            for name in ["NO_PROXY", "no_proxy"] {
+                let found = proxy(&[("HTTPS_PROXY", "http://proxy:1"), (name, list)]);
+                assert_eq!(found.is_none(), is_excluded, "{name}={list}");
+            }
         }
     }
 }

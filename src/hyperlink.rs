@@ -2,6 +2,8 @@
 
 use url::Url;
 
+use crate::node::{is_drive_path, is_share};
+
 /// The text as a hyperlink. A URL with control characters or spaces could end
 /// the sequence early and start one of its own, so it gets no link.
 pub fn render(url: &str, text: &str) -> String {
@@ -19,48 +21,37 @@ pub fn is_safe(url: &str) -> bool {
 /// The URL that opens a file in an editor, by the editor's URL scheme.
 pub fn editor_url(scheme: &str, path: &str) -> String {
     // Only in Windows paths does a backslash separate; elsewhere a name can have one
-    let slashes = path.replace('\\', "/");
-    let bytes = path.as_bytes();
-    let is_drive =
-        bytes.len() > 2 && bytes[0].is_ascii_alphabetic() && slashes[1..].starts_with(":/");
-    if is_drive {
-        let (drive, rest) = slashes.split_at(2);
-        return format!("{scheme}://file/{drive}{}", encode_path(rest));
+    if is_drive_path(path) {
+        let rest = path[2..].replace('\\', "/");
+        return format!("{scheme}://file/{}{}", &path[..2], encode_path(&rest));
     }
-    let share = [r"\\", "//"]
-        .iter()
-        .any(|start| path.starts_with(start))
-        .then(|| slashes[2..].split_at(slashes[2..].find('/').unwrap_or(slashes.len() - 2)));
-    match share {
+    match split_share(path) {
         Some((host, rest)) if !host.is_empty() => {
-            let rest = if rest.is_empty() { "/" } else { rest };
-            format!("{scheme}://file//{host}{}", encode_path(rest))
+            format!("{scheme}://file//{host}{}", encode_path(&rest))
         }
         _ => format!("{scheme}://file{}", encode_path(path)),
     }
 }
 
-/// Whether it is a Windows path with a drive, such as `C:\x`.
-pub fn is_drive_path(path: &str) -> bool {
-    matches!(path.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic())
-}
-
-/// Whether it is a Windows path to a share, such as `\\server\x`.
-pub fn is_share(path: &str) -> bool {
-    path.strip_prefix(r"\\")
-        .is_some_and(|rest| !rest.is_empty() && !rest.starts_with('\\'))
+/// The server, which can be empty, and the path on it of what `\\server\x` or
+/// `//server/x` names.
+fn split_share(path: &str) -> Option<(String, String)> {
+    let is_posix_share = path
+        .strip_prefix("//")
+        .is_some_and(|rest| !rest.is_empty() && !rest.starts_with('/'));
+    if !is_share(path) && !is_posix_share {
+        return None;
+    }
+    let share = path[2..].replace('\\', "/");
+    let (host, rest) = share.split_at(share.find('/').unwrap_or(share.len()));
+    let rest = if rest.is_empty() { "/" } else { rest };
+    Some((host.to_owned(), rest.to_owned()))
 }
 
 /// The URL of a file, unless the path isn't absolute or names no valid server.
 pub fn file_url(path: &str) -> Option<String> {
-    let is_posix_share = path
-        .strip_prefix("//")
-        .is_some_and(|rest| !rest.is_empty() && !rest.starts_with('/'));
-    if is_share(path) || is_posix_share {
-        let share = path[2..].replace('\\', "/");
-        let (host, rest) = share.split_at(share.find('/').unwrap_or(share.len()));
-        let rest = if rest.is_empty() { "/" } else { rest };
-        return Some(format!("file://{}{}", server(host)?, encode_path(rest)));
+    if let Some((host, rest)) = split_share(path) {
+        return Some(format!("file://{}{}", server(&host)?, encode_path(&rest)));
     }
     if is_drive_path(path) {
         let rest = path[2..].replace('\\', "/");

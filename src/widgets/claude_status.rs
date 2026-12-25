@@ -1,7 +1,7 @@
 //! Whether Claude is up.
 
 use super::{Widget, is_flag_enabled, raw_or_labeled};
-use crate::color::{self, ColorLevel};
+use crate::color::{self, ColorLevel, Style};
 use crate::context::Context;
 use crate::hyperlink;
 use crate::service_status::{Impact, PAGE_URL};
@@ -77,10 +77,11 @@ fn impact_color(impact: Option<Impact>, level: ColorLevel) -> &'static str {
 }
 
 fn colorize(text: &str, color: &str, level: ColorLevel) -> String {
-    match color::ansi_code(color, level, false) {
-        code if code.is_empty() => text.to_owned(),
-        code => format!("{code}{text}\x1b[39m"),
-    }
+    let style = Style {
+        foreground: Some(color),
+        ..Style::default()
+    };
+    color::apply(text, style, level)
 }
 
 /// Ported from src/widgets/__tests__/ClaudeStatus.test.ts, except the TUI.
