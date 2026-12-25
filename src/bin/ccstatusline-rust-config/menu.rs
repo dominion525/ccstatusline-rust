@@ -2,15 +2,42 @@
 
 use iocraft::prelude::*;
 
-const MARKER: &str = "▶  ";
-const NO_MARKER: &str = "   ";
+/// How the highlighted choice looks.
+#[derive(Clone, Copy)]
+pub struct Highlight {
+    marker: char,
+    color: Color,
+}
+
+pub const CHOICE: Highlight = Highlight {
+    marker: '▶',
+    color: Color::Green,
+};
+pub const ANSWER: Highlight = Highlight {
+    marker: '▶',
+    color: Color::Cyan,
+};
+/// While the arrow keys move the entry itself.
+pub const MOVING: Highlight = Highlight {
+    marker: '◆',
+    color: Color::Blue,
+};
+
+/// The row of a drawn screen that is highlighted.
+pub fn highlighted_row(screen: &Canvas) -> Option<usize> {
+    let markers = [CHOICE, ANSWER, MOVING].map(|highlight| highlight.marker.to_string());
+    (0..screen.height()).find(|row| {
+        let text = screen.cell(0, *row).and_then(|cell| cell.text());
+        text.is_some_and(|text| markers.iter().any(|marker| marker == text))
+    })
+}
 
 /// A choice, or `None` for a blank line between groups.
 pub type Row<T> = Option<Entry<T>>;
 
 pub struct Entry<T> {
     pub value: T,
-    pub label: &'static str,
+    pub label: String,
     /// The current value, if it has one.
     pub detail: String,
     /// Shown below the list while it is highlighted.
@@ -18,10 +45,10 @@ pub struct Entry<T> {
 }
 
 impl<T> Entry<T> {
-    pub fn new(value: T, label: &'static str) -> Self {
+    pub fn new(value: T, label: impl Into<String>) -> Self {
         Entry {
             value,
-            label,
+            label: label.into(),
             detail: String::new(),
             description: "",
         }
@@ -53,22 +80,26 @@ pub fn moved<T: Copy + PartialEq>(rows: &[Row<T>], selected: T, code: KeyCode) -
     values[next % values.len()]
 }
 
-pub fn view<T: PartialEq>(rows: &[Row<T>], selected: T, color: Color) -> AnyElement<'static> {
+pub fn view<T: PartialEq>(
+    rows: &[Row<T>],
+    selected: T,
+    highlight: Highlight,
+) -> AnyElement<'static> {
     let is_selected = |entry: &Entry<T>| entry.value == selected;
     let lines = rows.iter().map(|row| {
         let Some(entry) = row else {
             return vec![MixedTextContent::new(" ")];
         };
         let is_selected = is_selected(entry);
-        let marker = if is_selected { MARKER } else { NO_MARKER };
-        let mut label = MixedTextContent::new(format!("{marker}{}", entry.label));
+        let marker = if is_selected { highlight.marker } else { ' ' };
+        let mut label = MixedTextContent::new(format!("{marker}  {}", entry.label));
         let mut detail = MixedTextContent::new(match entry.detail.as_str() {
             "" => String::new(),
             detail => format!(" {detail}"),
         });
         if is_selected {
-            label = label.color(color);
-            detail = detail.color(color);
+            label = label.color(highlight.color);
+            detail = detail.color(highlight.color);
         } else {
             detail = detail.weight(Weight::Light);
         }
@@ -114,9 +145,20 @@ mod tests {
 
     #[test]
     fn marks_the_highlighted_choice_and_describes_it() {
-        let screen = |selected| view(&rows(), selected, Color::Green).to_string();
+        let screen = |selected| view(&rows(), selected, CHOICE).to_string();
         let first = "▶  one\n\n   two (b)\n   three\n\n  the first\n";
         assert_eq!(screen(1), first);
         assert_eq!(screen(2), "   one\n\n▶  two (b)\n   three\n");
+    }
+
+    #[test]
+    fn finds_the_highlighted_row() {
+        let row = |highlight| {
+            let screen = view(&rows(), 2, highlight).render(Some(20));
+            highlighted_row(&screen)
+        };
+        assert_eq!([row(CHOICE), row(ANSWER), row(MOVING)], [Some(2); 3]);
+        let plain = element!(Text(content: "one")).render(Some(20));
+        assert_eq!(highlighted_row(&plain), None);
     }
 }

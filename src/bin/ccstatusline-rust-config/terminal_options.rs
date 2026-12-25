@@ -37,15 +37,11 @@ impl TerminalOptions {
     /// Whether the screen stays open.
     pub fn press(&mut self, code: KeyCode, settings: &mut Value) -> bool {
         if let Some(is_yes) = &mut self.is_yes {
-            match code {
-                KeyCode::Enter => {
-                    if *is_yes {
-                        advance_color_level(settings);
-                    }
-                    self.is_yes = None;
+            if let Some(is_yes) = dialog::answer(is_yes, code) {
+                if is_yes {
+                    advance_color_level(settings);
                 }
-                KeyCode::Esc => self.is_yes = None,
-                _ => *is_yes = menu::moved(&dialog::yes_or_no(), *is_yes, code),
+                self.is_yes = None;
             }
             return true;
         }
@@ -74,7 +70,7 @@ impl TerminalOptions {
                 element!(Text(content: "Switching color modes will reset custom ansi256 or hex colors to defaults."))
                     .into(),
                 element!(View(margin_top: 1) {
-                    #(menu::view(&dialog::yes_or_no(), is_yes, Color::Cyan))
+                    #(dialog::view_answers(is_yes))
                 })
                 .into(),
             ],
@@ -82,7 +78,7 @@ impl TerminalOptions {
                 element!(Text(content: "Configure terminal-specific settings for optimal display"))
                     .into(),
                 element!(View(margin_top: 1) {
-                    #(menu::view(&rows(settings), self.selected, Color::Green))
+                    #(menu::view(&rows(settings), self.selected, menu::CHOICE))
                 })
                 .into(),
             ],

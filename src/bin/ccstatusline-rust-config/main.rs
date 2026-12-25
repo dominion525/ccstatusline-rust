@@ -3,6 +3,7 @@
 mod app;
 mod dialog;
 mod editor;
+mod lines;
 mod main_menu;
 mod menu;
 mod styled_line;

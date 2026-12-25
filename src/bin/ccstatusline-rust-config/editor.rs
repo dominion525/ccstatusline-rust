@@ -10,6 +10,7 @@ use iocraft::prelude::*;
 use serde_json::Value;
 
 use crate::dialog::{self, Notice, Question};
+use crate::lines::LineList;
 use crate::main_menu;
 use crate::menu;
 use crate::terminal_options::TerminalOptions;
@@ -28,6 +29,8 @@ pub struct Editor {
     pub screen: Screen,
     /// The highlighted choice of the main menu.
     pub main_choice: main_menu::Choice,
+    /// The line that was last highlighted.
+    line: usize,
     pub flash: Option<Flash>,
     pub should_exit: bool,
     system: &'static dyn System,
@@ -35,6 +38,7 @@ pub struct Editor {
 
 pub enum Screen {
     Main,
+    Lines(LineList),
     TerminalOptions(TerminalOptions),
     /// With the screen it returns to.
     Question(Question<Action>, Box<Screen>),
@@ -65,7 +69,8 @@ impl Editor {
             settings: editable.settings,
             problem: editable.problem,
             screen: Screen::Main,
-            main_choice: main_menu::Choice::TerminalOptions,
+            main_choice: main_menu::Choice::Lines,
+            line: 0,
             flash: None,
             should_exit: false,
             system,
@@ -83,6 +88,10 @@ impl Editor {
     }
 
     pub fn press(&mut self, key: &KeyEvent) {
+        let is_character = matches!(key.code, KeyCode::Char(_));
+        if key.modifiers.contains(KeyModifiers::ALT) && is_character {
+            return;
+        }
         if key.modifiers.contains(KeyModifiers::CONTROL) {
             let is_question = matches!(self.screen, Screen::Question(..));
             if key.code == KeyCode::Char('s') && !is_question {
@@ -92,26 +101,31 @@ impl Editor {
         }
         match &mut self.screen {
             Screen::Main => self.press_in_main_menu(key.code),
+            Screen::Lines(screen) => {
+                let is_open = screen.press(key.code, &mut self.settings);
+                if let Some(line) = screen.line() {
+                    self.line = line;
+                }
+                if !is_open {
+                    self.screen = Screen::Main;
+                }
+            }
             Screen::TerminalOptions(screen) => {
                 if !screen.press(key.code, &mut self.settings) {
                     self.screen = Screen::Main;
                 }
             }
-            Screen::Question(question, _) => match key.code {
-                KeyCode::Enter => {
-                    let action = question.is_yes.then_some(question.action);
+            Screen::Question(question, _) => {
+                let action = question.action;
+                if let Some(is_yes) = dialog::answer(&mut question.is_yes, key.code) {
                     self.go_back();
                     match action {
-                        Some(Action::Save { then_exit }) => self.write(then_exit),
-                        Some(Action::OpenGithub) => self.open_github(),
-                        None => {}
+                        _ if !is_yes => {}
+                        Action::Save { then_exit } => self.write(then_exit),
+                        Action::OpenGithub => self.open_github(),
                     }
                 }
-                KeyCode::Esc => self.go_back(),
-                code => {
-                    question.is_yes = menu::moved(&dialog::yes_or_no(), question.is_yes, code);
-                }
-            },
+            }
             Screen::Notice(notice, _) => {
                 if matches!(key.code, KeyCode::Enter | KeyCode::Esc) {
                     self.should_exit = notice.then_exit;
@@ -128,6 +142,9 @@ impl Editor {
             return;
         }
         match self.main_choice {
+            main_menu::Choice::Lines => {
+                self.screen = Screen::Lines(LineList::new(self.line, &self.settings));
+            }
             main_menu::Choice::TerminalOptions => {
                 self.screen = Screen::TerminalOptions(TerminalOptions::default());
             }
@@ -376,12 +393,17 @@ mod tests {
 
     const SETTINGS: &str = r#"{"version":4,"colorLevel":2,"lines":[[{"id":"1","type":"skills"}]]}"#;
 
+    /// Opens Terminal Options and goes on to the next color level.
+    const CHANGE_LEVEL: &[KeyCode] = &[DOWN, ENTER, ENTER];
+    /// The same, back to the main menu.
+    const CHANGE_AND_CLOSE: &[KeyCode] = &[DOWN, ENTER, ENTER, ESC];
+
     #[test]
     fn saves_a_change_and_exits() {
         let system = FakeSystem::new("save");
         let mut editor = system.editor();
         assert!(!editor.has_changes() && !editor.has_custom_path());
-        editor.press_all(&[ENTER, ENTER, ESC]);
+        editor.press_all(CHANGE_AND_CLOSE);
         assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
         assert_eq!(system.saved_settings()["colorLevel"], 2);
         editor.press_all(&[DOWN, ENTER]);
@@ -394,7 +416,8 @@ mod tests {
     fn exits_without_saving() {
         let system = FakeSystem::new("exit");
         let mut editor = system.editor();
-        editor.press_all(&[ENTER, ENTER, ESC, DOWN, DOWN, ENTER]);
+        editor.press_all(CHANGE_AND_CLOSE);
+        editor.press_all(&[DOWN, DOWN, ENTER]);
         assert!(editor.should_exit);
         assert_eq!(system.saved_settings()["colorLevel"], 2);
         system.remove();
@@ -404,7 +427,7 @@ mod tests {
     fn saves_on_any_screen() {
         let system = FakeSystem::new("shortcut");
         let mut editor = system.editor();
-        editor.press_all(&[ENTER, ENTER]);
+        editor.press_all(CHANGE_LEVEL);
         editor.press_ctrl_s();
         assert!(matches!(editor.screen, Screen::TerminalOptions(_)));
         assert!(!editor.has_changes() && !editor.should_exit);
@@ -423,7 +446,8 @@ mod tests {
     fn keeps_the_highlight_in_the_menu_when_saving_removes_its_choice() {
         let system = FakeSystem::new("highlight");
         let mut editor = system.editor();
-        editor.press_all(&[ENTER, ENTER, ESC, DOWN]);
+        editor.press_all(CHANGE_AND_CLOSE);
+        editor.press_all(&[DOWN]);
         assert_eq!(editor.main_choice, main_menu::Choice::Save);
         editor.press_ctrl_s();
         assert_eq!(editor.main_choice, main_menu::Choice::Exit);
@@ -435,7 +459,8 @@ mod tests {
         let system = FakeSystem::new("fail");
         fs::write(system.home.join(".config"), "a file").unwrap();
         let mut editor = system.editor();
-        editor.press_all(&[ENTER, ENTER, ESC, DOWN, ENTER]);
+        editor.press_all(CHANGE_AND_CLOSE);
+        editor.press_all(&[DOWN, ENTER]);
         assert_eq!(editor.flash_text(), "✗ Could not save configuration");
         assert!(editor.has_changes() && !editor.should_exit);
         system.remove();
@@ -471,7 +496,8 @@ mod tests {
         let system = FakeSystem::new("unusable-exit");
         system.write_settings("[]");
         let mut editor = system.editor();
-        editor.press_all(&[ENTER, ENTER, ESC, DOWN, ENTER]);
+        editor.press_all(CHANGE_AND_CLOSE);
+        editor.press_all(&[DOWN, ENTER]);
         assert!(!editor.should_exit);
         editor.press_all(&[ENTER]);
         assert!(editor.should_exit);
@@ -485,7 +511,7 @@ mod tests {
         system.write_settings(SETTINGS);
         system.set_status_command("~/line.sh");
         let mut editor = system.editor();
-        editor.press_all(&[ENTER, ENTER]);
+        editor.press_all(CHANGE_LEVEL);
         for _ in 0..2 {
             editor.press_ctrl_s();
             let Screen::Notice(notice, _) = &editor.screen else {
@@ -544,6 +570,32 @@ mod tests {
         editor.press_all(&[ENTER, ENTER]);
         assert!(editor.flash_text().starts_with("✗ Could not open browser."));
         assert!(matches!(editor.screen, Screen::Main));
+        system.remove();
+    }
+
+    #[test]
+    fn comes_back_to_the_line_it_left() {
+        let system = FakeSystem::new("line");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, DOWN, ESC]);
+        assert_eq!(editor.line, 1);
+        editor.press_all(&[ENTER, DOWN, DOWN, ENTER]);
+        assert!(matches!(editor.screen, Screen::Main));
+        assert_eq!(editor.line, 2);
+        system.remove();
+    }
+
+    #[test]
+    fn leaves_letters_with_alt_alone() {
+        let system = FakeSystem::new("alt");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER]);
+        let mut key = KeyEvent::new(KeyEventKind::Press, KeyCode::Char('a'));
+        key.modifiers = KeyModifiers::ALT;
+        editor.press(&key);
+        assert!(!editor.has_changes());
+        editor.press_all(&[KeyCode::Char('a')]);
+        assert!(editor.has_changes());
         system.remove();
     }
 }

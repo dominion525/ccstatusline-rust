@@ -6,6 +6,7 @@ use crate::menu::{self, Entry, Row};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Choice {
+    Lines,
     TerminalOptions,
     Save,
     Exit,
@@ -14,6 +15,11 @@ pub enum Choice {
 
 pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
     let mut rows = vec![
+        Some(Entry::new(Choice::Lines, "📝 Edit Lines").described(
+            "Configure any number of status lines with various widgets like model info, git \
+             status, and token usage",
+        )),
+        None,
         Some(
             Entry::new(Choice::TerminalOptions, "💻 Terminal Options")
                 .described("Configure terminal-specific settings for optimal display"),
@@ -57,7 +63,7 @@ pub fn view(has_changes: bool, selected: Choice) -> AnyElement<'static> {
         View(flex_direction: FlexDirection::Column) {
             Text(content: "Main Menu", weight: Weight::Bold)
             View(margin_top: 1) {
-                #(menu::view(&rows(has_changes), selected, Color::Green))
+                #(menu::view(&rows(has_changes), selected, menu::CHOICE))
             }
         }
     }

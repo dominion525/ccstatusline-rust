@@ -4,9 +4,23 @@ use iocraft::prelude::*;
 
 use crate::menu::{self, Entry, Row};
 
-/// The choice that is highlighted, when the answer is yes or no.
-pub fn yes_or_no() -> Vec<Row<bool>> {
+fn yes_or_no() -> Vec<Row<bool>> {
     vec![Some(Entry::new(true, "Yes")), Some(Entry::new(false, "No"))]
+}
+
+/// What a key does while yes or no is highlighted. Returns the answer once it is
+/// given, which is no if the question is closed.
+pub fn answer(is_yes: &mut bool, code: KeyCode) -> Option<bool> {
+    match code {
+        KeyCode::Enter => return Some(*is_yes),
+        KeyCode::Esc => return Some(false),
+        _ => *is_yes = menu::moved(&yes_or_no(), *is_yes, code),
+    }
+    None
+}
+
+pub fn view_answers(is_yes: bool) -> AnyElement<'static> {
+    menu::view(&yes_or_no(), is_yes, menu::ANSWER)
 }
 
 pub struct Question<T> {
@@ -30,7 +44,7 @@ impl<T> Question<T> {
             View(flex_direction: FlexDirection::Column) {
                 Text(content: self.message.clone())
                 View(margin_top: 1) {
-                    #(menu::view(&yes_or_no(), self.is_yes, Color::Cyan))
+                    #(view_answers(self.is_yes))
                 }
             }
         }
@@ -56,7 +70,7 @@ impl Notice {
                     Text(content: self.message.clone(), color: self.color)
                 }
                 View(margin_top: 1) {
-                    #(menu::view(&rows, (), Color::Cyan))
+                    #(menu::view(&rows, (), menu::ANSWER))
                 }
             }
         }
