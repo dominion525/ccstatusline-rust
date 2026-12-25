@@ -4,6 +4,7 @@ use iocraft::prelude::*;
 use serde_json::Value;
 
 use crate::catalog::{self, Hideable};
+use crate::item_editor::{ItemEditor, Outcome};
 use crate::menu;
 use crate::metadata;
 use crate::widget_options;
@@ -14,13 +15,6 @@ pub struct HideList {
     hidden: Vec<bool>,
     selected: usize,
     is_merged: bool,
-}
-
-#[derive(Debug, PartialEq)]
-pub enum Outcome {
-    Open,
-    Cancelled,
-    Chosen,
 }
 
 impl HideList {
@@ -38,9 +32,17 @@ impl HideList {
         }
     }
 
-    pub fn press(&mut self, code: KeyCode) -> Outcome {
+    pub fn toggle(&mut self, index: usize) {
+        if let Some(is_hidden) = self.hidden.get_mut(index) {
+            *is_hidden = !*is_hidden;
+        }
+    }
+}
+
+impl ItemEditor for HideList {
+    fn press(&mut self, code: KeyCode) -> Outcome {
         match code {
-            KeyCode::Enter => return Outcome::Chosen,
+            KeyCode::Enter => return Outcome::Done,
             KeyCode::Esc => return Outcome::Cancelled,
             KeyCode::Char(' ') => self.toggle(self.selected),
             _ => {
@@ -51,14 +53,8 @@ impl HideList {
         Outcome::Open
     }
 
-    pub fn toggle(&mut self, index: usize) {
-        if let Some(is_hidden) = self.hidden.get_mut(index) {
-            *is_hidden = !*is_hidden;
-        }
-    }
-
     /// The item says nothing where the widget's defaults are chosen.
-    pub fn apply(&self, item: &mut Value) {
+    fn apply(&self, item: &mut Value) {
         metadata::remove(item, &["hide"]);
         let states = || self.states.iter().zip(&self.hidden);
         if states().any(|(state, is_hidden)| state.default_enabled != *is_hidden) {
@@ -68,7 +64,7 @@ impl HideList {
         }
     }
 
-    pub fn view(&self) -> AnyElement<'static> {
+    fn view(&self) -> AnyElement<'static> {
         let lines = self.states.iter().zip(&self.hidden).enumerate();
         let lines = lines.map(|(index, (state, is_hidden))| {
             let mark = if *is_hidden { 'x' } else { ' ' };
@@ -119,7 +115,7 @@ mod tests {
         assert!(view.contains("\n   [x] when not in a git repo\n"), "{view}");
         assert!(view.contains("\n▶  [x] when not diverged"), "{view}");
         list.press(SPACE);
-        assert_eq!(list.press(KeyCode::Enter), Outcome::Chosen);
+        assert_eq!(list.press(KeyCode::Enter), Outcome::Done);
         list.apply(&mut item);
         assert_eq!(item["metadata"], json!({"hide": "no-git"}));
         assert_eq!(list.press(KeyCode::Esc), Outcome::Cancelled);

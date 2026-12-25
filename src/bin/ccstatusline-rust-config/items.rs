@@ -7,7 +7,7 @@ use serde_json::{Map, Value, json};
 
 use crate::catalog;
 use crate::dialog;
-use crate::hide_list::{self, HideList};
+use crate::item_editor::{self, ItemEditor};
 use crate::menu;
 use crate::metadata;
 use crate::picker::{Outcome, Picker, Purpose};
@@ -55,7 +55,7 @@ enum Mode {
         /// what the preview showed.
         new_item: Value,
     },
-    Hiding(HideList),
+    Editing(Box<dyn ItemEditor>),
 }
 
 impl ItemList {
@@ -99,14 +99,15 @@ impl ItemList {
                     self.mode = Mode::Choosing;
                 }
             },
-            Mode::Hiding(list) => match list.press(code) {
-                hide_list::Outcome::Open => {}
-                hide_list::Outcome::Cancelled => self.mode = Mode::Choosing,
-                hide_list::Outcome::Chosen => {
-                    list.apply(&mut items_mut(settings, self.line)[self.selected]);
+            Mode::Editing(editor) => {
+                let outcome = editor.press(code);
+                if outcome == item_editor::Outcome::Done {
+                    editor.apply(&mut items_mut(settings, self.line)[self.selected]);
+                }
+                if outcome != item_editor::Outcome::Open {
                     self.mode = Mode::Choosing;
                 }
-            },
+            }
         }
         true
     }
@@ -179,7 +180,10 @@ impl ItemList {
                 let keys = widget_options::keys(item).into_iter();
                 match keys.filter(|key| key.key == c).map(|key| key.effect).next() {
                     Some(Effect::Change(change)) => change(item),
-                    Some(Effect::ChooseHidden) => self.mode = Mode::Hiding(HideList::new(item)),
+                    Some(Effect::Edit(part)) => {
+                        let item = item.clone();
+                        self.mode = Mode::Editing(item_editor::open(part, &item, settings));
+                    }
                     None => {}
                 }
             }
@@ -202,15 +206,20 @@ impl ItemList {
         };
     }
 
-    /// The settings with the widget that is highlighted in the picker.
+    /// The settings with what is highlighted in the picker or typed in an editor.
     pub fn previewed(&self, settings: &Value) -> Option<Value> {
-        let Mode::Picking { picker, new_item } = &self.mode else {
-            return None;
-        };
-        let kind = picker.highlighted()?;
         let mut settings = settings.clone();
         let items = items_mut(&mut settings, self.line);
-        place(items, picker.purpose, self.selected, kind, new_item);
+        match &self.mode {
+            Mode::Picking { picker, new_item } => {
+                let kind = picker.highlighted()?;
+                place(items, picker.purpose, self.selected, kind, new_item);
+            }
+            Mode::Editing(editor) if editor.is_previewed() => {
+                editor.apply(&mut items[self.selected]);
+            }
+            _ => return None,
+        }
         Some(settings)
     }
 
@@ -219,8 +228,8 @@ impl ItemList {
         if let Mode::Clearing { is_yes } = self.mode {
             return self.view_clearing(is_yes);
         }
-        if let Mode::Hiding(list) = &self.mode {
-            return list.view();
+        if let Mode::Editing(editor) = &self.mode {
+            return editor.view();
         }
         let line = self.line + 1;
         let mut title =
@@ -742,7 +751,10 @@ mod tests {
     #[test]
     fn sets_what_the_widget_has() {
         let mut test = Test::new(json!([{"id": "1", "type": "tokens-input"}]));
-        assert!(test.view().contains("\n(.) precision, (h)ide…\n"));
+        assert!(
+            test.view()
+                .contains("\n(.) precision, (h)ide…, (e)dit label…\n")
+        );
         test.press(&[letter('.'), letter('h')]);
         assert!(test.view().contains("[ ] when token count is zero"));
         test.press(&[letter(' '), ESC]);
@@ -756,6 +768,24 @@ mod tests {
         let before = test.items().clone();
         test.press(&[letter('l')]);
         assert_eq!(*test.items(), before);
+    }
+
+    #[test]
+    fn edits_texts_of_the_widget() {
+        let mut test =
+            Test::new(json!([{"id": "1", "type": "model"}, {"id": "2", "type": "custom-text"}]));
+        test.press(&[letter('e'), KeyCode::Backspace, letter('!')]);
+        let previewed = test.screen.previewed(&test.settings).unwrap();
+        assert_eq!(previewed["lines"][1][0]["metadata"]["label"], "Model:!");
+        test.press(&[ESC]);
+        assert_eq!(test.screen.previewed(&test.settings), None);
+        assert_eq!(test.items()[0], json!({"id": "1", "type": "model"}));
+        // Letters are text here, not keys
+        test.press(&[DOWN, letter('e')])
+            .press(&typed("add"))
+            .press(&[ENTER]);
+        assert_eq!(test.kinds(), "model [custom-text]");
+        assert!(test.view().contains("2. Custom Text (add)\n"));
     }
 
     #[test]

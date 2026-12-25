@@ -1,6 +1,10 @@
 //! A list of choices, one of which is highlighted.
 
+use std::ops::Range;
+
 use iocraft::prelude::*;
+
+use crate::fuzzy;
 
 /// How the highlighted choice looks.
 #[derive(Clone, Copy)]
@@ -153,9 +157,44 @@ pub fn description(text: &str) -> AnyElement<'static> {
     .into()
 }
 
+/// A name in a list, with what matches the search marked.
+pub fn marked(
+    name: &str,
+    query: &str,
+    is_highlighted: bool,
+) -> impl Iterator<Item = MixedTextContent> {
+    let parts = fuzzy::marked(name, query).into_iter();
+    parts.map(move |(text, matches)| {
+        let text = MixedTextContent::new(text);
+        if matches && !is_highlighted {
+            text.color(Color::Yellow).weight(Weight::Bold)
+        } else {
+            text
+        }
+    })
+}
+
+/// The part of a list to show, with the highlighted entry in the middle where
+/// the list goes on at both ends.
+pub fn window(count: usize, highlighted: usize, max_visible: usize) -> Range<usize> {
+    let visible = count.min(max_visible);
+    let start = highlighted
+        .saturating_sub(max_visible / 2)
+        .min(count - visible);
+    start..start + visible
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shows_the_entries_around_the_highlighted_one() {
+        assert_eq!(window(5, 4, 5), 0..5);
+        assert_eq!(window(20, 0, 5), 0..5);
+        assert_eq!(window(20, 10, 5), 8..13);
+        assert_eq!(window(20, 19, 5), 15..20);
+    }
 
     fn rows() -> Vec<Row<u8>> {
         vec![

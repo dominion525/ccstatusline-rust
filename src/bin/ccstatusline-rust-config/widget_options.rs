@@ -6,6 +6,7 @@ use ccstatusline_rust::js;
 use serde_json::Value;
 
 use crate::catalog;
+use crate::item_editor::{self, NumberPart, Part, TextPart};
 use crate::metadata::{
     self, cycle, get, is_on, next_of, one_of, remove, set, toggle, toggle_present,
 };
@@ -18,8 +19,8 @@ pub struct Key {
 
 pub enum Effect {
     Change(fn(&mut Value)),
-    /// Opens the list of the states in which the widget is hidden.
-    ChooseHidden,
+    /// Opens an editor.
+    Edit(Part),
 }
 
 fn key(key: char, label: &'static str, change: fn(&mut Value)) -> Key {
@@ -27,6 +28,14 @@ fn key(key: char, label: &'static str, change: fn(&mut Value)) -> Key {
         key,
         label,
         effect: Effect::Change(change),
+    }
+}
+
+fn edit(key: char, label: &'static str, part: Part) -> Key {
+    Key {
+        key,
+        label,
+        effect: Effect::Edit(part),
     }
 }
 
@@ -102,21 +111,55 @@ pub fn keys(item: &Value) -> Vec<Key> {
         return vec![];
     };
     let mut keys = own_keys(item);
+    if !entry.glyphs.is_empty() && shows_glyphs(item) {
+        keys.push(edit('g', "(g)lyph", Part::Glyphs));
+    }
     if entry.supports_number_format {
         keys.push(key('.', "(.) precision", cycle_number_style));
     }
     if !entry.hideable.is_empty() {
-        keys.push(Key {
-            key: 'h',
-            label: "(h)ide…",
-            effect: Effect::ChooseHidden,
-        });
+        keys.push(edit('h', "(h)ide…", Part::Hidden));
+    }
+    if item["rawValue"] != true && default_label(item).is_some() {
+        keys.push(edit('e', "(e)dit label…", Part::Text(TextPart::Label)));
     }
     keys
 }
 
+/// Whether the glyphs that can be changed are in what it shows now.
+fn shows_glyphs(item: &Value) -> bool {
+    match kind(item) {
+        "remote-control-status" => has_icon(item) && is_on(item, "nerdFont"),
+        "compaction-counter" => one_of(item, "metric", &METRICS) == METRICS[0],
+        _ => true,
+    }
+}
+
+/// What is before the value, unless the item says otherwise.
+pub fn default_label(item: &Value) -> Option<String> {
+    let kind = kind(item);
+    let label = catalog::get(kind)?.label.as_deref();
+    let label = match kind {
+        "context-percentage" | "context-percentage-usable" if is_on(item, "inverse") => {
+            return Some(label?.replace("Used", "Left"));
+        }
+        "block-timer" | "reset-timer" | "weekly-reset-timer" if has_bar(item) => {
+            return Some(label?.replace(':', ""));
+        }
+        "remote-control-status" if format(item).starts_with("label-") => Some("remote "),
+        _ => label,
+    };
+    label.map(str::to_owned)
+}
+
+/// For a widget of the usage limits.
+fn has_bar(item: &Value) -> bool {
+    one_of(item, "display", &BARS) != BARS[0]
+}
+
 fn own_keys(item: &Value) -> Vec<Key> {
     let kind = kind(item);
+    let max_width = || edit('w', "(w)idth", Part::Number(NumberPart::MaxWidth));
     if let Some(usage) = usage(kind) {
         return usage_keys(item, usage);
     }
@@ -126,20 +169,24 @@ fn own_keys(item: &Value) -> Vec<Key> {
             key('f', "(f)ish style", |item| {
                 toggle_present(item, "fishStyle")
             }),
+            max_width(),
         ],
         "git-worktree" => vec![key('f', "(f)ish style", |item| {
             toggle_present(item, "fishStyle");
         })],
-        "git-root-dir" => vec![key('l', "(l)ink to IDE", |item| {
-            let next = EDITOR_LINKS
-                .iter()
-                .position(|editor| *editor == editor_link(item));
-            let next = next.map_or(0, |index| index + 1) % EDITOR_LINKS.len();
-            remove(item, &["linkToIDE", "linkToCursor"]);
-            if next > 0 {
-                set(item, "linkToIDE", EDITOR_LINKS[next]);
-            }
-        })],
+        "git-root-dir" => vec![
+            key('l', "(l)ink to IDE", |item| {
+                let next = EDITOR_LINKS
+                    .iter()
+                    .position(|editor| *editor == editor_link(item));
+                let next = next.map_or(0, |index| index + 1) % EDITOR_LINKS.len();
+                remove(item, &["linkToIDE", "linkToCursor"]);
+                if next > 0 {
+                    set(item, "linkToIDE", EDITOR_LINKS[next]);
+                }
+            }),
+            max_width(),
+        ],
         "git-conflicts" => vec![key('z', "(z)ero conflicts display", |item| {
             cycle(item, "zeroDisplay", &CONFLICTS_AT_ZERO);
         })],
@@ -166,6 +213,7 @@ fn own_keys(item: &Value) -> Vec<Key> {
                     remove(item, &["fishStyle"]);
                 }
             }),
+            edit('s', "(s)egments", Part::Number(NumberPart::Segments)),
             key('f', "(f)ish style", |item| {
                 toggle_present(item, "fishStyle");
                 remove(item, &["segments"]);
@@ -205,26 +253,47 @@ fn own_keys(item: &Value) -> Vec<Key> {
             };
             vec![key('w', label, |item| toggle(item, "weekdaysOnly"))]
         }
-        "custom-command" => vec![key('p', "(p)reserve colors", |item| {
-            item["preserveColors"] = (item["preserveColors"] != true).into();
-        })],
+        "custom-text" => vec![edit('e', "(e)dit text", Part::Text(TextPart::Custom))],
+        "custom-symbol" => vec![edit('e', "(e)dit symbol", Part::Symbol)],
+        "custom-command" => vec![
+            edit('e', "(e)dit cmd", Part::Text(TextPart::Command)),
+            max_width(),
+            edit('t', "(t)imeout", Part::Number(NumberPart::Timeout)),
+            key('p', "(p)reserve colors", |item| {
+                item["preserveColors"] = (item["preserveColors"] != true).into();
+            }),
+        ],
+        "link" => vec![
+            edit('u', "(u)rl", Part::Text(TextPart::Url)),
+            edit('e', "(e)dit text", Part::Text(TextPart::Link)),
+        ],
+        "input-speed" | "output-speed" | "total-speed" => {
+            vec![edit('w', "(w)indow", Part::Number(NumberPart::Window))]
+        }
         "claude-status" => vec![
             key('h', "(h)istory toggle", |item| toggle(item, "history")),
             key('l', "(l)ink to status page", |item| {
                 toggle(item, "linkToStatusPage")
             }),
         ],
-        "skills" => vec![key('v', "(v)iew: last/count/list", |item| {
-            let next = next_of(item, "mode", &SKILL_VIEWS);
-            if next != "list" {
-                remove(item, &["listLimit"]);
+        "skills" => {
+            let mut keys = vec![key('v', "(v)iew: last/count/list", |item| {
+                let next = next_of(item, "mode", &SKILL_VIEWS);
+                if next != "list" {
+                    remove(item, &["listLimit"]);
+                }
+                set(item, "mode", next);
+            })];
+            if one_of(item, "mode", &SKILL_VIEWS) == "list" {
+                keys.push(edit('l', "(l)imit", Part::Number(NumberPart::Limit)));
             }
-            set(item, "mode", next);
-        })],
+            keys
+        }
         "thinking-effort" => {
-            vec![key('b', "(b)rackets", |item| {
-                cycle(item, "brackets", &BRACKETS)
-            })]
+            vec![
+                key('b', "(b)rackets", |item| cycle(item, "brackets", &BRACKETS)),
+                edit('l', "(l)evel colors", Part::LevelColors),
+            ]
         }
         "cache-timer" => vec![
             key('t', "(t)tl", |item| match cache_ttl(item) {
@@ -252,7 +321,7 @@ fn own_keys(item: &Value) -> Vec<Key> {
 }
 
 fn usage_keys(item: &Value, usage: Usage) -> Vec<Key> {
-    let has_bar = one_of(item, "display", &BARS) != BARS[0];
+    let has_bar = has_bar(item);
     let is_inverted = is_on(item, "invert");
     let compact = key('s', "(s)hort time", |item| toggle(item, "compact"));
     let bars = key('p', "(p)rogress toggle", next_bar);
@@ -290,6 +359,8 @@ fn usage_keys(item: &Value, usage: Usage) -> Vec<Key> {
         if is_weekly {
             keys.push(key('w', "(w)eekday", |item| toggle(item, "weekday")));
         }
+        keys.push(edit('z', "time(z)one", Part::TimeZone));
+        keys.push(edit('l', "(l)ocale", Part::Locale));
     } else if is_weekly {
         keys.push(key('o', "(o)nly hours", |item| toggle(item, "hours")));
     }
@@ -475,7 +546,7 @@ pub fn states(item: &Value) -> String {
     if !hidden.is_empty() {
         states += &format!(" (hide: {})", hidden.join(", "));
     }
-    let has_label = entry.has_label || format(item).starts_with("label-");
+    let has_label = default_label(item).is_some();
     if let (true, Some(label)) = (has_label && item["rawValue"] != true, get(item, "label")) {
         states += &format!(" (label: {})", Value::from(label));
     }
@@ -593,7 +664,7 @@ fn own_states(item: &Value) -> Vec<String> {
         }
         "skills" => {
             let view = one_of(item, "mode", &SKILL_VIEWS);
-            let limit = get(item, "listLimit").and_then(js::parse_int).unwrap_or(0);
+            let limit = item_editor::list_limit(item);
             add(view == "current", "last used");
             add(view == "count", "total count");
             add(view == "list", "unique list");
@@ -613,13 +684,10 @@ fn own_states(item: &Value) -> Vec<String> {
             add(ttl != 300, &shown);
             add(is_on(item, "compact"), "compact");
         }
-        "input-speed" | "output-speed" | "total-speed" => {
-            let window = get(item, "windowSeconds").and_then(js::parse_int);
-            match window.unwrap_or(0).clamp(0, 3600) {
-                0 => add(true, "session avg"),
-                seconds => add(true, &format!("{seconds}s window")),
-            }
-        }
+        "input-speed" | "output-speed" | "total-speed" => match item_editor::window(item) {
+            0 => add(true, "session avg"),
+            seconds => add(true, &format!("{seconds}s window")),
+        },
         _ => {
             let metric = match kind {
                 "compaction-counter" => one_of(item, "metric", &METRICS),
@@ -713,12 +781,15 @@ mod tests {
 
     use super::*;
     use crate::hide_list::HideList;
+    use crate::item_editor::ItemEditor;
 
     #[derive(Deserialize)]
     struct Recorded {
         item: Value,
         /// What the list says of it.
         shown: String,
+        /// The default label, where it can be changed.
+        label: Option<String>,
         /// The labels of the keys.
         keys: Vec<String>,
         /// The item after each key.
@@ -735,6 +806,7 @@ mod tests {
         for Recorded {
             item,
             shown,
+            label,
             keys,
             after,
             hidden,
@@ -749,6 +821,8 @@ mod tests {
             let found = super::keys(&item);
             let labels: Vec<_> = found.iter().map(|key| key.label).collect();
             assert_eq!(labels, keys, "{item}");
+            let default_label = default_label(&item).filter(|_| item["rawValue"] != true);
+            assert_eq!(default_label, label, "{item}");
             let mut changed = BTreeMap::new();
             for Key { key, effect, .. } in found {
                 if let Effect::Change(change) = effect {

@@ -36,7 +36,7 @@ mod session_cost;
 mod skills;
 pub mod speed;
 mod spend_limit;
-mod thinking_effort;
+pub mod thinking_effort;
 mod token_count;
 pub mod usage_bar;
 mod usage_percent;

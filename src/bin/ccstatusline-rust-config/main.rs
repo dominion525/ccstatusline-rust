@@ -2,10 +2,15 @@
 
 mod app;
 mod catalog;
+mod choice_list;
 mod dialog;
 mod editor;
+mod fuzzy;
+mod glyph_list;
 mod hide_list;
+mod item_editor;
 mod items;
+mod level_colors;
 mod lines;
 mod main_menu;
 mod menu;
@@ -13,6 +18,8 @@ mod metadata;
 mod picker;
 mod styled_line;
 mod terminal_options;
+mod text_field;
+mod text_input;
 mod widget_options;
 
 use std::io::IsTerminal;

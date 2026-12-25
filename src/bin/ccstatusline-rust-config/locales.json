@@ -1,0 +1,22 @@
+[
+{"value":"en-US","description":"Default reset timestamp locale","keywords":"default english united states usa us america reset timestamp"},
+{"value":"en-CA","description":"English (Canada)","keywords":"english canada canadian ca"},
+{"value":"en-GB","description":"English (United Kingdom)","keywords":"english united kingdom great britain uk gb"},
+{"value":"fr-FR","description":"French (France)","keywords":"french france francais"},
+{"value":"fr-CA","description":"French (Canada)","keywords":"french canada canadian quebec francais"},
+{"value":"de-DE","description":"German (Germany)","keywords":"german germany deutsch deutschland"},
+{"value":"es-ES","description":"Spanish (Spain)","keywords":"spanish spain espanol espana"},
+{"value":"es-MX","description":"Spanish (Mexico)","keywords":"spanish mexico mexican espanol"},
+{"value":"ja-JP","description":"Japanese (Japan)","keywords":"japanese japan nihongo"},
+{"value":"ko-KR","description":"Korean (South Korea)","keywords":"korean korea hangul"},
+{"value":"zh-CN","description":"Chinese (China, Simplified)","keywords":"chinese china simplified mandarin"},
+{"value":"zh-TW","description":"Chinese (Taiwan, Traditional)","keywords":"chinese taiwan traditional mandarin"},
+{"value":"pt-BR","description":"Portuguese (Brazil)","keywords":"portuguese brazil brasil portugues"},
+{"value":"it-IT","description":"Italian (Italy)","keywords":"italian italy italiano"},
+{"value":"nl-NL","description":"Dutch (Netherlands)","keywords":"dutch netherlands nederland nederlands"},
+{"value":"sv-SE","description":"Swedish (Sweden)","keywords":"swedish sweden svenska"},
+{"value":"pl-PL","description":"Polish (Poland)","keywords":"polish poland polski"},
+{"value":"ru-RU","description":"Russian (Russia)","keywords":"russian russia russkiy"},
+{"value":"hi-IN","description":"Hindi (India)","keywords":"hindi india devanagari"},
+{"value":"ar-SA","description":"Arabic (Saudi Arabia)","keywords":"arabic saudi arabia"}
+]

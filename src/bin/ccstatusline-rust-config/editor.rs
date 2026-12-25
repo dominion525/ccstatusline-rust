@@ -91,10 +91,17 @@ impl Editor {
 
     pub fn press(&mut self, key: &KeyEvent) {
         let is_character = matches!(key.code, KeyCode::Char(_));
+        let has_control = key.modifiers.contains(KeyModifiers::CONTROL);
+        // In a text, these are the same
+        let code = match key.code {
+            KeyCode::Left if has_control => KeyCode::Home,
+            KeyCode::Right if has_control => KeyCode::End,
+            code => code,
+        };
         if key.modifiers.contains(KeyModifiers::ALT) && is_character {
             return;
         }
-        if key.modifiers.contains(KeyModifiers::CONTROL) {
+        if has_control && code == key.code {
             let is_question = matches!(self.screen, Screen::Question(..));
             if key.code == KeyCode::Char('s') && !is_question {
                 self.save(false);
@@ -102,9 +109,9 @@ impl Editor {
             return;
         }
         match &mut self.screen {
-            Screen::Main => self.press_in_main_menu(key.code),
+            Screen::Main => self.press_in_main_menu(code),
             Screen::Lines(screen) => {
-                let outcome = screen.press(key.code, &mut self.settings);
+                let outcome = screen.press(code, &mut self.settings);
                 if let Some(line) = screen.line() {
                     self.line = line;
                 }
@@ -117,18 +124,18 @@ impl Editor {
                 }
             }
             Screen::Items(screen) => {
-                if !screen.press(key.code, &mut self.settings) {
+                if !screen.press(code, &mut self.settings) {
                     self.open_lines();
                 }
             }
             Screen::TerminalOptions(screen) => {
-                if !screen.press(key.code, &mut self.settings) {
+                if !screen.press(code, &mut self.settings) {
                     self.screen = Screen::Main;
                 }
             }
             Screen::Question(question, _) => {
                 let action = question.action;
-                if let Some(is_yes) = dialog::answer(&mut question.is_yes, key.code) {
+                if let Some(is_yes) = dialog::answer(&mut question.is_yes, code) {
                     self.go_back();
                     match action {
                         _ if !is_yes => {}
@@ -138,7 +145,7 @@ impl Editor {
                 }
             }
             Screen::Notice(notice, _) => {
-                if matches!(key.code, KeyCode::Enter | KeyCode::Esc) {
+                if matches!(code, KeyCode::Enter | KeyCode::Esc) {
                     self.should_exit = notice.then_exit;
                     self.go_back();
                 }

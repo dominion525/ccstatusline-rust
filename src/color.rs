@@ -60,6 +60,11 @@ const NAMED_COLORS: [(&str, u8, u8, Rgb); 16] = [
     ("brightWhite", 97, 231, (0xee, 0xee, 0xec)),
 ];
 
+/// The names of the foreground colors.
+pub fn names() -> impl Iterator<Item = &'static str> {
+    NAMED_COLORS.iter().map(|(name, ..)| *name)
+}
+
 fn palette_code(index: i64, background: bool) -> String {
     format!("\x1b[{};5;{index}m", if background { 48 } else { 38 })
 }

@@ -190,15 +190,7 @@ impl Picker {
             let widgets = self.widgets();
             let names = widgets.iter().enumerate().map(|(index, entry)| {
                 let is_selected = self.selected == Some(&entry.kind);
-                let parts = catalog::marked(&entry.name, self.query()).into_iter();
-                let name = parts.map(|(text, matches)| {
-                    let text = MixedTextContent::new(text);
-                    match (is_selected, matches) {
-                        (true, _) => text,
-                        (_, true) => text.color(Color::Yellow).weight(Weight::Bold),
-                        _ => text,
-                    }
-                });
+                let name = menu::marked(&entry.name, self.query(), is_selected);
                 let number = MixedTextContent::new(format!("{}. ", index + 1));
                 [number].into_iter().chain(name).collect::<Vec<_>>()
             });
@@ -248,7 +240,7 @@ impl Picker {
         let max_visible = rows
             .saturating_sub(OTHER_ROWS + described_rows)
             .max(MIN_VISIBLE);
-        let visible = window(list.len(), highlighted, max_visible);
+        let visible = menu::window(list.len(), highlighted, max_visible);
         let is_cut = visible.len() < list.len();
         let hidden = |arrow, count| match count {
             _ if !is_cut => None,
@@ -273,16 +265,6 @@ impl Picker {
         }
         view
     }
-}
-
-/// The part of a list to show, with the highlighted entry in the middle where
-/// the list goes on at both ends.
-fn window(count: usize, highlighted: usize, max_visible: usize) -> std::ops::Range<usize> {
-    let visible = count.min(max_visible);
-    let start = highlighted
-        .saturating_sub(max_visible / 2)
-        .min(count - visible);
-    start..start + visible
 }
 
 fn faint(text: &str) -> AnyElement<'static> {
@@ -393,12 +375,7 @@ mod tests {
     }
 
     #[test]
-    fn shows_the_entries_around_the_highlighted_one() {
-        assert_eq!(window(5, 4, 5), 0..5);
-        assert_eq!(window(20, 0, 5), 0..5);
-        assert_eq!(window(20, 10, 5), 8..13);
-        assert_eq!(window(20, 19, 5), 15..20);
-
+    fn keeps_the_list_around_the_highlighted_one() {
         let mut picker = picker(Purpose::Add, "version");
         picker.press(ENTER);
         for _ in 0..50 {

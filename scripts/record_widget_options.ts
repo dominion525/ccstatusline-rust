@@ -3,8 +3,8 @@
 // widget_options.rs to compare this port against.
 //
 // Starts from items with what the screen's editors ask for, and goes on from
-// what the keys make of them, up to MAX_ITEMS a widget. Leaves out the keys that
-// open an input field.
+// what the keys make of them, up to MAX_ITEMS a widget. Of the keys that open an
+// editor, only that they are there.
 //
 // Usage: bun scripts/record_widget_options.ts <directory of ccstatusline's source, with its dependencies>
 import { writeFileSync } from 'node:fs';
@@ -19,7 +19,7 @@ await import(resolve(source, 'src/utils/widgets.ts'));
 const { WIDGET_MANIFEST } = await import(resolve(source, 'src/utils/widget-manifest.ts'));
 const { cycleNumberStyle, getNumberFormatKeybind, getNumberFormatModifierText } = await import(resolve(source, 'src/utils/number-format.ts'));
 const { getEnabledHideStates, getHideKeybind, getHideModifierText, setEnabledHideStates } = await import(resolve(source, 'src/widgets/shared/hideable.ts'));
-const { getLabelModifierText } = await import(resolve(source, 'src/widgets/shared/raw-or-labeled.ts'));
+const { getLabelKeybind, getLabelModifierText } = await import(resolve(source, 'src/widgets/shared/raw-or-labeled.ts'));
 
 const MAX_ITEMS = 40;
 const EDITED = [
@@ -75,10 +75,10 @@ for (const { type, create } of WIDGET_MANIFEST) {
         const keys = [];
         const after = {};
         for (const { key, label, action } of widget.getCustomKeybinds?.(item) ?? []) {
+            keys.push(label);
             const changed = widget.handleEditorAction?.(action, item);
             if (!changed)
                 continue;
-            keys.push(label);
             after[key] = changed;
             add(changed);
         }
@@ -90,12 +90,15 @@ for (const { type, create } of WIDGET_MANIFEST) {
         }
         if (states.length > 0)
             keys.push(getHideKeybind().label);
+        const label = item.rawValue ? undefined : widget.getLabelPrefix?.(item);
+        if (label !== undefined)
+            keys.push(getLabelKeybind().label);
         const enabled = getEnabledHideStates(item, states);
         const hidden = states.map(({ key }) => setEnabledHideStates(
             item, states, enabled.includes(key) ? enabled.filter(other => other !== key) : [...enabled, key]
         ));
         hidden.forEach(add);
-        cases.push({ item, shown, keys, after, hidden });
+        cases.push({ item, shown, label, keys, after, hidden });
     }
 }
 const lines = cases.map(entry => JSON.stringify(entry)).join(',\n');
