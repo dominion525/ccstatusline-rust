@@ -23,6 +23,15 @@ enum Mode {
     },
 }
 
+/// What the editor does after a key.
+#[derive(Debug, PartialEq)]
+pub enum Outcome {
+    Stay,
+    Close,
+    /// Shows the widgets of that line.
+    Open(usize),
+}
+
 pub struct LineList {
     selected: Choice,
     mode: Mode,
@@ -46,10 +55,9 @@ impl LineList {
         }
     }
 
-    /// Whether the screen stays open.
-    pub fn press(&mut self, code: KeyCode, settings: &mut Value) -> bool {
+    pub fn press(&mut self, code: KeyCode, settings: &mut Value) -> Outcome {
         let Some(lines) = settings["lines"].as_array_mut() else {
-            return false;
+            return Outcome::Close;
         };
         match (&mut self.mode, self.selected) {
             (Mode::Deleting { is_yes }, Choice::Line(line)) => {
@@ -70,9 +78,10 @@ impl LineList {
                     self.selected = Choice::Line(target);
                 }
             },
-            (_, Choice::Back) if code == KeyCode::Enter => return false,
+            (_, Choice::Back) if code == KeyCode::Enter => return Outcome::Close,
             _ => match (code, self.line()) {
-                (KeyCode::Esc, _) => return false,
+                (KeyCode::Esc, _) => return Outcome::Close,
+                (KeyCode::Enter, Some(line)) => return Outcome::Open(line),
                 (KeyCode::Char('a'), _) => {
                     lines.push(json!([]));
                     self.selected = Choice::Line(lines.len() - 1);
@@ -84,7 +93,7 @@ impl LineList {
                 _ => self.selected = menu::moved(&rows(lines), self.selected, code),
             },
         }
-        true
+        Outcome::Stay
     }
 
     pub fn view(&self, settings: &Value) -> AnyElement<'static> {
@@ -195,7 +204,7 @@ mod tests {
         let mut settings = settings(lines);
         let mut screen = LineList::new(line, &settings);
         for key in keys {
-            assert!(screen.press(*key, &mut settings), "{key:?}");
+            assert_eq!(screen.press(*key, &mut settings), Outcome::Stay, "{key:?}");
         }
         assert_eq!(screen.mode, Mode::Choosing);
         let lines = settings["lines"].as_array().unwrap().iter();
@@ -243,11 +252,13 @@ mod tests {
     #[test]
     fn closes_with_escape_or_back() {
         let mut settings = settings(ABC);
-        assert!(!LineList::new(0, &settings).press(ESC, &mut settings));
+        let mut screen = LineList::new(0, &settings);
+        assert_eq!(screen.press(ENTER, &mut settings), Outcome::Open(0));
+        assert_eq!(screen.press(ESC, &mut settings), Outcome::Close);
         let mut screen = LineList::new(9, &settings);
         assert_eq!(screen.line(), Some(2));
-        assert!(screen.press(DOWN, &mut settings));
-        assert!(!screen.press(ENTER, &mut settings));
+        assert_eq!(screen.press(DOWN, &mut settings), Outcome::Stay);
+        assert_eq!(screen.press(ENTER, &mut settings), Outcome::Close);
     }
 
     #[test]

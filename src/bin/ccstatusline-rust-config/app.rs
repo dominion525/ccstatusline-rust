@@ -78,12 +78,9 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
     }));
     let warning = editor.warning();
     let path = (editor.has_custom_path()).then(|| format!("Config: {}", editor.path.display()));
-    let mut screen = match &editor.screen {
-        Screen::Main => main_menu::view(editor.has_changes(), editor.main_choice),
-        Screen::Lines(screen) => screen.view(&editor.settings),
-        Screen::TerminalOptions(screen) => screen.view(&editor.settings),
-        Screen::Question(question, _) => question.view(),
-        Screen::Notice(notice, _) => notice.view(),
+    let previewed = match &editor.screen {
+        Screen::Items(screen) => screen.previewed(&editor.settings),
+        _ => None,
     };
     let mut top: AnyElement = element! {
         View(flex_direction: FlexDirection::Column, width: columns, padding_bottom: 1, flex_shrink: 0.0) {
@@ -97,14 +94,26 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
                         .weight(Weight::Light),
                 ])
             }
-            #(preview(&editor.settings, columns.into()))
+            #(preview(previewed.as_ref().unwrap_or(&editor.settings), columns.into()))
         }
     }
     .into();
 
+    let (_, top_rows) = top.measure(Some(columns.into()));
+    let mut screen = match &editor.screen {
+        Screen::Main => main_menu::view(editor.has_changes(), editor.main_choice),
+        Screen::Lines(screen) => screen.view(&editor.settings),
+        Screen::Items(screen) => {
+            let rows = free_rows(rows.into(), top_rows);
+            screen.view(&editor.settings, columns.into(), rows)
+        }
+        Screen::TerminalOptions(screen) => screen.view(&editor.settings),
+        Screen::Question(question, _) => question.view(),
+        Screen::Notice(notice, _) => notice.view(),
+    };
+
     // A canvas higher than the terminal would scroll it, and iocraft redraws
     // single rows as if it hadn't
-    let (_, top_rows) = top.measure(Some(columns.into()));
     let drawn_screen = screen.render(Some(columns.into()));
     let part = visible_part(
         usize::from(rows),
@@ -127,6 +136,13 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
     .into()
 }
 
+/// The rows for the screen below the preview.
+fn free_rows(rows: usize, top_rows: usize) -> usize {
+    (rows.saturating_sub(top_rows))
+        .max(MIN_SCREEN_ROWS)
+        .min(rows)
+}
+
 #[derive(Debug, PartialEq)]
 struct VisiblePart {
     top_rows: usize,
@@ -141,8 +157,7 @@ fn visible_part(
     screen_rows: usize,
     highlighted: usize,
 ) -> VisiblePart {
-    let free = rows.saturating_sub(top_rows).max(MIN_SCREEN_ROWS).min(rows);
-    let visible = screen_rows.min(free);
+    let visible = screen_rows.min(free_rows(rows, top_rows));
     let first = (highlighted + ROWS_BELOW + 1).saturating_sub(visible);
     VisiblePart {
         top_rows: top_rows.min(rows - visible),

@@ -10,7 +10,8 @@ use iocraft::prelude::*;
 use serde_json::Value;
 
 use crate::dialog::{self, Notice, Question};
-use crate::lines::LineList;
+use crate::items::ItemList;
+use crate::lines::{self, LineList};
 use crate::main_menu;
 use crate::menu;
 use crate::terminal_options::TerminalOptions;
@@ -39,6 +40,7 @@ pub struct Editor {
 pub enum Screen {
     Main,
     Lines(LineList),
+    Items(ItemList),
     TerminalOptions(TerminalOptions),
     /// With the screen it returns to.
     Question(Question<Action>, Box<Screen>),
@@ -102,12 +104,21 @@ impl Editor {
         match &mut self.screen {
             Screen::Main => self.press_in_main_menu(key.code),
             Screen::Lines(screen) => {
-                let is_open = screen.press(key.code, &mut self.settings);
+                let outcome = screen.press(key.code, &mut self.settings);
                 if let Some(line) = screen.line() {
                     self.line = line;
                 }
-                if !is_open {
-                    self.screen = Screen::Main;
+                match outcome {
+                    lines::Outcome::Stay => {}
+                    lines::Outcome::Close => self.screen = Screen::Main,
+                    lines::Outcome::Open(line) => {
+                        self.screen = Screen::Items(ItemList::new(line));
+                    }
+                }
+            }
+            Screen::Items(screen) => {
+                if !screen.press(key.code, &mut self.settings) {
+                    self.open_lines();
                 }
             }
             Screen::TerminalOptions(screen) => {
@@ -142,9 +153,7 @@ impl Editor {
             return;
         }
         match self.main_choice {
-            main_menu::Choice::Lines => {
-                self.screen = Screen::Lines(LineList::new(self.line, &self.settings));
-            }
+            main_menu::Choice::Lines => self.open_lines(),
             main_menu::Choice::TerminalOptions => {
                 self.screen = Screen::TerminalOptions(TerminalOptions::default());
             }
@@ -155,6 +164,10 @@ impl Editor {
                 Action::OpenGithub,
             ),
         }
+    }
+
+    fn open_lines(&mut self) {
+        self.screen = Screen::Lines(LineList::new(self.line, &self.settings));
     }
 
     fn ask(&mut self, message: String, action: Action) {
@@ -582,6 +595,23 @@ mod tests {
         editor.press_all(&[ENTER, DOWN, DOWN, ENTER]);
         assert!(matches!(editor.screen, Screen::Main));
         assert_eq!(editor.line, 2);
+        system.remove();
+    }
+
+    #[test]
+    fn goes_into_a_line_and_back() {
+        let system = FakeSystem::new("items");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, DOWN, ENTER, KeyCode::Char('a')]);
+        assert!(!editor.has_changes());
+        editor.press_all(&[KeyCode::Char('v'), ENTER]);
+        assert!(editor.has_changes());
+        assert_eq!(editor.settings["lines"][1].as_array().unwrap().len(), 1);
+        editor.press_all(&[ESC]);
+        let Screen::Lines(lines) = &editor.screen else {
+            panic!("not the lines");
+        };
+        assert_eq!(lines.line(), Some(1));
         system.remove();
     }
 

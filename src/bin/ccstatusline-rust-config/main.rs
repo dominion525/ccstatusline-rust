@@ -1,11 +1,14 @@
 //! The configuration screen of the status line.
 
 mod app;
+mod catalog;
 mod dialog;
 mod editor;
+mod items;
 mod lines;
 mod main_menu;
 mod menu;
+mod picker;
 mod styled_line;
 mod terminal_options;
 

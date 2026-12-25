@@ -69,6 +69,11 @@ impl<T> Entry<T> {
 /// The choice that the key moves the highlight to. Goes on at the other end.
 pub fn moved<T: Copy + PartialEq>(rows: &[Row<T>], selected: T, code: KeyCode) -> T {
     let values: Vec<T> = rows.iter().flatten().map(|entry| entry.value).collect();
+    next(&values, selected, code)
+}
+
+/// The same for a list of values.
+pub fn next<T: Copy + PartialEq>(values: &[T], selected: T, code: KeyCode) -> T {
     let Some(index) = values.iter().position(|value| *value == selected) else {
         return selected;
     };
@@ -86,35 +91,63 @@ pub fn view<T: PartialEq>(
     highlight: Highlight,
 ) -> AnyElement<'static> {
     let is_selected = |entry: &Entry<T>| entry.value == selected;
-    let lines = rows.iter().map(|row| {
+    let lines = rows.iter().map(|row| -> AnyElement {
         let Some(entry) = row else {
-            return vec![MixedTextContent::new(" ")];
+            return element!(Text(content: " ")).into();
         };
         let is_selected = is_selected(entry);
-        let marker = if is_selected { highlight.marker } else { ' ' };
-        let mut label = MixedTextContent::new(format!("{marker}  {}", entry.label));
+        let label = MixedTextContent::new(&entry.label);
         let mut detail = MixedTextContent::new(match entry.detail.as_str() {
             "" => String::new(),
             detail => format!(" {detail}"),
         });
         if is_selected {
-            label = label.color(highlight.color);
             detail = detail.color(highlight.color);
         } else {
             detail = detail.weight(Weight::Light);
         }
-        vec![label, detail]
+        line(is_selected, highlight, vec![label], vec![detail])
     });
     let highlighted = rows.iter().flatten().find(|entry| is_selected(entry));
     let description = highlighted.map_or("", |entry| entry.description);
     element! {
         View(flex_direction: FlexDirection::Column) {
-            #(lines.map(|contents| element!(MixedText(contents))))
-            #((!description.is_empty()).then(|| element! {
-                View(margin_top: 1, padding_left: 2) {
-                    Text(content: description, weight: Weight::Light)
-                }
-            }))
+            #(lines)
+            #((!description.is_empty()).then(|| self::description(description)))
+        }
+    }
+    .into()
+}
+
+/// A line of a list: the marker and what goes with it in the color of the
+/// highlight, and the rest.
+pub fn line(
+    is_highlighted: bool,
+    highlight: Highlight,
+    colored: Vec<MixedTextContent>,
+    rest: Vec<MixedTextContent>,
+) -> AnyElement<'static> {
+    let marker = if is_highlighted {
+        highlight.marker
+    } else {
+        ' '
+    };
+    let mut contents = vec![MixedTextContent::new(format!("{marker}  "))];
+    contents.extend(colored);
+    if is_highlighted {
+        for content in &mut contents {
+            content.color = Some(highlight.color);
+        }
+    }
+    contents.extend(rest);
+    element!(MixedText(contents)).into()
+}
+
+/// What is said below a list about the highlighted choice.
+pub fn description(text: &str) -> AnyElement<'static> {
+    element! {
+        View(margin_top: 1, padding_left: 2) {
+            Text(content: text, weight: Weight::Light)
         }
     }
     .into()
