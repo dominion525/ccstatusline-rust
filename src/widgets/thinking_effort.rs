@@ -1,7 +1,5 @@
 //! How much Claude thinks before it answers.
 
-use std::path::Path;
-
 use super::{Widget, is_flag_enabled, raw_or_labeled};
 use crate::color::{ColorLevel, ansi_code};
 use crate::context::Context;
@@ -36,10 +34,7 @@ fn find_effort(context: &Context) -> String {
         Some(Some(level)) => normalize(level),
         None => None,
     };
-    let from_transcript = || {
-        let path = status.transcript_path.as_deref()?;
-        normalize(&transcript::last_chosen_effort(Path::new(path))?)
-    };
+    let from_transcript = || normalize(&transcript::last_chosen_effort(status.transcript_path()?)?);
     let from_settings = || normalize(&claude_settings::effort_level(context.system)?);
     reported
         .or_else(from_transcript)

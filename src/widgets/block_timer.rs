@@ -19,16 +19,13 @@ impl Widget for BlockTimer {
             return None;
         }
         if usage_bar::is_shown(item) {
-            let percent = progress.map_or(0.0, |progress| {
-                let elapsed_percent = progress.elapsed_percent();
-                if is_flag_enabled(item, "invert") {
-                    100.0 - elapsed_percent
-                } else {
-                    elapsed_percent
-                }
-            });
             let format = NumberFormat::for_percents(item, context.settings);
-            let bar = usage_bar::render(item, percent, format, None);
+            let bar = match progress {
+                Some(progress) => {
+                    usage_bar::render_used(item, progress.elapsed_percent(), format, None)
+                }
+                None => usage_bar::render(item, 0.0, format, None),
+            };
             return Some(raw_or_labeled(item, "Block ", &bar));
         }
         let is_compact = is_flag_enabled(item, "compact");

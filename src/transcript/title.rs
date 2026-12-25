@@ -6,8 +6,7 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use super::{ESCAPE, ReverseLines, has_any};
-use crate::{js, json};
+use super::{ESCAPE, find_last, parse_line};
 
 /// The name the user gave the session last, or else Claude Code's own title for
 /// it.
@@ -16,31 +15,21 @@ pub fn session_title(path: &Path) -> Option<String> {
 }
 
 fn find_title(file: impl io::Read + io::Seek) -> io::Result<Option<String>> {
-    let is_relevant = has_any(&["custom-title", "ai-title", ESCAPE]);
-    let mut lines = ReverseLines::new(file)?;
     let mut automatic = None;
-    while let Some(line) = lines.next()? {
-        if !is_relevant(&line) {
-            continue;
-        }
-        let Ok(record) = json::parse(js::trim(&String::from_utf8_lossy(&line))) else {
-            continue;
-        };
+    let chosen = find_last(file, &["custom-title", "ai-title", ESCAPE], |line| {
+        let record = parse_line(line)?;
         let title = |key| {
             let title = record.get(key).and_then(Value::as_str)?;
             (!title.is_empty()).then(|| title.to_owned())
         };
-        match record.get("type").and_then(Value::as_str) {
-            Some("custom-title") => {
-                if let Some(title) = title("customTitle") {
-                    return Ok(Some(title));
-                }
-            }
-            Some("ai-title") if automatic.is_none() => automatic = title("aiTitle"),
+        match record.get("type")?.as_str()? {
+            "custom-title" => return title("customTitle"),
+            "ai-title" if automatic.is_none() => automatic = title("aiTitle"),
             _ => {}
         }
-    }
-    Ok(automatic)
+        None
+    })?;
+    Ok(chosen.or(automatic))
 }
 
 /// The cases of src/utils/__tests__/jsonl-session.test.ts and

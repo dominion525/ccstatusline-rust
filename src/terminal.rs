@@ -7,6 +7,8 @@
 
 use std::borrow::Cow;
 
+use crate::js;
+
 const ESC: char = '\x1b';
 const BEL: char = '\x07';
 /// The 8-bit form of the string terminator `ESC \`.
@@ -140,6 +142,25 @@ pub fn split_sequence(text: &str) -> Option<(&str, &str)> {
     Some(text.split_at(text.len() - rest.len()))
 }
 
+/// A color code or hyperlink in a text, or a character.
+pub enum Part {
+    Sequence(String),
+    Character(char),
+}
+
+pub fn characters(text: &str) -> impl Iterator<Item = Part> {
+    let mut rest = text;
+    std::iter::from_fn(move || {
+        if let Some((sequence, after)) = split_allowed_sequence(rest) {
+            rest = after;
+            return Some(Part::Sequence(sequence));
+        }
+        let c = rest.chars().next()?;
+        rest = &rest[c.len_utf8()..];
+        Some(Part::Character(c))
+    })
+}
+
 /// Whether the text has a color code.
 pub fn has_colors(text: &str) -> bool {
     text.match_indices([ESC, '\u{9b}']).any(|(at, _)| {
@@ -166,16 +187,11 @@ pub fn strip_sequences(text: &str) -> String {
 /// Sanitized text without its color codes.
 pub fn strip_colors(text: &str) -> String {
     let mut result = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(c) = rest.chars().next() {
-        if let Some((sequence, after)) = split_allowed_sequence(rest) {
-            if !sequence.starts_with("\x1b[") {
-                result.push_str(&sequence);
-            }
-            rest = after;
-        } else {
-            result.push(c);
-            rest = &rest[c.len_utf8()..];
+    for part in characters(text) {
+        match part {
+            Part::Sequence(sequence) if sequence.starts_with("\x1b[") => {}
+            Part::Sequence(sequence) => result.push_str(&sequence),
+            Part::Character(c) => result.push(c),
         }
     }
     result
@@ -219,17 +235,7 @@ pub fn sanitize(text: &str) -> Cow<'_, str> {
 
 /// Whether sanitized text has anything to see besides codes and whitespace.
 pub fn has_visible_text(text: &str) -> bool {
-    let mut rest = text;
-    while let Some(c) = rest.chars().next() {
-        if let Some((_, after)) = split_allowed_sequence(rest) {
-            rest = after;
-        } else if crate::js::is_whitespace(c) {
-            rest = &rest[c.len_utf8()..];
-        } else {
-            return true;
-        }
-    }
-    false
+    characters(text).any(|part| matches!(part, Part::Character(c) if !js::is_whitespace(c)))
 }
 
 /// Private Use Area characters, which Nerd Font icons use. The Powerline

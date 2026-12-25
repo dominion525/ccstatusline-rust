@@ -1,5 +1,3 @@
-use std::path::Path;
-
 use super::{Widget, is_flag_enabled, is_hidden, raw_or_labeled, slot_symbol};
 use crate::context::Context;
 use crate::js;
@@ -78,8 +76,7 @@ fn time_left(item: &WidgetItem, context: &Context) -> Option<TimeLeft> {
         return Some(TimeLeft::Seconds(seconds, ttl));
     }
 
-    let path = context.status.transcript_path.as_deref()?;
-    Some(match last_cache_use(Path::new(path))? {
+    Some(match last_cache_use(context.status.transcript_path()?)? {
         CacheUse::InFlight => TimeLeft::Refreshing,
         CacheUse::LastAt(at_ms) => {
             let elapsed = now - at_ms / 1000.0;

@@ -1,7 +1,5 @@
 //! How much of the plan's usage limits is used.
 
-use std::path::Path;
-
 use crate::Error;
 use crate::daily_spend;
 use crate::number_format::Currency;
@@ -403,7 +401,7 @@ fn forecast(
     let login = usage_cache::login_once(system, login)?;
     let seen_at_ms = || match answered_at_ms {
         Some(answered_at_ms) => answered_at_ms,
-        None => transcript::last_response_at_ms(Path::new(status.transcript_path.as_deref()?)),
+        None => transcript::last_response_at_ms(status.transcript_path()?),
     };
     let forecast = session_forecast::record_and_forecast(
         system,
@@ -459,7 +457,7 @@ fn reported_limit(limit: Option<&RateLimit>) -> Result<Limit, Error> {
     let Some(limit) = limit else {
         return Ok(Limit::default());
     };
-    let resets_at_ms = match limit.resets_at() {
+    let resets_at_ms = match limit.resets_at {
         // The range of a JavaScript Date, outside which the original fails
         Some(seconds) if (seconds * 1000.0).abs() > 8.64e15 => {
             let reason = "a resets_at in rate_limits is out of range";
@@ -468,7 +466,7 @@ fn reported_limit(limit: Option<&RateLimit>) -> Result<Limit, Error> {
         seconds => seconds.map(|seconds| (seconds * 1000.0).trunc()),
     };
     Ok(Limit {
-        used_percent: limit.used_percentage(),
+        used_percent: limit.used_percentage,
         resets_at_ms,
     })
 }
@@ -476,8 +474,7 @@ fn reported_limit(limit: Option<&RateLimit>) -> Result<Limit, Error> {
 /// When the session's last response came, and the status's percents with it, if
 /// that is long ago. Without a response to date them by, they stand.
 fn idle_since_ms(status: &StatusJson, now_ms: f64) -> Option<f64> {
-    let path = status.transcript_path.as_deref()?;
-    transcript::last_response_at_ms(Path::new(path))
+    transcript::last_response_at_ms(status.transcript_path()?)
         .filter(|responded_at_ms| now_ms - responded_at_ms > STATUS_TRUSTED_MS)
 }
 

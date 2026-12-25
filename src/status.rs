@@ -1,5 +1,7 @@
 //! The status JSON Claude Code sends on stdin.
 
+use std::path::Path;
+
 use serde::de::{DeserializeOwned, Error as _};
 use serde::{Deserialize, Deserializer};
 use serde_json::{Map, Value};
@@ -18,7 +20,7 @@ pub struct StatusJson {
     #[serde(default, deserialize_with = "nullable_object")]
     workspace: Option<Workspace>,
     #[serde(default, deserialize_with = "non_null")]
-    pub transcript_path: Option<String>,
+    transcript_path: Option<String>,
     #[serde(default, deserialize_with = "nullable_object")]
     pub context_window: Option<ContextWindow>,
     #[serde(default, deserialize_with = "nullable_object")]
@@ -155,9 +157,12 @@ struct RateLimits {
 
 #[derive(Debug, Deserialize)]
 pub struct SpendLimit {
-    used_percentage: Option<CoercedNumber>,
-    used_usd: Option<CoercedNumber>,
-    limit_usd: Option<CoercedNumber>,
+    #[serde(default, deserialize_with = "nullable_number")]
+    pub used_percentage: Option<f64>,
+    #[serde(default, deserialize_with = "nullable_number")]
+    pub used_usd: Option<f64>,
+    #[serde(default, deserialize_with = "nullable_number")]
+    pub limit_usd: Option<f64>,
     // Not used, but the original rejects a wrong type
     #[serde(rename = "resets_at")]
     _resets_at: Option<CoercedNumber>,
@@ -165,35 +170,13 @@ pub struct SpendLimit {
     _period: Option<String>,
 }
 
-impl SpendLimit {
-    pub fn used_percentage(&self) -> Option<f64> {
-        self.used_percentage.map(|CoercedNumber(percent)| percent)
-    }
-
-    pub fn used_usd(&self) -> Option<f64> {
-        self.used_usd.map(|CoercedNumber(dollars)| dollars)
-    }
-
-    pub fn limit_usd(&self) -> Option<f64> {
-        self.limit_usd.map(|CoercedNumber(dollars)| dollars)
-    }
-}
-
 #[derive(Debug, Deserialize)]
 pub struct RateLimit {
-    used_percentage: Option<CoercedNumber>,
-    resets_at: Option<CoercedNumber>,
-}
-
-impl RateLimit {
-    pub fn used_percentage(&self) -> Option<f64> {
-        self.used_percentage.map(|CoercedNumber(percent)| percent)
-    }
-
+    #[serde(default, deserialize_with = "nullable_number")]
+    pub used_percentage: Option<f64>,
     /// In seconds since the Unix epoch.
-    pub fn resets_at(&self) -> Option<f64> {
-        self.resets_at.map(|CoercedNumber(seconds)| seconds)
-    }
+    #[serde(default, deserialize_with = "nullable_number")]
+    pub resets_at: Option<f64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -351,6 +334,11 @@ where
         .map_err(D::Error::custom)
 }
 
+fn nullable_number<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<f64>, D::Error> {
+    let number = Option::<CoercedNumber>::deserialize(deserializer)?;
+    Ok(number.map(|CoercedNumber(number)| number))
+}
+
 /// The default for a value of another type.
 fn tolerant<'de, D, T>(deserializer: D) -> Result<T, D::Error>
 where
@@ -375,6 +363,11 @@ where
     Ok(nullable_object(value).unwrap_or_default())
 }
 
+fn first_not_blank(directories: [Option<&str>; 3]) -> Option<&str> {
+    let mut known = directories.into_iter().flatten();
+    known.find(|directory| !js::trim(directory).is_empty())
+}
+
 impl StatusJson {
     /// The thinking effort, if the status has it; `Some(None)` for the default.
     pub fn effort_level(&self) -> Option<Option<&str>> {
@@ -389,28 +382,27 @@ impl StatusJson {
 
     /// The directory the session is in.
     pub fn working_directory(&self) -> Option<&str> {
-        let workspace = self.workspace.as_ref();
-        [
-            self.cwd.as_deref(),
-            workspace.and_then(|workspace| workspace.current_dir.as_deref()),
-            workspace.and_then(|workspace| workspace.project_dir.as_deref()),
-        ]
-        .into_iter()
-        .flatten()
-        .find(|directory| !js::trim(directory).is_empty())
+        let [current, project] = self.workspace_directories();
+        first_not_blank([self.cwd.as_deref(), current, project])
     }
 
     /// The directory whose settings Claude Code uses.
     pub fn settings_directory(&self) -> Option<&str> {
-        let workspace = self.workspace.as_ref();
-        [
-            workspace.and_then(|workspace| workspace.project_dir.as_deref()),
-            self.cwd.as_deref(),
-            workspace.and_then(|workspace| workspace.current_dir.as_deref()),
-        ]
-        .into_iter()
-        .flatten()
-        .find(|directory| !js::trim(directory).is_empty())
+        let [current, project] = self.workspace_directories();
+        first_not_blank([project, self.cwd.as_deref(), current])
+    }
+
+    /// The workspace's current directory and its project's.
+    fn workspace_directories(&self) -> [Option<&str>; 2] {
+        self.workspace.as_ref().map_or([None; 2], |workspace| {
+            [&workspace.current_dir, &workspace.project_dir].map(Option::as_deref)
+        })
+    }
+
+    /// The session's transcript, unless its path is empty.
+    pub fn transcript_path(&self) -> Option<&Path> {
+        let path = self.transcript_path.as_deref()?;
+        (!path.is_empty()).then(|| Path::new(path))
     }
 
     /// The input tokens Claude Code itself counts for the session.
@@ -489,10 +481,14 @@ impl StatusJson {
         })
     }
 
-    /// The JSON as it arrived, with the terminal's width if that is known.
+    /// The JSON that arrived, with the terminal's width if that is known.
     pub fn with_terminal_width(&self, columns: Option<usize>) -> String {
-        let width = columns.map(|columns| ("terminal_width", columns.to_string()));
-        json::stringify_again(&self.source, width).unwrap_or_default()
+        // It is an object, or it would not have been parsed
+        let mut status = json::parse(&self.source).unwrap_or_default();
+        if let (Some(members), Some(columns)) = (status.as_object_mut(), columns) {
+            members.insert("terminal_width".into(), columns.into());
+        }
+        json::stringify(&status)
     }
 }
 

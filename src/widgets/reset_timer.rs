@@ -62,14 +62,8 @@ impl Widget for ResetTimer {
             .resets_at_ms(self.window)
             .unwrap_or_else(|| context.system.now_ms() + remaining_ms);
         let value = if usage_bar::is_shown(item) {
-            let elapsed_percent = progress.elapsed_percent();
-            let percent = if is_flag_enabled(item, "invert") {
-                100.0 - elapsed_percent
-            } else {
-                elapsed_percent
-            };
             let format = NumberFormat::for_percents(item, context.settings);
-            usage_bar::render(item, percent, format, None)
+            usage_bar::render_used(item, progress.elapsed_percent(), format, None)
         } else if is_flag_enabled(item, "absolute") && !resets_at_ms.is_nan() {
             usage_time::format_date(item, resets_at_ms, !is_session)
         } else {

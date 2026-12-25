@@ -125,7 +125,7 @@ pub fn render(input: &str, settings_path: &Path) -> Result<Rendered, Error> {
 
     let lines = settings.lines.iter();
     let texts: Vec<_> = lines
-        .map(|items| renderer::widget_texts(items, &settings, &context))
+        .map(|items| renderer::widget_texts(items, &context))
         .collect();
     let columns = context.terminal_columns();
     let powerline = settings

@@ -5,7 +5,7 @@ use std::marker::PhantomData;
 use std::path::Path;
 
 use serde::de::value::MapAccessDeserializer;
-use serde::de::{DeserializeSeed, Error, MapAccess, SeqAccess, Visitor};
+use serde::de::{MapAccess, Visitor};
 use serde::{Deserialize, Deserializer};
 use serde_json::{Map, Value};
 
@@ -68,136 +68,62 @@ pub fn stringify_pretty(value: &Value) -> String {
     format!("{:#}", with_plain_numbers(value))
 }
 
-/// The JSON as JSON.stringify writes what JSON.parse read: its members in their
-/// order, without whitespace. A member can be given another value, or is added at
-/// the end.
-pub fn stringify_again(text: &str, member: Option<(&str, String)>) -> serde_json::Result<String> {
-    let write = |text: &str| {
-        let mut out = String::with_capacity(text.len() + 32);
-        let mut json = serde_json::Deserializer::from_str(text);
-        let member = member.as_ref().map(|(key, value)| (*key, value.as_str()));
-        let writer = Writer {
-            out: &mut out,
-            member,
-        };
-        writer.deserialize(&mut json)?;
-        Ok(out)
-    };
-    write(text).or_else(|error| match replace_lone_surrogates(text) {
-        Some(replaced) => write(&replaced),
-        None => Err(error),
-    })
+/// The JSON as JSON.stringify writes it, without whitespace.
+pub fn stringify(value: &Value) -> String {
+    let mut out = String::new();
+    write_value(value, &mut out);
+    out
 }
 
-struct Writer<'a> {
-    out: &'a mut String,
-    member: Option<(&'a str, &'a str)>,
-}
-
-impl Writer<'_> {
-    fn write_string(&mut self, text: &str) {
-        self.out.push_str(&Value::from(text).to_string());
-    }
-}
-
-impl<'de> DeserializeSeed<'de> for Writer<'_> {
-    type Value = ();
-
-    fn deserialize<D: Deserializer<'de>>(self, deserializer: D) -> Result<(), D::Error> {
-        deserializer.deserialize_any(self)
-    }
-}
-
-impl<'de> Visitor<'de> for Writer<'_> {
-    type Value = ();
-
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("JSON")
-    }
-
-    fn visit_unit<E>(self) -> Result<(), E> {
-        self.out.push_str("null");
-        Ok(())
-    }
-
-    fn visit_bool<E>(self, value: bool) -> Result<(), E> {
-        self.out.push_str(if value { "true" } else { "false" });
-        Ok(())
-    }
-
-    fn visit_i64<E: Error>(self, value: i64) -> Result<(), E> {
-        self.visit_f64(value as f64)
-    }
-
-    fn visit_u64<E: Error>(self, value: u64) -> Result<(), E> {
-        self.visit_f64(value as f64)
-    }
-
-    fn visit_f64<E>(self, value: f64) -> Result<(), E> {
-        if value < 0.0 {
-            self.out.push('-');
-        }
-        let value = value.abs();
-        self.out.push_str(&if value < 1e21 {
-            js::number_to_string(value)
-        } else {
-            format!("{value:e}").replace('e', "e+")
-        });
-        Ok(())
-    }
-
-    fn visit_str<E>(mut self, value: &str) -> Result<(), E> {
-        self.write_string(value);
-        Ok(())
-    }
-
-    fn visit_seq<A: SeqAccess<'de>>(self, mut items: A) -> Result<(), A::Error> {
-        self.out.push('[');
-        let start = self.out.len();
-        loop {
-            let end = self.out.len();
-            if end > start {
-                self.out.push(',');
+fn write_value(value: &Value, out: &mut String) {
+    match value {
+        Value::Number(number) => write_number(number.as_f64().unwrap_or_default(), out),
+        Value::Array(items) => {
+            out.push('[');
+            for (index, item) in items.iter().enumerate() {
+                if index > 0 {
+                    out.push(',');
+                }
+                write_value(item, out);
             }
-            let writer = Writer {
-                out: &mut *self.out,
-                member: None,
-            };
-            if items.next_element_seed(writer)?.is_none() {
-                self.out.truncate(end);
-                break;
-            }
+            out.push(']');
         }
-        self.out.push(']');
-        Ok(())
+        Value::Object(members) => {
+            out.push('{');
+            for (index, (key, value)) in members.iter().enumerate() {
+                if index > 0 {
+                    out.push(',');
+                }
+                out.push_str(&Value::from(key.as_str()).to_string());
+                out.push(':');
+                write_value(value, out);
+            }
+            out.push('}');
+        }
+        _ => out.push_str(&value.to_string()),
     }
+}
 
-    fn visit_map<A: MapAccess<'de>>(mut self, mut members: A) -> Result<(), A::Error> {
-        self.out.push('{');
-        let mut separator = "";
-        while let Some(key) = members.next_key::<String>()? {
-            self.out.push_str(separator);
-            separator = ",";
-            self.write_string(&key);
-            self.out.push(':');
-            let start = self.out.len();
-            let writer = Writer {
-                out: &mut *self.out,
-                member: None,
-            };
-            members.next_value_seed(writer)?;
-            if let Some((_, value)) = self.member.take_if(|(name, _)| *name == key) {
-                self.out.replace_range(start.., value);
-            }
-        }
-        if let Some((key, value)) = self.member {
-            self.out.push_str(separator);
-            self.write_string(key);
-            self.out.push(':');
-            self.out.push_str(value);
-        }
-        self.out.push('}');
-        Ok(())
+fn write_number(value: f64, out: &mut String) {
+    if value < 0.0 {
+        out.push('-');
+    }
+    let value = value.abs();
+    out.push_str(&if value < 1e21 {
+        js::number_to_string(value)
+    } else {
+        format!("{value:e}").replace('e', "e+")
+    });
+}
+
+/// Whether JavaScript takes the value for true in a condition.
+pub fn is_truthy(value: &Value) -> bool {
+    match value {
+        Value::Null => false,
+        Value::Bool(value) => *value,
+        Value::Number(number) => number.as_f64() != Some(0.0),
+        Value::String(text) => !text.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
     }
 }
 

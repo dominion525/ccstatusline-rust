@@ -1,7 +1,6 @@
 //! What a widget can draw on.
 
 use std::cell::{OnceCell, RefCell};
-use std::path::Path;
 use std::thread;
 
 use crate::Error;
@@ -80,14 +79,14 @@ impl<'a> Context<'a> {
     /// a long session's takes a while.
     fn transcript(&self) -> Option<&Transcript> {
         let read = || {
-            let path = self.status.transcript_path.as_deref()?;
+            let path = self.status.transcript_path()?;
             let items = self.settings.items();
             let mut speeds = items.filter(|item| speed::is_speed(&item.kind)).peekable();
             let wanted = Wanted {
                 speed: speeds.peek().is_some(),
                 speed_windows: speeds.any(|item| speed::window_seconds(item).is_some()),
             };
-            (!path.is_empty()).then(|| transcript::read(Path::new(path), wanted))
+            Some(transcript::read(path, wanted))
         };
         self.transcript.get_or_init(read).as_ref()
     }

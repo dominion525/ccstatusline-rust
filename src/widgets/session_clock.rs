@@ -1,6 +1,4 @@
-use std::path::Path;
-
-use super::{Widget, is_hidden, raw_or_labeled};
+use super::{Widget, is_hidden, raw_or_labeled, usage_time};
 use crate::context::Context;
 use crate::settings::WidgetItem;
 use crate::transcript;
@@ -14,10 +12,10 @@ impl Widget for SessionClock {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let duration_ms = context.status.total_duration_ms().or_else(|| {
-            let path = context.status.transcript_path.as_deref()?;
-            transcript::duration_ms(Path::new(path))
-        });
+        let duration_ms = context
+            .status
+            .total_duration_ms()
+            .or_else(|| transcript::duration_ms(context.status.transcript_path()?));
         let minutes = duration_ms.map_or(0.0, |ms| (ms / 60_000.0).floor());
         if minutes < 1.0 && is_hidden(item, "zero") {
             return None;
@@ -25,11 +23,7 @@ impl Widget for SessionClock {
         let value = match duration_ms {
             None => "0m".to_owned(),
             Some(_) if minutes < 1.0 => "<1m".to_owned(),
-            Some(_) => match ((minutes / 60.0).floor(), minutes % 60.0) {
-                (0.0, minutes) => format!("{minutes}m"),
-                (hours, 0.0) => format!("{hours}hr"),
-                (hours, minutes) => format!("{hours}hr {minutes}m"),
-            },
+            Some(ms) => usage_time::format_duration(ms, false, false),
         };
         Some(raw_or_labeled(item, "Session: ", &value))
     }

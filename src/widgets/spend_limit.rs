@@ -21,12 +21,12 @@ impl Widget for SpendLimit {
         let (label, value) = match self {
             SpendLimit::Usage => {
                 let format = NumberFormat::for_percents(item, context.settings);
-                let bar = usage_bar::render_used(item, limit.used_percentage()?, format, None);
+                let bar = usage_bar::render_used(item, limit.used_percentage?, format, None);
                 ("Spend Limit: ", bar)
             }
             SpendLimit::Amount => {
                 let format = NumberFormat::for_costs(item, context.settings);
-                let [used, limit] = [limit.used_usd()?, limit.limit_usd()?]
+                let [used, limit] = [limit.used_usd?, limit.limit_usd?]
                     .map(|dollars| format_currency(dollars, None, format));
                 ("Spend: ", format!("{used} / {limit}"))
             }
