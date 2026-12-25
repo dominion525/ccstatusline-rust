@@ -1,0 +1,549 @@
+//! The settings being edited, and what each key does to them. Drawn by app.rs.
+
+use std::path::PathBuf;
+use std::time::{Duration, Instant};
+
+use ccstatusline_rust::claude_hooks::{self, Synced};
+use ccstatusline_rust::settings_file::{self, Editable, Problem};
+use ccstatusline_rust::system::{Invocation, RunError, System};
+use iocraft::prelude::*;
+use serde_json::Value;
+
+use crate::dialog::{self, Notice, Question};
+use crate::main_menu;
+use crate::menu;
+use crate::terminal_options::TerminalOptions;
+
+const GITHUB_URL: &str = "https://github.com/sirmalloc/ccstatusline";
+
+/// How long a message in the title line stays.
+pub const FLASH_DURATION: Duration = Duration::from_secs(2);
+
+pub struct Editor {
+    pub path: PathBuf,
+    pub settings: Value,
+    /// The settings as they were last read or saved.
+    saved: Value,
+    pub problem: Option<Problem>,
+    pub screen: Screen,
+    /// The highlighted choice of the main menu.
+    pub main_choice: main_menu::Choice,
+    pub flash: Option<Flash>,
+    pub should_exit: bool,
+    system: &'static dyn System,
+}
+
+pub enum Screen {
+    Main,
+    TerminalOptions(TerminalOptions),
+    /// With the screen it returns to.
+    Question(Question<Action>, Box<Screen>),
+    Notice(Notice, Box<Screen>),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Action {
+    /// Replaces the file that can't be used.
+    Save {
+        then_exit: bool,
+    },
+    OpenGithub,
+}
+
+/// A message in the title line.
+pub struct Flash {
+    pub text: String,
+    pub color: Color,
+    pub shown_at: Instant,
+}
+
+impl Editor {
+    pub fn new(path: PathBuf, editable: Editable, system: &'static dyn System) -> Self {
+        Editor {
+            path,
+            saved: editable.settings.clone(),
+            settings: editable.settings,
+            problem: editable.problem,
+            screen: Screen::Main,
+            main_choice: main_menu::Choice::TerminalOptions,
+            flash: None,
+            should_exit: false,
+            system,
+        }
+    }
+
+    pub fn has_changes(&self) -> bool {
+        self.settings != self.saved
+    }
+
+    /// Whether it isn't the file that the status line uses by default.
+    pub fn has_custom_path(&self) -> bool {
+        let home = self.system.home_dir();
+        home.is_none_or(|home| self.path != settings_file::default_path(&home))
+    }
+
+    pub fn press(&mut self, key: &KeyEvent) {
+        if key.modifiers.contains(KeyModifiers::CONTROL) {
+            let is_question = matches!(self.screen, Screen::Question(..));
+            if key.code == KeyCode::Char('s') && !is_question {
+                self.save(false);
+            }
+            return;
+        }
+        match &mut self.screen {
+            Screen::Main => self.press_in_main_menu(key.code),
+            Screen::TerminalOptions(screen) => {
+                if !screen.press(key.code, &mut self.settings) {
+                    self.screen = Screen::Main;
+                }
+            }
+            Screen::Question(question, _) => match key.code {
+                KeyCode::Enter => {
+                    let action = question.is_yes.then_some(question.action);
+                    self.go_back();
+                    match action {
+                        Some(Action::Save { then_exit }) => self.write(then_exit),
+                        Some(Action::OpenGithub) => self.open_github(),
+                        None => {}
+                    }
+                }
+                KeyCode::Esc => self.go_back(),
+                code => {
+                    question.is_yes = menu::moved(&dialog::yes_or_no(), question.is_yes, code);
+                }
+            },
+            Screen::Notice(notice, _) => {
+                if matches!(key.code, KeyCode::Enter | KeyCode::Esc) {
+                    self.should_exit = notice.then_exit;
+                    self.go_back();
+                }
+            }
+        }
+    }
+
+    fn press_in_main_menu(&mut self, code: KeyCode) {
+        if code != KeyCode::Enter {
+            let rows = main_menu::rows(self.has_changes());
+            self.main_choice = menu::moved(&rows, self.main_choice, code);
+            return;
+        }
+        match self.main_choice {
+            main_menu::Choice::TerminalOptions => {
+                self.screen = Screen::TerminalOptions(TerminalOptions::default());
+            }
+            main_menu::Choice::Save => self.save(true),
+            main_menu::Choice::Exit => self.should_exit = true,
+            main_menu::Choice::StarOnGithub => self.ask(
+                format!("Open the ccstatusline GitHub repository in your browser?\n\n{GITHUB_URL}"),
+                Action::OpenGithub,
+            ),
+        }
+    }
+
+    fn ask(&mut self, message: String, action: Action) {
+        let screen = std::mem::replace(&mut self.screen, Screen::Main);
+        self.screen = Screen::Question(Question::new(message, action), Box::new(screen));
+    }
+
+    /// Closes a question or notice.
+    fn go_back(&mut self) {
+        let screen = std::mem::replace(&mut self.screen, Screen::Main);
+        if let Screen::Question(_, previous) | Screen::Notice(_, previous) = screen {
+            self.screen = *previous;
+        }
+    }
+
+    /// Asks first if that replaces a file that can't be used.
+    fn save(&mut self, then_exit: bool) {
+        match self.problem {
+            Some(Problem::Unusable(reason)) => self.ask(
+                format!(
+                    "{reason} and is preserved on disk. Saving replaces it with the current \
+                     configuration. Continue?"
+                ),
+                Action::Save { then_exit },
+            ),
+            _ => self.write(then_exit),
+        }
+    }
+
+    fn write(&mut self, then_exit: bool) {
+        if settings_file::save(&self.path, &self.settings, self.problem).is_err() {
+            self.flash("✗ Could not save configuration", Color::Red);
+            return;
+        }
+        self.saved = self.settings.clone();
+        self.problem = None;
+        if self.main_choice == main_menu::Choice::Save {
+            // It's no longer in the menu
+            self.main_choice = main_menu::Choice::Exit;
+        }
+        match claude_hooks::sync(&self.settings, &self.path, self.system) {
+            Some(Synced::LeftOut { status_command }) => {
+                self.flash = None;
+                if matches!(self.screen, Screen::Notice(..)) {
+                    self.go_back();
+                }
+                let previous = std::mem::replace(&mut self.screen, Screen::Main);
+                let notice = left_out_hooks_notice(&status_command, then_exit);
+                self.screen = Screen::Notice(notice, Box::new(previous));
+            }
+            _ if then_exit => self.should_exit = true,
+            _ => self.flash("✓ Configuration saved", Color::Green),
+        }
+    }
+
+    fn open_github(&mut self) {
+        let programs: &[(&str, &[&str])] = match self.system.is_macos() {
+            true => &[("open", &[GITHUB_URL])],
+            false => &[("xdg-open", &[GITHUB_URL]), ("gio", &["open", GITHUB_URL])],
+        };
+        let is_open = programs.iter().any(|(program, args)| {
+            let result = self.system.run_bytes(&Invocation::new(program, args));
+            // Some go on until the browser is closed
+            !matches!(result, Err(RunError::Failed))
+        });
+        if is_open {
+            self.flash("✓ Opened GitHub repository in browser", Color::Green);
+        } else {
+            let text = format!("✗ Could not open browser. Visit: {GITHUB_URL}");
+            self.flash(&text, Color::Red);
+        }
+    }
+
+    fn flash(&mut self, text: &str, color: Color) {
+        self.flash = Some(Flash {
+            text: text.to_owned(),
+            color,
+            shown_at: Instant::now(),
+        });
+    }
+
+    /// Takes away the message in the title line once its time is up.
+    pub fn expire_flash(&mut self) {
+        let is_over = |flash: &Flash| flash.shown_at.elapsed() >= FLASH_DURATION;
+        if self.flash.as_ref().is_some_and(is_over) {
+            self.flash = None;
+        }
+    }
+
+    /// What to know about the file before saving.
+    pub fn warning(&self) -> Option<(String, Color)> {
+        match self.problem? {
+            Problem::Unusable(reason) => Some((
+                format!("⚠ {reason} — showing defaults; saving here overwrites the file."),
+                Color::Red,
+            )),
+            Problem::NotConverted => Some((
+                "⚠ settings.json could not be backed up before migrating — showing the migrated \
+                 settings; saving here backs up the file first."
+                    .into(),
+                Color::Yellow,
+            )),
+        }
+    }
+}
+
+fn left_out_hooks_notice(status_command: &str, then_exit: bool) -> Notice {
+    Notice {
+        title: "Configuration Saved",
+        message: format!(
+            "Claude Code hooks for Skills weren't added: the status line command doesn't contain \
+             \"ccstatusline\", so it may be another tool.\n\n{status_command}\n\nIf it's a script \
+             that runs ccstatusline, put \"ccstatusline\" in its name (e.g. \
+             ~/.claude/ccstatusline-wrapper.sh), have it pass its arguments on (ccstatusline \
+             \"$@\"), and save again."
+        ),
+        color: Color::Yellow,
+        then_exit,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::sync::Mutex;
+
+    use ccstatusline_rust::http::{Request, Response};
+    use serde_json::json;
+
+    /// A machine whose home is a new directory, and whose browser may be missing.
+    struct FakeSystem {
+        home: PathBuf,
+        results: Mutex<Vec<Result<Vec<u8>, RunError>>>,
+        programs: Mutex<Vec<String>>,
+    }
+
+    impl FakeSystem {
+        fn new(name: &str) -> &'static Self {
+            let name = format!("ccstatusline-rust-editor-{}-{name}", std::process::id());
+            let home = std::env::temp_dir().join(name);
+            fs::create_dir_all(&home).unwrap();
+            Box::leak(Box::new(FakeSystem {
+                home,
+                results: Mutex::default(),
+                programs: Mutex::default(),
+            }))
+        }
+
+        fn editor(&'static self) -> Editor {
+            let path = settings_file::default_path(&self.home);
+            let editable = settings_file::load_to_edit(&path);
+            Editor::new(path, editable, self)
+        }
+
+        fn write_settings(&self, content: &str) {
+            let path = settings_file::default_path(&self.home);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, content).unwrap();
+        }
+
+        fn saved_settings(&self) -> Value {
+            let content = fs::read(settings_file::default_path(&self.home)).unwrap();
+            serde_json::from_slice(&content).unwrap()
+        }
+
+        fn set_status_command(&self, command: &str) {
+            let directory = self.home.join(".claude");
+            fs::create_dir_all(&directory).unwrap();
+            let settings = json!({"statusLine": {"type": "command", "command": command}});
+            fs::write(directory.join("settings.json"), settings.to_string()).unwrap();
+        }
+
+        fn remove(&self) {
+            fs::remove_dir_all(&self.home).unwrap();
+        }
+    }
+
+    impl System for FakeSystem {
+        fn run_bytes(&self, invocation: &Invocation) -> Result<Vec<u8>, RunError> {
+            let program = format!("{} {}", invocation.program, invocation.args.join(" "));
+            self.programs.lock().unwrap().push(program);
+            self.results.lock().unwrap().remove(0)
+        }
+
+        fn start_self(&self, _: &[&str]) -> bool {
+            false
+        }
+
+        fn http_get(&self, _: &Request) -> Option<Response> {
+            None
+        }
+
+        fn now_ms(&self) -> f64 {
+            0.0
+        }
+
+        fn home_dir(&self) -> Option<PathBuf> {
+            Some(self.home.clone())
+        }
+
+        fn username(&self) -> Option<String> {
+            None
+        }
+
+        fn is_macos(&self) -> bool {
+            false
+        }
+
+        fn env(&self, _: &str) -> Option<String> {
+            None
+        }
+    }
+
+    impl Editor {
+        fn press_all(&mut self, codes: &[KeyCode]) {
+            for code in codes {
+                self.press(&KeyEvent::new(KeyEventKind::Press, *code));
+            }
+        }
+
+        fn press_ctrl_s(&mut self) {
+            let mut key = KeyEvent::new(KeyEventKind::Press, KeyCode::Char('s'));
+            key.modifiers = KeyModifiers::CONTROL;
+            self.press(&key);
+        }
+
+        fn flash_text(&self) -> &str {
+            self.flash.as_ref().map_or("", |flash| &flash.text)
+        }
+    }
+
+    const ENTER: KeyCode = KeyCode::Enter;
+    const ESC: KeyCode = KeyCode::Esc;
+    const DOWN: KeyCode = KeyCode::Down;
+
+    const SETTINGS: &str = r#"{"version":4,"colorLevel":2,"lines":[[{"id":"1","type":"skills"}]]}"#;
+
+    #[test]
+    fn saves_a_change_and_exits() {
+        let system = FakeSystem::new("save");
+        let mut editor = system.editor();
+        assert!(!editor.has_changes() && !editor.has_custom_path());
+        editor.press_all(&[ENTER, ENTER, ESC]);
+        assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
+        assert_eq!(system.saved_settings()["colorLevel"], 2);
+        editor.press_all(&[DOWN, ENTER]);
+        assert!(editor.should_exit);
+        assert_eq!(system.saved_settings()["colorLevel"], 3);
+        system.remove();
+    }
+
+    #[test]
+    fn exits_without_saving() {
+        let system = FakeSystem::new("exit");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, ENTER, ESC, DOWN, DOWN, ENTER]);
+        assert!(editor.should_exit);
+        assert_eq!(system.saved_settings()["colorLevel"], 2);
+        system.remove();
+    }
+
+    #[test]
+    fn saves_on_any_screen() {
+        let system = FakeSystem::new("shortcut");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, ENTER]);
+        editor.press_ctrl_s();
+        assert!(matches!(editor.screen, Screen::TerminalOptions(_)));
+        assert!(!editor.has_changes() && !editor.should_exit);
+        assert_eq!(editor.flash_text(), "✓ Configuration saved");
+        assert_eq!(system.saved_settings()["colorLevel"], 3);
+        editor.expire_flash();
+        assert_ne!(editor.flash_text(), "");
+        let flash = editor.flash.as_mut().unwrap();
+        flash.shown_at = Instant::now().checked_sub(FLASH_DURATION).unwrap();
+        editor.expire_flash();
+        assert_eq!(editor.flash_text(), "");
+        system.remove();
+    }
+
+    #[test]
+    fn keeps_the_highlight_in_the_menu_when_saving_removes_its_choice() {
+        let system = FakeSystem::new("highlight");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, ENTER, ESC, DOWN]);
+        assert_eq!(editor.main_choice, main_menu::Choice::Save);
+        editor.press_ctrl_s();
+        assert_eq!(editor.main_choice, main_menu::Choice::Exit);
+        system.remove();
+    }
+
+    #[test]
+    fn keeps_the_changes_when_it_cannot_save() {
+        let system = FakeSystem::new("fail");
+        fs::write(system.home.join(".config"), "a file").unwrap();
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, ENTER, ESC, DOWN, ENTER]);
+        assert_eq!(editor.flash_text(), "✗ Could not save configuration");
+        assert!(editor.has_changes() && !editor.should_exit);
+        system.remove();
+    }
+
+    #[test]
+    fn asks_before_it_replaces_an_unusable_file() {
+        let system = FakeSystem::new("unusable");
+        system.write_settings("{");
+        let mut editor = system.editor();
+        let (warning, _) = editor.warning().unwrap();
+        assert!(warning.starts_with("⚠ settings.json is not valid JSON — showing defaults"));
+        let path = editor.path.clone();
+        for no in [&[ESC][..], &[DOWN, ENTER]] {
+            editor.press_ctrl_s();
+            assert!(matches!(editor.screen, Screen::Question(..)));
+            // Not from here
+            editor.press_ctrl_s();
+            editor.press_all(no);
+            assert!(matches!(editor.screen, Screen::Main));
+            assert_eq!(fs::read_to_string(&path).unwrap(), "{");
+        }
+        editor.press_ctrl_s();
+        editor.press_all(&[ENTER]);
+        assert_eq!(editor.flash_text(), "✓ Configuration saved");
+        assert_eq!(editor.warning(), None);
+        assert_eq!(system.saved_settings()["colorLevel"], 2);
+        system.remove();
+    }
+
+    #[test]
+    fn exits_after_it_replaced_an_unusable_file() {
+        let system = FakeSystem::new("unusable-exit");
+        system.write_settings("[]");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, ENTER, ESC, DOWN, ENTER]);
+        assert!(!editor.should_exit);
+        editor.press_all(&[ENTER]);
+        assert!(editor.should_exit);
+        assert_eq!(system.saved_settings()["colorLevel"], 3);
+        system.remove();
+    }
+
+    #[test]
+    fn says_which_hooks_it_left_out() {
+        let system = FakeSystem::new("hooks");
+        system.write_settings(SETTINGS);
+        system.set_status_command("~/line.sh");
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, ENTER]);
+        for _ in 0..2 {
+            editor.press_ctrl_s();
+            let Screen::Notice(notice, _) = &editor.screen else {
+                panic!("no notice");
+            };
+            assert!(notice.message.contains("\n\n~/line.sh\n\n"));
+        }
+        editor.press_all(&[ESC]);
+        assert!(matches!(editor.screen, Screen::TerminalOptions(_)));
+        assert!(!editor.should_exit);
+
+        editor.press_all(&[ENTER, ESC, DOWN, ENTER]);
+        assert!(matches!(editor.screen, Screen::Notice(..)) && !editor.should_exit);
+        editor.press_all(&[ENTER]);
+        assert!(editor.should_exit);
+        system.remove();
+    }
+
+    #[test]
+    fn adds_the_hooks_that_widgets_need() {
+        let system = FakeSystem::new("sync");
+        system.write_settings(SETTINGS);
+        system.set_status_command("ccstatusline");
+        let mut editor = system.editor();
+        editor.press_ctrl_s();
+        assert_eq!(editor.flash_text(), "✓ Configuration saved");
+        let claude = fs::read(system.home.join(".claude/settings.json")).unwrap();
+        let claude: Value = serde_json::from_slice(&claude).unwrap();
+        assert_eq!(claude["hooks"].as_object().unwrap().len(), 2);
+        system.remove();
+    }
+
+    #[test]
+    fn opens_the_repository_only_after_a_yes() {
+        let system = FakeSystem::new("github");
+        let mut editor = system.editor();
+        let star = [KeyCode::Up, ENTER];
+        editor.press_all(&star);
+        editor.press_all(&[ESC]);
+        assert_eq!(system.programs.lock().unwrap().len(), 0);
+
+        let failed = Err(RunError::Failed);
+        *system.results.lock().unwrap() = vec![
+            failed.clone(),
+            Err(RunError::TimedOut),
+            failed.clone(),
+            failed,
+        ];
+        editor.press_all(&[ENTER, ENTER]);
+        assert_eq!(editor.flash_text(), "✓ Opened GitHub repository in browser");
+        let programs = [
+            format!("xdg-open {GITHUB_URL}"),
+            format!("gio open {GITHUB_URL}"),
+        ];
+        assert_eq!(*system.programs.lock().unwrap(), programs);
+        editor.press_all(&[ENTER, ENTER]);
+        assert!(editor.flash_text().starts_with("✗ Could not open browser."));
+        assert!(matches!(editor.screen, Screen::Main));
+        system.remove();
+    }
+}

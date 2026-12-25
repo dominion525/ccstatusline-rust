@@ -1,0 +1,65 @@
+//! The screen that leads to the others.
+
+use iocraft::prelude::*;
+
+use crate::menu::{self, Entry, Row};
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Choice {
+    TerminalOptions,
+    Save,
+    Exit,
+    StarOnGithub,
+}
+
+pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
+    let mut rows = vec![
+        Some(
+            Entry::new(Choice::TerminalOptions, "💻 Terminal Options")
+                .described("Configure terminal-specific settings for optimal display"),
+        ),
+        None,
+    ];
+    if has_changes {
+        rows.extend([
+            Some(
+                Entry::new(Choice::Save, "💾 Save & Exit")
+                    .described("Save all changes and exit the configuration tool"),
+            ),
+            Some(
+                Entry::new(Choice::Exit, "❌ Exit without saving")
+                    .described("Exit without saving your changes"),
+            ),
+        ]);
+    } else {
+        rows.push(Some(
+            Entry::new(Choice::Exit, "🚪 Exit").described("Exit the configuration tool"),
+        ));
+    }
+    rows.extend([
+        None,
+        Some(
+            Entry::new(
+                Choice::StarOnGithub,
+                "⭐ Like ccstatusline? Star it on GitHub",
+            )
+            .described(
+                "Open the GitHub repository of ccstatusline, which this is a port of, in your \
+                 browser so you can star the project",
+            ),
+        ),
+    ]);
+    rows
+}
+
+pub fn view(has_changes: bool, selected: Choice) -> AnyElement<'static> {
+    element! {
+        View(flex_direction: FlexDirection::Column) {
+            Text(content: "Main Menu", weight: Weight::Bold)
+            View(margin_top: 1) {
+                #(menu::view(&rows(has_changes), selected, Color::Green))
+            }
+        }
+    }
+    .into()
+}

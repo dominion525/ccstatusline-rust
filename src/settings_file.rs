@@ -78,6 +78,22 @@ impl Update {
     }
 }
 
+/// Settings to change, with the defaults filled in.
+#[derive(Debug)]
+pub struct Editable {
+    pub settings: Value,
+    pub problem: Option<Problem>,
+}
+
+/// Why the settings aren't what the file has.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Problem {
+    /// These are the defaults, as the file can't be used for this reason.
+    Unusable(&'static str),
+    /// These are converted from an older format, but the file isn't.
+    NotConverted,
+}
+
 /// The file that ccstatusline uses unless it is told another.
 pub fn default_path(home: &Path) -> PathBuf {
     home.join(".config/ccstatusline/settings.json")
@@ -107,10 +123,7 @@ pub fn path_from_args() -> Result<PathBuf, String> {
 /// once there is a backup. Never changes one that is invalid.
 pub fn load(path: &Path) -> Result<Loaded, Error> {
     if !path.exists() {
-        match replace(path, DEFAULTS) {
-            Ok(()) => eprintln!("Default settings written to {}", path.display()),
-            Err(error) => eprintln!("Failed to write default settings: {error}"),
-        }
+        write_defaults(path);
         return Ok(Loaded::defaults(false));
     }
     match read(path) {
@@ -122,36 +135,145 @@ pub fn load(path: &Path) -> Result<Loaded, Error> {
     }
 }
 
-fn read(path: &Path) -> Result<Loaded, Error> {
-    let original = fs::read(path).map_err(invalid)?;
-    let mut value = json::parse(&String::from_utf8_lossy(&original)).map_err(invalid)?;
-    // Converting the first version drops what isn't valid
-    let is_valid_before = !migrations::is_version_1(&value) || is_valid(&value);
-    let replaced_version = migrations::migrate(&mut value);
-    if !is_valid_before || !is_valid(&value) {
-        return Err(invalid("not in a valid format"));
+/// The same for a program that changes the settings.
+pub fn load_to_edit(path: &Path) -> Editable {
+    if !path.exists() {
+        write_defaults(path);
+        return Editable {
+            settings: default_values(),
+            problem: None,
+        };
     }
+    let ValidFile {
+        original,
+        mut settings,
+        replaced_version,
+    } = match ValidFile::read(path) {
+        Ok(file) => file,
+        Err(rejection) => {
+            return Editable {
+                settings: default_values(),
+                problem: Some(Problem::Unusable(rejection.summary)),
+            };
+        }
+    };
+    let mut problem = None;
+    if let Some(version) = replaced_version {
+        let content = json::stringify_pretty(&settings);
+        if convert(path, version, &original, &content).is_err() {
+            problem = Some(Problem::NotConverted);
+            // Counting it down would save them
+            if let Some(members) = settings.as_object_mut() {
+                members.shift_remove("updatemessage");
+            }
+        }
+    }
+    // Numbers as they are saved, so that 3.0 doesn't count as a change from 3
+    let saved = json::stringify_pretty(&as_saved(&settings));
+    Editable {
+        settings: json::parse(&saved).expect("valid JSON"),
+        problem,
+    }
+}
+
+/// Saves settings from `load_to_edit`, which had that problem.
+pub fn save(path: &Path, settings: &Value, problem: Option<Problem>) -> io::Result<()> {
+    // The file may have changed since: edited, or converted by another program
+    if problem == Some(Problem::NotConverted)
+        && let Some(original) = read_if_exists(path)?
+        && let Ok(mut value) = json::parse(&String::from_utf8_lossy(&original))
+        && let Some(version) = migrations::migrate(&mut value)
+    {
+        back_up(path, &backup_path(path, version), &original)?;
+    }
+    replace(path, &json::stringify_pretty(&as_saved(settings)))
+}
+
+fn read_if_exists(path: &Path) -> io::Result<Option<Vec<u8>>> {
+    match fs::read(path) {
+        Ok(content) => Ok(Some(content)),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+fn write_defaults(path: &Path) {
+    match replace(path, DEFAULTS) {
+        Ok(()) => eprintln!("Default settings written to {}", path.display()),
+        Err(error) => eprintln!("Failed to write default settings: {error}"),
+    }
+}
+
+/// A settings file that the original takes.
+struct ValidFile {
+    original: Vec<u8>,
+    /// In the current format.
+    settings: Value,
+    /// The version of the file, if it is to be replaced with the settings.
+    replaced_version: Option<f64>,
+}
+
+struct Rejection {
+    /// In the words of the original.
+    summary: &'static str,
+    detail: String,
+}
+
+impl ValidFile {
+    fn read(path: &Path) -> Result<Self, Rejection> {
+        let reject = |summary, detail| Rejection { summary, detail };
+        let original = fs::read(path)
+            .map_err(|error| reject("settings.json could not be read", error.to_string()))?;
+        let mut settings = json::parse(&String::from_utf8_lossy(&original))
+            .map_err(|error| reject("settings.json is not valid JSON", error.to_string()))?;
+        // Converting the first version drops what isn't valid
+        let is_valid_before = !migrations::is_version_1(&settings) || is_valid(&settings);
+        let replaced_version = migrations::migrate(&mut settings);
+        if !is_valid_before || !is_valid(&settings) {
+            return Err(reject(
+                "settings.json is not in a valid format",
+                "not in a valid format".into(),
+            ));
+        }
+        Ok(ValidFile {
+            original,
+            settings,
+            replaced_version,
+        })
+    }
+}
+
+/// Replaces a file of an older format, once there is a backup.
+fn convert(path: &Path, version: f64, original: &[u8], content: &str) -> io::Result<()> {
+    back_up(path, &backup_path(path, version), original)?;
+    replace(path, content)
+}
+
+fn backup_path(path: &Path, version: f64) -> PathBuf {
+    cache_file::with_suffix(path, &format!(".v{}.bak", json::number(version)))
+}
+
+fn read(path: &Path) -> Result<Loaded, Error> {
+    let ValidFile {
+        original,
+        settings: value,
+        replaced_version,
+    } = ValidFile::read(path).map_err(|rejection| Error::InvalidSettings(rejection.detail))?;
     let content = replaced_version.map(|_| json::stringify_pretty(&value));
     let saved = (content.as_ref()).map_or(original.as_slice(), |content| content.as_bytes());
     let mut update = Update::of(&value, saved);
     let settings = from_valid(value)?;
-    if let (Some(version), Some(content)) = (replaced_version, content) {
-        let backup = cache_file::with_suffix(path, &format!(".v{}.bak", json::number(version)));
-        let replaced = back_up(path, &backup, &original).and_then(|()| replace(path, &content));
-        if replaced.is_err() {
-            // The converted settings are for this render only, so nothing is saved
-            update = None;
-        }
+    if let (Some(version), Some(content)) = (replaced_version, content)
+        && convert(path, version, &original, &content).is_err()
+    {
+        // The converted settings are for this render only, so nothing is saved
+        update = None;
     }
     Ok(Loaded {
         settings,
         is_fallback: false,
         update,
     })
-}
-
-fn invalid(reason: impl ToString) -> Error {
-    Error::InvalidSettings(reason.to_string())
 }
 
 fn default_values() -> Value {
@@ -552,6 +674,73 @@ mod tests {
         assert!(load(&path).unwrap().is_fallback);
         assert_eq!(fs::read_to_string(&path).unwrap(), content);
         assert_eq!(names(&directory), ["settings.json"]);
+    }
+
+    #[test]
+    fn edits_with_the_defaults_filled_in() {
+        let directory = TempDir::new();
+        let path = directory.join("settings.json");
+        let new = load_to_edit(&path);
+        assert_eq!((new.settings, new.problem), (default_values(), None));
+        assert_eq!(fs::read_to_string(&path).unwrap(), DEFAULTS);
+
+        fs::write(&path, OLD).unwrap();
+        let mut old = load_to_edit(&path);
+        assert_eq!(old.problem, None);
+        assert_eq!(old.settings["lines"][0][0]["metadata"]["hide"], "no-git");
+        assert_eq!(old.settings["powerline"]["enabled"], false);
+        assert_eq!(old.settings.get("x"), None);
+        let backup = fs::read_to_string(directory.join("settings.json.v3.bak"));
+        assert_eq!(backup.unwrap(), OLD);
+
+        old.settings["colorLevel"] = 1.into();
+        save(&path, &old.settings, old.problem).unwrap();
+        assert_eq!(load_to_edit(&path).settings, old.settings);
+    }
+
+    #[test]
+    fn says_why_it_edits_the_defaults() {
+        let directory = TempDir::new();
+        let path = directory.join("settings.json");
+        for (content, reason) in [
+            ("{", "settings.json is not valid JSON"),
+            ("[]", "settings.json is not in a valid format"),
+        ] {
+            fs::write(&path, content).unwrap();
+            let edited = load_to_edit(&path);
+            assert_eq!(edited.settings, default_values());
+            assert_eq!(edited.problem, Some(Problem::Unusable(reason)));
+            assert_eq!(fs::read_to_string(&path).unwrap(), content);
+        }
+        let unreadable = Problem::Unusable("settings.json could not be read");
+        assert_eq!(load_to_edit(&directory).problem, Some(unreadable));
+    }
+
+    #[test]
+    fn saves_over_an_older_file_only_with_a_backup() {
+        let directory = TempDir::new();
+        let path = directory.join("settings.json");
+        let content = OLD.replace(
+            "3,",
+            r#"3,"updatemessage":{"message":"new","remaining":2},"#,
+        );
+        fs::write(&path, &content).unwrap();
+        let backup = directory.join("settings.json.v3.bak");
+        fs::create_dir(&backup).unwrap();
+        let edited = load_to_edit(&path);
+        assert_eq!(edited.problem, Some(Problem::NotConverted));
+        assert_eq!(edited.settings.get("updatemessage"), None);
+        assert!(save(&path, &edited.settings, edited.problem).is_err());
+        assert_eq!(fs::read_to_string(&path).unwrap(), content);
+
+        fs::remove_dir(&backup).unwrap();
+        save(&path, &edited.settings, edited.problem).unwrap();
+        assert_eq!(fs::read_to_string(&backup).unwrap(), content);
+        assert_eq!(load_to_edit(&path).settings, edited.settings);
+        // By now another program can have converted it
+        fs::write(&backup, "kept").unwrap();
+        save(&path, &edited.settings, edited.problem).unwrap();
+        assert_eq!(fs::read_to_string(&backup).unwrap(), "kept");
     }
 
     fn update_of(update: Value) -> Option<Update> {

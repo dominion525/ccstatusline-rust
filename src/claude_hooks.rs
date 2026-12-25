@@ -17,9 +17,18 @@ const TAG: &str = "ccstatusline-managed";
 const SKILLS_HOOKS: [(&str, Option<&str>); 2] =
     [("PreToolUse", Some("Skill")), ("UserPromptSubmit", None)];
 
+#[derive(Debug, PartialEq)]
+pub enum Synced {
+    UpToDate,
+    /// Widgets need hooks, but this status line command may be another tool.
+    LeftOut {
+        status_command: String,
+    },
+}
+
 /// Points our hooks at the status line command, for the widgets that need them.
 /// Leaves settings that aren't as Claude Code has them alone.
-pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Option<()> {
+pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Option<Synced> {
     let path = config_dir(system)?.join("settings.json");
     let original = match path.exists() {
         true => Some(node::read_text(&path)?),
@@ -40,6 +49,12 @@ pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Opti
         None | Some(Value::Null) => "",
         Some(command) => command.as_str()?,
     };
+    let mut synced = Synced::UpToDate;
+    let mut lines = settings["lines"].as_array()?.iter();
+    let has_skills = lines.any(|line| {
+        let mut items = line.as_array().into_iter().flatten();
+        items.any(|item| item["type"] == "skills")
+    });
     // Another tool's command would run on each event, and could add to the prompt
     if command.contains("ccstatusline") {
         let current = std::env::current_dir().ok()?;
@@ -49,11 +64,6 @@ pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Opti
         if fs::canonicalize(&used).unwrap_or(used) != fs::canonicalize(&saved).unwrap_or(saved) {
             return None;
         }
-        let mut lines = settings["lines"].as_array()?.iter();
-        let has_skills = lines.any(|line| {
-            let mut items = line.as_array().into_iter().flatten();
-            items.any(|item| item["type"] == "skills")
-        });
         for (event, matcher) in SKILLS_HOOKS.iter().filter(|_| has_skills) {
             let mut hook = json!({
                 "_tag": TAG,
@@ -68,6 +78,10 @@ pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Opti
             }
             entries.as_array_mut()?.push(hook);
         }
+    } else if has_skills && !command.is_empty() {
+        synced = Synced::LeftOut {
+            status_command: command.to_owned(),
+        };
     }
 
     if hooks.is_empty() {
@@ -75,7 +89,8 @@ pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Opti
     } else {
         members.insert("hooks".into(), hooks.into());
     }
-    save(&path, original.as_deref(), &claude).ok()
+    save(&path, original.as_deref(), &claude).ok()?;
+    Some(synced)
 }
 
 fn save(path: &Path, original: Option<&str>, settings: &Value) -> io::Result<()> {
@@ -273,7 +288,8 @@ mod tests {
 
         let skills = json!({"lines": [[], [{"type": "skills"}]]});
         for name in ["target.json", "other.json", "alias.json"] {
-            assert_eq!(sync(&skills, &directory.join(name), &system), Some(()));
+            let synced = sync(&skills, &directory.join(name), &system);
+            assert_eq!(synced, Some(Synced::UpToDate));
             let saved: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
             assert_eq!(saved["hooks"]["PreToolUse"].as_array().unwrap().len(), 1);
             assert_eq!(
@@ -288,11 +304,32 @@ mod tests {
         let before = fs::read_to_string(&path).unwrap();
         assert_eq!(sync(&skills, &directory.join("else.json"), &system), None);
         assert_eq!(fs::read_to_string(&path).unwrap(), before);
-        assert_eq!(sync(&json!({"lines": [[]]}), &target, &system), Some(()));
+        let synced = sync(&json!({"lines": [[]]}), &target, &system);
+        assert_eq!(synced, Some(Synced::UpToDate));
         let saved = fs::read_to_string(&path).unwrap();
         assert_eq!(
             serde_json::from_str::<Value>(&saved).unwrap().to_string(),
             content
         );
+    }
+
+    #[test]
+    fn names_a_command_that_may_be_another_tool() {
+        let directory = TempDir::new();
+        let mut system = FakeSystem::new([]);
+        system.set_env("CLAUDE_CONFIG_DIR", directory.to_str().unwrap());
+        let sync_with = |claude: Value, kind: &str| {
+            fs::write(directory.join("settings.json"), claude.to_string()).unwrap();
+            let settings = json!({"lines": [[{"type": kind}]]});
+            sync(&settings, &directory.join("ours.json"), &system)
+        };
+        let other = || json!({"statusLine": {"command": "~/line.sh"}});
+        let status_command = "~/line.sh".to_owned();
+        assert_eq!(
+            sync_with(other(), "skills"),
+            Some(Synced::LeftOut { status_command })
+        );
+        assert_eq!(sync_with(other(), "model"), Some(Synced::UpToDate));
+        assert_eq!(sync_with(json!({}), "skills"), Some(Synced::UpToDate));
     }
 }

@@ -2,7 +2,7 @@
 
 mod blocks;
 mod cache_file;
-mod claude_hooks;
+pub mod claude_hooks;
 pub mod claude_settings;
 pub mod color;
 pub mod context;
