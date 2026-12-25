@@ -4,13 +4,16 @@ mod app;
 mod catalog;
 mod dialog;
 mod editor;
+mod hide_list;
 mod items;
 mod lines;
 mod main_menu;
 mod menu;
+mod metadata;
 mod picker;
 mod styled_line;
 mod terminal_options;
+mod widget_options;
 
 use std::io::IsTerminal;
 use std::process::ExitCode;

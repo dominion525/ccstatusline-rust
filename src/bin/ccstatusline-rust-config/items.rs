@@ -7,8 +7,11 @@ use serde_json::{Map, Value, json};
 
 use crate::catalog;
 use crate::dialog;
+use crate::hide_list::{self, HideList};
 use crate::menu;
+use crate::metadata;
 use crate::picker::{Outcome, Picker, Purpose};
+use crate::widget_options::{self, Effect};
 
 /// What Space goes through for a separator.
 const SEPARATORS: [&str; 4] = ["|", "-", ",", " "];
@@ -52,6 +55,7 @@ enum Mode {
         /// what the preview showed.
         new_item: Value,
     },
+    Hiding(HideList),
 }
 
 impl ItemList {
@@ -92,6 +96,14 @@ impl ItemList {
                 Outcome::Picked(kind) => {
                     let items = items_mut(settings, self.line);
                     self.selected = place(items, picker.purpose, self.selected, kind, new_item);
+                    self.mode = Mode::Choosing;
+                }
+            },
+            Mode::Hiding(list) => match list.press(code) {
+                hide_list::Outcome::Open => {}
+                hide_list::Outcome::Cancelled => self.mode = Mode::Choosing,
+                hide_list::Outcome::Chosen => {
+                    list.apply(&mut items_mut(settings, self.line)[self.selected]);
                     self.mode = Mode::Choosing;
                 }
             },
@@ -162,6 +174,15 @@ impl ItemList {
                     item.insert("excludeFromAutoAlign".into(), true.into());
                 }
             }
+            KeyCode::Char(c) => {
+                let item = &mut items[selected];
+                let keys = widget_options::keys(item).into_iter();
+                match keys.filter(|key| key.key == c).map(|key| key.effect).next() {
+                    Some(Effect::Change(change)) => change(item),
+                    Some(Effect::ChooseHidden) => self.mode = Mode::Hiding(HideList::new(item)),
+                    None => {}
+                }
+            }
             _ => {}
         }
         true
@@ -197,6 +218,9 @@ impl ItemList {
     pub fn view(&self, settings: &Value, columns: usize, rows: usize) -> AnyElement<'static> {
         if let Mode::Clearing { is_yes } = self.mode {
             return self.view_clearing(is_yes);
+        }
+        if let Mode::Hiding(list) = &self.mode {
+            return list.view();
         }
         let line = self.line + 1;
         let mut title =
@@ -243,8 +267,14 @@ impl ItemList {
         } else {
             Options::of(settings, self.line, self.selected).help(!items.is_empty())
         };
+        let keys = match items.get(self.selected) {
+            Some(item) if !is_moving => widget_options::keys(item),
+            _ => vec![],
+        };
+        let keys: Vec<_> = keys.iter().map(|key| key.label).collect();
         let mut view: Vec<AnyElement> = vec![
             element!(Text(content: help, weight: Weight::Light)).into(),
+            element!(Text(content: format!("{} ", keys.join(", ")), weight: Weight::Light)).into(),
             element!(Text(content: " ")).into(),
         ];
         let Some(current) = items.get(self.selected) else {
@@ -264,11 +294,11 @@ impl ItemList {
                     let text = if text == " " { "(space)" } else { text };
                     format!("Separator {text}")
                 }
-                Some(entry) => entry.name.clone(),
+                Some(_) => widget_options::name(item),
                 None => format!("Unknown: {}", kind(item)),
             };
             let options = Options::of(settings, self.line, index);
-            let mut states = String::new();
+            let mut states = widget_options::states(item);
             if options.has_raw_value && item["rawValue"] == true {
                 states += " (raw value)";
             }
@@ -413,17 +443,7 @@ fn place(
         if self::kind(item) != kind {
             item["type"] = kind.into();
             // It names what the old widget shows
-            if let Some(metadata) = item["metadata"].as_object_mut() {
-                metadata.shift_remove("label");
-            }
-            let is_empty = |metadata: &Value| {
-                metadata.is_null() || metadata.as_object().is_some_and(Map::is_empty)
-            };
-            if let Some(item) = item.as_object_mut()
-                && item.get("metadata").is_some_and(is_empty)
-            {
-                item.shift_remove("metadata");
-            }
+            metadata::remove(item, &["label"]);
         }
         return selected;
     }
@@ -717,6 +737,25 @@ mod tests {
             let color = new_background(&settings, 0, 1).unwrap();
             assert!(!["bgRed", "bgBlue"].contains(&color));
         }
+    }
+
+    #[test]
+    fn sets_what_the_widget_has() {
+        let mut test = Test::new(json!([{"id": "1", "type": "tokens-input"}]));
+        assert!(test.view().contains("\n(.) precision, (h)ide…\n"));
+        test.press(&[letter('.'), letter('h')]);
+        assert!(test.view().contains("[ ] when token count is zero"));
+        test.press(&[letter(' '), ESC]);
+        assert!(test.view().contains("1. Tokens Input (compact)\n"));
+        test.press(&[letter('h'), letter(' '), ENTER]);
+        assert!(
+            test.view()
+                .contains("1. Tokens Input (compact) (hide: zero)\n")
+        );
+        // Not a key of this one
+        let before = test.items().clone();
+        test.press(&[letter('l')]);
+        assert_eq!(*test.items(), before);
     }
 
     #[test]

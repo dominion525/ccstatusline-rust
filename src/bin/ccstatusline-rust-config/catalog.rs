@@ -19,6 +19,21 @@ pub struct Entry {
     /// The place among the entries that match a search equally well.
     rank: usize,
     pub supports_raw_value: bool,
+    pub supports_number_format: bool,
+    /// Whether there is a label before its value by default.
+    pub has_label: bool,
+    pub hideable: Vec<Hideable>,
+}
+
+/// A state in which the widget can be hidden.
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Hideable {
+    pub key: String,
+    pub label: String,
+    /// Whether it is hidden in it when the item doesn't say.
+    #[serde(default)]
+    pub default_enabled: bool,
 }
 
 pub fn entries() -> &'static [Entry] {

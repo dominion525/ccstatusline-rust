@@ -22,7 +22,10 @@ const entries = catalog.map(entry => ({
     category: entry.category,
     description: entry.description,
     rank: sorted.indexOf(entry),
-    supportsRawValue: getWidget(entry.type)?.supportsRawValue() ?? false
+    supportsRawValue: getWidget(entry.type)?.supportsRawValue() ?? false,
+    supportsNumberFormat: getWidget(entry.type)?.supportsNumberFormat?.() ?? false,
+    hasLabel: getWidget(entry.type)?.getLabelPrefix?.({ id: '1', type: entry.type }) !== undefined,
+    hideable: getWidget(entry.type)?.getHideableStates?.() ?? []
 }));
 
 const letters = [...'abcdefghijklmnopqrstuvwxyz'];
