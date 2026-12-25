@@ -11,15 +11,20 @@ use serde_json::{Value, json};
 use crate::context::Context;
 use crate::http::{Request, Response};
 use crate::service_status::ServiceStatus;
+use crate::session_forecast::Forecast;
 use crate::settings::{Settings, WidgetItem};
 use crate::status::StatusJson;
 use crate::system::{Invocation, RunError, System};
 use crate::transcript::{Compactions, TokenMetrics, TokenTotals, Transcript};
+use crate::usage::{ExtraUsage, Limit, Limits, SESSION_MS, Usage, WEEK_MS, Window};
 use crate::visible_lines;
-use crate::widgets::Widget;
+use crate::widgets::{Widget, is_flag_enabled, usage_bar};
 
 /// 2026-03-12T04:00:00Z, in milliseconds since the Unix epoch.
 const NOW_MS: f64 = 1_773_288_000_000.0;
+
+const MINUTE_MS: f64 = 60_000.0;
+const HOUR_MS: f64 = 60.0 * MINUTE_MS;
 
 /// The configured lines that have visible text, in a terminal that wide. Runs
 /// no program, sends no request and reads nothing of the user's.
@@ -31,10 +36,11 @@ pub fn lines(settings: &Settings, columns: usize) -> Vec<String> {
 }
 
 /// The widget's text in its sample session. The states in which it hides don't
-/// count there, so that it can be seen.
+/// count there, so that it can be seen, nor do the weekends of the month.
 pub fn widget_text(widget: &dyn Widget, item: &WidgetItem, context: &Context) -> Option<String> {
     let mut item = item.clone();
     item.metadata.remove("hide");
+    item.metadata.remove("weekdaysOnly");
     let status = sample_status(&item.kind);
     let mut context = Context::preview(
         &status,
@@ -43,6 +49,7 @@ pub fn widget_text(widget: &dyn Widget, item: &WidgetItem, context: &Context) ->
         sample_transcript(&item.kind),
         context.terminal_columns(),
     );
+    context.usage = Some(sample_usage(&item));
     context.account_email = Some("you@example.com".into());
     context.service_status = Some(ServiceStatus::sample(NOW_MS));
     widget.preview(&item, &context)
@@ -99,6 +106,9 @@ fn sample_status(kind: &str) -> StatusJson {
         },
         "context_window": context_window,
         "prompt_cache": prompt_cache,
+        "rate_limits": {
+            "spend_limit": {"used_percentage": 40, "used_usd": 314.12, "limit_usd": 500},
+        },
         "worktree": {
             "name": "my-feature",
             "branch": "wt-my-feature",
@@ -106,6 +116,53 @@ fn sample_status(kind: &str) -> StatusJson {
         },
     });
     StatusJson::parse(&status.to_string()).expect("a valid sample")
+}
+
+fn sample_usage(item: &WidgetItem) -> Usage {
+    let shows_bar = usage_bar::is_shown(item);
+    let limit = |used_percent, left_ms| Limit {
+        used_percent: Some(used_percent),
+        resets_at_ms: Some(NOW_MS + left_ms),
+    };
+    // Halfway, where the cursor is
+    let mut limits = Limits::from_fn(|window| match window {
+        Window::Session => limit(20.0, SESSION_MS / 2.0),
+        Window::Weekly => limit(12.0, WEEK_MS / 2.0),
+        Window::Sonnet => limit(8.0, WEEK_MS / 2.0),
+        Window::Opus | Window::Fable => limit(4.0, WEEK_MS / 2.0),
+    });
+    match item.kind.as_str() {
+        "block-timer" if shows_bar => limits.session = limit(20.0, 0.261 * SESSION_MS),
+        "block-timer" => limits.session = limit(20.0, 75.0 * MINUTE_MS),
+        "reset-timer" => limits.session = limit(20.0, 4.5 * HOUR_MS),
+        "weekly-reset-timer" if shows_bar => limits.weekly = limit(12.0, 0.9 * WEEK_MS),
+        // 2026-03-15T08:30:00Z
+        "weekly-reset-timer" if is_flag_enabled(item, "absolute") => {
+            limits.weekly = limit(12.0, 76.5 * HOUR_MS);
+        }
+        "weekly-reset-timer" => limits.weekly = limit(12.0, 36.5 * HOUR_MS),
+        // The other half takes as long as the first
+        "weekly-limit-timer" => limits.weekly = limit(50.0, WEEK_MS - 37.0 * HOUR_MS),
+        "fable-weekly-limit-timer" => limits.fable = limit(50.0, WEEK_MS - 52.0 * HOUR_MS),
+        _ => {}
+    }
+    limits.extra = ExtraUsage {
+        is_enabled: Some(true),
+        limit_cents: Some(400_000.0),
+        used_cents: Some(10_600.0),
+        utilization: Some(2.6),
+        currency: None,
+    };
+    Usage {
+        limits,
+        forecast: Some(Forecast {
+            current_percent: 20.0,
+            projected_percent: 100.0,
+            limit_in_ms: Some(73.0 * MINUTE_MS),
+        }),
+        spent_today_cents: Some(4610.0),
+        ..Usage::default()
+    }
 }
 
 fn sample_transcript(kind: &str) -> Transcript {
@@ -185,18 +242,7 @@ mod tests {
 
     /// Whether the original's sample is still to be ported.
     fn is_pending(kind: &str) -> bool {
-        let of_usage = [
-            "block-",
-            "extra-usage-",
-            "fable-",
-            "reset-timer",
-            "session-usage",
-            "spend-",
-            "weekly-",
-        ];
-        let of_repository = ["git-", "jj-"];
-        let mut starts = of_usage.iter().chain(&of_repository);
-        starts.any(|start| kind.starts_with(start))
+        kind.starts_with("git-") || kind.starts_with("jj-")
     }
 
     /// The samples are from scripts/record_previews.ts.
@@ -224,7 +270,7 @@ mod tests {
                 differences.push(format!("{item}: {text:?}, not {expected:?}"));
             }
         }
-        assert!(compared > 1000, "{compared}");
+        assert!(compared > 2000, "{compared}");
         assert!(differences.is_empty(), "{}", differences.join("\n"));
     }
 

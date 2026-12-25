@@ -38,7 +38,7 @@ pub mod speed;
 mod spend_limit;
 mod thinking_effort;
 mod token_count;
-mod usage_bar;
+pub mod usage_bar;
 mod usage_percent;
 mod usage_time;
 mod version;
