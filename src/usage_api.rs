@@ -28,6 +28,7 @@ pub enum Reply {
 
 pub fn ask(system: &dyn System, url: &str, access_token: &str) -> Reply {
     let proxy = http::proxy_url(system, HOST);
+    let extra_certificates = http::extra_certificates(system);
     let response = system.http_get(&Request {
         url,
         headers: &[
@@ -35,6 +36,7 @@ pub fn ask(system: &dyn System, url: &str, access_token: &str) -> Reply {
             ("anthropic-beta", "oauth-2025-04-20"),
         ],
         proxy: proxy.as_deref(),
+        extra_certificates: extra_certificates.as_deref(),
         timeout: TIMEOUT,
     });
     match response {

@@ -1,10 +1,12 @@
 //! HTTPS requests, made as the original makes them.
 
+use std::fs;
 use std::time::Duration;
 
 use ureq::Agent;
 use ureq::Proxy;
 use ureq::config::AutoHeaderValue;
+use ureq::tls::{Certificate, PemItem, RootCerts, TlsConfig, parse_pem};
 use url::Url;
 
 use crate::js;
@@ -15,6 +17,8 @@ pub struct Request<'a> {
     pub headers: &'a [(&'a str, &'a str)],
     /// The URL of the proxy to go through.
     pub proxy: Option<&'a str>,
+    /// A file of certificates to trust besides Mozilla's.
+    pub extra_certificates: Option<&'a str>,
     /// For everything from the name lookup to the end of the body.
     pub timeout: Duration,
 }
@@ -37,6 +41,11 @@ pub fn get(request: &Request) -> Option<Response> {
         // Set even without one, as ureq otherwise takes one from variables the
         // original doesn't read
         .proxy(proxy)
+        .tls_config(
+            TlsConfig::builder()
+                .root_certs(trusted_roots(request.extra_certificates))
+                .build(),
+        )
         .timeout_global(Some(request.timeout))
         .http_status_as_error(false)
         .max_redirects(0)
@@ -58,6 +67,35 @@ pub fn get(request: &Request) -> Option<Response> {
         retry_after,
         body: String::from_utf8_lossy(&body).into_owned(),
     })
+}
+
+/// Mozilla's certificates and the file's. One that can't be read adds none, as
+/// in Node.
+fn trusted_roots(extra: Option<&str>) -> RootCerts {
+    let extra: Vec<_> = extra
+        .and_then(|path| fs::read(path).ok())
+        .map(|pem| parse_pem(&pem).filter_map(certificate).collect())
+        .unwrap_or_default();
+    if extra.is_empty() {
+        return RootCerts::WebPki;
+    }
+    let mozilla = webpki_root_certs::TLS_SERVER_ROOT_CERTS.iter();
+    mozilla
+        .map(|certificate| Certificate::from_der(certificate))
+        .chain(extra)
+        .into()
+}
+
+fn certificate(item: Result<PemItem<'static>, ureq::Error>) -> Option<Certificate<'static>> {
+    match item {
+        Ok(PemItem::Certificate(certificate)) => Some(certificate),
+        _ => None,
+    }
+}
+
+/// The file of extra certificates that Node, and so the original, trusts.
+pub fn extra_certificates(system: &dyn System) -> Option<String> {
+    system.env("NODE_EXTRA_CA_CERTS")
 }
 
 /// The proxy the environment names for requests to the host.
@@ -112,7 +150,7 @@ mod tests {
     use std::time::Instant;
 
     use super::*;
-    use crate::test_support::FakeSystem;
+    use crate::test_support::{FakeSystem, TempDir};
 
     fn proxy(variables: &[(&'static str, &str)]) -> Option<String> {
         let mut system = FakeSystem::new([]);
@@ -150,6 +188,7 @@ mod tests {
             url,
             headers: &[("Authorization", "Bearer token")],
             proxy,
+            extra_certificates: None,
             timeout: Duration::from_secs(10),
         }
     }
@@ -228,6 +267,26 @@ mod tests {
             assert!(started.elapsed() < Duration::from_secs(5));
             server.join().unwrap();
         }
+    }
+
+    #[test]
+    fn trusts_the_certificates_of_a_file_besides_mozillas() {
+        let directory = TempDir::new();
+        let path = directory.join("extra.pem");
+        let roots = || trusted_roots(path.to_str());
+        assert!(matches!(roots(), RootCerts::WebPki));
+        fs::write(&path, "none").unwrap();
+        assert!(matches!(roots(), RootCerts::WebPki));
+
+        let pem = "-----BEGIN CERTIFICATE-----\nAQID\n-----END CERTIFICATE-----\n";
+        fs::write(&path, format!("a comment\n{pem}{pem}")).unwrap();
+        let RootCerts::Specific(roots) = roots() else {
+            panic!("only Mozilla's");
+        };
+        let mozilla = webpki_root_certs::TLS_SERVER_ROOT_CERTS;
+        assert_eq!(roots.len(), mozilla.len() + 2);
+        assert_eq!(roots[0].der(), mozilla[0].as_ref());
+        assert_eq!(roots.last().unwrap().der(), [1, 2, 3]);
     }
 
     #[test]

@@ -12,8 +12,10 @@ memchr = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
 sha2 = "0.11"
+unicode-normalization = "0.1"
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 url = "2"
+webpki-root-certs = "1"
 
 [profile.release]
 lto = true

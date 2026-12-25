@@ -3,6 +3,7 @@
 use std::path::Path;
 
 use serde_json::Value;
+use unicode_normalization::UnicodeNormalization;
 
 use crate::Error;
 use crate::claude_settings::config_dir;
@@ -35,7 +36,7 @@ impl Store {
         let config_dir = config_dir(system).ok_or(Error::UnsupportedConfigDir)?;
         Ok(Store {
             config_dir: config_dir.to_string_lossy().into_owned(),
-            profile_service: profile_service(system)?,
+            profile_service: profile_service(system),
         })
     }
 
@@ -85,31 +86,16 @@ impl Store {
 
 /// Claude Code names the service after the variable's value as it stands, in
 /// Unicode's composed form (NFC).
-fn profile_service(system: &dyn System) -> Result<Option<String>, Error> {
+fn profile_service(system: &dyn System) -> Option<String> {
     let directory = system
         .env("CLAUDE_SECURESTORAGE_CONFIG_DIR")
         .or_else(|| system.env("CLAUDE_CONFIG_DIR"))
         .unwrap_or_default();
     if directory.is_empty() {
-        return Ok(None);
+        return None;
     }
-    // Elsewhere, the name only tells one profile from another
-    if system.is_macos() && !directory.chars().all(is_surely_composed) {
-        return Err(Error::UnsupportedConfigDir);
-    }
-    let suffix = node::sha256_hex(&directory, 8);
-    Ok(Some(format!("{KEYCHAIN_SERVICE}-{suffix}")))
-}
-
-/// Whether text of such characters is in NFC already. The ranges have all of
-/// Latin, kana without combining marks, common kanji and Hangul syllables.
-fn is_surely_composed(c: char) -> bool {
-    matches!(c,
-        '\0'..='\u{2ff}'
-        | '\u{3040}'..='\u{3098}'
-        | '\u{309b}'..='\u{30ff}'
-        | '\u{4e00}'..='\u{9fff}'
-        | '\u{ac00}'..='\u{d7a3}')
+    let suffix = node::sha256_hex(&directory.nfc().collect::<String>(), 8);
+    Some(format!("{KEYCHAIN_SERVICE}-{suffix}"))
 }
 
 fn read_service(
@@ -455,9 +441,9 @@ mod tests {
             }
             profile_service(&system)
         };
-        let named = |suffix: &str| Ok(Some(format!("Claude Code-credentials-{suffix}")));
-        assert_eq!(service(&[]), Ok(None));
-        assert_eq!(service(&[("CLAUDE_CONFIG_DIR", "")]), Ok(None));
+        let named = |suffix: &str| Some(format!("Claude Code-credentials-{suffix}"));
+        assert_eq!(service(&[]), None);
+        assert_eq!(service(&[("CLAUDE_CONFIG_DIR", "")]), None);
         assert_eq!(
             service(&[("CLAUDE_CONFIG_DIR", "/fake/claude")]),
             named("453595d3")
@@ -474,21 +460,18 @@ mod tests {
                 ("CLAUDE_SECURESTORAGE_CONFIG_DIR", ""),
                 ("CLAUDE_CONFIG_DIR", "/x")
             ]),
-            Ok(None)
+            None
         );
         assert_eq!(
             service(&[("CLAUDE_CONFIG_DIR", "/設定/ガ")]),
             named("036670bb")
         );
-        // Decomposed, which the original composes
+        // Decomposed
         assert_eq!(
             service(&[("CLAUDE_CONFIG_DIR", "/カ\u{3099}")]),
-            Err(Error::UnsupportedConfigDir)
+            named("451c1812")
         );
-        // There is no keychain to ask
-        let mut elsewhere = FakeSystem::new([]);
-        elsewhere.set_env("CLAUDE_CONFIG_DIR", "/カ\u{3099}");
-        assert!(profile_service(&elsewhere).is_ok());
+        assert_eq!(service(&[("CLAUDE_CONFIG_DIR", "/🎉")]), named("b1470d63"));
     }
 
     #[test]

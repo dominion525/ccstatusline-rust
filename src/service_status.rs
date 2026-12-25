@@ -9,7 +9,7 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use crate::http::{Request, proxy_url};
+use crate::http::{Request, extra_certificates, proxy_url};
 use crate::system::System;
 use crate::{cache_file, js, json, node};
 
@@ -187,10 +187,12 @@ impl<'a> Lookup<'a> {
 
     fn fetch(&self) -> Option<ServiceStatus> {
         let proxy = proxy_url(self.system, HOST);
+        let extra_certificates = extra_certificates(self.system);
         let request = |url| Request {
             url,
             headers: &[],
             proxy: proxy.as_deref(),
+            extra_certificates: extra_certificates.as_deref(),
             timeout: TIMEOUT,
         };
         let mut requests = vec![request(STATUS_URL)];

@@ -41,6 +41,9 @@ pub struct StatusJson {
     pub prompt_cache: Option<PromptCache>,
     #[serde(default, deserialize_with = "nullable_object")]
     effort: Option<Effort>,
+    // Not used, but the original rejects a wrong type
+    #[serde(default, deserialize_with = "non_null", rename = "hook_event_name")]
+    _hook_event_name: Option<String>,
     /// As it arrived.
     #[serde(skip)]
     source: String,
