@@ -17,11 +17,26 @@ impl Widget for GitRootDir {
         let Some(root) = root.flatten() else {
             return (!is_hidden(item, "no-git")).then(|| "no git".to_owned());
         };
-        let name = apply_max_width(item, last_name(&root));
-        Some(match editor(item) {
-            Some(editor) => hyperlink::render(&hyperlink::editor_url(editor, &root), &name),
-            None => name,
-        })
+        Some(text(item, &root, last_name(&root)))
+    }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        let is_cut = item.max_width.is_some_and(|columns| columns > 0.0);
+        let name = if is_cut {
+            "my-long-repository-name"
+        } else {
+            "my-repo"
+        };
+        // The original's link doesn't follow the name
+        Some(text(item, "/Users/example/my-repo", name))
+    }
+}
+
+fn text(item: &WidgetItem, root: &str, name: &str) -> String {
+    let name = apply_max_width(item, name);
+    match editor(item) {
+        Some(editor) => hyperlink::render(&hyperlink::editor_url(editor, root), &name),
+        None => name,
     }
 }
 

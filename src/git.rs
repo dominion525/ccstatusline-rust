@@ -39,6 +39,10 @@ const CACHE_VERSION: u8 = 1;
 /// How long a failure is kept where entries have no end. It can be over by then.
 const FAILURE_TTL_MS: f64 = 5000.0;
 
+/// What the conflicts are cached under. Their paths may not be UTF-8, so the
+/// original keeps each byte as the character with its number, under a name of its own.
+pub const CONFLICTS_KEY: &str = "latin1\0ls-files\0--unmerged\0-z";
+
 /// What the keys of cached remote URLs start with.
 const REMOTE_URL_KEY: &str = "remote get-url -- ";
 
@@ -157,6 +161,17 @@ impl<'a> Git<'a> {
         }
     }
 
+    /// With what each command prints, for samples. In no directory, so that nothing
+    /// is read from one or cached.
+    pub fn with_outputs(system: &'a dyn System, outputs: &[(&str, &str)]) -> Self {
+        let git = Git::new(system, None, 0.0);
+        for (command, output) in outputs {
+            let output = Some((*output).to_owned()).filter(|output| !output.is_empty());
+            git.store(command, output, None);
+        }
+        git
+    }
+
     pub fn is_inside_work_tree(&self) -> bool {
         self.run("rev-parse --is-inside-work-tree").as_deref() == Some("true")
     }
@@ -240,12 +255,9 @@ impl<'a> Git<'a> {
 
     /// How many files have conflicts. `None` when git fails.
     pub fn conflict_count(&self) -> Option<usize> {
-        // One entry for each version of a file, `<mode> <object> <stage>\t<path>`.
-        // Paths may not be UTF-8, so the original keeps each byte as the character
-        // with its number, under a name of its own in the cache.
+        // One entry for each version of a file, `<mode> <object> <stage>\t<path>`
         let command = ["ls-files", "--unmerged", "-z"];
-        let key = format!("latin1\0{}", command.join("\0"));
-        let output = self.cached_checked(&key, || {
+        let output = self.cached_checked(CONFLICTS_KEY, || {
             Some(
                 self.execute(&command)?
                     .into_iter()

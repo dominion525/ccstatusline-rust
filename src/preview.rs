@@ -9,6 +9,7 @@ use std::path::PathBuf;
 use serde_json::{Value, json};
 
 use crate::context::Context;
+use crate::git::{CONFLICTS_KEY, Git};
 use crate::http::{Request, Response};
 use crate::service_status::ServiceStatus;
 use crate::session_forecast::Forecast;
@@ -39,7 +40,10 @@ pub fn lines(settings: &Settings, columns: usize) -> Vec<String> {
 /// count there, so that it can be seen, nor do the weekends of the month.
 pub fn widget_text(widget: &dyn Widget, item: &WidgetItem, context: &Context) -> Option<String> {
     let mut item = item.clone();
-    item.metadata.remove("hide");
+    // This one hides parts of its text
+    if !matches!(item.kind.as_str(), "git-review" | "git-pr") {
+        item.metadata.remove("hide");
+    }
     item.metadata.remove("weekdaysOnly");
     let status = sample_status(&item.kind);
     let mut context = Context::preview(
@@ -49,6 +53,7 @@ pub fn widget_text(widget: &dyn Widget, item: &WidgetItem, context: &Context) ->
         sample_transcript(&item.kind),
         context.terminal_columns(),
     );
+    context.git = sample_git(&item);
     context.usage = Some(sample_usage(&item));
     context.account_email = Some("you@example.com".into());
     context.service_status = Some(ServiceStatus::sample(NOW_MS));
@@ -165,6 +170,44 @@ fn sample_usage(item: &WidgetItem) -> Usage {
     }
 }
 
+fn sample_git(item: &WidgetItem) -> Git<'static> {
+    let status = match item.kind.as_str() {
+        "git-clean-status" => "",
+        "git-status" => "M  a\0 M b\0",
+        _ => "M  a\0M  b\0M  c\0 M d\0 M e\0?? f\0",
+    };
+    let is_cut = item.max_width.is_some_and(|columns| columns > 0.0);
+    let branch = if is_cut {
+        "refs/heads/feature/long-branch-name"
+    } else {
+        "refs/heads/main"
+    };
+    let upstream = match item.kind.as_str() {
+        "git-upstream-owner" => "https://github.com/upstream-owner/repo.git",
+        _ => "https://github.com/upstream-owner/upstream-repo.git",
+    };
+    let outputs = [
+        ("rev-parse --is-inside-work-tree", "true"),
+        ("rev-parse --git-dir --git-common-dir", ".git\n.git"),
+        ("rev-parse --short HEAD", "a1b2c3d"),
+        ("symbolic-ref HEAD", branch),
+        ("status --porcelain -z", status),
+        (
+            "diff --shortstat",
+            " 1 file changed, 42 insertions(+), 10 deletions(-)",
+        ),
+        ("diff --cached --shortstat", ""),
+        ("rev-list --left-right --count HEAD...@{upstream}", "2\t3"),
+        (CONFLICTS_KEY, "100644 0 1\ta\x00100644 0 1\tb\0"),
+        (
+            "remote get-url -- origin",
+            "https://github.com/owner/repo.git",
+        ),
+        ("remote get-url -- upstream", upstream),
+    ];
+    Git::with_outputs(&NoSystem, &outputs)
+}
+
 fn sample_transcript(kind: &str) -> Transcript {
     let [input, output, cache_read, cache_creation] = match kind {
         "cache-hit-rate" => [0.0, 0.0, 87.0, 13.0],
@@ -240,23 +283,14 @@ mod tests {
         lines.iter().map(|line| strip_sequences(line)).collect()
     }
 
-    /// Whether the original's sample is still to be ported.
-    fn is_pending(kind: &str) -> bool {
-        kind.starts_with("git-") || kind.starts_with("jj-")
-    }
-
     /// The samples are from scripts/record_previews.ts.
     #[test]
     fn shows_what_the_original_does() {
         let cases = include_str!("../tests/fixtures/previews.json");
         let cases: Vec<Value> = serde_json::from_str(cases).unwrap();
-        let mut compared = 0;
         let mut differences = Vec::new();
         for case in &cases {
             let item = &case["item"];
-            if is_pending(item["type"].as_str().unwrap()) {
-                continue;
-            }
             let settings = json!({"version": 4, "lines": [[item]]}).to_string();
             let settings = Settings::parse(&settings).unwrap();
             let status = sample_status("");
@@ -265,12 +299,11 @@ mod tests {
             let text = crate::renderer::widget_texts(&settings.lines[0], &context).remove(0);
             // An empty text shows nothing either
             let expected = case["text"].as_str().filter(|text| !text.is_empty());
-            compared += 1;
             if text.as_deref() != expected {
                 differences.push(format!("{item}: {text:?}, not {expected:?}"));
             }
         }
-        assert!(compared > 2000, "{compared}");
+        assert_eq!(cases.len(), 2824);
         assert!(differences.is_empty(), "{}", differences.join("\n"));
     }
 

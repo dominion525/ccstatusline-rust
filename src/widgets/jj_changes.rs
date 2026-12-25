@@ -3,6 +3,7 @@
 use super::git_changes::GitChanges;
 use super::{Widget, is_hidden};
 use crate::context::Context;
+use crate::git::LineChanges;
 use crate::settings::WidgetItem;
 
 /// Shows them as the widget for git does.
@@ -18,6 +19,14 @@ impl Widget for JjChanges {
             return (!is_hidden(item, "no-jj")).then(|| "(no jj)".to_owned());
         }
         Some(self.0.text(item, &context.jj.line_changes()))
+    }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        let changes = LineChanges {
+            insertions: 42,
+            deletions: 10,
+        };
+        Some(self.0.text(item, &changes))
     }
 }
 

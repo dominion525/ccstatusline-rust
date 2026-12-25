@@ -22,6 +22,17 @@ impl JjWidget {
         }
     }
 
+    fn prefix(&self, item: &WidgetItem) -> Option<String> {
+        self.symbol().map(|symbol| symbol_prefix(item, symbol))
+    }
+
+    fn text(&self, item: &WidgetItem, value: &str) -> String {
+        match self.prefix(item) {
+            Some(prefix) => raw_or_labeled(item, &prefix, value),
+            None => value.to_owned(),
+        }
+    }
+
     /// What to show, or else what to say instead.
     fn value(&self, context: &Context) -> Result<String, &'static str> {
         const NO_JJ: &str = "no jj";
@@ -54,13 +65,22 @@ impl Widget for JjWidget {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        let prefix = self.symbol().map(|symbol| symbol_prefix(item, symbol));
-        match (self.value(context), prefix) {
-            (Ok(value), Some(prefix)) => Some(raw_or_labeled(item, &prefix, &value)),
-            (Ok(value), None) => Some(value),
-            (Err(_), _) if is_hidden(item, "no-jj") => None,
-            (Err(missing), prefix) => Some(prefix.unwrap_or_default() + missing),
+        match self.value(context) {
+            Ok(value) => Some(self.text(item, &value)),
+            Err(_) if is_hidden(item, "no-jj") => None,
+            Err(missing) => Some(self.prefix(item).unwrap_or_default() + missing),
         }
+    }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        let value = match self {
+            JjWidget::Bookmarks => "main",
+            JjWidget::Description => "(no description)",
+            JjWidget::Revision => "kkmpptxz",
+            JjWidget::RootDir => "my-repo",
+            JjWidget::Workspace => "default",
+        };
+        Some(self.text(item, value))
     }
 }
 

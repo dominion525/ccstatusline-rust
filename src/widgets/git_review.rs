@@ -33,6 +33,10 @@ impl Widget for GitReview {
             }
         }
     }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        Some(describe(item, &Review::sample()))
+    }
 }
 
 fn noun(is_on_gitlab: bool) -> &'static str {
