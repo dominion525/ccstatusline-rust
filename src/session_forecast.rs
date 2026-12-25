@@ -169,16 +169,23 @@ impl History {
     ) -> Vec<Reading> {
         let add = || self.add(self.read(), profile, resets_at_ms, percent, &seen_at_ms);
         let (_, readings, has_changed) = add();
-        if !has_changed || !self.lock() {
+        if !has_changed {
             return readings;
         }
-        // Another render may have written it meanwhile
-        let (profiles, readings, has_changed) = add();
-        if has_changed {
-            self.write(&profiles);
+        if let Some(directory) = self.path.parent() {
+            let _ = fs::create_dir_all(directory);
         }
-        let _ = fs::remove_file(self.lock_path());
-        readings
+        // One from the future is from a clock that has since moved back
+        let is_stale = |age_ms: f64| age_ms.abs() >= STALE_LOCK_MS;
+        let updated = cache_file::update_where(&self.path, self.now_ms, is_stale, || {
+            // Another render may have written it meanwhile
+            let (profiles, readings, has_changed) = add();
+            if has_changed {
+                self.write(&profiles);
+            }
+            readings
+        });
+        updated.unwrap_or(readings)
     }
 
     fn add(
@@ -274,25 +281,6 @@ impl History {
             .collect();
         let history = json!({ "version": VERSION, "profiles": profiles });
         cache_file::replace(&self.path, &history.to_string(), self.now_ms);
-    }
-
-    /// Unless another render holds the lock.
-    fn lock(&self) -> bool {
-        let path = self.lock_path();
-        let create = || fs::File::create_new(&path).is_ok();
-        if let Some(directory) = self.path.parent() {
-            let _ = fs::create_dir_all(directory);
-        }
-        if create() {
-            return true;
-        }
-        let is_stale =
-            node::mtime_ms(&path).is_some_and(|ms| (self.now_ms - ms).abs() >= STALE_LOCK_MS);
-        is_stale && fs::remove_file(&path).is_ok() && create()
-    }
-
-    fn lock_path(&self) -> PathBuf {
-        cache_file::with_suffix(&self.path, ".lock")
     }
 }
 

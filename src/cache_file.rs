@@ -58,6 +58,16 @@ fn remove_orphans(path: &Path, now_ms: f64) {
 /// Runs the update unless another render is at one of the same file. Without a
 /// way to lock, it runs all the same.
 pub fn update<T>(path: &Path, now_ms: f64, update: impl FnOnce() -> T) -> Option<T> {
+    update_where(path, now_ms, |age_ms| age_ms > STALE_LOCK_MS, update)
+}
+
+/// The same, where `is_stale` tells by its age whether a lock was left behind.
+pub fn update_where<T>(
+    path: &Path,
+    now_ms: f64,
+    is_stale: impl Fn(f64) -> bool,
+    update: impl FnOnce() -> T,
+) -> Option<T> {
     let lock = with_suffix(path, ".lock");
     // Tells the lock from that of a render that took this one for stale
     let owner = node::random_hex();
@@ -65,7 +75,7 @@ pub fn update<T>(path: &Path, now_ms: f64, update: impl FnOnce() -> T) -> Option
     let has_lock = match create() {
         Ok(()) => true,
         Err(error) if error.kind() == ErrorKind::AlreadyExists => {
-            let _guard = guard_stale(&lock, now_ms)?;
+            let _guard = guard_stale(&lock, |ms| is_stale(now_ms - ms))?;
             fs::remove_file(&lock).and_then(|()| create()).ok()?;
             true
         }
@@ -80,8 +90,8 @@ pub fn update<T>(path: &Path, now_ms: f64, update: impl FnOnce() -> T) -> Option
 
 /// Lets only one render replace a lock that was left behind. While it has the
 /// file locked, the others can't, and later they find the lock that replaced it.
-fn guard_stale(lock: &Path, now_ms: f64) -> Option<fs::File> {
-    let is_stale = || node::mtime_ms(lock).is_some_and(|ms| now_ms - ms > STALE_LOCK_MS);
+fn guard_stale(lock: &Path, is_stale_since: impl Fn(f64) -> bool) -> Option<fs::File> {
+    let is_stale = || node::mtime_ms(lock).is_some_and(&is_stale_since);
     if !is_stale() {
         return None;
     }

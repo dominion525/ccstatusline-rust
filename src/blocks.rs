@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::cache_file;
 use crate::credentials;
 use crate::js;
 use crate::json;
@@ -74,7 +75,8 @@ pub fn current_start_ms(system: &dyn System) -> Option<f64> {
     let _ = path
         .parent()
         .map_or(Ok(()), fs::create_dir_all)
-        .and_then(|()| fs::write(&path, serde_json::to_string(&cache)?));
+        .and_then(|()| Ok(serde_json::to_string(&cache)?))
+        .map(|cache| cache_file::replace(&path, &cache, now_ms));
     start_ms
 }
 

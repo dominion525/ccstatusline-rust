@@ -1,7 +1,15 @@
 //! The clock in a time zone, and how a locale writes it.
 
+use std::env;
+use std::fs;
+use std::path::Path;
+
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
+
+/// The system's zone, and all zones that it knows.
+const LOCAL_TIME: &str = "/etc/localtime";
+const ZONES: &str = "/usr/share/zoneinfo";
 
 /// Locales, abbreviations and zones, see scripts/record_time_zones.mjs.
 const DATA: &str = include_str!("time-zones.txt");
@@ -110,15 +118,41 @@ pub fn local_time(ms: f64, zone: &str, locale: &Locale) -> Option<LocalTime> {
     if zone == "local" {
         let zone = TimeZone::system();
         let minutes = offset_of(&zone);
-        let entry = zone.iana_name().and_then(Entry::find);
-        return Some(at_offset(
-            minutes,
-            entry.and_then(|entry| entry.abbreviation(minutes, locale)),
-        ));
+        let is_copy = || env::var_os("TZ").is_none();
+        let name = match zone.iana_name() {
+            None if is_copy() => name_of_copy(LOCAL_TIME.as_ref(), ZONES.as_ref()),
+            name => name,
+        };
+        // Only as the system's zone does it have the name of the offset
+        let name = match name {
+            Some(name) if is_gmt(name) => Some(locale.fields[14]),
+            name => name
+                .and_then(Entry::find)
+                .and_then(|entry| entry.abbreviation(minutes, locale)),
+        };
+        return Some(at_offset(minutes, name));
     }
     let entry = Entry::find(zone)?;
     let minutes = offset_of(&TimeZone::get(entry.name).ok()?);
     Some(at_offset(minutes, entry.abbreviation(minutes, locale)))
+}
+
+fn is_gmt(name: &str) -> bool {
+    let name = name.strip_prefix("Etc/").unwrap_or(name);
+    matches!(name, "GMT" | "GMT0" | "GMT+0" | "GMT-0" | "Greenwich")
+}
+
+/// The zone whose data the file has. A container can have it as a file instead of
+/// a link, which would name the zone.
+fn name_of_copy(file: &Path, zones: &Path) -> Option<&'static str> {
+    let data = fs::read(file).ok()?;
+    let names = DATA.rsplit("\n\n").next()?.lines();
+    let mut names = names.filter_map(|line| line.split([' ', '=']).next());
+    names.find(|name| {
+        let zone = zones.join(name);
+        let has_size = fs::metadata(&zone).is_ok_and(|zone| zone.len() == data.len() as u64);
+        has_size && fs::read(zone).is_ok_and(|zone| zone == data)
+    })
 }
 
 struct Entry {
@@ -178,6 +212,7 @@ fn parse_offset(zone: &str) -> Option<i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::TempDir;
 
     #[test]
     fn follows_the_clock_of_a_zone() {
@@ -220,6 +255,32 @@ mod tests {
             "posix/Asia/Tokyo",
         ] {
             assert_eq!(local_time(winter, zone, &locale), None, "{zone}");
+        }
+    }
+
+    #[test]
+    fn finds_the_zone_that_a_file_is_a_copy_of() {
+        let directory = TempDir::new();
+        for (name, data) in [("Asia/Seoul", "abc"), ("Asia/Tokyo", "abd"), ("UTC", "u")] {
+            let path = directory.join(name);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, data).unwrap();
+        }
+        let file = directory.join("localtime");
+        assert_eq!(name_of_copy(&file, &directory), None);
+        for (data, expected) in [("abd", Some("Asia/Tokyo")), ("abe", None), ("", None)] {
+            fs::write(&file, data).unwrap();
+            assert_eq!(name_of_copy(&file, &directory), expected, "{data}");
+        }
+    }
+
+    #[test]
+    fn tells_the_names_of_gmt() {
+        for name in ["GMT", "Etc/GMT", "GMT0", "Etc/GMT-0", "Greenwich"] {
+            assert!(is_gmt(name), "{name}");
+        }
+        for name in ["UTC", "Etc/UTC", "Etc/GMT+1", "Africa/Abidjan"] {
+            assert!(!is_gmt(name), "{name}");
         }
     }
 

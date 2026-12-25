@@ -157380,6 +157380,126 @@
       "locks": []
     },
     {
+      "name": "timer date in the system's zone GMT",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local",
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local",
+                "hour12": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local",
+                "weekday": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":1783123500}},\"version\":\"1\"}",
+      "jj": false,
+      "env": {
+        "TZ": "GMT"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly Reset: 2026-07-04 00:05 GMT\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly Reset: 07-04 00:05\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly Reset: 2026-07-04 12:05 AM GMT\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly Reset: Sat 00:05 GMT\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
+      "name": "timer date in the system's zone Etc/GMT0",
+      "settings": {
+        "version": 4,
+        "lines": [
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local",
+                "compact": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local",
+                "hour12": "true"
+              }
+            }
+          ],
+          [
+            {
+              "id": "0",
+              "type": "weekly-reset-timer",
+              "metadata": {
+                "absolute": "true",
+                "timezone": "local",
+                "weekday": "true"
+              }
+            }
+          ]
+        ]
+      },
+      "input": "{\"rate_limits\":{\"seven_day\":{\"used_percentage\":5,\"resets_at\":1783123500}},\"version\":\"1\"}",
+      "jj": false,
+      "env": {
+        "TZ": "Etc/GMT0"
+      },
+      "stdout": "\u001b[0m\u001b[38;5;111mWeekly Reset: 2026-07-04 00:05 GMT\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly Reset: 07-04 00:05\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly Reset: 2026-07-04 12:05 AM GMT\u001b[39m\n\u001b[0m\u001b[38;5;111mWeekly Reset: Sat 00:05 GMT\u001b[39m\n",
+      "success": true,
+      "security_calls": [],
+      "locks": []
+    },
+    {
       "name": "timer date in en-US at 1783123500",
       "settings": {
         "version": 4,
@@ -207378,7 +207498,7 @@
       "locks": []
     },
     {
-      "name": "forecast with 17300 seconds left",
+      "name": "forecast with 17280 seconds left",
       "settings": {
         "version": 4,
         "lines": [
@@ -207408,7 +207528,7 @@
           ]
         ]
       },
-      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":\"{now+17300}\"}},\"version\":\"1\"}",
+      "input": "{\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":\"{now+17280}\"}},\"version\":\"1\"}",
       "jj": false,
       "files": {
         ".claude/.credentials.json": {
@@ -207416,7 +207536,7 @@
           "age": 0
         }
       },
-      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 3hr 41m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
+      "stdout": "\u001b[0m\u001b[38;5;111m→100.0%\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;160mLimit in: 3hr 48m\u001b[39m\u001b[38;5;59m | \u001b[39m\u001b[38;5;59mv1\u001b[39m\n",
       "success": true,
       "security_calls": [
         "find-generic-password -s Claude Code-credentials -w",
