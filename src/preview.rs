@@ -1,34 +1,140 @@
 //! What the status line would look like, for the configuration screen.
+//!
+//! Widgets render a sample session, which has the values that the original's
+//! preview shows. Some of those contradict each other, so the session differs
+//! with the widget.
 
 use std::path::PathBuf;
-use std::time::{SystemTime, UNIX_EPOCH};
+
+use serde_json::{Value, json};
 
 use crate::context::Context;
 use crate::http::{Request, Response};
-use crate::settings::Settings;
+use crate::service_status::ServiceStatus;
+use crate::settings::{Settings, WidgetItem};
 use crate::status::StatusJson;
 use crate::system::{Invocation, RunError, System};
+use crate::transcript::{Compactions, TokenMetrics, TokenTotals, Transcript};
 use crate::visible_lines;
+use crate::widgets::Widget;
 
-/// A session with the original's sample values, for the widgets that show what
-/// the status has.
-const STATUS: &str = r#"{
-    "model": {"id": "claude", "display_name": "Claude"},
-    "version": "1.0.0",
-    "output_style": {"name": "default"},
-    "cost": {"total_cost_usd": 2.45, "total_duration_ms": 8100000},
-    "context_window": {"context_window_size": 200000, "used_percentage": 25}
-}"#;
+/// 2026-03-12T04:00:00Z, in milliseconds since the Unix epoch.
+const NOW_MS: f64 = 1_773_288_000_000.0;
 
 /// The configured lines that have visible text, in a terminal that wide. Runs
 /// no program, sends no request and reads nothing of the user's.
 pub fn lines(settings: &Settings, columns: usize) -> Vec<String> {
-    let status = StatusJson::parse(STATUS).expect("a valid sample");
-    let context = Context::preview(&status, settings, &NoSystem, columns);
+    let status = sample_status("");
+    let transcript = Transcript::default();
+    let context = Context::preview(&status, settings, &NoSystem, transcript, Some(columns));
     visible_lines(settings, &context)
 }
 
-/// A system without programs, a network or a home directory.
+/// The widget's text in its sample session. The states in which it hides don't
+/// count there, so that it can be seen.
+pub fn widget_text(widget: &dyn Widget, item: &WidgetItem, context: &Context) -> Option<String> {
+    let mut item = item.clone();
+    item.metadata.remove("hide");
+    let status = sample_status(&item.kind);
+    let mut context = Context::preview(
+        &status,
+        context.settings,
+        &NoSystem,
+        sample_transcript(&item.kind),
+        context.terminal_columns(),
+    );
+    context.account_email = Some("you@example.com".into());
+    context.service_status = Some(ServiceStatus::sample(NOW_MS));
+    widget.preview(&item, &context)
+}
+
+fn sample_status(kind: &str) -> StatusJson {
+    let now = NOW_MS / 1000.0;
+    let usage = |input: u32, read: u32, creation: u32| {
+        json!({
+            "current_usage": {
+                "input_tokens": input,
+                "cache_read_input_tokens": read,
+                "cache_creation_input_tokens": creation,
+            }
+        })
+    };
+    let context_window = match kind {
+        "cache-hit-rate" => usage(0, 87, 13),
+        "cache-read" | "cache-write" => usage(3750, 12_000, 3000),
+        "context-length" => usage(18_600, 0, 0),
+        "context-percentage" => json!({"used_percentage": 9.3}),
+        // 11.6 % of what fits before a compaction
+        "context-percentage-usable" => usage(18_560, 0, 0),
+        _ => json!({"context_window_size": 200_000, "used_percentage": 25}),
+    };
+    let duration_ms = match kind {
+        "session-cost-rate" => 1_800_000,
+        _ => 8_100_000,
+    };
+    let prompt_cache = match kind {
+        "cache-timer" => json!({"ttl": "5m", "expires_at": now + 292.0}),
+        _ => json!({
+            "requests": 14,
+            "misses": 2,
+            "miss_recache_tokens": 310_200,
+            "last_miss_at": now - 180.0,
+            "last_miss_cause": {"causes": ["tools_changed"], "tools_added": 2},
+            "recache_tokens_if_cold": 45_000,
+        }),
+    };
+    let status: Value = json!({
+        "session_id": "preview-session-id",
+        "cwd": "/Users/example/Documents/Projects/my-project",
+        "model": "Claude",
+        "version": "1.0.0",
+        "output_style": {"name": "default"},
+        "effort": {"level": "high"},
+        "vim": {"mode": "NORMAL"},
+        "fast_mode": true,
+        "cost": {
+            "total_cost_usd": 2.45,
+            "total_duration_ms": duration_ms,
+            "total_api_duration_ms": duration_ms,
+        },
+        "context_window": context_window,
+        "prompt_cache": prompt_cache,
+        "worktree": {
+            "name": "my-feature",
+            "branch": "wt-my-feature",
+            "original_branch": "main",
+        },
+    });
+    StatusJson::parse(&status.to_string()).expect("a valid sample")
+}
+
+fn sample_transcript(kind: &str) -> Transcript {
+    let [input, output, cache_read, cache_creation] = match kind {
+        "cache-hit-rate" => [0.0, 0.0, 87.0, 13.0],
+        "cache-read" | "cache-write" => [3750.0, 0.0, 12_000.0, 3000.0],
+        _ => [15_200.0, 3400.0, 12_000.0, 0.0],
+    };
+    Transcript {
+        tokens: TokenMetrics {
+            totals: TokenTotals {
+                input,
+                output,
+                cache_read,
+                cache_creation,
+            },
+            ..TokenMetrics::default()
+        },
+        compactions: Compactions {
+            auto: 1,
+            manual: 1,
+            unknown: 0,
+            reclaimed_tokens: 120_000.0,
+        },
+        speed: None,
+    }
+}
+
+/// A system without programs or a network, at a time that stands still.
 struct NoSystem;
 
 impl System for NoSystem {
@@ -45,12 +151,11 @@ impl System for NoSystem {
     }
 
     fn now_ms(&self) -> f64 {
-        let since_epoch = SystemTime::now().duration_since(UNIX_EPOCH);
-        since_epoch.map_or(0.0, |time| time.as_millis() as f64)
+        NOW_MS
     }
 
     fn home_dir(&self) -> Option<PathBuf> {
-        None
+        Some("/Users/example".into())
     }
 
     fn username(&self) -> Option<String> {
@@ -76,6 +181,51 @@ mod tests {
         let settings = Settings::parse(&settings).unwrap();
         let lines = super::lines(&settings, columns);
         lines.iter().map(|line| strip_sequences(line)).collect()
+    }
+
+    /// Whether the original's sample is still to be ported.
+    fn is_pending(kind: &str) -> bool {
+        let of_usage = [
+            "block-",
+            "extra-usage-",
+            "fable-",
+            "reset-timer",
+            "session-usage",
+            "spend-",
+            "weekly-",
+        ];
+        let of_repository = ["git-", "jj-"];
+        let mut starts = of_usage.iter().chain(&of_repository);
+        starts.any(|start| kind.starts_with(start))
+    }
+
+    /// The samples are from scripts/record_previews.ts.
+    #[test]
+    fn shows_what_the_original_does() {
+        let cases = include_str!("../tests/fixtures/previews.json");
+        let cases: Vec<Value> = serde_json::from_str(cases).unwrap();
+        let mut compared = 0;
+        let mut differences = Vec::new();
+        for case in &cases {
+            let item = &case["item"];
+            if is_pending(item["type"].as_str().unwrap()) {
+                continue;
+            }
+            let settings = json!({"version": 4, "lines": [[item]]}).to_string();
+            let settings = Settings::parse(&settings).unwrap();
+            let status = sample_status("");
+            let transcript = Transcript::default();
+            let context = Context::preview(&status, &settings, &NoSystem, transcript, Some(120));
+            let text = crate::renderer::widget_texts(&settings.lines[0], &context).remove(0);
+            // An empty text shows nothing either
+            let expected = case["text"].as_str().filter(|text| !text.is_empty());
+            compared += 1;
+            if text.as_deref() != expected {
+                differences.push(format!("{item}: {text:?}, not {expected:?}"));
+            }
+        }
+        assert!(compared > 1000, "{compared}");
+        assert!(differences.is_empty(), "{}", differences.join("\n"));
     }
 
     #[test]

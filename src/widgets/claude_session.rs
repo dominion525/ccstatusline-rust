@@ -33,6 +33,10 @@ impl Widget for SessionName {
         let title = transcript::session_title(context.status.transcript_path()?)?;
         Some(raw_or_labeled(item, "Session: ", &title))
     }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        Some(raw_or_labeled(item, "Session: ", "my-session"))
+    }
 }
 
 pub struct SessionId;

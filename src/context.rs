@@ -80,11 +80,13 @@ impl<'a> Context<'a> {
         status: &'a StatusJson,
         settings: &'a Settings,
         system: &'a dyn System,
-        columns: usize,
+        transcript: Transcript,
+        columns: Option<usize>,
     ) -> Self {
         Context {
             is_preview: true,
-            terminal_columns: OnceCell::from(Some(columns)),
+            transcript: OnceCell::from(Some(transcript)),
+            terminal_columns: OnceCell::from(columns),
             ..Context::offline(status, settings, system)
         }
     }

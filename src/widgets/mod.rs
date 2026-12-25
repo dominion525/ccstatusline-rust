@@ -65,7 +65,7 @@ pub trait Widget {
     /// The widget's text, or `None` when there is nothing to show.
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String>;
     /// What the configuration screen shows for it, where that isn't what it
-    /// renders for the sample status.
+    /// renders in the sample session.
     fn preview(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         self.render(item, context)
     }
