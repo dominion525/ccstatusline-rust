@@ -356,10 +356,7 @@ fn write(path: &Path, review: Option<&Review>, has_checks: bool, now_ms: f64) {
         checks_queried: has_checks || data.is_none(),
         data,
     };
-    let directory = path.parent().map_or(Ok(()), fs::create_dir_all);
-    if directory.is_ok()
-        && let Ok(content) = serde_json::to_string(&answer)
-    {
+    if let Ok(content) = serde_json::to_string(&answer) {
         cache_file::replace(path, &content, now_ms);
     }
 }

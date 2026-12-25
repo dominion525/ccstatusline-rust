@@ -266,12 +266,12 @@ impl Files {
         now: f64,
     ) -> Result<Answer, UsageError> {
         // Holds off other renders meanwhile, and after a failure
-        let own_lock = self.write_lock(now + BACKOFF, "timeout");
+        let own_lock = self.write_lock(now + BACKOFF, UsageError::Timeout);
         let body = match usage_api::ask(system, usage_api::USAGE_URL, &login.access_token) {
             Reply::Body(body) => body,
             Reply::RateLimited(seconds) => {
                 // One further off would count as an error of the clock
-                self.write_lock(now + seconds.min(MAX_LOCK_HORIZON), "rate-limited");
+                self.write_lock(now + seconds.min(MAX_LOCK_HORIZON), UsageError::RateLimited);
                 return Err(UsageError::RateLimited);
             }
             Reply::Failed => return Err(UsageError::ApiError),
@@ -283,7 +283,7 @@ impl Files {
             let limits = parse_limits(&answer)?;
             Some((answer, limits))
         }) else {
-            self.write_lock(now + BACKOFF, "parse-error");
+            self.write_lock(now + BACKOFF, UsageError::ParseError);
             return Err(UsageError::ParseError);
         };
 
@@ -304,8 +304,8 @@ impl Files {
     }
 
     /// Writes the lock if it can, and returns its content.
-    fn write_lock(&self, until: f64, error: &str) -> String {
-        let until = js::number_to_string(until);
+    fn write_lock(&self, until: f64, error: UsageError) -> String {
+        let (until, error) = (js::number_to_string(until), error.name());
         let lock = format!(r#"{{"blockedUntil":{until},"error":"{error}"}}"#);
         let _ =
             fs::create_dir_all(&self.directory).and_then(|()| fs::write(self.path("lock"), &lock));
@@ -352,7 +352,7 @@ impl CachedAnswer {
 }
 
 fn read_object(path: &Path) -> Option<Map<String, Value>> {
-    match json::parse(&node::read_text(path)?).ok()? {
+    match json::read(path)? {
         Value::Object(object) => Some(object),
         _ => None,
     }
@@ -362,12 +362,9 @@ fn read_object(path: &Path) -> Option<Map<String, Value>> {
 fn parse_lock(lock: &Map<String, Value>) -> Option<(f64, UsageError)> {
     let error = match lock.get("error") {
         None => UsageError::Timeout,
-        Some(error) => match error.as_str()? {
-            "timeout" => UsageError::Timeout,
-            "rate-limited" => UsageError::RateLimited,
-            "parse-error" => UsageError::ParseError,
-            _ => return None,
-        },
+        // No lock is written for the others
+        Some(error) => UsageError::from_name(error.as_str()?)
+            .filter(|error| !matches!(error, UsageError::NoCredentials | UsageError::ApiError))?,
     };
     Some((lock.get("blockedUntil")?.as_f64()?, error))
 }
@@ -375,60 +372,30 @@ fn parse_lock(lock: &Map<String, Value>) -> Option<(f64, UsageError)> {
 /// The limits in a cached answer. As in the original, one value of a
 /// wrong type spoils the whole answer, and so does an error in place of one.
 fn parse_limits(cache: &Map<String, Value>) -> Option<Limits> {
-    const NUMBERS: [&str; 8] = [
-        "sessionUsage",
-        "weeklyUsage",
-        "weeklySonnetUsage",
-        "weeklyOpusUsage",
-        "fableUsage",
-        "extraUsageLimit",
-        "extraUsageUsed",
-        "extraUsageUtilization",
-    ];
-    const STRINGS: [&str; 7] = [
-        "sessionResetAt",
-        "weeklyResetAt",
-        "weeklySonnetResetAt",
-        "weeklyOpusResetAt",
-        "fableResetAt",
-        "extraUsageCurrency",
-        "error",
-    ];
-    let all = |keys: &[&str], is_valid: fn(&Value) -> bool| {
-        let mut values = keys.iter().filter_map(|key| cache.get(*key));
-        values.all(|value| value.is_null() || is_valid(value))
-    };
-    if !all(&NUMBERS, Value::is_number)
-        || !all(&STRINGS, Value::is_string)
-        || !all(&["extraUsageEnabled"], Value::is_boolean)
-    {
-        return None;
-    }
-    let error = cache.get("error").and_then(Value::as_str);
-    if error.is_some_and(UsageError::is_name) {
+    let number = |key: &str| json::optional(cache, key, Value::as_f64);
+    let text = |key: &str| json::optional(cache, key, Value::as_str);
+    if text("error")?.is_some_and(|error| UsageError::from_name(error).is_some()) {
         return None;
     }
     let limit = |percent: &str, resets_at: &str| {
-        let resets_at = cache.get(resets_at).and_then(Value::as_str);
-        Limit {
-            used_percent: cache.get(percent).and_then(Value::as_f64),
-            resets_at_ms: resets_at.map(|text| js::parse_date(text).unwrap_or(f64::NAN)),
-        }
+        let resets_at_ms = text(resets_at)?.map(|text| js::parse_date(text).unwrap_or(f64::NAN));
+        Some(Limit {
+            used_percent: number(percent)?,
+            resets_at_ms,
+        })
     };
-    let number = |key: &str| cache.get(key).and_then(Value::as_f64);
-    let currency = cache.get("extraUsageCurrency").and_then(Value::as_str);
     Some(Limits {
-        session: limit("sessionUsage", "sessionResetAt"),
-        weekly: limit("weeklyUsage", "weeklyResetAt"),
-        sonnet: limit("weeklySonnetUsage", "weeklySonnetResetAt"),
-        opus: limit("weeklyOpusUsage", "weeklyOpusResetAt"),
-        fable: limit("fableUsage", "fableResetAt"),
+        session: limit("sessionUsage", "sessionResetAt")?,
+        weekly: limit("weeklyUsage", "weeklyResetAt")?,
+        sonnet: limit("weeklySonnetUsage", "weeklySonnetResetAt")?,
+        opus: limit("weeklyOpusUsage", "weeklyOpusResetAt")?,
+        fable: limit("fableUsage", "fableResetAt")?,
         extra: ExtraUsage {
-            is_enabled: cache.get("extraUsageEnabled").and_then(Value::as_bool),
-            limit_cents: number("extraUsageLimit"),
-            used_cents: number("extraUsageUsed"),
-            utilization: number("extraUsageUtilization"),
-            currency: currency.and_then(Currency::parse),
+            is_enabled: json::optional(cache, "extraUsageEnabled", Value::as_bool)?,
+            limit_cents: number("extraUsageLimit")?,
+            used_cents: number("extraUsageUsed")?,
+            utilization: number("extraUsageUtilization")?,
+            currency: text("extraUsageCurrency")?.and_then(Currency::parse),
         },
     })
 }

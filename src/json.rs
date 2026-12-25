@@ -2,13 +2,14 @@
 
 use std::fmt;
 use std::marker::PhantomData;
+use std::path::Path;
 
 use serde::de::value::MapAccessDeserializer;
 use serde::de::{DeserializeSeed, Error, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer};
-use serde_json::Value;
+use serde_json::{Map, Value};
 
-use crate::js;
+use crate::{js, node};
 
 /// Parses JSON, reading half of a surrogate pair (`"\ud83d"`) as U+FFFD.
 ///
@@ -20,6 +21,24 @@ pub fn parse(text: &str) -> serde_json::Result<Value> {
         Some(replaced) => serde_json::from_str(&replaced),
         None => Err(error),
     })
+}
+
+/// The JSON in a file, or `None` when it can't be read.
+pub fn read(path: &Path) -> Option<Value> {
+    parse(&node::read_text(path)?).ok()
+}
+
+/// `Some(None)` for a value that is missing or null, `None` for one that can't
+/// be read.
+pub fn optional<'a, T>(
+    object: &'a Map<String, Value>,
+    key: &str,
+    read: impl Fn(&'a Value) -> Option<T>,
+) -> Option<Option<T>> {
+    match object.get(key) {
+        None | Some(Value::Null) => Some(None),
+        Some(value) => read(value).map(Some),
+    }
 }
 
 /// A number as JavaScript writes it, without the `.0` of a whole one.

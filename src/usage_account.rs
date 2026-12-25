@@ -2,7 +2,7 @@
 //! while the account stays the same.
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -126,7 +126,7 @@ impl<'a> Lookup<'a> {
 
     fn read_entries(&self) -> Vec<Entry> {
         let parse = || {
-            let entries = json::parse(&node::read_text(&self.accounts_path())?).ok()?;
+            let entries = json::read(&self.accounts_path())?;
             // Serde would read an entry from an array too
             if !entries.as_array()?.iter().all(Value::is_object) {
                 return None;
@@ -139,7 +139,6 @@ impl<'a> Lookup<'a> {
     }
 
     fn find_email(&self) -> Option<String> {
-        let read = |path: &Path| json::parse(&node::read_text(path)?).ok();
         // The email of an entry for this login, `None` for a malformed one
         let email_of = |entry: &Value| {
             let hash = entry.get("tokenHash")?.as_str()?;
@@ -149,10 +148,10 @@ impl<'a> Lookup<'a> {
                 .filter(|email| !email.is_empty())?;
             Some((hash == self.login.hash).then(|| email.to_owned()))
         };
-        let own = read(&self.path("json")).and_then(|entry| email_of(&entry)?);
+        let own = json::read(&self.path("json")).and_then(|entry| email_of(&entry)?);
         own.or_else(|| {
             // Where older versions kept those of all logins
-            let entries = read(&self.directory.join("account-email.json"))?;
+            let entries = json::read(&self.directory.join("account-email.json"))?;
             let emails: Option<Vec<_>> = entries.as_array()?.iter().map(email_of).collect();
             emails?.into_iter().flatten().next()
         })
@@ -219,11 +218,9 @@ impl<'a> Lookup<'a> {
         let temporary = cache_file::with_suffix(&path, &format!(".{owner}.tmp"));
         let hash = Value::from(self.login.hash.as_str());
         let content = format!(r#"{{"tokenHash":{hash},"email":{}}}"#, Value::from(email));
-        let written = cache_file::create_private(&temporary, &content)
-            .and_then(|()| fs::rename(&temporary, path));
-        if written.is_err() {
-            let _ = fs::remove_file(temporary);
-        }
+        let _ = cache_file::replace_through(&temporary, &path, |temporary| {
+            cache_file::create_private(temporary, &content)
+        });
     }
 
     fn keep_account(&self, key: &str) {
@@ -245,7 +242,7 @@ impl<'a> Lookup<'a> {
 
     /// Until when the API is not to be asked about this login.
     fn held_off_until(&self) -> Option<f64> {
-        let lock = json::parse(&node::read_text(&self.path("lock"))?).ok()?;
+        let lock = json::read(&self.path("lock"))?;
         let until = lock.get("blockedUntil")?.as_f64()?;
         let now = self.now();
         let is_own = lock.get("tokenHash")?.as_str()? == self.login.hash;
@@ -289,7 +286,7 @@ impl<'a> Lookup<'a> {
     }
 
     fn read_lease(&self) -> Option<Lease> {
-        let lease = json::parse(&node::read_text(&self.path("inflight"))?).ok()?;
+        let lease = json::read(&self.path("inflight"))?;
         serde_json::from_value(lease).ok()
     }
 

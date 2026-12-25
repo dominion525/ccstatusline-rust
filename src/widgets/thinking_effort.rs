@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use super::{Widget, raw_or_labeled};
+use super::{Widget, is_flag_enabled, raw_or_labeled};
 use crate::color::{ColorLevel, ansi_code};
 use crate::context::Context;
 use crate::settings::WidgetItem;
@@ -62,9 +62,7 @@ fn normalize(effort: &str) -> Option<String> {
 }
 
 fn has_level_colors(item: &WidgetItem) -> bool {
-    item.metadata
-        .get("levelColors")
-        .is_some_and(|v| v == "true")
+    is_flag_enabled(item, "levelColors")
 }
 
 fn format(item: &WidgetItem, effort: &str, level: Option<&str>, color_level: ColorLevel) -> String {

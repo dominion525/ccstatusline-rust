@@ -3,15 +3,13 @@
 
 use std::cell::LazyCell;
 use std::collections::BTreeMap;
-use std::fs;
 use std::path::PathBuf;
 
 use serde_json::{Value, json};
 
 use crate::cache_file;
-use crate::credentials;
+use crate::claude_settings;
 use crate::json;
-use crate::node;
 use crate::system::System;
 use crate::usage::SESSION_MS;
 
@@ -71,7 +69,7 @@ pub fn record_and_forecast(
     resets_at_ms: f64,
     seen_at_ms: impl FnOnce() -> Option<f64>,
 ) -> Option<Forecast> {
-    let config_dir = credentials::config_dir(system)?;
+    let config_dir = claude_settings::config_dir(system)?;
     let mut profile = config_dir.to_string_lossy().into_owned();
     if let Some(login) = login {
         profile = format!("{profile}#{login}");
@@ -172,9 +170,6 @@ impl History {
         if !has_changed {
             return readings;
         }
-        if let Some(directory) = self.path.parent() {
-            let _ = fs::create_dir_all(directory);
-        }
         // One from the future is from a clock that has since moved back
         let is_stale = |age_ms: f64| age_ms.abs() >= STALE_LOCK_MS;
         let updated = cache_file::update_where(&self.path, self.now_ms, is_stale, || {
@@ -258,7 +253,7 @@ impl History {
     /// What can be read of it.
     fn read(&self) -> Profiles {
         let parse = || {
-            let mut history = json::parse(&node::read_text(&self.path)?).ok()?;
+            let mut history = json::read(&self.path)?;
             if history.get("version")?.as_f64()? != VERSION as f64 {
                 return None;
             }
@@ -316,6 +311,7 @@ fn window_to_json(window: &Window) -> Value {
 #[cfg(test)]
 mod tests {
     use std::cell::Cell;
+    use std::fs;
     use std::time::Duration;
 
     use super::*;
@@ -668,7 +664,7 @@ mod tests {
         let path = system.cache_dir().unwrap();
         let path = path.join("session-usage-history.json");
         let profiles = History { path, now_ms: NOW }.read();
-        let directory = credentials::config_dir(&system).unwrap();
+        let directory = claude_settings::config_dir(&system).unwrap();
         let directory = directory.to_str().unwrap();
         let expected = ["", "#a", "#b"].map(|login| format!("{directory}{login}"));
         assert!(profiles.keys().eq(&expected));

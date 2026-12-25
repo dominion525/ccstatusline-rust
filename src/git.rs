@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use self::hardening::{filter_overrides, parse_config};
+use crate::cache_file;
 use crate::js;
 use crate::json;
 use crate::node::{self, mtime_ms, resolve};
@@ -549,7 +550,7 @@ fn cache_path(cache_dir: &Path, git_dir: &Path, cwd: &str) -> PathBuf {
 /// or for another directory. Without users in URLs, so that writing the
 /// entries back removes them from the file.
 fn read_entries(path: &Path, cwd: &str) -> Option<BTreeMap<String, CacheEntry>> {
-    let mut cache = json::parse(&String::from_utf8_lossy(&fs::read(path).ok()?)).ok()?;
+    let mut cache = json::read(path)?;
     if cache["version"].as_f64() != Some(f64::from(CACHE_VERSION)) || cache["cwd"] != cwd {
         return None;
     }
@@ -576,16 +577,10 @@ fn write_cached(path: &Path, cwd: &str, command: &str, entry: CacheEntry) {
     entries.insert(command.to_owned(), entry);
     let content = json!({ "version": CACHE_VERSION, "cwd": cwd, "entries": entries }).to_string();
 
-    let mut temporary = path.as_os_str().to_owned();
-    temporary.push(".tmp");
-    let written = path
-        .parent()
-        .map_or(Ok(()), fs::create_dir_all)
-        .and_then(|()| fs::write(&temporary, content))
-        .and_then(|()| fs::rename(&temporary, path));
-    if written.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
+    let _ = path.parent().map(fs::create_dir_all);
+    let temporary = cache_file::with_suffix(path, ".tmp");
+    let _ =
+        cache_file::replace_through(&temporary, path, |temporary| fs::write(temporary, content));
 }
 
 fn existing_directory(cwd: &str) -> Option<PathBuf> {

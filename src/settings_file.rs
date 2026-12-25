@@ -42,7 +42,7 @@ pub struct Update {
 }
 
 impl Update {
-    fn of(settings: &Value, saved: Vec<u8>) -> Option<Self> {
+    fn of(settings: &Value, saved: &[u8]) -> Option<Self> {
         let update = settings.get("updatemessage")?;
         let message = update.get("message")?.as_str()?.to_owned();
         let remaining = update.get("remaining")?.as_f64()? - 1.0;
@@ -58,7 +58,7 @@ impl Update {
         Some(Update {
             message,
             counted_down,
-            saved,
+            saved: saved.to_vec(),
         })
     }
 
@@ -111,8 +111,8 @@ fn read(path: &Path) -> Result<Loaded, Error> {
         return Err(invalid("not in a valid format"));
     }
     let content = replaced_version.map(|_| json::stringify_pretty(&value));
-    let saved = content.as_ref().map(|content| content.clone().into_bytes());
-    let mut update = Update::of(&value, saved.unwrap_or_else(|| original.clone()));
+    let saved = (content.as_ref()).map_or(original.as_slice(), |content| content.as_bytes());
+    let mut update = Update::of(&value, saved);
     let settings = from_valid(value)?;
     if let (Some(version), Some(content)) = (replaced_version, content) {
         let backup = cache_file::with_suffix(path, &format!(".v{}.bak", json::number(version)));
@@ -166,12 +166,9 @@ pub fn replace(path: &Path, content: &str) -> io::Result<()> {
     let now_ms = now.unwrap_or_default().as_millis();
     let suffix = format!(".{}.{now_ms}.tmp", std::process::id());
     let temporary = cache_file::with_suffix(&target, &suffix);
-    let written = write_with_permissions_of(&target, &temporary, content.as_bytes())
-        .and_then(|()| fs::rename(&temporary, &target));
-    if written.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
-    written
+    cache_file::replace_through(&temporary, &target, |temporary| {
+        write_with_permissions_of(&target, temporary, content.as_bytes())
+    })
 }
 
 /// Custom commands can hold credentials, so a private file must stay private.
@@ -537,7 +534,7 @@ mod tests {
     }
 
     fn update_of(update: Value) -> Option<Update> {
-        Update::of(&json!({"updatemessage": update, "lines": [[]]}), Vec::new())
+        Update::of(&json!({"updatemessage": update, "lines": [[]]}), &[])
     }
 
     #[test]

@@ -152,9 +152,6 @@ impl Cache {
         let value = json!({ "result": entry.result, "createdAt": json::number(entry.created_at) });
         entries.insert(key.to_owned(), value);
         let cache = json!({ "version": 1, "cwd": self.cwd, "entries": entries });
-        if let Some(directory) = self.path.parent() {
-            let _ = cache_file::create_private_directory(directory);
-        }
         cache_file::replace_private(&self.path, &cache.to_string(), entry.created_at);
     }
 }

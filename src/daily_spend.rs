@@ -5,7 +5,6 @@
 //! first of a month, or else the first of today.
 
 use std::collections::BTreeMap;
-use std::fs;
 use std::path::Path;
 
 use serde_json::{Value, json};
@@ -13,7 +12,6 @@ use serde_json::{Value, json};
 use crate::cache_file;
 use crate::js;
 use crate::json;
-use crate::node;
 use crate::system::System;
 use crate::usage_account::{self, Account};
 use crate::usage_cache::Login;
@@ -75,9 +73,6 @@ pub fn observe(
         }
         (spend, record, has_changed)
     };
-    if let Some(directory) = path.parent() {
-        let _ = fs::create_dir_all(directory);
-    }
     let updated = cache_file::update(&path, system.now_ms(), || {
         let (spend, record, has_changed) = observe();
         if has_changed {
@@ -150,7 +145,7 @@ fn adopt(spend: &mut Spend, account: &Account, now_ms: f64) -> bool {
 /// What can be read of the file.
 fn read(path: &Path) -> Spend {
     let parse = || {
-        let mut state = json::parse(&node::read_text(path)?).ok()?;
+        let mut state = json::read(path)?;
         if state.get("version")?.as_f64()? != VERSION as f64 {
             return None;
         }
@@ -201,10 +196,12 @@ fn write(path: &Path, spend: Spend, now_ms: f64) {
 /// Ported from src/utils/__tests__/daily-spend.test.ts and daily-state.test.ts.
 #[cfg(test)]
 mod tests {
+    use std::fs;
     use std::path::PathBuf;
     use std::time::Duration;
 
     use super::*;
+    use crate::node;
     use crate::test_support::{FakeSystem, set_mtime};
 
     fn ms(time: &str) -> f64 {

@@ -9,9 +9,8 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use crate::http::Request;
+use crate::http::{Request, proxy_url};
 use crate::system::System;
-use crate::usage_api::proxy_url;
 use crate::{cache_file, js, json, node};
 
 pub const PAGE_URL: &str = "https://status.claude.com";
@@ -108,19 +107,15 @@ struct Lookup<'a> {
     needs_incidents: bool,
     directory: PathBuf,
     now_ms: f64,
-    /// In seconds.
-    now: f64,
 }
 
 impl<'a> Lookup<'a> {
     fn new(system: &'a dyn System, needs_incidents: bool) -> Option<Self> {
-        let now_ms = system.now_ms();
         Some(Lookup {
             system,
             needs_incidents,
             directory: system.cache_dir()?,
-            now_ms,
-            now: (now_ms / 1000.0).floor(),
+            now_ms: system.now_ms(),
         })
     }
 
@@ -130,7 +125,7 @@ impl<'a> Lookup<'a> {
 
     /// The kept status, if it has all that is needed.
     fn read(&self) -> Option<ServiceStatus> {
-        let status = json::parse(&node::read_text(&self.path("json"))?).ok()?;
+        let status = json::read(&self.path("json"))?;
         // Serde would read either from an array too
         let incidents = status
             .as_object()?
@@ -146,7 +141,7 @@ impl<'a> Lookup<'a> {
     /// Clocks that share a home directory can be a little apart, so a time ahead
     /// of now counts too.
     fn is_near(&self, ms: f64, seconds: f64) -> bool {
-        (self.now - (ms / 1000.0).floor()).abs() < seconds
+        ((self.now_ms / 1000.0).floor() - (ms / 1000.0).floor()).abs() < seconds
     }
 
     fn read_within(&self, seconds: f64) -> Option<ServiceStatus> {
@@ -283,9 +278,8 @@ fn parse_incidents(body: &str) -> Option<Vec<Incident>> {
     let Value::Object(body) = json::parse(body).ok()? else {
         return None;
     };
-    let incidents = match body.get("incidents") {
-        None | Some(Value::Null) => return Some(Vec::new()),
-        Some(incidents) => incidents.as_array()?,
+    let Some(incidents) = json::optional(&body, "incidents", Value::as_array)? else {
+        return Some(Vec::new());
     };
     let parsed: Option<Vec<_>> = incidents
         .iter()
@@ -295,10 +289,7 @@ fn parse_incidents(body: &str) -> Option<Vec<Incident>> {
 }
 
 fn parse_incident(incident: &Map<String, Value>) -> Option<Option<Incident>> {
-    let text = |key| match incident.get(key) {
-        None | Some(Value::Null) => Some(None),
-        Some(value) => value.as_str().map(Some),
-    };
+    let text = |key| json::optional(incident, key, Value::as_str);
     let impact = match text("impact")? {
         Some("minor") => Some(Impact::Minor),
         Some("major") => Some(Impact::Major),

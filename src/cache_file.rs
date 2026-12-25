@@ -19,24 +19,46 @@ pub fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
 }
 
 /// Replaces the file, so that no other render reads half of it. Failing to only
-/// costs what was new. Also removes the temporary files of renders that ended
-/// before they could.
+/// costs what was new. Also makes its directory, and removes the temporary files of
+/// renders that ended before they could.
 pub fn replace(path: &Path, content: &str, now_ms: f64) {
+    create_directory_of(path);
     replace_by(path, now_ms, |temporary| fs::write(temporary, content));
 }
 
-/// The same for a file that only the user can read.
+/// The same for a file, and a directory, that only the user can read.
 pub fn replace_private(path: &Path, content: &str, now_ms: f64) {
+    if let Some(directory) = path.parent() {
+        let _ = create_private_directory(directory);
+    }
     replace_by(path, now_ms, |temporary| create_private(temporary, content));
 }
 
-fn replace_by(path: &Path, now_ms: f64, write: impl Fn(&Path) -> io::Result<()>) {
+fn replace_by(path: &Path, now_ms: f64, write: impl FnOnce(&Path) -> io::Result<()>) {
     let temporary = with_suffix(path, &format!(".{}.tmp", std::process::id()));
-    let written = write(&temporary).and_then(|()| fs::rename(&temporary, path));
-    if written.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
+    let _ = replace_through(&temporary, path, write);
     remove_orphans(path, now_ms);
+}
+
+/// Replaces the file by one written under a temporary name, which doesn't stay
+/// when that fails.
+pub fn replace_through(
+    temporary: &Path,
+    path: &Path,
+    write: impl FnOnce(&Path) -> io::Result<()>,
+) -> io::Result<()> {
+    let written = write(temporary).and_then(|()| fs::rename(temporary, path));
+    if written.is_err() {
+        let _ = fs::remove_file(temporary);
+    }
+    written
+}
+
+/// Failing to shows when the file can't be written.
+fn create_directory_of(path: &Path) {
+    if let Some(directory) = path.parent() {
+        let _ = fs::create_dir_all(directory);
+    }
 }
 
 fn remove_orphans(path: &Path, now_ms: f64) {
@@ -68,6 +90,7 @@ pub fn update_where<T>(
     is_stale: impl Fn(f64) -> bool,
     update: impl FnOnce() -> T,
 ) -> Option<T> {
+    create_directory_of(path);
     let lock = with_suffix(path, ".lock");
     // Tells the lock from that of a render that took this one for stale
     let owner = node::random_hex();
@@ -105,7 +128,7 @@ fn guard_stale(lock: &Path, is_stale_since: impl Fn(f64) -> bool) -> Option<fs::
 
 /// Creates a directory that only the user can use, and those above it, unless it
 /// exists.
-pub fn create_private_directory(path: &Path) -> io::Result<()> {
+fn create_private_directory(path: &Path) -> io::Result<()> {
     let mut builder = fs::DirBuilder::new();
     builder.recursive(true);
     #[cfg(unix)]
@@ -196,9 +219,10 @@ mod tests {
         update(&path, NOW, || fs::write(&lock, "other").unwrap());
         assert_eq!(files(&directory), ["daily.json.lock"]);
         fs::remove_file(lock).unwrap();
-        // Where there can be no lock
         let missing = directory.join("missing/daily.json");
-        assert_eq!(update(&missing, NOW, || ()), Some(()));
+        update(&missing, NOW, || fs::write(&missing, "").unwrap());
+        // Where there can be no lock
+        assert_eq!(update(&missing.join("x"), NOW, || ()), Some(()));
     }
 
     #[test]

@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use serde_json::{Map, Value};
 
-use crate::http::Request;
+use crate::http::{self, Request};
 use crate::js;
 use crate::json;
 use crate::system::System;
@@ -27,7 +27,7 @@ pub enum Reply {
 }
 
 pub fn ask(system: &dyn System, url: &str, access_token: &str) -> Reply {
-    let proxy = proxy_url(system, HOST);
+    let proxy = http::proxy_url(system, HOST);
     let response = system.http_get(&Request {
         url,
         headers: &[
@@ -61,50 +61,6 @@ fn retry_after_seconds(value: &str, now_ms: f64) -> Option<f64> {
     (seconds > 0.0).then_some(seconds)
 }
 
-/// The proxy the environment names for requests to the host.
-pub fn proxy_url(system: &dyn System, host: &str) -> Option<String> {
-    let url = system.env("HTTPS_PROXY")?;
-    let url = js::trim(&url);
-    let exclusions = [system.env("NO_PROXY"), system.env("no_proxy")];
-    if url.is_empty() || exclusions.iter().flatten().any(|list| excludes(list, host)) {
-        return None;
-    }
-    let is_scheme = |scheme: &str| {
-        scheme.starts_with(|c: char| c.is_ascii_alphabetic())
-            && scheme
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b"+.-".contains(&b))
-    };
-    Some(match url.split_once("://") {
-        Some((scheme, _)) if scheme.eq_ignore_ascii_case("https") => url.to_owned(),
-        // The original speaks HTTP to any other kind, SOCKS included
-        Some((scheme, rest)) if is_scheme(scheme) => format!("http://{rest}"),
-        _ => format!("http://{url}"),
-    })
-}
-
-/// Whether a NO_PROXY list has the host or a domain it is in.
-fn excludes(list: &str, host: &str) -> bool {
-    list.split(|c| c == ',' || js::is_whitespace(c))
-        .any(|entry| {
-            let entry = entry.to_ascii_lowercase();
-            let domain = match entry.rsplit_once(':') {
-                Some((domain, "443")) => domain,
-                Some(_) => return false,
-                None => &entry,
-            };
-            if domain == "*" {
-                return true;
-            }
-            let domain = domain
-                .strip_prefix("*.")
-                .or_else(|| domain.strip_prefix('.'))
-                .unwrap_or(domain);
-            let subdomain = host.strip_suffix(domain);
-            !domain.is_empty() && subdomain.is_some_and(|sub| sub.is_empty() || sub.ends_with('.'))
-        })
-}
-
 /// What the API said, under the names of the original's cache. All of it, as the
 /// original's own widgets read the cache too. `None` if any value is of a wrong
 /// type.
@@ -112,7 +68,7 @@ pub fn parse_answer(body: &str) -> Option<Map<String, Value>> {
     let Value::Object(body) = json::parse(body).ok()? else {
         return None;
     };
-    let limits = match optional(&body, "limits", Value::as_array)? {
+    let limits = match json::optional(&body, "limits", Value::as_array)? {
         Some(limits) => limits.iter().map(parse_limit).collect::<Option<_>>()?,
         None => Vec::new(),
     };
@@ -157,18 +113,21 @@ pub fn parse_answer(body: &str) -> Option<Map<String, Value>> {
             limit.resets_at.or(bucket.resets_at),
         );
     }
-    if let Some(extra) = optional(&body, "extra_usage", Value::as_object)? {
-        let number = |key| optional(extra, key, as_number);
+    if let Some(extra) = json::optional(&body, "extra_usage", Value::as_object)? {
+        let number = |key| json::optional(extra, key, as_number);
         add(
             "extraUsageEnabled",
-            optional(extra, "is_enabled", |value| {
+            json::optional(extra, "is_enabled", |value| {
                 value.is_boolean().then_some(value)
             })?,
         );
         add("extraUsageLimit", number("monthly_limit")?);
         add("extraUsageUsed", number("used_credits")?);
         add("extraUsageUtilization", number("utilization")?);
-        add("extraUsageCurrency", optional(extra, "currency", as_text)?);
+        add(
+            "extraUsageCurrency",
+            json::optional(extra, "currency", as_text)?,
+        );
     }
     Some(answer)
 }
@@ -213,11 +172,11 @@ fn parse_limit(limit: &Value) -> Option<Limit<'_>> {
             .as_str()
     };
     Some(Limit {
-        kind: optional(limit, "kind", Value::as_str)?,
+        kind: json::optional(limit, "kind", Value::as_str)?,
         model: model().unwrap_or_default(),
         window: Window {
-            percent: optional(limit, "percent", as_number)?,
-            resets_at: optional(limit, "resets_at", as_text)?,
+            percent: json::optional(limit, "percent", as_number)?,
+            resets_at: json::optional(limit, "resets_at", as_text)?,
         },
     })
 }
@@ -237,23 +196,10 @@ fn parse_bucket<'a>(
         Some(bucket) => {
             let bucket = bucket.as_object()?;
             Some(Window {
-                percent: optional(bucket, "utilization", as_number)?,
-                resets_at: optional(bucket, "resets_at", as_text)?,
+                percent: json::optional(bucket, "utilization", as_number)?,
+                resets_at: json::optional(bucket, "resets_at", as_text)?,
             })
         }
-    }
-}
-
-/// `Some(None)` for a value that is missing or null, `None` for one that can't
-/// be read.
-fn optional<'a, T>(
-    object: &'a Map<String, Value>,
-    key: &str,
-    read: impl Fn(&'a Value) -> Option<T>,
-) -> Option<Option<T>> {
-    match object.get(key) {
-        None | Some(Value::Null) => Some(None),
-        Some(value) => read(value).map(Some),
     }
 }
 
@@ -265,21 +211,13 @@ fn as_text(value: &Value) -> Option<&Value> {
     value.is_string().then_some(value)
 }
 
-/// Ported from src/utils/__tests__/usage-fetch.test.ts and no-proxy.test.ts.
+/// Ported from src/utils/__tests__/usage-fetch.test.ts.
 #[cfg(test)]
 mod tests {
     use serde_json::json;
 
     use super::*;
     use crate::test_support::FakeSystem;
-
-    fn proxy(variables: &[(&'static str, &str)]) -> Option<String> {
-        let mut system = FakeSystem::new([]);
-        for (name, value) in variables {
-            system.set_env(name, value);
-        }
-        proxy_url(&system, HOST)
-    }
 
     #[test]
     fn asks_with_the_token_through_the_proxy() {
@@ -332,51 +270,6 @@ mod tests {
                 Reply::RateLimited(expected),
                 "{value:?}"
             );
-        }
-    }
-
-    #[test]
-    fn reads_the_proxy_as_the_original_does() {
-        for (value, expected) in [
-            ("http://proxy:1", Some("http://proxy:1")),
-            ("HTTPS://proxy:1", Some("HTTPS://proxy:1")),
-            ("proxy:1", Some("http://proxy:1")),
-            ("socks5://proxy:1", Some("http://proxy:1")),
-            ("://bad-proxy", Some("http://://bad-proxy")),
-            ("  ", None),
-        ] {
-            assert_eq!(proxy(&[("HTTPS_PROXY", value)]).as_deref(), expected);
-        }
-        assert_eq!(proxy(&[]), None);
-        let others = ["https_proxy", "ALL_PROXY", "HTTP_PROXY"];
-        assert_eq!(proxy(&others.map(|name| (name, "http://proxy:1"))), None);
-    }
-
-    #[test]
-    fn heeds_no_proxy() {
-        for (list, is_excluded) in [
-            ("*", true),
-            ("api.anthropic.com", true),
-            ("anthropic.com", true),
-            (".anthropic.com", true),
-            ("*.anthropic.com", true),
-            ("API.Anthropic.COM", true),
-            ("api.anthropic.com:443", true),
-            ("localhost, api.anthropic.com", true),
-            ("localhost,,anthropic.com", true),
-            ("localhost anthropic.com", true),
-            ("", false),
-            ("localhost", false),
-            ("example.com", false),
-            ("pi.anthropic.com", false),
-            ("notanthropic.com", false),
-            ("api.anthropic.com:8443", false),
-            (".", false),
-        ] {
-            for name in ["NO_PROXY", "no_proxy"] {
-                let found = proxy(&[("HTTPS_PROXY", "http://proxy:1"), (name, list)]);
-                assert_eq!(found.is_none(), is_excluded, "{name}={list}");
-            }
         }
     }
 

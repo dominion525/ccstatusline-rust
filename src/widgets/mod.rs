@@ -268,7 +268,7 @@ fn apply_max_width(item: &WidgetItem, text: &str) -> String {
     }
 }
 
-fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
+pub fn is_flag_enabled(item: &WidgetItem, key: &str) -> bool {
     item.metadata.get(key).is_some_and(|value| value == "true")
 }
 
