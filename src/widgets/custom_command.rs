@@ -9,6 +9,7 @@ use crate::{terminal, width};
 pub struct CustomCommand;
 
 const DEFAULT_TIMEOUT_MS: f64 = 1000.0;
+const PREVIEW_CHARACTERS: usize = 20;
 
 impl Widget for CustomCommand {
     fn default_color(&self) -> &'static str {
@@ -48,6 +49,17 @@ impl Widget for CustomCommand {
             ""
         };
         Some(shown + end)
+    }
+
+    /// Its name, as the command isn't to run each time the screen is drawn.
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        let command = item.command_path.as_deref().unwrap_or_default();
+        if command.is_empty() {
+            return Some("[No command]".into());
+        }
+        let start: String = command.chars().take(PREVIEW_CHARACTERS).collect();
+        let dots = if start == command { "" } else { "..." };
+        Some(format!("[cmd: {start}{dots}]"))
     }
 
     fn has_own_colors(&self, item: &WidgetItem) -> bool {

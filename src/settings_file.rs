@@ -7,6 +7,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value, json};
 
+use crate::node;
 use crate::settings::Settings;
 use crate::{Error, cache_file, js, json, migrations};
 
@@ -80,6 +81,26 @@ impl Update {
 /// The file that ccstatusline uses unless it is told another.
 pub fn default_path(home: &Path) -> PathBuf {
     home.join(".config/ccstatusline/settings.json")
+}
+
+/// `--config <path>`, or the settings file ccstatusline uses by default.
+pub fn path_from_args() -> Result<PathBuf, String> {
+    let mut args = std::env::args_os().skip(1);
+    while let Some(arg) = args.next() {
+        if arg == "--config" {
+            return match args.next() {
+                Some(path) if !path.is_empty() && !path.to_string_lossy().starts_with("--") => {
+                    // Without the `..` that would lead elsewhere once a missing
+                    // directory before it is made
+                    let current = std::env::current_dir().unwrap_or_default();
+                    Ok(node::resolve(&current, path))
+                }
+                _ => Err("--config requires a file path argument".into()),
+            };
+        }
+    }
+    let home = std::env::home_dir().ok_or("Could not determine the home directory")?;
+    Ok(default_path(&home))
 }
 
 /// Writes the defaults when there is no file. One of an older format is replaced,

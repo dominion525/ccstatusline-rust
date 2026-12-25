@@ -105,7 +105,10 @@ fn widget_text(item: &WidgetItem, context: &Context) -> Option<String> {
     } else {
         Cow::Borrowed(item)
     };
-    let text = widget.render(&item, context)?;
+    let text = match context.is_preview {
+        true => widget.preview(&item, context),
+        false => widget.render(&item, context),
+    }?;
     let text = terminal::sanitize(&text).into_owned();
     if text.is_empty() {
         return None;

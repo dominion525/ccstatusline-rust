@@ -23,6 +23,8 @@ pub struct Context<'a> {
     pub status: &'a StatusJson,
     pub settings: &'a Settings,
     pub system: &'a dyn System,
+    /// Whether widgets show samples, for the configuration screen.
+    pub is_preview: bool,
     /// The directory the session is in, if the status names one.
     pub cwd: Option<&'a str>,
     pub git: Git<'a>,
@@ -44,22 +46,47 @@ impl<'a> Context<'a> {
         settings: &'a Settings,
         system: &'a dyn System,
     ) -> Result<Self, Error> {
-        let cwd = status.working_directory();
         let (usage, account_email, service_status) = fetch(status, settings, system)?;
         Ok(Context {
-            status,
-            settings,
-            system,
-            cwd,
-            git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
-            jj: Jj::new(system, cwd),
             usage,
             account_email,
             service_status,
+            ..Context::offline(status, settings, system)
+        })
+    }
+
+    /// Without what comes from the network.
+    fn offline(status: &'a StatusJson, settings: &'a Settings, system: &'a dyn System) -> Self {
+        let cwd = status.working_directory();
+        Context {
+            status,
+            settings,
+            system,
+            is_preview: false,
+            cwd,
+            git: Git::new(system, cwd, settings.git_cache_ttl_seconds),
+            jj: Jj::new(system, cwd),
+            usage: None,
+            account_email: None,
+            service_status: None,
             transcript: OnceCell::new(),
             terminal_columns: OnceCell::new(),
             command_results: RefCell::default(),
-        })
+        }
+    }
+
+    /// For samples in a terminal that wide.
+    pub fn preview(
+        status: &'a StatusJson,
+        settings: &'a Settings,
+        system: &'a dyn System,
+        columns: usize,
+    ) -> Self {
+        Context {
+            is_preview: true,
+            terminal_columns: OnceCell::from(Some(columns)),
+            ..Context::offline(status, settings, system)
+        }
     }
 
     /// The width of the terminal, if one is found. Looked for on first use.

@@ -64,6 +64,11 @@ pub trait Widget {
     fn default_color(&self) -> &'static str;
     /// The widget's text, or `None` when there is nothing to show.
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String>;
+    /// What the configuration screen shows for it, where that isn't what it
+    /// renders for the sample status.
+    fn preview(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        self.render(item, context)
+    }
     /// Whether the text colors parts of itself and leaves the rest to the
     /// renderer.
     fn colors_only_its_runs(&self, _item: &WidgetItem) -> bool {

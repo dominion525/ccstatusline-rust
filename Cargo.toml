@@ -5,8 +5,11 @@ edition = "2024"
 description = "Rust port of ccstatusline, a status line formatter for Claude Code"
 license = "MIT"
 publish = false
+default-run = "ccstatusline-rust"
 
 [dependencies]
+futures = { version = "0.3", default-features = false, features = ["executor"] }
+iocraft = "0.9"
 jiff = { version = "1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
 memchr = "2"
 serde = { version = "1", features = ["derive"] }
