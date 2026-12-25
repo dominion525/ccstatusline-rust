@@ -88,11 +88,9 @@ pub fn is_fork(git: &Git) -> bool {
 
 /// The name of the remote that the branch's upstream is in.
 fn tracked_remote(git: &Git) -> Option<String> {
-    // The full ref, since --abbrev-ref turns it into "remotes/<remote>/<name>"
-    // when a branch or tag is named "<remote>/<name>"
-    let upstream = git.run("rev-parse --symbolic-full-name @{upstream}")?;
+    let upstream = git.upstream_ref()?;
     let upstream = upstream.strip_prefix("refs/remotes/")?;
-    let remotes = git.run("remote")?;
+    let remotes = git.remote_names()?;
     // Names can have slashes, so one can start with another
     let is_in = |remote: &&str| {
         let rest = upstream.strip_prefix(remote);

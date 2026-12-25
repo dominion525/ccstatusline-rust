@@ -163,11 +163,21 @@ impl WidgetItem {
 }
 
 impl Settings {
+    /// The items of all lines.
+    pub fn items(&self) -> impl Iterator<Item = &WidgetItem> {
+        self.lines.iter().flatten()
+    }
+
+    /// Whether a line has a widget of that kind.
+    pub fn shows(&self, kind: &str) -> bool {
+        self.items().any(|item| item.kind == kind)
+    }
+
     /// For settings that passed the checks in settings_file.rs.
     pub fn from_value(settings: Value) -> Result<Self, Error> {
         let settings: Settings = serde_json::from_value(settings)
             .map_err(|error| Error::InvalidSettings(error.to_string()))?;
-        let option = settings.lines.iter().flatten().find_map(|item| {
+        let option = settings.items().find_map(|item| {
             let option = widgets::get(&item.kind)?.unsupported_option(item)?;
             Some((item.kind.clone(), option))
         });

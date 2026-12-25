@@ -1,6 +1,5 @@
 use super::{Widget, is_flag_enabled, is_hidden, shorten_ref, symbol_prefix};
 use crate::context::Context;
-use crate::js;
 use crate::settings::WidgetItem;
 
 pub struct GitWorktree;
@@ -12,7 +11,9 @@ impl Widget for GitWorktree {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let prefix = symbol_prefix(item, "𖠰");
-        let Some(mut name) = current_worktree(context) else {
+        let is_inside = context.git.is_inside_work_tree();
+        let name = is_inside.then(|| context.git.worktree_name());
+        let Some(mut name) = name.flatten() else {
             return (!is_hidden(item, "no-git")).then(|| format!("{prefix}no git"));
         };
         if is_flag_enabled(item, "fishStyle") {
@@ -23,28 +24,6 @@ impl Widget for GitWorktree {
         } else {
             format!("{prefix}{name}")
         })
-    }
-}
-
-/// The name of the linked worktree, or `main` in the main one.
-fn current_worktree(context: &Context) -> Option<String> {
-    if !context.git.is_inside_work_tree() {
-        return None;
-    }
-    let output = context.git.run("rev-parse --git-dir --git-common-dir")?;
-    let mut lines = output
-        .split('\n')
-        .map(|line| js::trim(line).replace('\\', "/"));
-    let git_dir = lines.next().filter(|line| !line.is_empty())?;
-    // A linked worktree's own directory is in the one all worktrees share
-    let linked = lines
-        .next()
-        .filter(|line| !line.is_empty())
-        .and_then(|common_dir| git_dir.strip_prefix(&format!("{common_dir}/worktrees/")));
-    match linked {
-        Some("") => None,
-        Some(name) => Some(name.to_owned()),
-        None => Some("main".to_owned()),
     }
 }
 

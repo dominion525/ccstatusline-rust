@@ -1,5 +1,6 @@
 //! Runs the shell commands that the user wrote into the settings.
 
+use std::collections::HashMap;
 use std::fs;
 use std::io::{self, ErrorKind, Read, Write};
 use std::path::PathBuf;
@@ -10,10 +11,9 @@ use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
-use sha2::{Digest, Sha256};
 
 use crate::system::{self, System};
-use crate::{cache_file, js, json};
+use crate::{cache_file, js, json, node};
 
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
 /// A status line shows no more than this, in UTF-16 units.
@@ -47,7 +47,7 @@ impl Outcome {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct Entry {
     result: Outcome,
@@ -62,7 +62,7 @@ impl Entry {
 
 /// The results of this render.
 #[derive(Default)]
-pub struct Results(Vec<(String, Entry)>);
+pub struct Results(HashMap<String, Entry>);
 
 impl Results {
     /// Runs the command, or reuses a result that is at most as old as given. Those
@@ -79,8 +79,8 @@ impl Results {
         ]
         .join("\0");
         let now_ms = system.now_ms();
-        let known = self.0.iter().find(|(known, _)| *known == key);
-        if let Some((_, entry)) = known.filter(|(_, entry)| entry.is_fresh(max_age_ms, now_ms)) {
+        let known = self.0.get(&key);
+        if let Some(entry) = known.filter(|entry| entry.is_fresh(max_age_ms, now_ms)) {
             return entry.result.clone();
         }
 
@@ -103,8 +103,7 @@ impl Results {
             entry
         });
         let result = entry.result.clone();
-        self.0.retain(|(known, _)| *known != key);
-        self.0.push((key, entry));
+        self.0.insert(key, entry);
         result
     }
 }
@@ -118,8 +117,7 @@ struct Cache {
 impl Cache {
     fn find(system: &dyn System) -> Option<Self> {
         let cwd = std::env::current_dir().ok()?.to_str()?.to_owned();
-        let hash = Sha256::digest(&cwd);
-        let hash: String = hash[..8].iter().map(|b| format!("{b:02x}")).collect();
+        let hash = node::sha256_hex(&cwd, 16);
         let directory = system.cache_dir()?.join("custom-command-cache");
         Some(Cache {
             path: directory.join(format!("cmd-{hash}.json")),

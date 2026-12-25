@@ -66,6 +66,17 @@ pub fn sha256_hex(text: &str, digits: usize) -> String {
     hex
 }
 
+/// Whether it is a Windows path with a drive, such as `C:\x`.
+pub fn is_drive_path(path: &str) -> bool {
+    matches!(path.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic())
+}
+
+/// Whether it is a Windows path to a share, such as `\\server\x`.
+pub fn is_share(path: &str) -> bool {
+    path.strip_prefix(r"\\")
+        .is_some_and(|rest| !rest.is_empty() && !rest.starts_with('\\'))
+}
+
 #[cfg(test)]
 mod tests {
     use std::time::Duration;

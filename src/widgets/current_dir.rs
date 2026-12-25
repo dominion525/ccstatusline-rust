@@ -5,7 +5,7 @@ use std::path::Path;
 use super::{Widget, is_flag_enabled, raw_or_labeled, symbol_prefix};
 use crate::context::Context;
 use crate::settings::WidgetItem;
-use crate::{hyperlink, js, width};
+use crate::{hyperlink, js, node, width};
 
 const SEPARATORS: [char; 2] = ['/', '\\'];
 
@@ -57,7 +57,7 @@ fn shorten(item: &WidgetItem, path: &str, home: &Path) -> String {
 }
 
 fn is_absolute(path: &str) -> bool {
-    path.starts_with('/') || hyperlink::is_drive_path(path) || hyperlink::is_share(path)
+    path.starts_with('/') || node::is_drive_path(path) || node::is_share(path)
 }
 
 /// Writes the home directory as `~`.

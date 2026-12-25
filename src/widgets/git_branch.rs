@@ -71,7 +71,7 @@ fn is_colocated_jj_repository(context: &Context) -> bool {
     context.jj.root().is_some()
         && context
             .git
-            .run("rev-parse --show-toplevel")
+            .top_level()
             .is_some_and(|top_level| Path::new(&top_level).join(".jj").is_dir())
 }
 

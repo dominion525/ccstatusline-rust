@@ -4,7 +4,6 @@ pub mod hardening;
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::ffi::OsStr;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -203,6 +202,42 @@ impl<'a> Git<'a> {
         self.run("rev-parse --short HEAD")
     }
 
+    /// The work tree's top directory.
+    pub fn top_level(&self) -> Option<String> {
+        self.run("rev-parse --show-toplevel")
+    }
+
+    /// The name of the linked worktree, or `main` in the main one.
+    pub fn worktree_name(&self) -> Option<String> {
+        let output = self.run("rev-parse --git-dir --git-common-dir")?;
+        let mut lines = output
+            .split('\n')
+            .map(|line| js::trim(line).replace('\\', "/"));
+        let git_dir = lines.next().filter(|line| !line.is_empty())?;
+        // A linked worktree's own directory is in the one all worktrees share
+        let linked = lines
+            .next()
+            .filter(|line| !line.is_empty())
+            .and_then(|common_dir| git_dir.strip_prefix(&format!("{common_dir}/worktrees/")));
+        match linked {
+            Some("") => None,
+            Some(name) => Some(name.to_owned()),
+            None => Some("main".to_owned()),
+        }
+    }
+
+    /// The branch that the current one tracks.
+    pub fn upstream_ref(&self) -> Option<String> {
+        // The full ref, since --abbrev-ref turns it into "remotes/<remote>/<name>"
+        // when a branch or tag is named "<remote>/<name>"
+        self.run("rev-parse --symbolic-full-name @{upstream}")
+    }
+
+    /// The names of the remotes, one on each line.
+    pub fn remote_names(&self) -> Option<String> {
+        self.run("remote")
+    }
+
     /// How many files have conflicts. `None` when git fails.
     pub fn conflict_count(&self) -> Option<usize> {
         // One entry for each version of a file, `<mode> <object> <stage>\t<path>`.
@@ -250,7 +285,7 @@ impl<'a> Git<'a> {
 
     /// The output of a space-separated git command, without trailing
     /// whitespace. `None` when it fails or prints nothing.
-    pub fn run(&self, command: &str) -> Option<String> {
+    fn run(&self, command: &str) -> Option<String> {
         self.cached(command, || self.execute_line(command))
     }
 
@@ -399,8 +434,7 @@ impl<'a> Git<'a> {
         let current = || std::env::current_dir().unwrap_or_default();
         let start = self.cwd.map_or_else(current, PathBuf::from);
         let start = fs::canonicalize(start).ok()?;
-        let overrides = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"];
-        let directories = if overrides.iter().any(|name| self.system.has_env(name)) {
+        let directories = if self.is_located_by_env() {
             None
         } else {
             config_directories(&start)
@@ -443,6 +477,12 @@ impl<'a> Git<'a> {
         Some(String::from_utf8_lossy(&output).into_owned())
     }
 
+    /// Whether the environment says where the repository is.
+    fn is_located_by_env(&self) -> bool {
+        let variables = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"];
+        variables.iter().any(|name| self.system.has_env(name))
+    }
+
     fn repository(&self) -> Option<Repository> {
         let cwd = self.cwd?;
         let git_dir = discover_git_dir(&existing_directory(cwd)?)?;
@@ -457,8 +497,7 @@ impl<'a> Git<'a> {
     /// starting it can be skipped. Any sign of a repository above the physical
     /// path counts as one, even a malformed .git file or a bare repository.
     fn is_definitely_outside_repository(&self, cwd: &str) -> bool {
-        let overrides = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"];
-        if overrides.iter().any(|name| self.system.has_env(name)) {
+        if self.is_located_by_env() {
             return false;
         }
         let Ok(directory) = fs::canonicalize(cwd) else {
@@ -593,7 +632,7 @@ fn existing_directory(cwd: &str) -> Option<PathBuf> {
 
 fn discover_git_dir(start: &Path) -> Option<PathBuf> {
     for directory in start.ancestors() {
-        let git_path = directory.join(OsStr::new(".git"));
+        let git_path = directory.join(".git");
         match fs::metadata(&git_path) {
             Ok(metadata) if metadata.is_dir() => return Some(git_path),
             Ok(metadata) if metadata.is_file() => return read_git_file(&git_path, directory),

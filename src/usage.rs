@@ -280,7 +280,7 @@ pub fn load(
     system: &dyn System,
     login: &KnownLogin,
 ) -> Result<Option<Usage>, Error> {
-    let items = || settings.lines.iter().flatten();
+    let items = || settings.items();
     if !items().any(is_usage_widget) {
         return Ok(None);
     }

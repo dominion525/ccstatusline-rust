@@ -10,8 +10,7 @@ use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::cache_file::{self, with_suffix};
 use crate::context::Context;
@@ -236,36 +235,6 @@ impl Answer {
     }
 }
 
-/// The answer as JSON, with its members in the original's order.
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct StoredAnswer<'a> {
-    version: u8,
-    data: Option<StoredReview<'a>>,
-    checks_queried: bool,
-}
-
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct StoredReview<'a> {
-    number: Value,
-    url: &'a str,
-    title: &'a str,
-    state: &'a str,
-    review_decision: &'a str,
-    provider: Option<&'a str>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    checks: Option<StoredChecks<'a>>,
-}
-
-#[derive(Serialize)]
-struct StoredChecks<'a> {
-    state: &'a str,
-    failing: Value,
-    pending: Value,
-    success: Value,
-}
-
 /// What an earlier lookup found. `None` when it found nothing, or without one.
 /// Starts the next lookup if it is time for that.
 pub fn find(context: &Context) -> Option<Review> {
@@ -277,8 +246,7 @@ pub fn find(context: &Context) -> Option<Review> {
     let system = context.system;
     let branch = context.git.current_branch();
     let path = cache_path(system, &cwd, &context.git, branch.as_deref())?;
-    let mut items = context.settings.lines.iter().flatten();
-    let needs_checks = items.any(|item| item.kind == "git-ci-status");
+    let needs_checks = context.settings.shows("git-ci-status");
     let answer = read(&path, system.now_ms());
     if !(answer.as_ref()).is_some_and(|answer| answer.is_current(needs_checks)) {
         start_refresh(system, &cwd, needs_checks, &path);
@@ -337,28 +305,29 @@ fn parse_cache(content: &str) -> Option<(Option<Review>, bool)> {
 }
 
 fn write(path: &Path, review: Option<&Review>, has_checks: bool, now_ms: f64) {
-    let data = review.map(|review| StoredReview {
-        number: json::number(review.number),
-        url: &review.url,
-        title: &review.title,
-        state: &review.state,
-        review_decision: &review.review_decision,
-        provider: review.forge.map(Forge::tool),
-        checks: review.checks.as_ref().map(|checks| StoredChecks {
-            state: &checks.state,
-            failing: json::number(checks.failing),
-            pending: json::number(checks.pending),
-            success: json::number(checks.success),
-        }),
+    // With the members in the original's order
+    let data = review.map(|review| {
+        let mut data = json!({
+            "number": json::number(review.number),
+            "url": review.url,
+            "title": review.title,
+            "state": review.state,
+            "reviewDecision": review.review_decision,
+            "provider": review.forge.map(Forge::tool),
+        });
+        if let Some(checks) = &review.checks {
+            data["checks"] = json!({
+                "state": checks.state,
+                "failing": json::number(checks.failing),
+                "pending": json::number(checks.pending),
+                "success": json::number(checks.success),
+            });
+        }
+        data
     });
-    let answer = StoredAnswer {
-        version: 1,
-        checks_queried: has_checks || data.is_none(),
-        data,
-    };
-    if let Ok(content) = serde_json::to_string(&answer) {
-        cache_file::replace(path, &content, now_ms);
-    }
+    let has_checks = has_checks || data.is_none();
+    let answer = json!({ "version": 1, "data": data, "checksQueried": has_checks });
+    cache_file::replace(path, &answer.to_string(), now_ms);
 }
 
 /// Starts this program to look the review up, unless it already does.
@@ -473,27 +442,21 @@ impl<'a> Lookup<'a> {
     /// logged in to does.
     fn forges(&self) -> Vec<Forge> {
         let may_ask = |forge: &Forge| *forge != Forge::GitLab || !self.configures_glab;
-        let mut forges = match &self.host {
-            None => vec![Forge::GitHub, Forge::GitLab],
+        let (mut forges, unknown_host) = match &self.host {
+            None => (vec![Forge::GitHub, Forge::GitLab], None),
             Some(host) => match Forge::by_host(host) {
-                Some(forge) => vec![forge],
-                None => vec![Forge::GitLab, Forge::GitHub],
+                Some(forge) => (vec![forge], None),
+                None => (vec![Forge::GitLab, Forge::GitHub], Some(host)),
             },
         };
         forges.retain(may_ask);
-        let Some(host) = (self.host.as_ref()).filter(|host| Forge::by_host(host).is_none()) else {
-            return forges;
-        };
-        let is_logged_in = |forge: &Forge| {
+        if let Some(host) = unknown_host {
             let args = ["auth", "status", "--hostname", host];
-            let invocation = Invocation {
-                removed_env: self.withheld_env(*forge),
-                cwd: Some(self.cwd),
-                ..Invocation::new(forge.tool(), &args)
-            };
-            self.system.run_bytes(&invocation).is_ok()
-        };
-        forges.retain(is_logged_in);
+            forges.retain(|forge| {
+                let invocation = self.invocation(*forge, &args);
+                self.system.run_bytes(&invocation).is_ok()
+            });
+        }
         forges
     }
 
@@ -563,6 +526,15 @@ impl<'a> Lookup<'a> {
         }
     }
 
+    /// Every start of a tool goes through this, so that none gets the tokens above.
+    fn invocation<'b>(&'b self, forge: Forge, args: &'b [&'b str]) -> Invocation<'b> {
+        Invocation {
+            removed_env: self.withheld_env(forge),
+            cwd: Some(self.cwd),
+            ..Invocation::new(forge.tool(), args)
+        }
+    }
+
     fn run_until_deadline(
         &self,
         forge: Forge,
@@ -575,10 +547,8 @@ impl<'a> Lookup<'a> {
         }
         let invocation = Invocation {
             env,
-            removed_env: self.withheld_env(forge),
-            cwd: Some(self.cwd),
             timeout: Duration::from_millis(left_ms as u64).min(COMMAND_TIMEOUT),
-            ..Invocation::new(forge.tool(), args)
+            ..self.invocation(forge, args)
         };
         self.system.run_explained(&invocation)
     }

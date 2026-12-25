@@ -1,14 +1,30 @@
 //! The widgets that show how many lines changed, staged or not.
 
-use super::{Widget, git_error, is_hidden, render_in_work_tree, slot_symbol};
+use super::{Widget, is_hidden, render_git_changes, slot_symbol};
 use crate::context::Context;
-use crate::git::LineChanges;
+use crate::git::{Git, LineChanges};
 use crate::settings::WidgetItem;
 
 pub enum GitChanges {
     Both,
     Insertions,
     Deletions,
+}
+
+impl GitChanges {
+    pub fn text(&self, item: &WidgetItem, changes: &LineChanges) -> String {
+        let LineChanges {
+            insertions,
+            deletions,
+        } = changes;
+        let inserted = slot_symbol(item, "symbolInsertions", "+");
+        let deleted = slot_symbol(item, "symbolDeletions", "-");
+        match self {
+            GitChanges::Both => format!("({inserted}{insertions},{deleted}{deletions})"),
+            GitChanges::Insertions => format!("{inserted}{insertions}"),
+            GitChanges::Deletions => format!("{deleted}{deletions}"),
+        }
+    }
 }
 
 impl Widget for GitChanges {
@@ -21,25 +37,13 @@ impl Widget for GitChanges {
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
-        render_in_work_tree(item, context, || {
-            let Some(LineChanges {
-                insertions,
-                deletions,
-            }) = context.git.line_changes()
-            else {
-                return git_error();
+        render_git_changes(item, context, Git::line_changes, |changes| {
+            let total = match self {
+                GitChanges::Both => changes.insertions + changes.deletions,
+                GitChanges::Insertions => changes.insertions,
+                GitChanges::Deletions => changes.deletions,
             };
-            let inserted = slot_symbol(item, "symbolInsertions", "+");
-            let deleted = slot_symbol(item, "symbolDeletions", "-");
-            let (total, text) = match self {
-                GitChanges::Both => (
-                    insertions + deletions,
-                    format!("({inserted}{insertions},{deleted}{deletions})"),
-                ),
-                GitChanges::Insertions => (insertions, format!("{inserted}{insertions}")),
-                GitChanges::Deletions => (deletions, format!("{deleted}{deletions}")),
-            };
-            (total > 0 || !is_hidden(item, "zero")).then_some(text)
+            (total > 0 || !is_hidden(item, "zero")).then(|| self.text(item, &changes))
         })
     }
 }

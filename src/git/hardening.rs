@@ -10,7 +10,7 @@ use std::io;
 use std::path::Path;
 
 use crate::js;
-use crate::node::resolve;
+use crate::node::{is_drive_path, resolve};
 
 /// For every command. They turn off fsmonitor, stop git from using a bare
 /// repository it found by searching upward, and keep `diff` from writing the index.
@@ -172,8 +172,7 @@ fn is_git_crypt(key: &str, command: &str, work_trees: &[&Path], search_path: &st
         }
     };
 
-    let has_drive = matches!(program.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic());
-    let is_absolute = program.starts_with('/') || has_drive;
+    let is_absolute = program.starts_with('/') || is_drive_path(program);
     let name = program.rsplit(['/', '\\']).next();
     Some(
         has_only_path_characters
