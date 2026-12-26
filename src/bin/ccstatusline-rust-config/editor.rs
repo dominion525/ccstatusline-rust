@@ -257,7 +257,7 @@ impl Editor {
     }
 
     fn export(&mut self, path: &Path) {
-        match transfer::export(path, &self.settings) {
+        match transfer::export(path, &self.settings, &self.path) {
             Ok(()) => {
                 let text = format!("Config exported to {}", path.display());
                 self.flash(&text, Color::Green);

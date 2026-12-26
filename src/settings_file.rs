@@ -292,12 +292,17 @@ pub fn back_up(path: &Path, backup: &Path, original: &[u8]) -> io::Result<()> {
     // A file that exists would keep its own permissions
     match fs::remove_file(backup) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
-        _ => write_with_permissions_of(path, backup, original),
+        _ => write_with_permissions_of(&[path], backup, original),
     }
 }
 
 /// Goes through a temporary file, so that no other render reads half of it.
 pub fn replace(path: &Path, content: &str) -> io::Result<()> {
+    replace_with_permissions_of(None, path, content)
+}
+
+/// The same, readable by no more users than the other file is.
+fn replace_with_permissions_of(other: Option<&Path>, path: &Path, content: &str) -> io::Result<()> {
     let directory = path.parent().unwrap_or(path);
     fs::create_dir_all(directory)?;
     // A link stays a link, also one that leads nowhere yet
@@ -310,18 +315,22 @@ pub fn replace(path: &Path, content: &str) -> io::Result<()> {
     let suffix = format!(".{}.{now_ms}.tmp", std::process::id());
     let temporary = cache_file::with_suffix(&target, &suffix);
     cache_file::replace_through(&temporary, &target, |temporary| {
-        write_with_permissions_of(&target, temporary, content.as_bytes())
+        let like: Vec<_> = other.into_iter().chain([&*target]).collect();
+        write_with_permissions_of(&like, temporary, content.as_bytes())
     })
 }
 
 /// Custom commands can hold credentials, so a private file must stay private.
-fn write_with_permissions_of(like: &Path, path: &Path, content: &[u8]) -> io::Result<()> {
+fn write_with_permissions_of(like: &[&Path], path: &Path, content: &[u8]) -> io::Result<()> {
     let mut options = fs::File::options();
     options.write(true).create(true).truncate(true);
     #[cfg(unix)]
     {
         use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-        let mode = fs::metadata(like).map_or(0o666, |file| file.permissions().mode() & 0o777);
+        // What all of them allow
+        let files = like.iter().flat_map(fs::metadata);
+        let modes = files.map(|file| file.permissions().mode() & 0o777);
+        let mode = modes.reduce(|all, mode| all & mode).unwrap_or(0o666);
         options.mode(mode);
     }
     options.open(path)?.write_all(content)

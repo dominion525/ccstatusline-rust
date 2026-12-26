@@ -6,6 +6,10 @@ use serde_json::{Map, Value};
 
 use crate::menu::{self, Entry, Row};
 
+/// What fits below the preview in a small terminal.
+const MAX_PAGE_CHARACTERS: usize = 240;
+const MAX_PAGE_PIECES: usize = 3;
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Choice {
     Apply(Mode),
@@ -19,13 +23,19 @@ pub enum Outcome {
     Apply(Value),
 }
 
+/// While it asks whether to add shell commands. It shows all of them first.
+#[derive(Debug, PartialEq)]
+struct Confirming {
+    page: usize,
+    is_yes: bool,
+}
+
 pub struct ImportPreview {
     import: Import,
     /// The last one that was highlighted.
     mode: Mode,
     selected: Choice,
-    /// While it asks whether to add shell commands: whether yes is highlighted.
-    is_confirming: Option<bool>,
+    confirming: Option<Confirming>,
 }
 
 impl ImportPreview {
@@ -34,7 +44,7 @@ impl ImportPreview {
             import,
             mode: Mode::Replace,
             selected: Choice::Apply(Mode::Replace),
-            is_confirming: None,
+            confirming: None,
         }
     }
 
@@ -44,11 +54,17 @@ impl ImportPreview {
     }
 
     pub fn press(&mut self, code: KeyCode, settings: &Value) -> Outcome {
-        if let Some(is_yes) = &mut self.is_confirming {
+        if let Some(Confirming { page, is_yes }) = &mut self.confirming {
+            let applied = self.import.applied_to(settings, self.mode);
+            let last = pages(&added_commands(settings, &applied)).len() - 1;
             match code {
-                KeyCode::Enter if *is_yes => return Outcome::Apply(self.applied(settings)),
-                KeyCode::Enter | KeyCode::Esc => self.is_confirming = None,
-                _ => *is_yes = menu::moved(&answers(), *is_yes, code),
+                KeyCode::Enter if *is_yes && *page < last => {
+                    *page += 1;
+                    *is_yes = *page < last;
+                }
+                KeyCode::Enter if *is_yes => return Outcome::Apply(applied),
+                KeyCode::Enter | KeyCode::Esc => self.confirming = None,
+                _ => *is_yes = menu::moved(&answers(*page == last), *is_yes, code),
             }
             return Outcome::Stay;
         }
@@ -56,10 +72,14 @@ impl ImportPreview {
             (KeyCode::Esc, _) | (KeyCode::Enter, Choice::Cancel) => return Outcome::Close,
             (KeyCode::Enter, Choice::Apply(_)) => {
                 let applied = self.applied(settings);
-                if added_commands(settings, &applied).is_empty() {
+                let commands = added_commands(settings, &applied);
+                if commands.is_empty() {
                     return Outcome::Apply(applied);
                 }
-                self.is_confirming = Some(false);
+                self.confirming = Some(Confirming {
+                    page: 0,
+                    is_yes: pages(&commands).len() > 1,
+                });
             }
             _ => {
                 self.selected = menu::moved(&rows(), self.selected, code);
@@ -78,23 +98,31 @@ impl ImportPreview {
             let command = format!("$ {}", escaped(command));
             element!(View(padding_left: 4) { Text(content: command) })
         });
-        // What matters is next to the choices, as the top can be out of sight
-        if let Some(is_yes) = self.is_confirming {
+        if let Some(Confirming { page, is_yes }) = self.confirming {
+            let pages = pages(&commands);
             let count = match commands.len() {
                 1 => "a shell command".to_owned(),
                 count => format!("{count} shell commands"),
             };
+            let part = match pages.len() {
+                1 => "shown above".to_owned(),
+                count => format!("part {} of {count} above", page + 1),
+            };
             let question = format!(
-                "Apply this import? It adds {count}, shown above, that will run on every status \
-                 line render."
+                "Apply this import? It adds {count}, {part}, that will run on every status line \
+                 render."
             );
+            let shown_commands = pages[page]
+                .iter()
+                .map(|piece| element!(View(padding_left: 4) { Text(content: piece.clone()) }));
+            let answers = answers(page + 1 == pages.len());
             return element! {
                 View(flex_direction: FlexDirection::Column) {
                     Text(content: "Import Preview", weight: Weight::Bold)
                     #(shown_commands)
                     Text(content: question, color: Color::Yellow)
                     View(margin_top: 1) {
-                        #(menu::view(&answers(), is_yes, menu::ANSWER))
+                        #(menu::view(&answers, is_yes, menu::ANSWER))
                     }
                 }
             }
@@ -155,14 +183,37 @@ fn rows() -> Vec<Row<Choice>> {
     ]
 }
 
-fn answers() -> Vec<Row<bool>> {
-    vec![
-        Some(Entry::new(false, "Cancel").described("Go back to the preview without importing")),
-        Some(
-            Entry::new(true, "Apply and run these commands")
-                .described("Import the settings, including the commands above"),
-        ),
-    ]
+fn answers(are_all_shown: bool) -> Vec<Row<bool>> {
+    let yes = match are_all_shown {
+        true => Entry::new(true, "Apply and run these commands")
+            .described("Import the settings, including the commands above"),
+        false => Entry::new(true, "Show the next part")
+            .described("All commands have to be shown before they can be applied"),
+    };
+    let no = Entry::new(false, "Cancel").described("Go back to the preview without importing");
+    vec![Some(no), Some(yes)]
+}
+
+/// The commands in pieces that can be seen at once. A long one goes on in the next.
+fn pages(commands: &[String]) -> Vec<Vec<String>> {
+    let mut pages: Vec<Vec<String>> = Vec::new();
+    let mut free = 0;
+    for command in commands {
+        let command: Vec<_> = format!("$ {}", escaped(command)).chars().collect();
+        for piece in command.chunks(MAX_PAGE_CHARACTERS) {
+            match pages.last_mut() {
+                Some(page) if piece.len() <= free && page.len() < MAX_PAGE_PIECES => {
+                    page.push(piece.iter().collect());
+                }
+                _ => {
+                    free = MAX_PAGE_CHARACTERS;
+                    pages.push(vec![piece.iter().collect()]);
+                }
+            }
+            free -= piece.len();
+        }
+    }
+    pages
 }
 
 /// The shell commands that only the new settings run.
@@ -395,6 +446,39 @@ mod tests {
     }
 
     #[test]
+    fn shows_all_commands_before_it_applies_them() {
+        let long = "x".repeat(MAX_PAGE_CHARACTERS);
+        let items = ["a", &long, "b", "c", "d", "e"].map(command);
+        let lines = json!([items]);
+        let mut screen = open("pages", &json!({"version": 4, "lines": lines}));
+        let settings = json!({});
+        let applied = screen.applied(&settings);
+        let pages = pages(&added_commands(&settings, &applied));
+        let expected = [
+            vec!["$ a".to_owned()],
+            vec![format!("$ {}", &long[2..])],
+            vec!["xx".into(), "$ b".into(), "$ c".into()],
+            vec!["$ d".into(), "$ e".into()],
+        ];
+        assert_eq!(pages, expected);
+        screen.press(Enter, &settings);
+        for part in 1..4 {
+            let view = screen.view(&settings).to_string();
+            assert!(view.contains(&format!("part {part} of 4 above")), "{view}");
+            assert!(view.contains("Show the next part"));
+            assert!(matches!(screen.press(Enter, &settings), Outcome::Stay));
+        }
+        // It has to be chosen
+        let last = Confirming {
+            page: 3,
+            is_yes: false,
+        };
+        assert_eq!(screen.confirming, Some(last));
+        screen.press(Down, &settings);
+        assert!(matches!(screen.press(Enter, &settings), Outcome::Apply(_)));
+    }
+
+    #[test]
     fn shows_hidden_characters() {
         let text = "a\u{202e}b\u{200b}\u{2066}\u{feff}\u{e0041}\u{9b}";
         let expected = r"a\u202eb\u200b\u2066\ufeff\ue0041\u009b";
@@ -432,7 +516,7 @@ mod tests {
         // Both lead back to the same choice
         for code in [Enter, Esc] {
             assert!(matches!(screen.press(code, &settings), Outcome::Stay));
-            assert_eq!(screen.is_confirming, None);
+            assert_eq!(screen.confirming, None);
             assert_eq!(screen.selected, Choice::Apply(Mode::Merge));
             screen.press(Enter, &settings);
         }

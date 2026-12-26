@@ -6,17 +6,19 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use super::{as_saved, is_valid, normalized, replace};
+use super::{as_saved, is_valid, normalized, replace_with_permissions_of};
 use crate::{json, migrations};
 
 /// What stays on its machine.
 const OWN_MEMBERS: [&str; 3] = ["version", "installation", "updatemessage"];
 
-/// Writes the settings, also over a file that exists.
-pub fn export(path: &Path, settings: &Value) -> io::Result<()> {
+/// Writes the settings, also over a file that exists. They come from the settings
+/// file, and can be read by no more users than that.
+pub fn export(path: &Path, settings: &Value, settings_path: &Path) -> io::Result<()> {
     let mut exported = as_saved(settings);
     exported["exportedBy"] = concat!("ccstatusline-rust ", env!("CARGO_PKG_VERSION")).into();
-    replace(path, &json::stringify_pretty(&exported))
+    let content = json::stringify_pretty(&exported);
+    replace_with_permissions_of(Some(settings_path), path, &content)
 }
 
 /// Settings from another file.
@@ -123,7 +125,7 @@ mod tests {
         let directory = TempDir::new();
         let path = directory.join("new/export.json");
         let settings = current(json!({"globalBold": true, "installation": {"method": "pinned"}}));
-        export(&path, &settings).unwrap();
+        export(&path, &settings, Path::new("/nonexistent")).unwrap();
         let exported: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
         assert_eq!(exported["globalBold"], true);
         assert!(
@@ -139,6 +141,33 @@ mod tests {
                 current(json!({"globalBold": true}))
             );
         }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn exports_no_less_privately() {
+        use std::os::unix::fs::PermissionsExt;
+        let directory = TempDir::new();
+        let (own, path) = (
+            directory.join("settings.json"),
+            directory.join("export.json"),
+        );
+        let mode = |path: &Path| fs::metadata(path).unwrap().permissions().mode() & 0o777;
+        let set = |path: &Path, mode| {
+            fs::set_permissions(path, fs::Permissions::from_mode(mode)).unwrap();
+        };
+        fs::write(&own, "").unwrap();
+        set(&own, 0o600);
+        // A new file, and one that others could read
+        for _ in 0..2 {
+            export(&path, &default_values(), &own).unwrap();
+            assert_eq!(mode(&path), 0o600);
+            set(&path, 0o644);
+        }
+        set(&own, 0o644);
+        set(&path, 0o600);
+        export(&path, &default_values(), &own).unwrap();
+        assert_eq!(mode(&path), 0o600);
     }
 
     #[test]
