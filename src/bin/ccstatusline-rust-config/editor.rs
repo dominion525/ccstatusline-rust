@@ -1,10 +1,11 @@
 //! The settings being edited, and what each key does to them. Drawn by app.rs.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use ccstatusline_rust::claude_hooks::{self, Synced};
 use ccstatusline_rust::claude_settings;
+use ccstatusline_rust::settings_file::transfer::{self, Import};
 use ccstatusline_rust::settings_file::{self, Editable, Problem};
 use ccstatusline_rust::system::{Invocation, RunError, System};
 use iocraft::prelude::*;
@@ -13,10 +14,12 @@ use serde_json::Value;
 use crate::color_menu::ColorMenu;
 use crate::dialog::{self, Notice, Question};
 use crate::global_overrides::GlobalOverrides;
+use crate::import_preview::{self, ImportPreview};
 use crate::items::ItemList;
 use crate::lines::{self, LineList, Purpose};
 use crate::main_menu;
 use crate::menu;
+use crate::path_prompt::{self, PathPrompt};
 use crate::powerline_setup::PowerlineSetup;
 use crate::status_line_menu::{self, ClaudeCode, StatusLineMenu};
 use crate::terminal_options::TerminalOptions;
@@ -51,6 +54,8 @@ pub enum Screen {
     TerminalOptions(TerminalOptions),
     GlobalOverrides(GlobalOverrides),
     StatusLine(StatusLineMenu),
+    Path(PathPrompt),
+    ImportPreview(ImportPreview),
     /// With the screen it returns to.
     Question(Question<Action>, Box<Screen>),
     Notice(Notice, Box<Screen>),
@@ -176,6 +181,23 @@ impl Editor {
                 }
                 self.screen = Screen::Main;
             }
+            Screen::Path(screen) => match screen.press(code) {
+                path_prompt::Outcome::Stay => {}
+                path_prompt::Outcome::Close => self.screen = Screen::Main,
+                path_prompt::Outcome::Chosen(path) => match screen.purpose {
+                    path_prompt::Purpose::Export => self.export(&path),
+                    path_prompt::Purpose::Import => self.open_import(&path),
+                },
+            },
+            Screen::ImportPreview(screen) => match screen.press(code, &self.settings) {
+                import_preview::Outcome::Stay => {}
+                import_preview::Outcome::Close => self.screen = Screen::Main,
+                import_preview::Outcome::Apply(settings) => {
+                    self.settings = settings;
+                    self.flash("Config imported — review and save", Color::Green);
+                    self.screen = Screen::Main;
+                }
+            },
             Screen::Question(question, _) => {
                 let action = question.action;
                 if let Some(is_yes) = dialog::answer(&mut question.is_yes, code) {
@@ -218,6 +240,8 @@ impl Editor {
                 let claude = ClaudeCode::look_up(self.system);
                 self.screen = Screen::StatusLine(StatusLineMenu::new(claude));
             }
+            main_menu::Choice::Export => self.ask_for_path(path_prompt::Purpose::Export),
+            main_menu::Choice::Import => self.ask_for_path(path_prompt::Purpose::Import),
             main_menu::Choice::Save => self.save(true),
             main_menu::Choice::Exit => self.should_exit = true,
             main_menu::Choice::StarOnGithub => self.ask(
@@ -225,6 +249,41 @@ impl Editor {
                 Action::OpenGithub,
             ),
         }
+    }
+
+    fn ask_for_path(&mut self, purpose: path_prompt::Purpose) {
+        let home = self.system.home_dir().unwrap_or_default();
+        self.screen = Screen::Path(PathPrompt::new(purpose, home));
+    }
+
+    fn export(&mut self, path: &Path) {
+        match transfer::export(path, &self.settings) {
+            Ok(()) => {
+                let text = format!("Config exported to {}", path.display());
+                self.flash(&text, Color::Green);
+                self.screen = Screen::Main;
+            }
+            Err(error) => self.tell_failure("Export Failed", error.to_string()),
+        }
+    }
+
+    fn open_import(&mut self, path: &Path) {
+        match Import::read(path) {
+            Ok(import) => self.screen = Screen::ImportPreview(ImportPreview::new(import)),
+            Err(reason) => self.tell_failure("Import Failed", reason),
+        }
+    }
+
+    /// Goes back to the screen, so that the path can be corrected.
+    fn tell_failure(&mut self, title: &'static str, message: String) {
+        let previous = std::mem::replace(&mut self.screen, Screen::Main);
+        let notice = Notice {
+            title,
+            message,
+            color: Color::Red,
+            then_exit: false,
+        };
+        self.screen = Screen::Notice(notice, Box::new(previous));
     }
 
     /// Whether the fonts have to be installed, which `finish_font_install` ends.
@@ -543,6 +602,38 @@ mod tests {
         editor.settings["powerline"] = json!({"enabled": true, "theme": "nord"});
         editor.press_all(&[ENTER, ENTER]);
         assert!(matches!(editor.screen, Screen::Main));
+        system.remove();
+    }
+
+    #[test]
+    fn exports_and_imports() {
+        let system = FakeSystem::new("transfer");
+        let mut editor = system.editor();
+        editor.change_level_and_close();
+        editor.choose(Choice::Export);
+        editor.press_all(&[ENTER]);
+        assert!(editor.flash_text().starts_with("Config exported to "));
+        assert!(system.home.join("ccstatusline-config.json").exists());
+        // The settings themselves aren't saved
+        assert!(editor.has_changes());
+
+        let mut editor = system.editor();
+        editor.choose(Choice::Import);
+        let path: Vec<_> = "~/ccstatusline-config.jso"
+            .chars()
+            .map(KeyCode::Char)
+            .collect();
+        editor.press_all(&path);
+        editor.press_all(&[ENTER]);
+        assert!(
+            matches!(&editor.screen, Screen::Notice(notice, _) if notice.title == "Import Failed")
+        );
+        editor.press_all(&[ENTER, KeyCode::Char('n'), ENTER]);
+        assert!(matches!(editor.screen, Screen::ImportPreview(_)) && !editor.has_changes());
+        editor.press_all(&[ENTER]);
+        assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
+        assert_eq!(editor.settings["colorLevel"], 3);
+        assert_eq!(system.saved_settings()["colorLevel"], 2);
         system.remove();
     }
 

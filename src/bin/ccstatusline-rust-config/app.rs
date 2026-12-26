@@ -96,6 +96,7 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
         Screen::Items(screen) => screen.previewed(&editor.settings),
         Screen::Colors(screen) => screen.previewed(&editor.settings),
         Screen::Powerline(screen) => screen.previewed(&editor.settings),
+        Screen::ImportPreview(screen) => Some(screen.applied(&editor.settings)),
         _ => None,
     };
     let mut top: AnyElement = element! {
@@ -128,6 +129,8 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
         Screen::GlobalOverrides(screen) => screen.view(&editor.settings),
         Screen::StatusLine(screen) => screen.view(&editor.settings),
         Screen::Powerline(screen) => screen.view(&editor.settings),
+        Screen::Path(screen) => screen.view(),
+        Screen::ImportPreview(screen) => screen.view(&editor.settings),
         Screen::Question(question, _) => question.view(),
         Screen::Notice(notice, _) => notice.view(),
     };

@@ -4,7 +4,7 @@ use serde_json::{Map, Value, json};
 
 use crate::{js, json, node};
 
-const CURRENT_VERSION: f64 = 4.0;
+pub const CURRENT_VERSION: f64 = 4.0;
 
 /// Settings that came after version 1. Those with any of them but without a
 /// version only leave it out, while others are of version 1.

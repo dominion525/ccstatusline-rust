@@ -1,5 +1,7 @@
 //! Reads settings.json, or stands in for it when it is missing or invalid.
 
+pub mod transfer;
+
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -168,10 +170,8 @@ pub fn load_to_edit(path: &Path) -> Editable {
             }
         }
     }
-    // Numbers as they are saved, so that 3.0 doesn't count as a change from 3
-    let saved = json::stringify_pretty(&as_saved(&settings));
     Editable {
-        settings: json::parse(&saved).expect("valid JSON"),
+        settings: normalized(&settings),
         problem,
     }
 }
@@ -505,6 +505,12 @@ fn as_saved(settings: &Value) -> Value {
         known(installation, members, &defaults);
     }
     settings
+}
+
+/// The same, with numbers as they are saved, so that 3.0 doesn't count as a change
+/// from 3.
+fn normalized(settings: &Value) -> Value {
+    json::parse(&json::stringify_pretty(&as_saved(settings))).expect("valid JSON")
 }
 
 /// How the original was installed, which only its TUI uses.

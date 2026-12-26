@@ -12,6 +12,8 @@ pub enum Choice {
     TerminalOptions,
     GlobalOverrides,
     StatusLine,
+    Export,
+    Import,
     Save,
     Exit,
     StarOnGithub,
@@ -43,6 +45,16 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
             "Set ccstatusline's cache TTLs, and Claude Code's refresh interval once ccstatusline is \
              installed",
         )),
+        None,
+        Some(
+            Entry::new(Choice::Export, "📤 Export Config").described(
+                "Save your current configuration to a JSON file for backup or sharing",
+            ),
+        ),
+        Some(
+            Entry::new(Choice::Import, "📥 Import Config")
+                .described("Load configuration from a previously exported JSON file"),
+        ),
         None,
     ];
     if has_changes {
