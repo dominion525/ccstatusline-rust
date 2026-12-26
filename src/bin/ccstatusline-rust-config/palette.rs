@@ -31,6 +31,8 @@ pub struct Palette {
     index: u8,
     /// The digits of a number that is being typed.
     typed: String,
+    /// Whether a color was chosen here, and it isn't just where it starts.
+    pub is_chosen: bool,
 }
 
 impl Palette {
@@ -39,6 +41,7 @@ impl Palette {
         Palette {
             index: start(color, level),
             typed: String::new(),
+            is_chosen: false,
         }
     }
 
@@ -53,6 +56,7 @@ impl Palette {
             KeyCode::Up | KeyCode::Down | KeyCode::Left | KeyCode::Right => {
                 self.typed.clear();
                 self.index = moved(self.index, code);
+                self.is_chosen = true;
             }
             KeyCode::Backspace | KeyCode::Delete => {
                 self.typed.pop();
@@ -65,6 +69,7 @@ impl Palette {
                     self.typed = c.into();
                 }
                 self.index = self.typed.parse().unwrap_or(self.index);
+                self.is_chosen = true;
             }
             _ => {}
         }

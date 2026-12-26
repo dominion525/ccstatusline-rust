@@ -68,7 +68,7 @@ pub enum Screen {
     Notice(Notice, Box<Screen>),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Action {
     /// Replaces the file that can't be used.
     Save {
@@ -77,6 +77,8 @@ pub enum Action {
     OpenGithub,
     Install,
     Uninstall,
+    /// Over a file that exists.
+    Export(PathBuf),
 }
 
 /// A message in the title line.
@@ -115,6 +117,17 @@ impl Editor {
         home.is_none_or(|home| self.path != settings_file::default_path(&home))
     }
 
+    /// The settings with what is highlighted but not chosen yet.
+    pub fn previewed(&self) -> Option<Value> {
+        match &self.screen {
+            Screen::Items(screen) => screen.previewed(&self.settings),
+            Screen::Colors(screen) => screen.previewed(&self.settings),
+            Screen::Powerline(screen) => screen.previewed(&self.settings),
+            Screen::ImportPreview(screen) => Some(screen.applied(&self.settings)),
+            _ => None,
+        }
+    }
+
     pub fn press(&mut self, key: &KeyEvent) {
         if self.is_installing_fonts() {
             return;
@@ -133,7 +146,16 @@ impl Editor {
         if has_control && code == key.code {
             let is_question = matches!(self.screen, Screen::Question(..));
             if key.code == KeyCode::Char('s') && !is_question {
-                self.save(false);
+                // It would look as if that was saved too
+                if self
+                    .previewed()
+                    .is_some_and(|settings| settings != self.settings)
+                {
+                    let text = "✗ Not saved: apply or cancel what is previewed first";
+                    self.flash(text, Color::Yellow);
+                } else {
+                    self.save(false);
+                }
             }
             return;
         }
@@ -197,6 +219,10 @@ impl Editor {
                 path_prompt::Outcome::Stay => {}
                 path_prompt::Outcome::Close => self.screen = Screen::Main,
                 path_prompt::Outcome::Chosen(path) => match screen.purpose {
+                    path_prompt::Purpose::Export if path.is_file() => {
+                        let message = format!("{} already exists. Overwrite it?", path.display());
+                        self.ask(message, Action::Export(path));
+                    }
                     path_prompt::Purpose::Export => self.export(&path),
                     path_prompt::Purpose::Import => self.open_import(&path),
                 },
@@ -211,7 +237,7 @@ impl Editor {
                 }
             },
             Screen::Question(question, _) => {
-                let action = question.action;
+                let action = question.action.clone();
                 if let Some(is_yes) = dialog::answer(&mut question.is_yes, code) {
                     self.go_back();
                     match action {
@@ -220,6 +246,7 @@ impl Editor {
                         Action::OpenGithub => self.open_github(),
                         Action::Install => self.install(),
                         Action::Uninstall => self.uninstall(),
+                        Action::Export(path) => self.export(&path),
                     }
                 }
             }
@@ -763,6 +790,18 @@ mod tests {
         // The settings themselves aren't saved
         assert!(editor.has_changes());
 
+        // A file is replaced only after a yes
+        let exported = system.home.join("ccstatusline-config.json");
+        let content = fs::read_to_string(&exported).unwrap();
+        fs::write(&exported, "mine").unwrap();
+        editor.choose(Choice::Export);
+        editor.press_all(&[ENTER, ESC]);
+        assert!(matches!(editor.screen, Screen::Path(_)));
+        assert_eq!(fs::read_to_string(&exported).unwrap(), "mine");
+        editor.press_all(&[ENTER, ENTER]);
+        assert!(matches!(editor.screen, Screen::Main));
+        assert_eq!(fs::read_to_string(&exported).unwrap(), content);
+
         let mut editor = system.editor();
         editor.choose(Choice::Import);
         let path: Vec<_> = "~/ccstatusline-config.jso"
@@ -776,6 +815,8 @@ mod tests {
         );
         editor.press_all(&[ENTER, KeyCode::Char('n'), ENTER]);
         assert!(matches!(editor.screen, Screen::ImportPreview(_)) && !editor.has_changes());
+        editor.press_ctrl_s();
+        assert!(editor.flash_text().starts_with("✗ Not saved"));
         editor.press_all(&[ENTER]);
         assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
         assert_eq!(editor.settings["colorLevel"], 3);

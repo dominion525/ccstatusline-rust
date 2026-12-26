@@ -98,13 +98,7 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
     }));
     let warning = editor.warning();
     let path = (editor.has_custom_path()).then(|| format!("Config: {}", editor.path.display()));
-    let previewed = match &editor.screen {
-        Screen::Items(screen) => screen.previewed(&editor.settings),
-        Screen::Colors(screen) => screen.previewed(&editor.settings),
-        Screen::Powerline(screen) => screen.previewed(&editor.settings),
-        Screen::ImportPreview(screen) => Some(screen.applied(&editor.settings)),
-        _ => None,
-    };
+    let previewed = editor.previewed();
     let mut top: AnyElement = element! {
         View(flex_direction: FlexDirection::Column, width: columns, padding_bottom: 1, flex_shrink: 0.0) {
             MixedText(contents: title)

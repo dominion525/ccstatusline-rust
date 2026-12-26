@@ -97,7 +97,7 @@ impl ColorMenu {
             Mode::Palette(palette) => match palette.press(code) {
                 Outcome::Open => return true,
                 Outcome::Cancelled => None,
-                Outcome::Done => Some(palette.color()),
+                Outcome::Done => palette.is_chosen.then(|| palette.color()),
             },
             Mode::Gradient(picker) => match picker.press(code) {
                 Outcome::Open => return true,
@@ -208,10 +208,7 @@ impl ColorMenu {
             return None;
         };
         let mut settings = settings.clone();
-        // It starts on the nearest, which would show as a change
-        let item = &items(&settings, self.line)[selected];
-        let start = Palette::new(&self.color(item), colors::level(&settings));
-        if palette.color() != start.color() {
+        if palette.is_chosen {
             self.set_color(&mut settings, selected, palette.color());
         }
         Some(settings)
@@ -609,6 +606,19 @@ mod tests {
         test.press(&[Char('a'), Right, Esc]);
         assert_eq!(test.settings, previewed);
         test.press(&[Char('a'), Enter]);
+        assert_eq!(test.settings, previewed);
+    }
+
+    #[test]
+    fn keeps_a_color_that_the_grid_only_starts_near() {
+        let mut test = Test::new(3, json!([{"type": "model", "color": "hex:FF8800"}]));
+        let before = test.settings.clone();
+        test.press(&[Char('a'), Enter]);
+        assert_eq!(test.settings, before);
+        test.press(&[Char('a'), Right, Left]);
+        let previewed = test.menu.previewed(&test.settings).unwrap();
+        assert_ne!(previewed, before);
+        test.press(&[Enter]);
         assert_eq!(test.settings, previewed);
     }
 
