@@ -8,6 +8,7 @@ use crate::menu::{self, Entry, Row};
 pub enum Choice {
     Lines,
     Colors,
+    Powerline,
     TerminalOptions,
     GlobalOverrides,
     StatusLine,
@@ -26,6 +27,10 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
         Some(Entry::new(Choice::Colors, "🎨 Edit Colors").described(
             "Customize colors for each widget including foreground, background, and bold styling",
         )),
+        Some(
+            Entry::new(Choice::Powerline, "⚡ Powerline Setup")
+                .described("Set up Powerline separators, caps, and themes for your status line"),
+        ),
         None,
         Some(
             Entry::new(Choice::TerminalOptions, "💻 Terminal Options")

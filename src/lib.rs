@@ -53,6 +53,7 @@ use std::path::Path;
 
 use color::Style;
 use context::Context;
+pub use powerline::themes;
 use powerline::{Position, Powerline};
 use settings::Settings;
 use settings_file::{Loaded, Update};

@@ -1,7 +1,7 @@
 //! Powerline mode: widgets as blocks of background color, joined by separators
 //! that take their colors from the blocks on both sides.
 
-mod themes;
+pub mod themes;
 
 use std::borrow::Cow;
 use std::ops::RangeInclusive;

@@ -21,11 +21,14 @@ mod menu;
 mod metadata;
 mod palette;
 mod picker;
+mod powerline_setup;
+mod separator_list;
 mod status_line_menu;
 mod styled_line;
 mod terminal_options;
 mod text_field;
 mod text_input;
+mod theme_list;
 mod widget_options;
 
 use std::io::IsTerminal;

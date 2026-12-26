@@ -26,6 +26,10 @@ pub fn get(name: &str, level: ColorLevel) -> Option<Colors> {
     })
 }
 
+pub fn count() -> usize {
+    THEMES.len()
+}
+
 const THEMES: &[Theme] = &[
     Theme {
         name: "nord",

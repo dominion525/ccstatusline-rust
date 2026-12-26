@@ -17,6 +17,7 @@ use crate::items::ItemList;
 use crate::lines::{self, LineList, Purpose};
 use crate::main_menu;
 use crate::menu;
+use crate::powerline_setup::PowerlineSetup;
 use crate::status_line_menu::{self, ClaudeCode, StatusLineMenu};
 use crate::terminal_options::TerminalOptions;
 
@@ -46,6 +47,7 @@ pub enum Screen {
     Lines(LineList),
     Items(ItemList),
     Colors(ColorMenu),
+    Powerline(PowerlineSetup),
     TerminalOptions(TerminalOptions),
     GlobalOverrides(GlobalOverrides),
     StatusLine(StatusLineMenu),
@@ -143,6 +145,11 @@ impl Editor {
                     self.open_lines(Purpose::Colors);
                 }
             }
+            Screen::Powerline(screen) => {
+                if !screen.press(code, &mut self.settings) {
+                    self.screen = Screen::Main;
+                }
+            }
             Screen::TerminalOptions(screen) => {
                 if !screen.press(code, &mut self.settings) {
                     self.screen = Screen::Main;
@@ -195,6 +202,9 @@ impl Editor {
         match self.main_choice {
             main_menu::Choice::Lines => self.open_lines(Purpose::Items),
             main_menu::Choice::Colors => self.open_lines(Purpose::Colors),
+            main_menu::Choice::Powerline => {
+                self.screen = Screen::Powerline(PowerlineSetup::new(&self.settings));
+            }
             main_menu::Choice::TerminalOptions => {
                 self.screen = Screen::TerminalOptions(TerminalOptions::default());
             }
@@ -510,6 +520,18 @@ mod tests {
         editor.settings["powerline"] = json!({"enabled": true, "theme": "nord"});
         editor.press_all(&[ENTER, ENTER]);
         assert!(matches!(editor.screen, Screen::Main));
+        system.remove();
+    }
+
+    #[test]
+    fn sets_up_powerline() {
+        let system = FakeSystem::new("powerline");
+        system.write_settings(SETTINGS);
+        let mut editor = system.editor();
+        editor.choose(Choice::Powerline);
+        editor.press_all(&[KeyCode::Char('t'), ESC]);
+        assert_eq!(editor.settings["powerline"]["enabled"], true);
+        assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
         system.remove();
     }
 

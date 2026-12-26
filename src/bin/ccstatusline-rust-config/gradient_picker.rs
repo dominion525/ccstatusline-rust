@@ -1,5 +1,7 @@
 //! Chooses a gradient: one with a name, or one between two colors.
 
+use std::ops::RangeInclusive;
+
 use ccstatusline_rust::color::{self, ColorLevel, Style};
 use ccstatusline_rust::gradient;
 use iocraft::prelude::*;
@@ -117,11 +119,16 @@ impl Ends {
 
 /// Takes six digits.
 pub fn type_hex(digits: &mut String, code: KeyCode) -> Outcome {
+    type_digits(digits, 6..=6, code)
+}
+
+/// Takes as many hexadecimal digits as the range allows.
+pub fn type_digits(digits: &mut String, count: RangeInclusive<usize>, code: KeyCode) -> Outcome {
     match code {
         KeyCode::Esc => return Outcome::Cancelled,
-        KeyCode::Enter if digits.len() == 6 => return Outcome::Done,
+        KeyCode::Enter if count.contains(&digits.len()) => return Outcome::Done,
         KeyCode::Backspace | KeyCode::Delete => drop(digits.pop()),
-        KeyCode::Char(c) if c.is_ascii_hexdigit() && digits.len() < 6 => {
+        KeyCode::Char(c) if c.is_ascii_hexdigit() && digits.len() < *count.end() => {
             digits.push(c.to_ascii_uppercase());
         }
         _ => {}
