@@ -4,7 +4,8 @@ version = "0.1.0"
 edition = "2024"
 description = "Rust port of ccstatusline, a status line formatter for Claude Code"
 license = "MIT"
-publish = false
+homepage = "https://github.com/dominion525/ccstatusline-rust"
+repository = "https://github.com/dominion525/ccstatusline-rust"
 default-run = "ccstatusline-rust"
 
 [dependencies]
@@ -24,3 +25,7 @@ webpki-root-certs = "1"
 lto = true
 codegen-units = 1
 strip = true
+
+# What dist builds the released binaries with.
+[profile.dist]
+inherits = "release"

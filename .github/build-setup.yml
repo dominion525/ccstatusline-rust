@@ -1,0 +1,5 @@
+# Steps that dist puts into release.yml, before it builds the binaries.
+- name: Write the licenses of the crates in the binaries
+  run: |
+    cargo install --locked cargo-about@0.9.3 --features cli
+    cargo about generate --locked --fail -o THIRD-PARTY-LICENSES.txt about.hbs
