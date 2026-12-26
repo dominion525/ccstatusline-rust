@@ -35,11 +35,17 @@ Cost: $1.50 | v2.1.97
 
 ## 🚀 使い始める
 
-macOS か Linux と、[Rust](https://rustup.rs) 1.93 以降が必要です。
+macOS と Linux で使えます。次のどれか 1 つでインストールします。
 
 ```sh
-git clone https://github.com/dominion525/ccstatusline-rust.git
-cargo install --path ccstatusline-rust
+# Homebrew
+brew install dominion525/tap/ccstatusline-rust
+
+# シェルスクリプト
+curl -LsSf https://github.com/dominion525/ccstatusline-rust/releases/latest/download/ccstatusline-rust-installer.sh | sh
+
+# Cargo（Rust 1.93 以降）
+cargo install --locked ccstatusline-rust
 ```
 
 設定画面を開きます。
