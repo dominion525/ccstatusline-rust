@@ -25,7 +25,7 @@ use crate::powerline_setup::PowerlineSetup;
 use crate::status_line_menu::{self, ClaudeCode, StatusLineMenu};
 use crate::terminal_options::TerminalOptions;
 
-const GITHUB_URL: &str = "https://github.com/sirmalloc/ccstatusline";
+const GITHUB_URL: &str = "https://github.com/dominion525/ccstatusline-rust";
 
 /// How long a message in the title line stays.
 pub const FLASH_DURATION: Duration = Duration::from_secs(2);
@@ -321,7 +321,9 @@ impl Editor {
             main_menu::Choice::Save => self.save(true),
             main_menu::Choice::Exit => self.should_exit = true,
             main_menu::Choice::StarOnGithub => self.ask(
-                format!("Open the ccstatusline GitHub repository in your browser?\n\n{GITHUB_URL}"),
+                format!(
+                    "Open the ccstatusline-rust GitHub repository in your browser?\n\n{GITHUB_URL}"
+                ),
                 Action::OpenGithub,
             ),
         }

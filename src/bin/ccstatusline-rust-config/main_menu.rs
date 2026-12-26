@@ -86,11 +86,11 @@ pub fn rows(has_changes: bool, is_installed: bool) -> Vec<Row<Choice>> {
         Some(
             Entry::new(
                 Choice::StarOnGithub,
-                "⭐ Like ccstatusline? Star it on GitHub",
+                "⭐ Like ccstatusline-rust? Star it on GitHub",
             )
             .described(
-                "Open the GitHub repository of ccstatusline, which this is a port of, in your \
-                 browser so you can star the project",
+                "Open the ccstatusline-rust GitHub repository in your browser so you can star the \
+                 project",
             ),
         ),
     ]);
