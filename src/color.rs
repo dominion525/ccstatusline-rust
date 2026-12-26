@@ -120,7 +120,7 @@ pub fn ansi_code(name: &str, level: ColorLevel, background: bool) -> String {
     if let Some(hex) = name.strip_prefix("hex:") {
         return match parse_hex(hex) {
             Some(rgb) if level == ColorLevel::Truecolor => rgb_code(rgb, background),
-            Some(rgb) if !basic => palette_code(nearest_palette_index(rgb), background),
+            Some(rgb) if !basic => palette_code(nearest_palette_index(rgb).into(), background),
             _ => String::new(),
         };
     }
@@ -162,23 +162,25 @@ pub fn parse_hex(hex: &str) -> Option<Rgb> {
 
 /// The closest entry of the 256-color palette, leaving out the 16 basic colors
 /// because terminals theme them.
-fn nearest_palette_index((r, g, b): Rgb) -> i64 {
-    const CUBE: [i64; 6] = [0, 95, 135, 175, 215, 255];
-    let entry = |index: i64| {
-        if index >= 232 {
-            let gray = 8 + 10 * (index - 232);
-            (gray, gray, gray)
-        } else {
-            let offset = (index - 16) as usize;
-            (CUBE[offset / 36], CUBE[offset / 6 % 6], CUBE[offset % 6])
-        }
-    };
-    let distance = |index: &i64| {
-        let (er, eg, eb) = entry(*index);
-        (er - i64::from(r)).pow(2) + (eg - i64::from(g)).pow(2) + (eb - i64::from(b)).pow(2)
+pub fn nearest_palette_index((r, g, b): Rgb) -> u8 {
+    let difference = |a: u8, b: u8| (i64::from(a) - i64::from(b)).pow(2);
+    let distance = |index: &u8| {
+        let (er, eg, eb) = palette_rgb(*index);
+        difference(er, r) + difference(eg, g) + difference(eb, b)
     };
     // The first of equally close entries, as min_by_key returns
-    (16..256).min_by_key(distance).unwrap_or(16)
+    (16..=255).min_by_key(distance).unwrap_or(16)
+}
+
+/// An entry of the 256-color palette, after the 16 basic colors.
+pub fn palette_rgb(index: u8) -> Rgb {
+    const CUBE: [u8; 6] = [0, 95, 135, 175, 215, 255];
+    if index >= 232 {
+        let gray = 8 + 10 * (index - 232);
+        return (gray, gray, gray);
+    }
+    let offset = usize::from(index.saturating_sub(16));
+    (CUBE[offset / 36], CUBE[offset / 6 % 6], CUBE[offset % 6])
 }
 
 #[derive(Debug, Clone, Copy, Default)]

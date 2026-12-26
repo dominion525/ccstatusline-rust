@@ -7,6 +7,7 @@ use ccstatusline_rust::widgets::thinking_effort::{self, DEFAULT_COLOR, LEVELS};
 use iocraft::prelude::*;
 use serde_json::Value;
 
+use crate::colors;
 use crate::item_editor::{ItemEditor, Outcome};
 use crate::menu;
 use crate::metadata;
@@ -38,10 +39,9 @@ struct CustomColor {
 
 impl LevelColors {
     pub fn new(item: &Value, settings: &Value) -> Self {
-        let color_level = serde_json::from_value(settings["colorLevel"].clone());
         LevelColors {
             item: item.clone(),
-            color_level: color_level.unwrap_or_default(),
+            color_level: colors::level(settings),
             selected: 0,
             sample: 0,
             custom: None,
@@ -272,32 +272,11 @@ fn parse_color(text: &str) -> Option<String> {
 }
 
 fn color_name(color: &str) -> String {
-    if color == "ansi256:208" {
+    match color {
         // The default of a level
-        return "Orange".into();
+        "ansi256:208" => "Orange".into(),
+        color => colors::name(color),
     }
-    if let Some(index) = color.strip_prefix("ansi256:") {
-        return format!("ANSI {index}");
-    }
-    if let Some(hex) = color.strip_prefix("hex:") {
-        return format!("#{}", hex.to_uppercase());
-    }
-    if !color::names().any(|name| name == color) {
-        return color.to_owned();
-    }
-    // `brightRed` is Bright Red
-    let mut name = String::new();
-    for (index, c) in color.chars().enumerate() {
-        if index > 0 && c.is_ascii_uppercase() {
-            name.push(' ');
-        }
-        name.push(if index == 0 {
-            c.to_ascii_uppercase()
-        } else {
-            c
-        });
-    }
-    name
 }
 
 #[cfg(test)]

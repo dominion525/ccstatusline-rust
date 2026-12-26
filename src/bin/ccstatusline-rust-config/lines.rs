@@ -32,16 +32,26 @@ pub enum Outcome {
     Open(usize),
 }
 
+/// What a line is chosen for.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Purpose {
+    /// Here, the lines can be changed as well.
+    Items,
+    Colors,
+}
+
 pub struct LineList {
+    pub purpose: Purpose,
     selected: Choice,
     mode: Mode,
 }
 
 impl LineList {
     /// With that line highlighted, or the last one if there are fewer.
-    pub fn new(line: usize, settings: &Value) -> Self {
+    pub fn new(purpose: Purpose, line: usize, settings: &Value) -> Self {
         let last = lines(settings).len().saturating_sub(1);
         LineList {
+            purpose,
             selected: Choice::Line(line.min(last)),
             mode: Mode::Choosing,
         }
@@ -55,7 +65,19 @@ impl LineList {
         }
     }
 
+    /// The Powerline theme that decides on the colors, if they are to be edited.
+    fn theme<'a>(&self, settings: &'a Value) -> Option<&'a str> {
+        let powerline = &settings["powerline"];
+        let is_used = self.purpose == Purpose::Colors && powerline["enabled"] == true;
+        let theme = powerline["theme"].as_str().filter(|_| is_used);
+        theme.filter(|theme| !["", "custom"].contains(theme))
+    }
+
     pub fn press(&mut self, code: KeyCode, settings: &mut Value) -> Outcome {
+        if self.theme(settings).is_some() {
+            return Outcome::Close;
+        }
+        let can_edit = self.purpose == Purpose::Items;
         let Some(lines) = settings["lines"].as_array_mut() else {
             return Outcome::Close;
         };
@@ -82,14 +104,16 @@ impl LineList {
             _ => match (code, self.line()) {
                 (KeyCode::Esc, _) => return Outcome::Close,
                 (KeyCode::Enter, Some(line)) => return Outcome::Open(line),
-                (KeyCode::Char('a'), _) => {
+                (KeyCode::Char('a'), _) if can_edit => {
                     lines.push(json!([]));
                     self.selected = Choice::Line(lines.len() - 1);
                 }
-                (KeyCode::Char('d'), Some(_)) if lines.len() > 1 => {
+                (KeyCode::Char('d'), Some(_)) if can_edit && lines.len() > 1 => {
                     self.mode = Mode::Deleting { is_yes: true };
                 }
-                (KeyCode::Char('m'), Some(_)) if lines.len() > 1 => self.mode = Mode::Moving,
+                (KeyCode::Char('m'), Some(_)) if can_edit && lines.len() > 1 => {
+                    self.mode = Mode::Moving;
+                }
                 _ => self.selected = menu::moved(&rows(lines), self.selected, code),
             },
         }
@@ -97,6 +121,13 @@ impl LineList {
     }
 
     pub fn view(&self, settings: &Value) -> AnyElement<'static> {
+        let title = match self.purpose {
+            Purpose::Items => "Select Line to Edit Items",
+            Purpose::Colors => "Select Line to Edit Colors",
+        };
+        if let Some(theme) = self.theme(settings) {
+            return view_theme(title, theme);
+        }
         let lines = lines(settings);
         if let (Mode::Deleting { is_yes }, Some(line)) = (&self.mode, self.line()) {
             let detail = widget_count(&lines[line]);
@@ -117,13 +148,13 @@ impl LineList {
             .into();
         }
         let is_moving = self.mode == Mode::Moving;
-        let mut title =
-            vec![MixedTextContent::new("Select Line to Edit Items").weight(Weight::Bold)];
+        let mut title = vec![MixedTextContent::new(title).weight(Weight::Bold)];
         if is_moving {
             title.push(MixedTextContent::new(" [MOVE MODE]").color(Color::Blue));
         }
         let help = match lines.len() {
             _ if is_moving => "↑↓ to move line, ESC or Enter to exit move mode",
+            _ if self.purpose == Purpose::Colors => "ESC to go back",
             0 | 1 => "(a) to append new line, ESC to go back",
             _ => "(a) to append new line, (d) to delete line, (m) to move line, ESC to go back",
         };
@@ -143,6 +174,39 @@ impl LineList {
         }
         .into()
     }
+}
+
+/// Says why there is nothing to edit.
+fn view_theme(title: &str, theme: &str) -> AnyElement<'static> {
+    let mut letters = theme.chars();
+    let first = letters.next().map(|letter| letter.to_ascii_uppercase());
+    let theme: String = first.into_iter().chain(letters).collect();
+    let message = format!("⚠ Colors are currently managed by the Powerline theme: {theme}");
+    element! {
+        View(flex_direction: FlexDirection::Column) {
+            Text(content: title, weight: Weight::Bold)
+            View(margin_top: 1) {
+                Text(content: message, color: Color::Yellow)
+            }
+            View(margin_top: 1) {
+                Text(content: "To customize colors, either:", weight: Weight::Light)
+            }
+            View(padding_left: 2, flex_direction: FlexDirection::Column) {
+                Text(
+                    content: "• Change to 'Custom' theme in Powerline Configuration → Themes",
+                    weight: Weight::Light,
+                )
+                Text(
+                    content: "• Disable Powerline mode in Powerline Configuration",
+                    weight: Weight::Light,
+                )
+            }
+            View(margin_top: 1) {
+                Text(content: "Press any key to go back...")
+            }
+        }
+    }
+    .into()
 }
 
 fn lines(settings: &Value) -> &[Value] {
@@ -202,7 +266,7 @@ mod tests {
     /// What is highlighted, and the first widgets of the lines.
     fn pressed(line: usize, lines: &[&[&str]], keys: &[KeyCode]) -> (Option<usize>, String) {
         let mut settings = settings(lines);
-        let mut screen = LineList::new(line, &settings);
+        let mut screen = LineList::new(Purpose::Items, line, &settings);
         for key in keys {
             assert_eq!(screen.press(*key, &mut settings), Outcome::Stay, "{key:?}");
         }
@@ -252,10 +316,10 @@ mod tests {
     #[test]
     fn closes_with_escape_or_back() {
         let mut settings = settings(ABC);
-        let mut screen = LineList::new(0, &settings);
+        let mut screen = LineList::new(Purpose::Items, 0, &settings);
         assert_eq!(screen.press(ENTER, &mut settings), Outcome::Open(0));
         assert_eq!(screen.press(ESC, &mut settings), Outcome::Close);
-        let mut screen = LineList::new(9, &settings);
+        let mut screen = LineList::new(Purpose::Items, 9, &settings);
         assert_eq!(screen.line(), Some(2));
         assert_eq!(screen.press(DOWN, &mut settings), Outcome::Stay);
         assert_eq!(screen.press(ENTER, &mut settings), Outcome::Close);
@@ -264,7 +328,7 @@ mod tests {
     #[test]
     fn shows_how_many_widgets_there_are() {
         let mut settings = settings(&[&["a", "x"], &["b"], &[]]);
-        let mut screen = LineList::new(1, &settings);
+        let mut screen = LineList::new(Purpose::Items, 1, &settings);
         let view = screen.view(&settings).to_string();
         let list =
             "   ☰ Line 1 (2 widgets)\n▶  ☰ Line 2 (1 widget)\n   ☰ Line 3 (empty)\n\n   ← Back\n";
@@ -273,5 +337,23 @@ mod tests {
         let view = screen.view(&settings).to_string();
         assert!(view.starts_with("Select Line to Edit Items [MOVE MODE]\n"));
         assert!(view.ends_with("◆  ☰ Line 2 (1 widget)\n   ☰ Line 3 (empty)\n"));
+    }
+
+    #[test]
+    fn only_chooses_a_line_to_color() {
+        let mut settings = settings(ABC);
+        let mut screen = LineList::new(Purpose::Colors, 0, &settings);
+        for key in [APPEND, DELETE, MOVE] {
+            assert_eq!(screen.press(key, &mut settings), Outcome::Stay);
+        }
+        let view = screen.view(&settings).to_string();
+        assert!(view.starts_with("Select Line to Edit Colors\n") && view.contains("Line 3"));
+        assert_eq!(screen.press(ENTER, &mut settings), Outcome::Open(0));
+        settings["powerline"] = json!({"enabled": true, "theme": "nord"});
+        let view = screen.view(&settings).to_string();
+        assert!(view.contains("managed by the Powerline theme: Nord\n"));
+        assert_eq!(screen.press(DOWN, &mut settings), Outcome::Close);
+        settings["powerline"]["theme"] = "custom".into();
+        assert_eq!(screen.press(ENTER, &mut settings), Outcome::Open(0));
     }
 }

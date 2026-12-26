@@ -3,6 +3,8 @@
 mod app;
 mod catalog;
 mod choice_list;
+mod color_menu;
+mod colors;
 mod dialog;
 mod editor;
 mod fuzzy;
@@ -15,6 +17,7 @@ mod lines;
 mod main_menu;
 mod menu;
 mod metadata;
+mod palette;
 mod picker;
 mod styled_line;
 mod terminal_options;

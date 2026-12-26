@@ -80,6 +80,7 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
     let path = (editor.has_custom_path()).then(|| format!("Config: {}", editor.path.display()));
     let previewed = match &editor.screen {
         Screen::Items(screen) => screen.previewed(&editor.settings),
+        Screen::Colors(screen) => screen.previewed(&editor.settings),
         _ => None,
     };
     let mut top: AnyElement = element! {
@@ -107,6 +108,7 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
             let rows = free_rows(rows.into(), top_rows);
             screen.view(&editor.settings, columns.into(), rows)
         }
+        Screen::Colors(screen) => screen.view(&editor.settings, columns.into()),
         Screen::TerminalOptions(screen) => screen.view(&editor.settings),
         Screen::Question(question, _) => question.view(),
         Screen::Notice(notice, _) => notice.view(),

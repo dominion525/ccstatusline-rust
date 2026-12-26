@@ -9,9 +9,10 @@ use ccstatusline_rust::system::{Invocation, RunError, System};
 use iocraft::prelude::*;
 use serde_json::Value;
 
+use crate::color_menu::ColorMenu;
 use crate::dialog::{self, Notice, Question};
 use crate::items::ItemList;
-use crate::lines::{self, LineList};
+use crate::lines::{self, LineList, Purpose};
 use crate::main_menu;
 use crate::menu;
 use crate::terminal_options::TerminalOptions;
@@ -41,6 +42,7 @@ pub enum Screen {
     Main,
     Lines(LineList),
     Items(ItemList),
+    Colors(ColorMenu),
     TerminalOptions(TerminalOptions),
     /// With the screen it returns to.
     Question(Question<Action>, Box<Screen>),
@@ -119,13 +121,21 @@ impl Editor {
                     lines::Outcome::Stay => {}
                     lines::Outcome::Close => self.screen = Screen::Main,
                     lines::Outcome::Open(line) => {
-                        self.screen = Screen::Items(ItemList::new(line));
+                        self.screen = match screen.purpose {
+                            Purpose::Items => Screen::Items(ItemList::new(line)),
+                            Purpose::Colors => Screen::Colors(ColorMenu::new(line, &self.settings)),
+                        };
                     }
                 }
             }
             Screen::Items(screen) => {
                 if !screen.press(code, &mut self.settings) {
-                    self.open_lines();
+                    self.open_lines(Purpose::Items);
+                }
+            }
+            Screen::Colors(screen) => {
+                if !screen.press(code, &mut self.settings) {
+                    self.open_lines(Purpose::Colors);
                 }
             }
             Screen::TerminalOptions(screen) => {
@@ -160,7 +170,8 @@ impl Editor {
             return;
         }
         match self.main_choice {
-            main_menu::Choice::Lines => self.open_lines(),
+            main_menu::Choice::Lines => self.open_lines(Purpose::Items),
+            main_menu::Choice::Colors => self.open_lines(Purpose::Colors),
             main_menu::Choice::TerminalOptions => {
                 self.screen = Screen::TerminalOptions(TerminalOptions::default());
             }
@@ -173,8 +184,8 @@ impl Editor {
         }
     }
 
-    fn open_lines(&mut self) {
-        self.screen = Screen::Lines(LineList::new(self.line, &self.settings));
+    fn open_lines(&mut self, purpose: Purpose) {
+        self.screen = Screen::Lines(LineList::new(purpose, self.line, &self.settings));
     }
 
     fn ask(&mut self, message: String, action: Action) {
@@ -414,9 +425,9 @@ mod tests {
     const SETTINGS: &str = r#"{"version":4,"colorLevel":2,"lines":[[{"id":"1","type":"skills"}]]}"#;
 
     /// Opens Terminal Options and goes on to the next color level.
-    const CHANGE_LEVEL: &[KeyCode] = &[DOWN, ENTER, ENTER];
+    const CHANGE_LEVEL: &[KeyCode] = &[DOWN, DOWN, ENTER, ENTER];
     /// The same, back to the main menu.
-    const CHANGE_AND_CLOSE: &[KeyCode] = &[DOWN, ENTER, ENTER, ESC];
+    const CHANGE_AND_CLOSE: &[KeyCode] = &[DOWN, DOWN, ENTER, ENTER, ESC];
 
     #[test]
     fn saves_a_change_and_exits() {
@@ -429,6 +440,23 @@ mod tests {
         editor.press_all(&[DOWN, ENTER]);
         assert!(editor.should_exit);
         assert_eq!(system.saved_settings()["colorLevel"], 3);
+        system.remove();
+    }
+
+    #[test]
+    fn edits_the_colors_of_a_line() {
+        let system = FakeSystem::new("colors");
+        system.write_settings(SETTINGS);
+        let mut editor = system.editor();
+        editor.press_all(&[DOWN, ENTER, ENTER, KeyCode::Right, ESC]);
+        assert!(editor.settings["lines"][0][0]["color"].is_string());
+        assert!(matches!(&editor.screen, Screen::Lines(lines) if lines.purpose == Purpose::Colors));
+        editor.press_all(&[ESC]);
+        assert_eq!(editor.main_choice, main_menu::Choice::Colors);
+        // A theme decides on them
+        editor.settings["powerline"] = json!({"enabled": true, "theme": "nord"});
+        editor.press_all(&[ENTER, ENTER]);
+        assert!(matches!(editor.screen, Screen::Main));
         system.remove();
     }
 

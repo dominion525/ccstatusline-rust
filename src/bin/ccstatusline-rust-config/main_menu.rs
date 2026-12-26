@@ -7,6 +7,7 @@ use crate::menu::{self, Entry, Row};
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Choice {
     Lines,
+    Colors,
     TerminalOptions,
     Save,
     Exit,
@@ -18,6 +19,9 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
         Some(Entry::new(Choice::Lines, "📝 Edit Lines").described(
             "Configure any number of status lines with various widgets like model info, git \
              status, and token usage",
+        )),
+        Some(Entry::new(Choice::Colors, "🎨 Edit Colors").described(
+            "Customize colors for each widget including foreground, background, and bold styling",
         )),
         None,
         Some(
