@@ -1,14 +1,13 @@
 //! Keeps the hooks in Claude Code's settings that widgets need.
 
 use std::fs;
-use std::io;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value, json};
 
-use crate::claude_settings::config_dir;
+use crate::claude_settings::{self, config_dir};
 use crate::system::System;
-use crate::{cache_file, js, json, node, settings_file};
+use crate::{js, json, node, settings_file};
 
 /// Marks the hooks that are ours.
 const TAG: &str = "ccstatusline-managed";
@@ -89,19 +88,8 @@ pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Opti
     } else {
         members.insert("hooks".into(), hooks.into());
     }
-    save(&path, original.as_deref(), &claude).ok()?;
+    claude_settings::save(&path, original.as_deref(), &claude).ok()?;
     Some(synced)
-}
-
-fn save(path: &Path, original: Option<&str>, settings: &Value) -> io::Result<()> {
-    if let Some(original) = original {
-        let backup = cache_file::with_suffix(path, ".bak");
-        // The original goes on without a backup too
-        if let Err(error) = settings_file::back_up(path, &backup, original.as_bytes()) {
-            eprintln!("Failed to backup Claude settings: {error}");
-        }
-    }
-    settings_file::replace(path, &json::stringify_pretty(settings))
 }
 
 /// Removes the hooks with our tag, and those that older versions added without.

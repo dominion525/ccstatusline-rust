@@ -21,6 +21,7 @@ mod menu;
 mod metadata;
 mod palette;
 mod picker;
+mod status_line_menu;
 mod styled_line;
 mod terminal_options;
 mod text_field;

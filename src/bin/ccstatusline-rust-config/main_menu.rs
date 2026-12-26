@@ -10,6 +10,7 @@ pub enum Choice {
     Colors,
     TerminalOptions,
     GlobalOverrides,
+    StatusLine,
     Save,
     Exit,
     StarOnGithub,
@@ -32,6 +33,10 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
         ),
         Some(Entry::new(Choice::GlobalOverrides, "🌐 Global Overrides").described(
             "Set global padding, separators, and color overrides that apply to all widgets",
+        )),
+        Some(Entry::new(Choice::StatusLine, "🔧 Configure Status Line").described(
+            "Set ccstatusline's cache TTLs, and Claude Code's refresh interval once ccstatusline is \
+             installed",
         )),
         None,
     ];

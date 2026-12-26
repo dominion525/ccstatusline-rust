@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use ccstatusline_rust::claude_hooks::{self, Synced};
+use ccstatusline_rust::claude_settings;
 use ccstatusline_rust::settings_file::{self, Editable, Problem};
 use ccstatusline_rust::system::{Invocation, RunError, System};
 use iocraft::prelude::*;
@@ -16,6 +17,7 @@ use crate::items::ItemList;
 use crate::lines::{self, LineList, Purpose};
 use crate::main_menu;
 use crate::menu;
+use crate::status_line_menu::{self, ClaudeCode, StatusLineMenu};
 use crate::terminal_options::TerminalOptions;
 
 const GITHUB_URL: &str = "https://github.com/sirmalloc/ccstatusline";
@@ -46,6 +48,7 @@ pub enum Screen {
     Colors(ColorMenu),
     TerminalOptions(TerminalOptions),
     GlobalOverrides(GlobalOverrides),
+    StatusLine(StatusLineMenu),
     /// With the screen it returns to.
     Question(Question<Action>, Box<Screen>),
     Notice(Notice, Box<Screen>),
@@ -150,6 +153,19 @@ impl Editor {
                     self.screen = Screen::Main;
                 }
             }
+            Screen::StatusLine(screen) => {
+                match screen.press(code, &mut self.settings) {
+                    status_line_menu::Outcome::Stay => return,
+                    status_line_menu::Outcome::Close => {}
+                    status_line_menu::Outcome::Changed(message) => {
+                        self.flash(message, Color::Green);
+                    }
+                    status_line_menu::Outcome::SetRefreshInterval(seconds) => {
+                        self.set_refresh_interval(seconds);
+                    }
+                }
+                self.screen = Screen::Main;
+            }
             Screen::Question(question, _) => {
                 let action = question.action;
                 if let Some(is_yes) = dialog::answer(&mut question.is_yes, code) {
@@ -185,12 +201,23 @@ impl Editor {
             main_menu::Choice::GlobalOverrides => {
                 self.screen = Screen::GlobalOverrides(GlobalOverrides::new());
             }
+            main_menu::Choice::StatusLine => {
+                let claude = ClaudeCode::look_up(self.system);
+                self.screen = Screen::StatusLine(StatusLineMenu::new(claude));
+            }
             main_menu::Choice::Save => self.save(true),
             main_menu::Choice::Exit => self.should_exit = true,
             main_menu::Choice::StarOnGithub => self.ask(
                 format!("Open the ccstatusline GitHub repository in your browser?\n\n{GITHUB_URL}"),
                 Action::OpenGithub,
             ),
+        }
+    }
+
+    fn set_refresh_interval(&mut self, seconds: Option<u64>) {
+        match claude_settings::set_refresh_interval(seconds, self.system) {
+            Ok(()) => self.flash("✓ Refresh interval updated", Color::Green),
+            Err(_) => self.flash("✗ Failed to save refresh interval", Color::Red),
         }
     }
 
@@ -495,6 +522,43 @@ mod tests {
         assert_eq!(editor.settings["globalBold"], true);
         editor.press_all(&[ESC]);
         assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
+        system.remove();
+    }
+
+    #[test]
+    fn configures_the_status_line() {
+        let system = FakeSystem::new("status-line");
+        system.set_status_command("ccstatusline");
+        let mut editor = system.editor();
+        let mut open = |version: &str, codes: &[KeyCode]| {
+            *system.results.lock().unwrap() = vec![Ok(version.into())];
+            editor.choose(Choice::StatusLine);
+            editor.press_all(codes);
+            assert!(matches!(editor.screen, Screen::Main));
+            (editor.flash_text().to_owned(), editor.has_changes())
+        };
+        let seven = KeyCode::Char('7');
+        let updated = "✓ Refresh interval updated".to_owned();
+        let changed = open("2.1.97 (Claude Code)\n", &[ENTER, seven, ENTER]);
+        // It isn't one of our settings
+        assert_eq!(changed, (updated, false));
+        let read = || fs::read(system.home.join(".claude/settings.json")).unwrap();
+        let claude: Value = serde_json::from_slice(&read()).unwrap();
+        assert_eq!(claude["statusLine"]["refreshInterval"], 7);
+
+        // The next choice, as this version has no interval
+        for version in ["2.1.96 (Claude Code)", "2.0.100", "x"] {
+            let changed = open(version, &[ENTER, KeyCode::Backspace, seven, ENTER]);
+            assert_eq!(changed, ("✓ Git cache TTL updated".into(), true));
+        }
+        assert_eq!(editor.settings["gitCacheTtlSeconds"], 7);
+
+        *system.results.lock().unwrap() = vec![Ok("3.0.0".into())];
+        editor.choose(Choice::StatusLine);
+        fs::write(system.home.join(".claude/settings.json"), "{").unwrap();
+        editor.press_all(&[ENTER, KeyCode::Backspace, seven, ENTER]);
+        assert_eq!(editor.flash_text(), "✗ Failed to save refresh interval");
+        assert_eq!(read(), b"{");
         system.remove();
     }
 
