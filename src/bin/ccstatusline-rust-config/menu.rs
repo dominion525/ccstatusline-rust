@@ -5,6 +5,7 @@ use std::ops::Range;
 use iocraft::prelude::*;
 
 use crate::fuzzy;
+use crate::styled_line::StyledLine;
 
 /// How the highlighted choice looks.
 #[derive(Clone, Copy)]
@@ -145,6 +146,21 @@ pub fn line(
     }
     contents.extend(rest);
     element!(MixedText(contents)).into()
+}
+
+/// A line of a list whose text has colors of its own.
+pub fn styled_line(is_highlighted: bool, text: String) -> AnyElement<'static> {
+    element! {
+        View {
+            View(width: 3, flex_shrink: 0.0) {
+                #(line(is_highlighted, CHOICE, vec![], vec![]))
+            }
+            View(flex_grow: 1.0) {
+                StyledLine(content: text)
+            }
+        }
+    }
+    .into()
 }
 
 /// What is said below a list about the highlighted choice.

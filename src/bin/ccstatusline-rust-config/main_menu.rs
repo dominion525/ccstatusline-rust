@@ -9,13 +9,15 @@ pub enum Choice {
     Lines,
     Colors,
     TerminalOptions,
+    GlobalOverrides,
     Save,
     Exit,
     StarOnGithub,
 }
 
 pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
-    let mut rows = vec![
+    let mut rows =
+        vec![
         Some(Entry::new(Choice::Lines, "📝 Edit Lines").described(
             "Configure any number of status lines with various widgets like model info, git \
              status, and token usage",
@@ -28,6 +30,9 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
             Entry::new(Choice::TerminalOptions, "💻 Terminal Options")
                 .described("Configure terminal-specific settings for optimal display"),
         ),
+        Some(Entry::new(Choice::GlobalOverrides, "🌐 Global Overrides").described(
+            "Set global padding, separators, and color overrides that apply to all widgets",
+        )),
         None,
     ];
     if has_changes {

@@ -6,7 +6,7 @@ use ccstatusline_rust::js;
 use serde_json::Value;
 
 use crate::catalog;
-use crate::item_editor::{self, NumberPart, Part, TextPart};
+use crate::item_editor::{self, NumberPart, Part, TextPart, set_own};
 use crate::metadata::{
     self, cycle, get, is_on, next_of, one_of, remove, set, toggle, toggle_present,
 };
@@ -115,7 +115,9 @@ pub fn keys(item: &Value) -> Vec<Key> {
         keys.push(edit('g', "(g)lyph", Part::Glyphs));
     }
     if entry.supports_number_format {
-        keys.push(key('.', "(.) precision", cycle_number_style));
+        keys.push(key('.', "(.) precision", |item| {
+            cycle_number_style(item, "numberFormat");
+        }));
     }
     if !entry.hideable.is_empty() {
         keys.push(edit('h', "(h)ide…", Part::Hidden));
@@ -468,24 +470,19 @@ fn cache_ttl(item: &Value) -> i64 {
     ttl.filter(|seconds| *seconds > 5).unwrap_or(300)
 }
 
-/// From all digits to `compact` to `whole`. A number of decimals stays.
-fn cycle_number_style(item: &mut Value) {
-    let next = match item["numberFormat"]["style"].as_str() {
+/// From all digits to `compact` to `whole`, in the member with that name. A number
+/// of decimals stays.
+pub fn cycle_number_style(owner: &mut Value, name: &str) {
+    let next = match owner[name]["style"].as_str() {
         Some("compact") => Some("whole"),
         Some("whole") => None,
         _ => Some("compact"),
     };
-    let decimals = item["numberFormat"].get("decimals").cloned();
+    let decimals = owner[name].get("decimals").cloned();
     let mut format = serde_json::Map::new();
     format.extend(next.map(|style| ("style".to_owned(), style.into())));
     format.extend(decimals.map(|decimals| ("decimals".to_owned(), decimals)));
-    if format.is_empty() {
-        if let Some(item) = item.as_object_mut() {
-            item.shift_remove("numberFormat");
-        }
-    } else {
-        item["numberFormat"] = format.into();
-    }
+    set_own(owner, name, (!format.is_empty()).then(|| format.into()));
 }
 
 /// The widget's name, with the content of those that are for the user's own.

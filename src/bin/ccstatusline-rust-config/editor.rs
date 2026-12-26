@@ -11,6 +11,7 @@ use serde_json::Value;
 
 use crate::color_menu::ColorMenu;
 use crate::dialog::{self, Notice, Question};
+use crate::global_overrides::GlobalOverrides;
 use crate::items::ItemList;
 use crate::lines::{self, LineList, Purpose};
 use crate::main_menu;
@@ -44,6 +45,7 @@ pub enum Screen {
     Items(ItemList),
     Colors(ColorMenu),
     TerminalOptions(TerminalOptions),
+    GlobalOverrides(GlobalOverrides),
     /// With the screen it returns to.
     Question(Question<Action>, Box<Screen>),
     Notice(Notice, Box<Screen>),
@@ -143,6 +145,11 @@ impl Editor {
                     self.screen = Screen::Main;
                 }
             }
+            Screen::GlobalOverrides(screen) => {
+                if !screen.press(code, &mut self.settings) {
+                    self.screen = Screen::Main;
+                }
+            }
             Screen::Question(question, _) => {
                 let action = question.action;
                 if let Some(is_yes) = dialog::answer(&mut question.is_yes, code) {
@@ -174,6 +181,9 @@ impl Editor {
             main_menu::Choice::Colors => self.open_lines(Purpose::Colors),
             main_menu::Choice::TerminalOptions => {
                 self.screen = Screen::TerminalOptions(TerminalOptions::default());
+            }
+            main_menu::Choice::GlobalOverrides => {
+                self.screen = Screen::GlobalOverrides(GlobalOverrides::new());
             }
             main_menu::Choice::Save => self.save(true),
             main_menu::Choice::Exit => self.should_exit = true,
@@ -310,6 +320,7 @@ fn left_out_hooks_notice(status_command: &str, then_exit: bool) -> Notice {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::main_menu::Choice;
     use std::fs;
     use std::sync::Mutex;
 
@@ -407,6 +418,25 @@ mod tests {
             }
         }
 
+        /// Chooses that from the main menu, wherever it is there.
+        fn choose(&mut self, choice: Choice) {
+            assert!(matches!(self.screen, Screen::Main));
+            self.main_choice = choice;
+            self.press_all(&[ENTER]);
+        }
+
+        /// Goes on to the next color level in Terminal Options.
+        fn change_level(&mut self) {
+            self.choose(Choice::TerminalOptions);
+            self.press_all(&[ENTER]);
+        }
+
+        /// The same, back to the main menu.
+        fn change_level_and_close(&mut self) {
+            self.change_level();
+            self.press_all(&[ESC]);
+        }
+
         fn press_ctrl_s(&mut self) {
             let mut key = KeyEvent::new(KeyEventKind::Press, KeyCode::Char('s'));
             key.modifiers = KeyModifiers::CONTROL;
@@ -424,20 +454,15 @@ mod tests {
 
     const SETTINGS: &str = r#"{"version":4,"colorLevel":2,"lines":[[{"id":"1","type":"skills"}]]}"#;
 
-    /// Opens Terminal Options and goes on to the next color level.
-    const CHANGE_LEVEL: &[KeyCode] = &[DOWN, DOWN, ENTER, ENTER];
-    /// The same, back to the main menu.
-    const CHANGE_AND_CLOSE: &[KeyCode] = &[DOWN, DOWN, ENTER, ENTER, ESC];
-
     #[test]
     fn saves_a_change_and_exits() {
         let system = FakeSystem::new("save");
         let mut editor = system.editor();
         assert!(!editor.has_changes() && !editor.has_custom_path());
-        editor.press_all(CHANGE_AND_CLOSE);
+        editor.change_level_and_close();
         assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
         assert_eq!(system.saved_settings()["colorLevel"], 2);
-        editor.press_all(&[DOWN, ENTER]);
+        editor.choose(Choice::Save);
         assert!(editor.should_exit);
         assert_eq!(system.saved_settings()["colorLevel"], 3);
         system.remove();
@@ -448,11 +473,12 @@ mod tests {
         let system = FakeSystem::new("colors");
         system.write_settings(SETTINGS);
         let mut editor = system.editor();
-        editor.press_all(&[DOWN, ENTER, ENTER, KeyCode::Right, ESC]);
+        editor.choose(Choice::Colors);
+        editor.press_all(&[ENTER, KeyCode::Right, ESC]);
         assert!(editor.settings["lines"][0][0]["color"].is_string());
         assert!(matches!(&editor.screen, Screen::Lines(lines) if lines.purpose == Purpose::Colors));
         editor.press_all(&[ESC]);
-        assert_eq!(editor.main_choice, main_menu::Choice::Colors);
+        assert_eq!(editor.main_choice, Choice::Colors);
         // A theme decides on them
         editor.settings["powerline"] = json!({"enabled": true, "theme": "nord"});
         editor.press_all(&[ENTER, ENTER]);
@@ -461,11 +487,23 @@ mod tests {
     }
 
     #[test]
+    fn opens_the_global_overrides() {
+        let system = FakeSystem::new("overrides");
+        let mut editor = system.editor();
+        editor.choose(Choice::GlobalOverrides);
+        editor.press_all(&[KeyCode::Char('o')]);
+        assert_eq!(editor.settings["globalBold"], true);
+        editor.press_all(&[ESC]);
+        assert!(matches!(editor.screen, Screen::Main) && editor.has_changes());
+        system.remove();
+    }
+
+    #[test]
     fn exits_without_saving() {
         let system = FakeSystem::new("exit");
         let mut editor = system.editor();
-        editor.press_all(CHANGE_AND_CLOSE);
-        editor.press_all(&[DOWN, DOWN, ENTER]);
+        editor.change_level_and_close();
+        editor.choose(Choice::Exit);
         assert!(editor.should_exit);
         assert_eq!(system.saved_settings()["colorLevel"], 2);
         system.remove();
@@ -475,7 +513,7 @@ mod tests {
     fn saves_on_any_screen() {
         let system = FakeSystem::new("shortcut");
         let mut editor = system.editor();
-        editor.press_all(CHANGE_LEVEL);
+        editor.change_level();
         editor.press_ctrl_s();
         assert!(matches!(editor.screen, Screen::TerminalOptions(_)));
         assert!(!editor.has_changes() && !editor.should_exit);
@@ -494,11 +532,10 @@ mod tests {
     fn keeps_the_highlight_in_the_menu_when_saving_removes_its_choice() {
         let system = FakeSystem::new("highlight");
         let mut editor = system.editor();
-        editor.press_all(CHANGE_AND_CLOSE);
-        editor.press_all(&[DOWN]);
-        assert_eq!(editor.main_choice, main_menu::Choice::Save);
+        editor.change_level_and_close();
+        editor.main_choice = Choice::Save;
         editor.press_ctrl_s();
-        assert_eq!(editor.main_choice, main_menu::Choice::Exit);
+        assert_eq!(editor.main_choice, Choice::Exit);
         system.remove();
     }
 
@@ -507,8 +544,8 @@ mod tests {
         let system = FakeSystem::new("fail");
         fs::write(system.home.join(".config"), "a file").unwrap();
         let mut editor = system.editor();
-        editor.press_all(CHANGE_AND_CLOSE);
-        editor.press_all(&[DOWN, ENTER]);
+        editor.change_level_and_close();
+        editor.choose(Choice::Save);
         assert_eq!(editor.flash_text(), "✗ Could not save configuration");
         assert!(editor.has_changes() && !editor.should_exit);
         system.remove();
@@ -544,8 +581,8 @@ mod tests {
         let system = FakeSystem::new("unusable-exit");
         system.write_settings("[]");
         let mut editor = system.editor();
-        editor.press_all(CHANGE_AND_CLOSE);
-        editor.press_all(&[DOWN, ENTER]);
+        editor.change_level_and_close();
+        editor.choose(Choice::Save);
         assert!(!editor.should_exit);
         editor.press_all(&[ENTER]);
         assert!(editor.should_exit);
@@ -559,7 +596,7 @@ mod tests {
         system.write_settings(SETTINGS);
         system.set_status_command("~/line.sh");
         let mut editor = system.editor();
-        editor.press_all(CHANGE_LEVEL);
+        editor.change_level();
         for _ in 0..2 {
             editor.press_ctrl_s();
             let Screen::Notice(notice, _) = &editor.screen else {
@@ -571,7 +608,8 @@ mod tests {
         assert!(matches!(editor.screen, Screen::TerminalOptions(_)));
         assert!(!editor.should_exit);
 
-        editor.press_all(&[ENTER, ESC, DOWN, ENTER]);
+        editor.press_all(&[ENTER, ESC]);
+        editor.choose(Choice::Save);
         assert!(matches!(editor.screen, Screen::Notice(..)) && !editor.should_exit);
         editor.press_all(&[ENTER]);
         assert!(editor.should_exit);

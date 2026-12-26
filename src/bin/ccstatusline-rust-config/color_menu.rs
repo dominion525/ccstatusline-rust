@@ -1,21 +1,19 @@
 //! The screen for the colors of the widgets of a line.
 
 use ccstatusline_rust::color::{self, ColorLevel, Style};
+use ccstatusline_rust::renderer;
 use ccstatusline_rust::settings::WidgetItem;
-use ccstatusline_rust::{gradient, renderer};
 use iocraft::prelude::*;
 use serde_json::Value;
 
 use crate::catalog;
 use crate::colors::{self, BACKGROUNDS, FOREGROUNDS};
 use crate::dialog;
+use crate::gradient_picker::{GradientPicker, type_hex, view_hex};
 use crate::item_editor::{Outcome, set_own};
 use crate::menu;
 use crate::palette::Palette;
 use crate::styled_line::StyledLine;
-
-/// Entered instead of the name of a gradient.
-const CUSTOM_GRADIENT: &str = "Custom (enter two hex stops)";
 
 pub struct ColorMenu {
     line: usize,
@@ -31,10 +29,7 @@ enum Mode {
     /// The digits so far.
     Hex(String),
     Palette(Palette),
-    /// The place of the highlighted gradient.
-    Gradient(usize),
-    /// Its ends, the second only once there is the first.
-    GradientEnds(String, Option<String>),
+    Gradient(GradientPicker),
     /// It asks whether to reset all colors.
     Clearing {
         is_yes: bool,
@@ -104,38 +99,11 @@ impl ColorMenu {
                 Outcome::Cancelled => None,
                 Outcome::Done => Some(palette.color()),
             },
-            Mode::Gradient(selected) => {
-                let names: Vec<_> = gradient::preset_names().collect();
-                match code {
-                    KeyCode::Enter => match names.get(*selected) {
-                        Some(name) => Some(format!("gradient:{name}")),
-                        None => {
-                            self.mode = Mode::GradientEnds(String::new(), None);
-                            return true;
-                        }
-                    },
-                    KeyCode::Esc => None,
-                    _ => {
-                        let rows: Vec<_> = (0..=names.len()).collect();
-                        *selected = menu::next(&rows, *selected, code);
-                        return true;
-                    }
-                }
-            }
-            Mode::GradientEnds(start, end) => {
-                match (type_hex(end.as_mut().unwrap_or(start), code), &end) {
-                    (Outcome::Open, _) => return true,
-                    (Outcome::Done, None) => {
-                        *end = Some(String::new());
-                        return true;
-                    }
-                    (Outcome::Done, Some(end)) => Some(format!("gradient:{start}-{end}")),
-                    (Outcome::Cancelled, _) => {
-                        self.mode = Mode::Gradient(gradient::preset_names().count());
-                        return true;
-                    }
-                }
-            }
+            Mode::Gradient(picker) => match picker.press(code) {
+                Outcome::Open => return true,
+                Outcome::Cancelled => None,
+                Outcome::Done => Some(picker.color()),
+            },
             Mode::Clearing { is_yes } => {
                 match dialog::answer(is_yes, code) {
                     None => return true,
@@ -201,7 +169,7 @@ impl ColorMenu {
                 self.mode = Mode::Palette(Palette::new(&self.color(item), level));
             }
             KeyCode::Char('g') if !level.is_basic() && !self.edits_background => {
-                self.mode = Mode::Gradient(0);
+                self.mode = Mode::Gradient(GradientPicker::new());
             }
             KeyCode::Char('b') => item["bold"] = (item["bold"] != true).into(),
             KeyCode::Char('d') => {
@@ -278,8 +246,7 @@ impl ColorMenu {
                 let title = format!("Select ANSI 256 Color - {name} ({})", self.ground());
                 return palette.view(title, columns);
             }
-            Mode::Gradient(selected) => return view_gradients(&name, *selected, level),
-            Mode::GradientEnds(start, end) => return view_gradient_ends(&name, start, end),
+            Mode::Gradient(picker) => return picker.view(&name, level),
             Mode::Clearing { is_yes } => return view_clearing(*is_yes),
             Mode::Choosing | Mode::Hex(_) => {}
         }
@@ -316,7 +283,7 @@ impl ColorMenu {
             };
             let label = format!("{}: {}", place + 1, self::name(item));
             let label = color::apply(&label, style, level);
-            view_row(self.selected == Some(*index), label)
+            menu::styled_line(self.selected == Some(*index), label)
         });
         let rows: Vec<_> = rows.collect();
         element! {
@@ -325,7 +292,7 @@ impl ColorMenu {
                 #(above)
                 View(margin_top: 1, flex_direction: FlexDirection::Column) {
                     #(rows)
-                    #(view_row(self.selected.is_none(), "← Back".into()))
+                    #(menu::styled_line(self.selected.is_none(), "← Back".into()))
                 }
                 View(margin_top: 1, flex_direction: FlexDirection::Column) {
                     Text(content: "⚠ VSCode Users: ", color: Color::Yellow)
@@ -488,89 +455,6 @@ fn active_overrides(settings: &Value) -> Option<&'static str> {
         (false, true) => Some("BG"),
         (false, false) => None,
     }
-}
-
-/// Takes six digits.
-fn type_hex(digits: &mut String, code: KeyCode) -> Outcome {
-    match code {
-        KeyCode::Esc => return Outcome::Cancelled,
-        KeyCode::Enter if digits.len() == 6 => return Outcome::Done,
-        KeyCode::Backspace | KeyCode::Delete => drop(digits.pop()),
-        KeyCode::Char(c) if c.is_ascii_hexdigit() && digits.len() < 6 => {
-            digits.push(c.to_ascii_uppercase());
-        }
-        _ => {}
-    }
-    Outcome::Open
-}
-
-fn view_hex(digits: &str) -> AnyElement<'static> {
-    let missing = "_".repeat(6 - digits.len());
-    element!(MixedText(contents: vec![
-        MixedTextContent::new(format!("#{digits}")),
-        MixedTextContent::new(missing).weight(Weight::Light),
-    ]))
-    .into()
-}
-
-/// A line of a list whose text has colors of its own.
-fn view_row(is_selected: bool, text: String) -> AnyElement<'static> {
-    element! {
-        View {
-            View(width: 3, flex_shrink: 0.0) {
-                #(menu::line(is_selected, menu::CHOICE, vec![], vec![]))
-            }
-            View(flex_grow: 1.0) {
-                StyledLine(content: text)
-            }
-        }
-    }
-    .into()
-}
-
-fn view_gradients(name: &str, selected: usize, level: ColorLevel) -> AnyElement<'static> {
-    let presets = gradient::preset_names().enumerate().map(|(index, name)| {
-        let color = format!("gradient:{name}");
-        let style = Style {
-            foreground: Some(&color),
-            bold: index == selected,
-            ..Style::default()
-        };
-        view_row(index == selected, color::apply(name, style, level))
-    });
-    let count = gradient::preset_names().count();
-    element! {
-        View(flex_direction: FlexDirection::Column) {
-            Text(content: format!("Select Gradient - {name}"), weight: Weight::Bold)
-            View(margin_top: 1) {
-                Text(content: "↑↓ to select, Enter to apply, ESC to cancel", weight: Weight::Light)
-            }
-            View(margin_top: 1, flex_direction: FlexDirection::Column) {
-                #(presets)
-                #(view_row(selected == count, CUSTOM_GRADIENT.into()))
-            }
-        }
-    }
-    .into()
-}
-
-fn view_gradient_ends(name: &str, start: &str, end: &Option<String>) -> AnyElement<'static> {
-    let which = if end.is_some() { "END" } else { "START" };
-    let start_note = end.as_ref().map(|_| format!("Start: #{start}"));
-    element! {
-        View(flex_direction: FlexDirection::Column) {
-            Text(content: format!("Custom Gradient - {name}"), weight: Weight::Bold)
-            View(margin_top: 1, flex_direction: FlexDirection::Column) {
-                Text(content: format!("Enter {which} hex color (without #):"))
-                #(start_note.map(|note| element!(Text(content: note, weight: Weight::Light))))
-                #(view_hex(end.as_deref().unwrap_or(start)))
-                View(margin_top: 1) {
-                    Text(content: "Press Enter when done, ESC to go back", weight: Weight::Light)
-                }
-            }
-        }
-    }
-    .into()
 }
 
 fn view_clearing(is_yes: bool) -> AnyElement<'static> {

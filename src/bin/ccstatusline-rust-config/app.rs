@@ -110,6 +110,7 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
         }
         Screen::Colors(screen) => screen.view(&editor.settings, columns.into()),
         Screen::TerminalOptions(screen) => screen.view(&editor.settings),
+        Screen::GlobalOverrides(screen) => screen.view(&editor.settings),
         Screen::Question(question, _) => question.view(),
         Screen::Notice(notice, _) => notice.view(),
     };
