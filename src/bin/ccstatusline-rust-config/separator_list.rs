@@ -245,10 +245,15 @@ impl SeparatorList {
                         Enter. ESC to cancel.";
             vec![
                 element!(Text(content: prompt)).into(),
-                element!(MixedText(contents: vec![
-                    MixedTextContent::new(format!("U+{digits}")),
-                    MixedTextContent::new("_".repeat(6 - digits.len())).weight(Weight::Light),
-                ]))
+                element!(
+                    MixedText(
+                        contents: vec![
+                            MixedTextContent::new(format!("U+{digits}")),
+                            MixedTextContent::new("_".repeat(6 - digits.len()))
+                                .weight(Weight::Light),
+                        ],
+                    )
+                )
                 .into(),
                 light(help.into()),
                 light("Examples: E0B0 (powerline), 1F984 (🦄), 2764 (❤)".into()),
