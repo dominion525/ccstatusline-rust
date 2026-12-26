@@ -49,6 +49,15 @@ impl Drop for TempDir {
     }
 }
 
+/// A repository without a config.
+pub fn create_repository() -> TempDir {
+    let root = TempDir::new();
+    std::fs::create_dir(root.join(".git")).unwrap();
+    std::fs::write(root.join(".git/HEAD"), "ref: refs/heads/main\n").unwrap();
+    std::fs::write(root.join(".git/index"), "").unwrap();
+    root
+}
+
 pub fn set_mtime(path: &Path, since_epoch: Duration) {
     let file = std::fs::File::options().write(true).open(path).unwrap();
     file.set_modified(UNIX_EPOCH + since_epoch).unwrap();
@@ -234,4 +243,15 @@ pub fn render_widget(
     let mut settings = Settings::parse(r#"{"version":4,"lines":[]}"#).unwrap();
     settings.lines.push(vec![item.clone()]);
     widget.render(item, &Context::new(&status, &settings, system).unwrap())
+}
+
+/// The same in a repository without a config, as that of these tests can have any.
+pub fn render_git_widget(
+    widget: &dyn Widget,
+    item: &WidgetItem,
+    system: &FakeSystem,
+) -> Option<String> {
+    let root = create_repository();
+    let status = serde_json::json!({ "cwd": root.str() });
+    render_widget(widget, item, &status.to_string(), system)
 }
