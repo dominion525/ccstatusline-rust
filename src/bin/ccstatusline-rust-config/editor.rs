@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 
 use ccstatusline_rust::claude_hooks::{self, Synced};
 use ccstatusline_rust::claude_settings;
+use ccstatusline_rust::installation;
 use ccstatusline_rust::settings_file::transfer::{self, Import};
 use ccstatusline_rust::settings_file::{self, Editable, Problem};
 use ccstatusline_rust::system::{Invocation, RunError, System};
@@ -42,6 +43,10 @@ pub struct Editor {
     line: usize,
     pub flash: Option<Flash>,
     pub should_exit: bool,
+    /// Whether Claude Code's status line is ours.
+    pub is_installed: bool,
+    /// The one that prints the status line, if it was found.
+    program: Option<PathBuf>,
     pub system: &'static dyn System,
 }
 
@@ -68,6 +73,8 @@ pub enum Action {
         then_exit: bool,
     },
     OpenGithub,
+    Install,
+    Uninstall,
 }
 
 /// A message in the title line.
@@ -89,6 +96,8 @@ impl Editor {
             line: 0,
             flash: None,
             should_exit: false,
+            is_installed: is_installed(system),
+            program: find_program(system),
             system,
         }
     }
@@ -206,6 +215,8 @@ impl Editor {
                         _ if !is_yes => {}
                         Action::Save { then_exit } => self.write(then_exit),
                         Action::OpenGithub => self.open_github(),
+                        Action::Install => self.install(),
+                        Action::Uninstall => self.uninstall(),
                     }
                 }
             }
@@ -220,7 +231,7 @@ impl Editor {
 
     fn press_in_main_menu(&mut self, code: KeyCode) {
         if code != KeyCode::Enter {
-            let rows = main_menu::rows(self.has_changes());
+            let rows = main_menu::rows(self.has_changes(), self.is_installed);
             self.main_choice = menu::moved(&rows, self.main_choice, code);
             return;
         }
@@ -242,6 +253,7 @@ impl Editor {
             }
             main_menu::Choice::Export => self.ask_for_path(path_prompt::Purpose::Export),
             main_menu::Choice::Import => self.ask_for_path(path_prompt::Purpose::Import),
+            main_menu::Choice::Installation => self.ask_about_installation(),
             main_menu::Choice::Save => self.save(true),
             main_menu::Choice::Exit => self.should_exit = true,
             main_menu::Choice::StarOnGithub => self.ask(
@@ -249,6 +261,66 @@ impl Editor {
                 Action::OpenGithub,
             ),
         }
+    }
+
+    fn command(&self) -> Option<String> {
+        let settings_path = self.has_custom_path().then_some(&*self.path);
+        installation::command(self.program.as_deref()?, settings_path)
+    }
+
+    fn ask_about_installation(&mut self) {
+        let path = installation::claude_settings_path(self.system).unwrap_or_default();
+        let path = path.display();
+        if self.is_installed {
+            let message =
+                format!("This will remove ccstatusline-rust and its hooks from {path}. Continue?");
+            self.ask(message, Action::Uninstall);
+            return;
+        }
+        let Some(command) = self.command() else {
+            let message = "The program ccstatusline-rust has to be in the same directory as \
+                           ccstatusline-rust-config.";
+            self.tell_failure("Install Failed", message.into());
+            return;
+        };
+        let details = format!(
+            "Claude settings path: {path}\nFinal statusLine.command: {command}\nHook command \
+             behavior: hook-enabled widgets run {command} --hook"
+        );
+        let message = match claude_settings::status_line(self.system) {
+            Some(line) if !line.command.is_empty() => format!(
+                "A status line is already configured: \"{}\"\n\n{details}\n\nReplace it?",
+                line.command
+            ),
+            _ => format!("{details}\n\nContinue?"),
+        };
+        self.ask(message, Action::Install);
+    }
+
+    fn install(&mut self) {
+        let Some(command) = self.command() else {
+            return;
+        };
+        let can_refresh = ClaudeCode::can_refresh(self.system);
+        match installation::install(&command, can_refresh, self.system) {
+            Ok(()) => {
+                // Those of a file that can't be used aren't the user's
+                if self.problem.is_none() {
+                    claude_hooks::sync(&self.saved, &self.path, self.system);
+                }
+                self.flash("✓ Installed to Claude Code", Color::Green);
+            }
+            Err(reason) => self.tell_failure("Install Failed", reason),
+        }
+        self.is_installed = is_installed(self.system);
+    }
+
+    fn uninstall(&mut self) {
+        match installation::uninstall(self.system) {
+            Ok(()) => self.flash("✓ Uninstalled from Claude Code", Color::Green),
+            Err(reason) => self.tell_failure("Uninstall Failed", reason),
+        }
+        self.is_installed = is_installed(self.system);
     }
 
     fn ask_for_path(&mut self, purpose: path_prompt::Purpose) {
@@ -410,6 +482,17 @@ impl Editor {
             )),
         }
     }
+}
+
+fn is_installed(system: &dyn System) -> bool {
+    let line = claude_settings::status_line(system);
+    line.is_some_and(|line| installation::is_ours(&line.command))
+}
+
+fn find_program(system: &dyn System) -> Option<PathBuf> {
+    let screen = std::env::current_exe().ok()?;
+    let search_path = system.env("PATH").unwrap_or_default();
+    installation::find_program(&screen, search_path.as_ref())
 }
 
 fn left_out_hooks_notice(status_command: &str, then_exit: bool) -> Notice {
@@ -602,6 +685,66 @@ mod tests {
         editor.settings["powerline"] = json!({"enabled": true, "theme": "nord"});
         editor.press_all(&[ENTER, ENTER]);
         assert!(matches!(editor.screen, Screen::Main));
+        system.remove();
+    }
+
+    #[test]
+    fn installs_and_uninstalls() {
+        let system = FakeSystem::new("installation");
+        system.write_settings(SETTINGS);
+        system.set_status_command("npx -y ccstatusline@latest");
+        let mut editor = system.editor();
+        editor.program = None;
+        editor.choose(Choice::Installation);
+        assert!(
+            matches!(&editor.screen, Screen::Notice(notice, _) if notice.title == "Install Failed")
+        );
+        editor.press_all(&[ENTER]);
+        editor.program = Some("/bin/ccstatusline-rust".into());
+        editor.choose(Choice::Installation);
+        let Screen::Question(question, _) = &editor.screen else {
+            panic!("no question");
+        };
+        assert!(
+            question.message.starts_with(
+                "A status line is already configured: \"npx -y ccstatusline@latest\"\n"
+            )
+        );
+        editor.press_all(&[ESC]);
+        assert!(!editor.is_installed);
+
+        system.will_return([Ok("2.1.97 (Claude Code)")]);
+        editor.choose(Choice::Installation);
+        editor.press_all(&[ENTER]);
+        assert!(editor.is_installed);
+        assert_eq!(editor.flash_text(), "✓ Installed to Claude Code");
+        let line = claude_settings::status_line(system).unwrap();
+        assert_eq!(line.command, "/bin/ccstatusline-rust");
+        assert_eq!(line.refresh_interval, Some(10.into()));
+        let read = || fs::read_to_string(system.home.join(".claude/settings.json")).unwrap();
+        assert!(read().contains("/bin/ccstatusline-rust --hook"));
+
+        editor.choose(Choice::Installation);
+        editor.press_all(&[ENTER]);
+        assert!(!editor.is_installed);
+        assert_eq!(read(), "{}");
+        system.remove();
+    }
+
+    #[test]
+    fn tells_why_it_cannot_install() {
+        let system = FakeSystem::new("no-installation");
+        system.set_status_command("x");
+        fs::write(system.home.join(".claude/settings.json"), "{").unwrap();
+        system.will_return([Err(RunError::Failed)]);
+        let mut editor = system.editor();
+        editor.program = Some("/bin/ccstatusline-rust".into());
+        editor.choose(Choice::Installation);
+        editor.press_all(&[ENTER]);
+        assert!(
+            matches!(&editor.screen, Screen::Notice(notice, _) if notice.title == "Install Failed")
+        );
+        assert!(!editor.is_installed);
         system.remove();
     }
 

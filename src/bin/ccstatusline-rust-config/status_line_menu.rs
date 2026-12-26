@@ -24,12 +24,17 @@ impl ClaudeCode {
     pub fn look_up(system: &dyn System) -> Self {
         let line = claude_settings::status_line(system);
         ClaudeCode {
-            has_refresh_interval: version(system) >= Some(REFRESHING_VERSION),
+            has_refresh_interval: ClaudeCode::can_refresh(system),
             is_installed: line
                 .as_ref()
                 .is_some_and(|line| line.command.contains("ccstatusline")),
             refresh_interval: line.and_then(|line| line.refresh_interval),
         }
+    }
+
+    /// Whether the installed version takes a refresh interval.
+    pub fn can_refresh(system: &dyn System) -> bool {
+        version(system) >= Some(REFRESHING_VERSION)
     }
 
     fn refresh_state(&self) -> String {

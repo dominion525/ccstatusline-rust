@@ -16,6 +16,7 @@ pub mod git_review;
 pub mod gradient;
 pub mod http;
 mod hyperlink;
+pub mod installation;
 pub mod jj;
 pub mod js;
 pub mod json;

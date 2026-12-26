@@ -14,12 +14,13 @@ pub enum Choice {
     StatusLine,
     Export,
     Import,
+    Installation,
     Save,
     Exit,
     StarOnGithub,
 }
 
-pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
+pub fn rows(has_changes: bool, is_installed: bool) -> Vec<Row<Choice>> {
     let mut rows =
         vec![
         Some(Entry::new(Choice::Lines, "📝 Edit Lines").described(
@@ -56,6 +57,13 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
                 .described("Load configuration from a previously exported JSON file"),
         ),
         None,
+        Some(match is_installed {
+            true => Entry::new(Choice::Installation, "🔌 Uninstall from Claude Code")
+                .described("Remove ccstatusline-rust from your Claude Code settings"),
+            false => Entry::new(Choice::Installation, "📦 Install to Claude Code")
+                .described("Add ccstatusline-rust to your Claude Code settings for automatic status line rendering"),
+        }),
+        None,
     ];
     if has_changes {
         rows.extend([
@@ -89,12 +97,12 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
     rows
 }
 
-pub fn view(has_changes: bool, selected: Choice) -> AnyElement<'static> {
+pub fn view(has_changes: bool, is_installed: bool, selected: Choice) -> AnyElement<'static> {
     element! {
         View(flex_direction: FlexDirection::Column) {
             Text(content: "Main Menu", weight: Weight::Bold)
             View(margin_top: 1) {
-                #(menu::view(&rows(has_changes), selected, menu::CHOICE))
+                #(menu::view(&rows(has_changes, is_installed), selected, menu::CHOICE))
             }
         }
     }

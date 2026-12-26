@@ -92,6 +92,18 @@ pub fn sync(settings: &Value, settings_path: &Path, system: &dyn System) -> Opti
     Some(synced)
 }
 
+/// Removes our hooks from Claude Code's settings.
+pub fn remove_our_hooks(settings: &mut Map<String, Value>) {
+    if let Some(hooks) = settings.get_mut("hooks").and_then(Value::as_object_mut)
+        && !hooks.is_empty()
+    {
+        remove_ours(hooks);
+        if hooks.is_empty() {
+            settings.shift_remove("hooks");
+        }
+    }
+}
+
 /// Removes the hooks with our tag, and those that older versions added without.
 fn remove_ours(hooks: &mut Map<String, Value>) {
     hooks.retain(|_, entries| {
@@ -139,7 +151,7 @@ fn settings_path_of(command: &str, current: &Path, home: &Path) -> Option<PathBu
 
 /// The words of a command as a POSIX shell passes them on, with the home
 /// directory filled in.
-fn split_words(command: &str, home: &str) -> Vec<String> {
+pub fn split_words(command: &str, home: &str) -> Vec<String> {
     let mut words = Vec::new();
     let mut word: Option<String> = None;
     let mut quote = None;

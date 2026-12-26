@@ -118,7 +118,11 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
 
     let (_, top_rows) = top.measure(Some(columns.into()));
     let mut screen = match &editor.screen {
-        Screen::Main => main_menu::view(editor.has_changes(), editor.main_choice),
+        Screen::Main => main_menu::view(
+            editor.has_changes(),
+            editor.is_installed,
+            editor.main_choice,
+        ),
         Screen::Lines(screen) => screen.view(&editor.settings),
         Screen::Items(screen) => {
             let rows = free_rows(rows.into(), top_rows);
