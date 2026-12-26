@@ -678,17 +678,9 @@ mod tests {
     use std::time::Duration;
 
     use super::*;
-    use crate::test_support::{FakeSystem, TempDir, set_mtime};
+    use crate::test_support::{FakeSystem, TempDir, create_repository, set_mtime};
 
     const COMMAND: &str = "symbolic-ref --short HEAD";
-
-    fn create_repository() -> TempDir {
-        let root = TempDir::new();
-        fs::create_dir(root.join(".git")).unwrap();
-        fs::write(root.join(".git/HEAD"), "ref: refs/heads/main\n").unwrap();
-        fs::write(root.join(".git/index"), "").unwrap();
-        root
-    }
 
     /// Runs a command as a new process would, with nothing in memory.
     fn run_fresh(system: &FakeSystem, cwd: &str, ttl: f64, command: &str) -> Option<String> {
@@ -1100,8 +1092,10 @@ mod tests {
             deletions: 0,
         };
         for (staged, expected) in [(added, Some(expected)), (None, None)] {
+            let root = create_repository();
             let system = FakeSystem::new([added, staged]);
-            assert_eq!(Git::new(&system, None, 5.0).line_changes(), expected);
+            let git = Git::new(&system, Some(root.str()), 5.0);
+            assert_eq!(git.line_changes(), expected);
         }
     }
 

@@ -142,9 +142,13 @@ pub fn type_digits(digits: &mut String, count: RangeInclusive<usize>, code: KeyC
 
 pub fn view_hex(digits: &str) -> AnyElement<'static> {
     let missing = "_".repeat(6 - digits.len());
-    element!(MixedText(contents: vec![
-        MixedTextContent::new(format!("#{digits}")),
-        MixedTextContent::new(missing).weight(Weight::Light),
-    ]))
+    element!(
+        MixedText(
+            contents: vec![
+                MixedTextContent::new(format!("#{digits}")),
+                MixedTextContent::new(missing).weight(Weight::Light),
+            ],
+        )
+    )
     .into()
 }

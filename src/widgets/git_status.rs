@@ -136,7 +136,7 @@ impl Widget for FileCount {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{FakeSystem, render_widget};
+    use crate::test_support::{FakeSystem, render_git_widget};
 
     const DIRTY: &str = "M  a\0A  b\0 M c\0MM d\0?? e\0?? f/\0";
     const CONFLICT: &str = "UU f\0";
@@ -148,7 +148,7 @@ mod tests {
             Some(status) => FakeSystem::new([Some("true\n"), Some(status)]),
             None => FakeSystem::new([Some("false\n")]),
         };
-        render_widget(widget, &item, "{}", &system)
+        render_git_widget(widget, &item, &system)
     }
 
     const RAW: &str = r#","rawValue":true"#;

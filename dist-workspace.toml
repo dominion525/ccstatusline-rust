@@ -1,0 +1,15 @@
+[workspace]
+members = ["cargo:."]
+
+# Settings of dist, which builds and publishes the releases. After a change,
+# `dist generate` writes .github/workflows/release.yml again.
+[dist]
+cargo-dist-version = "0.34.0"
+ci = "github"
+hosting = "github"
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"]
+installers = ["shell", "homebrew"]
+tap = "dominion525/homebrew-tap"
+publish-jobs = ["homebrew"]
+include = ["THIRD-PARTY-LICENSES.txt"]
+github-build-setup = "../build-setup.yml"

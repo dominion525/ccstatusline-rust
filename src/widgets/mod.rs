@@ -314,7 +314,7 @@ mod tests {
 
     #[test]
     fn says_so_when_git_cannot_tell_what_changed() {
-        use crate::test_support::{FakeSystem, render_widget};
+        use crate::test_support::{FakeSystem, render_git_widget};
 
         for kind in [
             "git-changes",
@@ -333,7 +333,7 @@ mod tests {
             let mut item = item(true, None);
             item.metadata.insert("hide".into(), "zero".into());
             let system = FakeSystem::new([Some("true\n"), None]);
-            let shown = render_widget(get(kind).unwrap(), &item, "{}", &system);
+            let shown = render_git_widget(get(kind).unwrap(), &item, &system);
             assert_eq!(shown.as_deref(), Some("(git error)"), "{kind}");
         }
     }

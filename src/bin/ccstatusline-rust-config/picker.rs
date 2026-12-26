@@ -178,10 +178,14 @@ impl Picker {
         };
         let mut view = vec![
             faint(help),
-            element!(MixedText(contents: vec![
-                MixedTextContent::new(search).weight(Weight::Light),
-                MixedTextContent::new(query).color(Color::Cyan),
-            ]))
+            element!(
+                MixedText(
+                    contents: vec![
+                        MixedTextContent::new(search).weight(Weight::Light),
+                        MixedTextContent::new(query).color(Color::Cyan),
+                    ],
+                )
+            )
             .into(),
             faint(" "),
         ];

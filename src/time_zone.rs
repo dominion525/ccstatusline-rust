@@ -116,10 +116,10 @@ pub fn local_time(ms: f64, zone: &str, locale: &Locale) -> Option<LocalTime> {
     let time = Timestamp::from_millisecond(ms as i64).ok()?;
     let offset_of = |zone: &TimeZone| zone.to_offset(time).seconds().div_euclid(60);
     if zone == "local" {
-        let zone = TimeZone::system();
+        let (zone, name) = system();
         let minutes = offset_of(&zone);
         let is_copy = || env::var_os("TZ").is_none();
-        let name = match zone.iana_name() {
+        let name = match name.as_deref() {
             None if is_copy() => name_of_copy(LOCAL_TIME.as_ref(), ZONES.as_ref()),
             name => name,
         };
@@ -133,8 +133,27 @@ pub fn local_time(ms: f64, zone: &str, locale: &Locale) -> Option<LocalTime> {
         return Some(at_offset(minutes, name));
     }
     let entry = Entry::find(zone)?;
-    let minutes = offset_of(&TimeZone::get(entry.name).ok()?);
+    let minutes = offset_of(&entry.zone()?);
     Some(at_offset(minutes, entry.abbreviation(minutes, locale)))
+}
+
+/// The system's zone and its name, if it has one. Also for an old name in `TZ` that
+/// the system doesn't have.
+pub fn system() -> (TimeZone, Option<String>) {
+    if let Ok(name) = env::var("TZ")
+        && let Some(entry) = Entry::find(&name).filter(|entry| !entry.is_only_in_icu)
+        && let Some(zone) = entry.zone()
+    {
+        return (zone, Some(name));
+    }
+    let zone = TimeZone::system();
+    let name = zone.iana_name().map(str::to_owned);
+    (zone, name)
+}
+
+/// Whether there is a zone with that name, among those that `Intl` takes.
+pub fn exists(name: &str) -> bool {
+    Entry::find(name).is_some_and(|entry| entry.zone().is_some())
 }
 
 fn is_gmt(name: &str) -> bool {
@@ -147,7 +166,7 @@ fn is_gmt(name: &str) -> bool {
 fn name_of_copy(file: &Path, zones: &Path) -> Option<&'static str> {
     let data = fs::read(file).ok()?;
     let names = DATA.rsplit("\n\n").next()?.lines();
-    let mut names = names.filter_map(|line| line.split([' ', '=']).next());
+    let mut names = names.filter_map(|line| line.split([' ', '=', '~']).next());
     names.find(|name| {
         let zone = zones.join(name);
         let has_size = fs::metadata(&zone).is_ok_and(|zone| zone.len() == data.len() as u64);
@@ -158,6 +177,7 @@ fn name_of_copy(file: &Path, zones: &Path) -> Option<&'static str> {
 struct Entry {
     /// The one that the system knows.
     name: &'static str,
+    is_only_in_icu: bool,
     /// The number of the abbreviation at an offset, as `540:3`.
     abbreviations: &'static str,
 }
@@ -167,12 +187,17 @@ impl Entry {
         let zones = DATA.rsplit("\n\n").next()?;
         zones.lines().find_map(|line| {
             let (names, abbreviations) = line.split_once(' ').unwrap_or((line, ""));
-            let (known, target) = names.split_once('=').unwrap_or((names, names));
+            let (known, target) = names.split_once(['=', '~']).unwrap_or((names, names));
             known.eq_ignore_ascii_case(name).then_some(Entry {
                 name: target,
+                is_only_in_icu: names.contains('~'),
                 abbreviations,
             })
         })
+    }
+
+    fn zone(&self) -> Option<TimeZone> {
+        TimeZone::get(self.name).ok()
     }
 
     fn abbreviation(&self, minutes: i32, locale: &Locale) -> Option<&'static str> {
@@ -231,6 +256,7 @@ mod tests {
             ("Europe/Dublin", summer, 1.0, "GMT+1"),
             ("utc", summer, 0.0, "UTC"),
             ("Europe/Lisbon", winter, 0.0, "GMT+0"),
+            ("CST6CDT", summer, -5.0, "GMT-5"),
             // Only ICU knows it
             ("PST", summer, -7.0, "PDT"),
             ("+0930", summer, 9.5, "GMT+9:30"),

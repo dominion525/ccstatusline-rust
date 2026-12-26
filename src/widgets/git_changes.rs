@@ -53,7 +53,7 @@ impl Widget for GitChanges {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{FakeSystem, render_widget};
+    use crate::test_support::{FakeSystem, render_git_widget};
 
     const WIDGETS: [GitChanges; 3] = [
         GitChanges::Both,
@@ -67,7 +67,7 @@ mod tests {
         let item = serde_json::from_str(&format!(r#"{{"type":"x"{options}}}"#)).unwrap();
         WIDGETS.map(|widget| {
             let system = FakeSystem::new([Some("true\n"), Some(unstaged), Some(staged)]);
-            render_widget(&widget, &item, "{}", &system)
+            render_git_widget(&widget, &item, &system)
         })
     }
 
@@ -121,7 +121,7 @@ mod tests {
             for (item, expected) in [(r#"{"type":"x"}"#, Some("(no git)")), (hide, None)] {
                 let item = serde_json::from_str(item).unwrap();
                 let system = FakeSystem::new([Some("false\n")]);
-                let shown = render_widget(&widget, &item, "{}", &system);
+                let shown = render_git_widget(&widget, &item, &system);
                 assert_eq!(shown.as_deref(), expected);
             }
         }

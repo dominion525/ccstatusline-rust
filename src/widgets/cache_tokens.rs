@@ -58,7 +58,7 @@ impl CacheTokens {
         count: f64,
     ) -> String {
         let percent_format = NumberFormat::for_percents(item, context.settings);
-        let share_of = |total: f64| (total > 0.0).then(|| count / total * 100.0);
+        let share_of = |total: f64| (total > 0.0).then_some(count / total * 100.0);
         if let CacheTokens::HitRate = self {
             let rate = share_of(tokens.cache_read + tokens.cache_creation);
             return format_percent(rate.unwrap_or(0.0), percent_format);

@@ -7,8 +7,9 @@
 // 2. The abbreviations of zones, in the order of the locales. An empty one is made
 //    of the offset.
 // 3. The zones. Each has the UTC offsets, in minutes, at which it has an
-//    abbreviation, with the number of its line. "ACT=Australia/Darwin" is a name
-//    that only ICU knows.
+//    abbreviation, with the number of its line. "US/Eastern=America/New_York" is an
+//    old name, which some systems, such as Ubuntu, leave out. "ACT~Australia/Darwin"
+//    is one that only ICU knows.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,6 +32,15 @@ const files = fs.readdirSync(ZONEINFO, { recursive: true })
 const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const short = letters.flatMap(a => letters.flatMap(b => letters.map(c => a + b + c)))
     .filter(name => !files.includes(name) && isZone(name));
+
+const readFields = name => fs.readFileSync(path.join(ZONEINFO, name), 'utf8').split('\n').map(line => line.split(/\s+/));
+const current = new Set(readFields('zone.tab').map(fields => fields[2]));
+const links = new Map(readFields('tzdata.zi').filter(([type]) => type === 'L').map(([, target, name]) => [name, target]));
+// macOS still has them as zones of their own
+for (const [name, target] of [['CST6CDT', 'Chicago'], ['EST5EDT', 'New_York'], ['MST7MDT', 'Denver'], ['PST8PDT', 'Los_Angeles']]) {
+    links.set(name, `America/${target}`);
+}
+const currentName = name => (links.has(name) && !current.has(name) ? currentName(links.get(name)) : name);
 
 const part = (formatter, type, date) => formatter.formatToParts(date).find(part => part.type === type)?.value;
 const year = new Date().getUTCFullYear();
@@ -57,8 +67,9 @@ const zones = [...files, ...short].sort().map((timeZone) => {
         }
         offsets.set(offset, abbreviations.indexOf(line));
     }
-    const target = files.includes(timeZone) ? '' : `=${clock.resolvedOptions().timeZone}`;
-    return [timeZone + target, ...[...offsets].map(([offset, index]) => `${offset}:${index}`)].join(' ');
+    const isFile = files.includes(timeZone);
+    const target = currentName(isFile ? timeZone : clock.resolvedOptions().timeZone);
+    return [target === timeZone ? timeZone : `${timeZone}${isFile ? '=' : '~'}${target}`, ...[...offsets].map(([offset, index]) => `${offset}:${index}`)].join(' ');
 });
 
 const same = (values) => {
