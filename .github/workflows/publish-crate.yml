@@ -9,8 +9,21 @@ on:
         type: string
 
 jobs:
+  # Builds the package, apart from the job with the right to publish, as this runs
+  # code of the dependencies
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo package --locked
+
   publish:
     name: crates.io
+    needs: package
     runs-on: ubuntu-latest
     # Trusted Publishing: crates.io gives a short-lived token to release.yml of this
     # repository, so none is stored. The crate has to be there already.
@@ -33,7 +46,7 @@ jobs:
             "https://crates.io/api/v1/crates/ccstatusline-rust/$version")" || status=failed
           case "$status" in
             200) echo "$version is on crates.io; not publishing" ;;
-            404) cargo publish --locked ;;
+            404) cargo publish --locked --no-verify ;;
             *)
               echo "::error::could not tell whether $version is on crates.io (HTTP $status)"
               exit 1
