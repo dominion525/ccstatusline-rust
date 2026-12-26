@@ -36,14 +36,22 @@ impl Widget for VoiceStatus {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let is_on = claude_settings::is_enabled("voice", context.status, context.system)?;
-        let icon = match (is_flag_enabled(item, "nerdFont"), is_on) {
-            (false, _) => "🎤",
-            (true, true) => "\u{f130}",
-            (true, false) => "\u{f131}",
-        };
-        let format = display_format(item, &["icon", "icon-text", "text", "word"]);
-        Some(on_or_off(item, format, is_on, icon, "voice"))
+        Some(voice(item, is_on))
     }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        Some(voice(item, true))
+    }
+}
+
+fn voice(item: &WidgetItem, is_on: bool) -> String {
+    let icon = match (is_flag_enabled(item, "nerdFont"), is_on) {
+        (false, _) => "🎤",
+        (true, true) => "\u{f130}",
+        (true, false) => "\u{f131}",
+    };
+    let format = display_format(item, &["icon", "icon-text", "text", "word"]);
+    on_or_off(item, format, is_on, icon, "voice")
 }
 
 pub struct SandboxStatus;
@@ -55,24 +63,32 @@ impl Widget for SandboxStatus {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let is_on = claude_settings::is_enabled("sandbox", context.status, context.system)?;
-        let state = if is_on { "ON" } else { "OFF" };
-        let glyph = match (is_flag_enabled(item, "nerdFont"), is_on) {
-            (false, true) => "●",
-            (false, false) => "○",
-            (true, true) => "\u{f023}",
-            (true, false) => "\u{f09c}",
-        };
-        let (label, text) = match display_format(item, &["glyph", "text", "word"]) {
-            "text" => ("SB: ", state),
-            "word" => ("Sandbox: ", state),
-            _ => ("SB: ", glyph),
-        };
-        // The original doesn't let this label be replaced
-        Some(if item.raw_value {
-            text.to_owned()
-        } else {
-            format!("{label}{text}")
-        })
+        Some(sandbox(item, is_on))
+    }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        Some(sandbox(item, true))
+    }
+}
+
+fn sandbox(item: &WidgetItem, is_on: bool) -> String {
+    let state = if is_on { "ON" } else { "OFF" };
+    let glyph = match (is_flag_enabled(item, "nerdFont"), is_on) {
+        (false, true) => "●",
+        (false, false) => "○",
+        (true, true) => "\u{f023}",
+        (true, false) => "\u{f09c}",
+    };
+    let (label, text) = match display_format(item, &["glyph", "text", "word"]) {
+        "text" => ("SB: ", state),
+        "word" => ("Sandbox: ", state),
+        _ => ("SB: ", glyph),
+    };
+    // The original doesn't let this label be replaced
+    if item.raw_value {
+        text.to_owned()
+    } else {
+        format!("{label}{text}")
     }
 }
 
@@ -95,31 +111,39 @@ impl Widget for RemoteControlStatus {
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let id = context.status.session_id.as_deref()?;
         let is_on = claude_settings::is_remote_controlled(id, context.system)?;
-        let has_nerd_font = is_flag_enabled(item, "nerdFont");
-        let (slot, own_icon) = if is_on {
-            ("symbolOn", "\u{f1eb}")
-        } else {
-            ("symbolOff", "\u{f05aa}")
-        };
-        let icon = if has_nerd_font {
-            slot_symbol(item, slot, own_icon)
-        } else {
-            "📡"
-        };
-        let marked = |on, off| raw_or_labeled(item, "remote ", if is_on { on } else { off });
-        let text = match display_format(item, REMOTE_FORMATS) {
-            "label-check" => marked("✅", "❌"),
-            "label-mark" => marked("✓", "✗"),
-            "icon-text" if icon.is_empty() => on_or_off(item, "text", is_on, icon, "remote"),
-            // The widget's own icons can be drawn wider than they count
-            "icon-text" if ["\u{f1eb}", "\u{f05aa}"].contains(&icon) => {
-                let padded = format!("{icon} ");
-                on_or_off(item, "icon-text", is_on, &padded, "remote")
-            }
-            format => on_or_off(item, format, is_on, icon, "remote"),
-        };
-        (!text.is_empty()).then_some(text)
+        remote_control(item, is_on)
     }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        remote_control(item, true)
+    }
+}
+
+fn remote_control(item: &WidgetItem, is_on: bool) -> Option<String> {
+    let has_nerd_font = is_flag_enabled(item, "nerdFont");
+    let (slot, own_icon) = if is_on {
+        ("symbolOn", "\u{f1eb}")
+    } else {
+        ("symbolOff", "\u{f05aa}")
+    };
+    let icon = if has_nerd_font {
+        slot_symbol(item, slot, own_icon)
+    } else {
+        "📡"
+    };
+    let marked = |on, off| raw_or_labeled(item, "remote ", if is_on { on } else { off });
+    let text = match display_format(item, REMOTE_FORMATS) {
+        "label-check" => marked("✅", "❌"),
+        "label-mark" => marked("✓", "✗"),
+        "icon-text" if icon.is_empty() => on_or_off(item, "text", is_on, icon, "remote"),
+        // The widget's own icons can be drawn wider than they count
+        "icon-text" if ["\u{f1eb}", "\u{f05aa}"].contains(&icon) => {
+            let padded = format!("{icon} ");
+            on_or_off(item, "icon-text", is_on, &padded, "remote")
+        }
+        format => on_or_off(item, format, is_on, icon, "remote"),
+    };
+    (!text.is_empty()).then_some(text)
 }
 
 /// Ported from VoiceStatus.test.ts, SandboxStatus.test.ts and

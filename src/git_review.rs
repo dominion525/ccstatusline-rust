@@ -181,6 +181,23 @@ impl Forge {
 }
 
 impl Review {
+    pub fn sample() -> Self {
+        Review {
+            number: 42.0,
+            url: "https://github.com/owner/repo/pull/42".into(),
+            title: "Example PR title".into(),
+            state: "OPEN".into(),
+            review_decision: String::new(),
+            forge: Some(Forge::GitHub),
+            checks: Some(Checks {
+                state: "failing".into(),
+                failing: 1.0,
+                pending: 1.0,
+                success: 5.0,
+            }),
+        }
+    }
+
     pub fn parse(value: &Value) -> Option<Self> {
         // Named after the forge's tool
         let provider = value.get("provider").and_then(Value::as_str);

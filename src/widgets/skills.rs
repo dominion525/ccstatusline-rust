@@ -17,6 +17,11 @@ impl Widget for Skills {
         let used = session_id.map_or_else(Vec::new, |id| skills::used(id, context.system));
         render(item, &used)
     }
+
+    fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
+        let used = ["review-pr", "commit", "review-pr", "review-pr", "commit"];
+        render(item, &used.map(str::to_owned))
+    }
 }
 
 fn render(item: &WidgetItem, used: &[String]) -> Option<String> {

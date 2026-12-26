@@ -8,7 +8,7 @@ use serde_json::Value;
 
 use crate::status::StatusJson;
 use crate::system::System;
-use crate::{json, node, repository_file};
+use crate::{cache_file, json, node, repository_file, settings_file};
 
 /// Claude Code's config directory.
 pub fn config_dir(system: &dyn System) -> Option<PathBuf> {
@@ -51,6 +51,61 @@ fn read(path: &Path) -> Option<Value> {
         Err(error) if error.kind() == io::ErrorKind::NotFound => None,
         Err(_) => Some(Value::Null),
     }
+}
+
+/// The command that Claude Code runs for its status line.
+#[derive(Debug, PartialEq)]
+pub struct StatusLine {
+    pub command: String,
+    /// In seconds.
+    pub refresh_interval: Option<Value>,
+}
+
+/// `None` without one, or if the settings can't be read.
+pub fn status_line(system: &dyn System) -> Option<StatusLine> {
+    let text = node::read_text(&config_dir(system)?.join("settings.json"))?;
+    let settings = json::parse(&text).ok()?;
+    let line = settings.get("statusLine")?;
+    let interval = line.get("refreshInterval");
+    Some(StatusLine {
+        command: line.get("command")?.as_str()?.to_owned(),
+        refresh_interval: interval.filter(|interval| !interval.is_null()).cloned(),
+    })
+}
+
+/// Sets the seconds between two runs of the status line, or removes them. Fails
+/// without a status line, and leaves a file that can't be read as it is.
+pub fn set_refresh_interval(seconds: Option<u64>, system: &dyn System) -> io::Result<()> {
+    let unusable = || io::Error::from(io::ErrorKind::InvalidData);
+    let directory = config_dir(system).ok_or_else(unusable)?;
+    let path = directory.join("settings.json");
+    let original = node::read_text(&path).ok_or_else(unusable)?;
+    let mut settings = json::parse(&original).map_err(|_| unusable())?;
+    let line = settings
+        .get_mut("statusLine")
+        .and_then(Value::as_object_mut);
+    let line = line.ok_or_else(unusable)?;
+    match seconds {
+        Some(seconds) => {
+            line.insert("refreshInterval".into(), seconds.into());
+        }
+        None => {
+            line.shift_remove("refreshInterval");
+        }
+    }
+    save(&path, Some(&original), &settings)
+}
+
+/// Keeps a copy of the original beside it.
+pub fn save(path: &Path, original: Option<&str>, settings: &Value) -> io::Result<()> {
+    if let Some(original) = original {
+        let backup = cache_file::with_suffix(path, ".bak");
+        // The original goes on without a backup too
+        if let Err(error) = settings_file::back_up(path, &backup, original.as_bytes()) {
+            eprintln!("Failed to backup Claude settings: {error}");
+        }
+    }
+    settings_file::replace(path, &json::stringify_pretty(settings))
 }
 
 /// Whether the feature with that key is on. `None` without any settings.
@@ -329,6 +384,37 @@ mod tests {
         }
         drop(setup.directory);
         assert_eq!(is_remote_controlled("on", &setup.system), None);
+    }
+
+    #[test]
+    fn sets_the_refresh_interval() {
+        const LINE: &str = r#"{"a":1,"statusLine":{"command":"c","refreshInterval":10},"b":2}"#;
+        let setup = Setup::new(&[(USER, LINE)]);
+        let read = |name: &str| fs::read_to_string(setup.directory.join(name)).unwrap();
+        let interval = || status_line(&setup.system).unwrap().refresh_interval;
+        assert_eq!(status_line(&setup.system).unwrap().command, "c");
+        assert_eq!(interval(), Some(10.into()));
+        set_refresh_interval(Some(5), &setup.system).unwrap();
+        let expected = LINE.replace("10", "5");
+        let compact = json::parse(&read(USER)).unwrap().to_string();
+        assert_eq!(compact, expected);
+        assert_eq!(read("user/settings.json.bak"), LINE);
+        set_refresh_interval(None, &setup.system).unwrap();
+        assert_eq!(interval(), None);
+    }
+
+    #[test]
+    fn leaves_settings_without_a_status_line_alone() {
+        for content in ["{ invalid", "{}", r#"{"statusLine":"x"}"#] {
+            let setup = Setup::new(&[(USER, content)]);
+            assert_eq!(status_line(&setup.system), None);
+            assert!(set_refresh_interval(Some(5), &setup.system).is_err());
+            let path = setup.directory.join(USER);
+            assert_eq!(fs::read_to_string(path).unwrap(), content);
+        }
+        let setup = Setup::new(&[]);
+        assert!(set_refresh_interval(Some(5), &setup.system).is_err());
+        assert!(!setup.directory.join(USER).exists());
     }
 
     #[test]

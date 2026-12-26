@@ -6,13 +6,14 @@ use crate::context::Context;
 use crate::settings::WidgetItem;
 use crate::{claude_settings, transcript};
 
-const LEVELS: [&str; 5] = ["low", "medium", "high", "xhigh", "max"];
+pub const DEFAULT_COLOR: &str = "magenta";
+pub const LEVELS: [&str; 5] = ["low", "medium", "high", "xhigh", "max"];
 
 pub struct ThinkingEffort;
 
 impl Widget for ThinkingEffort {
     fn default_color(&self) -> &'static str {
-        "magenta"
+        DEFAULT_COLOR
     }
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
@@ -60,7 +61,13 @@ fn has_level_colors(item: &WidgetItem) -> bool {
     is_flag_enabled(item, "levelColors")
 }
 
-fn format(item: &WidgetItem, effort: &str, level: Option<&str>, color_level: ColorLevel) -> String {
+/// The effort, colored if it is one of the levels and those have colors.
+pub fn format(
+    item: &WidgetItem,
+    effort: &str,
+    level: Option<&str>,
+    color_level: ColorLevel,
+) -> String {
     let (open, close) = match item.metadata.get("brackets").map(String::as_str) {
         Some("()") => ("(", ")"),
         Some("[]") => ("[", "]"),
@@ -91,7 +98,7 @@ fn format(item: &WidgetItem, effort: &str, level: Option<&str>, color_level: Col
     }
 }
 
-fn level_color<'a>(item: &'a WidgetItem, level: &str, color_level: ColorLevel) -> &'a str {
+pub fn level_color<'a>(item: &'a WidgetItem, level: &str, color_level: ColorLevel) -> &'a str {
     let custom = item.metadata.get(&format!("levelColor.{level}"));
     if let Some(custom) = custom.filter(|color| !color.is_empty()) {
         return custom;

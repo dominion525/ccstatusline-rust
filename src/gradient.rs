@@ -25,6 +25,10 @@ const PRESETS: &[(&str, &str)] = &[
     ("pastel", "aee9d8-cdeeb0-f6f0a8-f7c8a8-f3aecb-c3b6f0-aee9d8"),
 ];
 
+pub fn preset_names() -> impl Iterator<Item = &'static str> {
+    PRESETS.iter().map(|(name, _)| *name)
+}
+
 /// Whether a color setting means a gradient, valid or not.
 pub fn is_gradient(color: &str) -> bool {
     color.starts_with(PREFIX)

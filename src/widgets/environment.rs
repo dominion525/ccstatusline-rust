@@ -29,11 +29,20 @@ impl Widget for FreeMemory {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let memory = memory::read(context.system)?;
-        let format = NumberFormat::for_memory(item, context.settings);
-        let used = format_bytes(memory.used, format);
-        let total = format_bytes(memory.total, format);
-        Some(raw_or_labeled(item, "Mem: ", &format!("{used}/{total}")))
+        Some(memory_text(item, context, memory.used, memory.total))
     }
+
+    fn preview(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        const GIB: f64 = 1_073_741_824.0;
+        Some(memory_text(item, context, 12.4 * GIB, 16.0 * GIB))
+    }
+}
+
+fn memory_text(item: &WidgetItem, context: &Context, used: f64, total: f64) -> String {
+    let format = NumberFormat::for_memory(item, context.settings);
+    let used = format_bytes(used, format);
+    let total = format_bytes(total, format);
+    raw_or_labeled(item, "Mem: ", &format!("{used}/{total}"))
 }
 
 #[cfg(test)]

@@ -73,6 +73,29 @@ fn serialize_end<S: serde::Serializer>(ms: &Option<f64>, serializer: S) -> Resul
 }
 
 impl ServiceStatus {
+    /// Of a time when Claude is up, after incidents of each impact.
+    pub fn sample(now_ms: f64) -> Self {
+        let incident = |(impact, bucket): (Impact, usize)| {
+            let start_ms = now_ms - (BUCKETS - bucket) as f64 * BUCKET_MS;
+            Incident {
+                impact,
+                start_ms,
+                end_ms: Some(start_ms + BUCKET_MS),
+            }
+        };
+        let incidents = [
+            (Impact::Minor, 2),
+            (Impact::Major, 4),
+            (Impact::Critical, 6),
+        ];
+        ServiceStatus {
+            fetched_at: now_ms,
+            indicator: Some("none".into()),
+            incidents: Some(incidents.map(incident).into()),
+            incidents_queried: true,
+        }
+    }
+
     /// The worst impact in each part of the last 48 hours, the oldest first.
     pub fn history(&self, now_ms: f64) -> [Option<Impact>; BUCKETS] {
         let incidents = self.incidents.as_deref().unwrap_or_default();

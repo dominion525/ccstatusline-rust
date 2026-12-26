@@ -6,6 +6,7 @@ use crate::color::{self, Style};
 use crate::context::Context;
 use crate::gradient::{Gradient, is_gradient};
 use crate::js;
+use crate::preview;
 use crate::settings::{Dim, Merge, PaddingSide, Settings, WidgetItem};
 use crate::terminal;
 use crate::terminal_width;
@@ -105,7 +106,10 @@ fn widget_text(item: &WidgetItem, context: &Context) -> Option<String> {
     } else {
         Cow::Borrowed(item)
     };
-    let text = widget.render(&item, context)?;
+    let text = match context.is_preview {
+        true => preview::widget_text(widget, &item, context),
+        false => widget.render(&item, context),
+    }?;
     let text = terminal::sanitize(&text).into_owned();
     if text.is_empty() {
         return None;

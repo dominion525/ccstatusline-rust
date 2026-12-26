@@ -1,9 +1,7 @@
 use std::io::{IsTerminal, Read, Write};
-use std::path::PathBuf;
 use std::process::ExitCode;
 
 use ccstatusline_rust::git_review;
-use ccstatusline_rust::node;
 use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
@@ -35,7 +33,7 @@ fn run() -> Result<(), String> {
             .map_err(|error| format!("Failed to write output: {error}"));
     }
 
-    let settings_path = settings_path()?;
+    let settings_path = settings_file::path_from_args()?;
     let is_hook = has_option("--hook");
 
     let mut stdin = std::io::stdin();
@@ -66,24 +64,4 @@ fn run() -> Result<(), String> {
         eprintln!("Failed to save settings: {error}");
     }
     Ok(())
-}
-
-/// `--config <path>`, or the settings file ccstatusline uses by default.
-fn settings_path() -> Result<PathBuf, String> {
-    let mut args = std::env::args_os().skip(1);
-    while let Some(arg) = args.next() {
-        if arg == "--config" {
-            return match args.next() {
-                Some(path) if !path.is_empty() && !path.to_string_lossy().starts_with("--") => {
-                    // Without the `..` that would lead elsewhere once a missing
-                    // directory before it is made
-                    let current = std::env::current_dir().unwrap_or_default();
-                    Ok(node::resolve(&current, path))
-                }
-                _ => Err("--config requires a file path argument".into()),
-            };
-        }
-    }
-    let home = std::env::home_dir().ok_or("Could not determine the home directory")?;
-    Ok(settings_file::default_path(&home))
 }

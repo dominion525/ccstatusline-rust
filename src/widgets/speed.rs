@@ -11,21 +11,26 @@ const MAX_WINDOW_SECONDS: i64 = 3600;
 pub struct Speed {
     label: &'static str,
     tokens: fn(&SpeedMetrics) -> f64,
+    /// For the whole session and for its last seconds.
+    samples: [f64; 2],
 }
 
 pub static INPUT: Speed = Speed {
     label: "In: ",
     tokens: |metrics| metrics.input,
+    samples: [85.2, 31.5],
 };
 
 pub static OUTPUT: Speed = Speed {
     label: "Out: ",
     tokens: |metrics| metrics.output,
+    samples: [42.5, 26.8],
 };
 
 pub static TOTAL: Speed = Speed {
     label: "Total: ",
     tokens: |metrics| metrics.input + metrics.output,
+    samples: [127.7, 58.3],
 };
 
 /// Whether widgets of this kind show a speed.
@@ -57,9 +62,21 @@ impl Widget for Speed {
         if speed.is_none() && is_hidden(item, "no-data") {
             return None;
         }
+        Some(self.text(item, context, speed))
+    }
+
+    fn preview(&self, item: &WidgetItem, context: &Context) -> Option<String> {
+        let [of_session, of_last] = self.samples;
+        let speed = window_seconds(item).map_or(of_session, |_| of_last);
+        Some(self.text(item, context, Some(speed)))
+    }
+}
+
+impl Speed {
+    fn text(&self, item: &WidgetItem, context: &Context, speed: Option<f64>) -> String {
         let format = NumberFormat::for_speeds(item, context.settings);
         let text = speed.map_or("—".to_owned(), |speed| format_speed(speed, format));
-        Some(raw_or_labeled(item, self.label, &text))
+        raw_or_labeled(item, self.label, &text)
     }
 }
 
