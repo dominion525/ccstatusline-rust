@@ -296,12 +296,37 @@ fn shown(value: Option<&Value>) -> String {
 fn escaped(text: &str) -> String {
     let mut escaped = String::new();
     for c in text.chars() {
-        match c.is_control() {
+        match is_hidden(c) {
             true => escaped += &format!("\\u{:04x}", u32::from(c)),
             false => escaped.push(c),
         }
     }
     escaped
+}
+
+/// Whether the character isn't seen, or changes the order in which others are.
+fn is_hidden(c: char) -> bool {
+    c.is_control()
+        || matches!(
+            c,
+            '\u{ad}'
+                | '\u{34f}'
+                | '\u{61c}'
+                | '\u{115f}'
+                | '\u{1160}'
+                | '\u{17b4}'
+                | '\u{17b5}'
+                | '\u{180b}'..='\u{180f}'
+                | '\u{200b}'..='\u{200f}'
+                | '\u{2028}'..='\u{202e}'
+                | '\u{2060}'..='\u{206f}'
+                | '\u{3164}'
+                | '\u{fe00}'..='\u{fe0f}'
+                | '\u{feff}'
+                | '\u{ffa0}'
+                | '\u{fff9}'..='\u{fffb}'
+                | '\u{e0000}'..='\u{e0fff}'
+        )
 }
 
 /// The cases of src/tui/components/__tests__/ImportPreviewDialog.test.ts, and more.
@@ -367,6 +392,14 @@ mod tests {
             "line 2 +git\\u001b: none → [added]",
         ];
         assert_eq!(changes.collect::<Vec<_>>(), expected);
+    }
+
+    #[test]
+    fn shows_hidden_characters() {
+        let text = "a\u{202e}b\u{200b}\u{2066}\u{feff}\u{e0041}\u{9b}";
+        let expected = r"a\u202eb\u200b\u2066\ufeff\ue0041\u009b";
+        assert_eq!(escaped(text), expected);
+        assert_eq!(escaped("plain ✓ 日本語"), "plain ✓ 日本語");
     }
 
     #[test]
