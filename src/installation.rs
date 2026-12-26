@@ -50,10 +50,21 @@ fn quoted(path: &str) -> String {
     }
 }
 
-/// Whether the command starts this program.
+/// Whether the program that the command starts first is this one.
 pub fn is_ours(command: &str) -> bool {
-    let mut words = split_words(command, "").into_iter();
-    words.any(|word| Path::new(&word).file_name() == Some(OsStr::new(PROGRAM)))
+    let is_variable = |word: &String| {
+        word.split_once('=').is_some_and(|(name, _)| {
+            !name.is_empty() && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+        })
+    };
+    let words = split_words(command, "");
+    let program = words.iter().find(|word| !is_variable(word));
+    program.is_some_and(|program| Path::new(program).file_name() == Some(OsStr::new(PROGRAM)))
+}
+
+/// The command of the status line in Claude Code's settings.
+fn status_command(settings: &Value) -> Option<&str> {
+    settings.get("statusLine")?.get("command")?.as_str()
 }
 
 /// Where Claude Code has its settings.
@@ -61,10 +72,11 @@ pub fn claude_settings_path(system: &dyn System) -> Option<PathBuf> {
     Some(config_dir(system)?.join("settings.json"))
 }
 
-/// Replaces the status line. Keeps the settings as they were in `.orig`. The error
-/// is a message for the user.
+/// Replaces the status line. Keeps the settings with the one before ours in `.orig`.
+/// The error is a message for the user.
 pub fn install(command: &str, can_refresh: bool, system: &dyn System) -> Result<(), String> {
     let (path, original, mut settings) = read("install", system)?;
+    let replaces_other = status_command(&settings).is_some_and(|command| !is_ours(command));
     let interval = settings
         .get("statusLine")
         .and_then(|line| line.get("refreshInterval"));
@@ -78,7 +90,10 @@ pub fn install(command: &str, can_refresh: bool, system: &dyn System) -> Result<
     let failed = |error: io::Error| format!("Could not write {}: {error}", path.display());
     if let Some(original) = &original {
         let backup = cache_file::with_suffix(&path, ".orig");
-        settings_file::back_up(&path, &backup, original.as_bytes()).map_err(failed)?;
+        // Without a line to replace, an earlier one there is worth more
+        if replaces_other || !backup.exists() {
+            settings_file::back_up(&path, &backup, original.as_bytes()).map_err(failed)?;
+        }
     }
     claude_settings::save(&path, original.as_deref(), &settings).map_err(failed)
 }
@@ -87,10 +102,7 @@ pub fn install(command: &str, can_refresh: bool, system: &dyn System) -> Result<
 pub fn uninstall(system: &dyn System) -> Result<(), String> {
     let (path, original, mut settings) = read("uninstall", system)?;
     let before = settings.clone();
-    let command = settings
-        .get("statusLine")
-        .and_then(|line| line.get("command"));
-    let is_ours = command.and_then(Value::as_str).is_some_and(is_ours);
+    let is_ours = status_command(&settings).is_some_and(is_ours);
     if let Some(members) = settings.as_object_mut().filter(|_| is_ours) {
         members.shift_remove("statusLine");
         remove_our_hooks(members);
@@ -206,7 +218,11 @@ mod tests {
 
     #[test]
     fn knows_its_own_command() {
-        for command in ["ccstatusline-rust", "~/bin/ccstatusline-rust --config x"] {
+        for command in [
+            "ccstatusline-rust",
+            "~/bin/ccstatusline-rust --config x",
+            "TZ=UTC A= '/a b/ccstatusline-rust'",
+        ] {
             assert!(is_ours(command), "{command}");
         }
         for command in [
@@ -214,6 +230,8 @@ mod tests {
             "npx -y ccstatusline@latest",
             "node /src/ccstatusline-rust/dist/ccstatusline.js",
             "ccstatusline-rust-config",
+            "cd ~/src/ccstatusline-rust && ./my-line.sh",
+            "cat /a=b/ccstatusline-rust",
         ] {
             assert!(!is_ours(command), "{command}");
         }
@@ -245,6 +263,15 @@ mod tests {
         assert_eq!(keys, ["a", "statusLine", "b"]);
         uninstall(&setup.system).unwrap();
         assert_eq!(setup.settings(), json!({"a": 1, "b": 3}));
+        // The one from before the first time is still there
+        for _ in 0..2 {
+            install("ccstatusline-rust", true, &setup.system).unwrap();
+            assert_eq!(setup.read("settings.json.orig"), ORIGINAL);
+        }
+        let other = r#"{"statusLine":{"command":"another"}}"#;
+        fs::write(setup.directory.join("settings.json"), other).unwrap();
+        install("ccstatusline-rust", true, &setup.system).unwrap();
+        assert_eq!(setup.read("settings.json.orig"), other);
     }
 
     #[test]
