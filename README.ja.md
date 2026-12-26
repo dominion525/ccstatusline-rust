@@ -1,0 +1,104 @@
+<div align="center">
+
+# ccstatusline-rust
+
+**⚡ Claude Code のステータスラインを、好きなように、軽快に**
+
+*[ccstatusline](https://github.com/sirmalloc/ccstatusline) の Rust 移植版*
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+[English](README.md) | 日本語
+
+</div>
+
+```
+Model: Opus | Ctx Used: 20.0%
+Cost: $1.50 | v2.1.97
+```
+
+モデル名、Git のブランチ、トークン数、料金、使用量の上限などを、Claude Code の入力欄の下に表示できます。
+ステータスラインのコマンドは何度も起動されるので、軽さが大事です。本家が 1 回に約 90 ms かかるところを、ccstatusline-rust は約 4 ms で表示します。
+
+すでに ccstatusline を使っているなら、設定はそのまま使えます。
+
+## ✨ 特長
+
+- **⚡ 速い** - ネイティブバイナリなので、Node.js も Bun も要りません
+- **📊 103 種のウィジェット** - モデル、コンテキスト、トークン、料金、使用量の上限、Git、Jujutsu、プルリクエスト、CI など
+- **🎨 自由な配色** - 16 色、256 色、Truecolor、グラデーションをウィジェットごとに選べます
+- **➤ Powerline** - テーマ、区切り、両端の形を選べます。フォントの導入もできます
+- **🖥️ 設定画面** - ターミナルの中で、プレビューを見ながら組み立てられます
+- **📐 複数行** - 何行でも表示できます
+- **📦 書き出しと取り込み** - 別のマシンに移したり、人と共有したりできます
+- **🔄 設定ファイルは共通** - ccstatusline といつでも行き来できます
+
+## 🚀 使い始める
+
+macOS か Linux と、[Rust](https://rustup.rs) 1.93 以降が必要です。
+
+```sh
+git clone https://github.com/dominion525/ccstatusline-rust.git
+cargo install --path ccstatusline-rust
+```
+
+設定画面を開きます。
+
+```sh
+ccstatusline-rust-config
+```
+
+ウィジェットと色を選び、`Ctrl+S` で保存して、**📦 Install to Claude Code** を選べば完了です。
+
+使うのをやめるときは、同じ画面で **🔌 Uninstall from Claude Code** を選びます。
+
+<details>
+<summary><b>手で設定する</b></summary>
+
+`~/.claude/settings.json` に次の内容を足します。
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "ccstatusline-rust",
+    "padding": 0
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>設定ファイルの場所</b></summary>
+
+ccstatusline と同じ `~/.config/ccstatusline/settings.json` です。
+別のファイルを使うときは、どちらのプログラムにも `--config <パス>` を付けられます。
+
+Claude Code の設定が `~/.claude` 以外にあるときは、環境変数 `CLAUDE_CONFIG_DIR` で指定します。
+
+</details>
+
+## 📖 ドキュメント
+
+ウィジェットと設定の使い方は ccstatusline と同じです。詳しくは本家の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
+
+## 🤝 互換性
+
+ccstatusline 2.2.34 に合わせています。次の点は、あえて変えています。
+
+- Git が失敗したときは、「変更なし」ではなく `(git error)` と表示します
+- リセット時刻のロケールは、メニューにある 20 種に対応しています
+- 更新の確認など、npm 向けの機能はありません
+
+Windows での動作は確認していません。
+
+## 🙏 謝辞
+
+設計とウィジェットは、Matthew Breedlove とコントリビューターによる [ccstatusline](https://github.com/sirmalloc/ccstatusline) のものです。気に入ったら、本家にもぜひ ⭐ を付けてください。
+
+このプロジェクトは独立した移植版で、ccstatusline の公式版ではありません。
+
+## 📄 ライセンス
+
+[MIT](LICENSE)

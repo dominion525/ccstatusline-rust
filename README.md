@@ -1,22 +1,104 @@
+<div align="center">
+
 # ccstatusline-rust
 
-Claude Code 用ステータスラインツール [ccstatusline](https://github.com/sirmalloc/ccstatusline) の Rust 移植です。
+**⚡ The customizable status line for Claude Code, now a native binary**
 
-## 目的
+*A Rust port of [ccstatusline](https://github.com/sirmalloc/ccstatusline)*
 
-ステータスラインのコマンドは、表示を更新するたびに起動されます。
-ネイティブバイナリにすることで、JavaScript ランタイムの起動とスクリプトの読み込みにかかる時間をなくします。
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## 方針
+English | [日本語](README.ja.md)
 
-- 仕様と機能は ccstatusline と等価にする
-- ccstatusline の設定ファイルをそのまま読み取る
-- 設定ファイルの読み取りと表示を先に実装する。設定の作成と変更には ccstatusline の TUI を使う
+</div>
 
-## 状態
+```
+Model: Opus | Ctx Used: 20.0%
+Cost: $1.50 | v2.1.97
+```
 
-開発中です。動作するバイナリはまだありません。
+Show the model, Git branch, token usage, cost, usage limits and much more below your Claude Code prompt.
+Claude Code runs the status line command over and over, so ccstatusline-rust keeps it light: about 4 ms per run, where the original takes about 90 ms.
 
-## 謝辞
+Already using ccstatusline? Your settings work as they are.
 
-移植元の ccstatusline は [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) で MIT License のもとに公開されています。
+## ✨ Features
+
+- **⚡ Fast** - A native binary. No Node.js or Bun needed
+- **📊 103 widgets** - Model, context, tokens, cost, usage limits, Git, Jujutsu, pull requests, CI and more
+- **🎨 Your colors** - 16 colors, 256 colors, truecolor and gradients, for each widget
+- **➤ Powerline** - Themes, separators and caps, with font installation built in
+- **🖥️ Configuration screen** - Build your status line in the terminal with a live preview
+- **📐 Multiple lines** - As many status lines as you like
+- **📦 Import and export** - Take your setup to another machine, or share it
+- **🔄 Same settings file** - Switch between ccstatusline and ccstatusline-rust freely
+
+## 🚀 Quick Start
+
+You need [Rust](https://rustup.rs) 1.93 or later, on macOS or Linux.
+
+```sh
+git clone https://github.com/dominion525/ccstatusline-rust.git
+cargo install --path ccstatusline-rust
+```
+
+Then open the configuration screen:
+
+```sh
+ccstatusline-rust-config
+```
+
+Pick your widgets and colors, press `Ctrl+S` to save, and choose **📦 Install to Claude Code**. That's it!
+
+To stop using it, choose **🔌 Uninstall from Claude Code** on the same screen.
+
+<details>
+<summary><b>Set it up by hand</b></summary>
+
+Add this to `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "ccstatusline-rust",
+    "padding": 0
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Where are my settings?</b></summary>
+
+In `~/.config/ccstatusline/settings.json`, the same file that ccstatusline uses.
+To use another file, pass `--config <path>` to either program.
+
+If your Claude Code configuration isn't in `~/.claude`, set `CLAUDE_CONFIG_DIR`.
+
+</details>
+
+## 📖 Documentation
+
+Widgets and options work as in ccstatusline, so its [usage guide](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md) covers them all.
+
+## 🤝 Compatibility
+
+ccstatusline-rust follows ccstatusline 2.2.34. A few things are different on purpose:
+
+- If Git fails, you see `(git error)` rather than a clean working tree
+- Reset times support the 20 locales in the menu
+- npm features, such as update checks, are left out
+
+Windows is untested.
+
+## 🙏 Acknowledgments
+
+All credit for the design and the widgets goes to [ccstatusline](https://github.com/sirmalloc/ccstatusline) by Matthew Breedlove and its contributors. If you like this tool, give the original a ⭐ too!
+
+This is an independent port, not an official ccstatusline release.
+
+## 📄 License
+
+[MIT](LICENSE)
