@@ -35,11 +35,17 @@ Already using ccstatusline? Your settings work as they are.
 
 ## 🚀 Quick Start
 
-You need [Rust](https://rustup.rs) 1.93 or later, on macOS or Linux.
+On macOS or Linux, install it with one of these:
 
 ```sh
-git clone https://github.com/dominion525/ccstatusline-rust.git
-cargo install --path ccstatusline-rust
+# Homebrew
+brew install dominion525/tap/ccstatusline-rust
+
+# Shell script
+curl -LsSf https://github.com/dominion525/ccstatusline-rust/releases/latest/download/ccstatusline-rust-installer.sh | sh
+
+# Cargo, with Rust 1.93 or later
+cargo install --locked ccstatusline-rust
 ```
 
 Then open the configuration screen:
