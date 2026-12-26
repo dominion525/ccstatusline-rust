@@ -1,7 +1,7 @@
 //! Chooses the time zone or the locale of a reset time, with a search.
 
+use ccstatusline_rust::time_zone;
 use iocraft::prelude::*;
-use jiff::tz::TimeZone;
 use serde::Deserialize;
 use serde_json::Value;
 
@@ -54,8 +54,8 @@ impl Choice {
 
 impl ChoiceList {
     pub fn time_zones(item: &Value) -> Self {
-        let system = TimeZone::system();
-        let choices = time_zones(system.iana_name(), metadata::get(item, "timezone"));
+        let (_, system) = time_zone::system();
+        let choices = time_zones(system.as_deref(), metadata::get(item, "timezone"));
         Self::new("Timezone", "timezone", choices, item)
     }
 
@@ -118,7 +118,7 @@ fn time_zones(system: Option<&str>, current: Option<&str>) -> Vec<Choice> {
     ];
     let is_other = |current: &&str| {
         let known = names.iter().map(String::as_str).chain(["UTC", "local"]);
-        known.into_iter().all(|name| name != *current) && TimeZone::get(current).is_ok()
+        known.into_iter().all(|name| name != *current) && time_zone::exists(current)
     };
     let other = current.filter(is_other);
     choices.extend(other.map(|name| zone(name, "Configured timezone")));
