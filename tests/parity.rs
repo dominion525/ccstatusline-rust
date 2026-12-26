@@ -6,6 +6,9 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::Deserialize;
@@ -106,48 +109,41 @@ fn matches_the_original() {
 
     let count = recording.cases.len();
     let has_jj = Command::new("jj").arg("--version").output().is_ok();
-    let mut skipped = 0;
-    let mut mismatches = Vec::new();
-    for (index, case) in recording.cases.into_iter().enumerate() {
-        // Only macOS has the keychain
-        if case.security.is_some() && !cfg!(target_os = "macos") {
-            continue;
+    let is_skipped = |case: &Case| case.jj == "installed" && !has_jj;
+    let skipped = recording
+        .cases
+        .iter()
+        .filter(|case| is_skipped(case))
+        .count();
+    // The cases share only the repositories, which they don't change
+    let next = AtomicUsize::new(0);
+    let mismatches = Mutex::new(BTreeMap::new());
+    let compare_cases = || {
+        loop {
+            let index = next.fetch_add(1, Ordering::Relaxed);
+            let Some(case) = recording.cases.get(index) else {
+                return;
+            };
+            // Only macOS has the keychain
+            if (case.security.is_some() && !cfg!(target_os = "macos")) || is_skipped(case) {
+                continue;
+            }
+            // A home per case, so that none reads what another cached
+            let home = directory.join(format!("home{index}"));
+            fs::create_dir(&home).unwrap();
+            if let Some(mismatch) = compare(case, &root, &real_root, &home) {
+                mismatches.lock().unwrap().insert(index, mismatch);
+            }
         }
-        if case.jj == "installed" && !has_jj {
-            skipped += 1;
-            continue;
+    };
+    // Each case runs several programs, some with a time limit
+    let threads = thread::available_parallelism().map_or(1, |count| count.get().div_ceil(2));
+    thread::scope(|scope| {
+        for _ in 0..threads {
+            scope.spawn(compare_cases);
         }
-        // A home per case, so that none reads what another cached
-        let home = directory.join(format!("home{index}"));
-        fs::create_dir(&home).unwrap();
-        let mut original: Outcome = (
-            case.stdout.replace("{root}", real_root.to_str().unwrap()),
-            case.success,
-            case.security_calls.clone(),
-            case.locks.clone(),
-            case.skills.clone(),
-            Review {
-                calls: (case.review.calls.iter())
-                    .map(|call| call.replace("{root}", root.to_str().unwrap()))
-                    .collect(),
-                files: case.review.files.clone(),
-            },
-            case.saved.clone(),
-        );
-        // The original asks ssh twice in a row
-        original.5.calls.dedup();
-        if !cfg!(target_os = "macos") {
-            original.2.clear();
-        }
-        drop_repeated_lookup(&mut original.2);
-        let port = run(&case, &root, &home);
-        if port != original {
-            mismatches.push(format!(
-                "{}\n  original: {original:?}\n  port:     {port:?}",
-                case.name
-            ));
-        }
-    }
+    });
+    let mismatches: Vec<_> = mismatches.into_inner().unwrap().into_values().collect();
     fs::remove_dir_all(&directory).unwrap();
 
     println!("{} cases compared", count - skipped);
@@ -160,6 +156,37 @@ fn matches_the_original() {
         mismatches.len(),
         mismatches.join("\n")
     );
+}
+
+/// What differs, if anything does.
+fn compare(case: &Case, root: &Path, real_root: &Path, home: &Path) -> Option<String> {
+    let mut original: Outcome = (
+        case.stdout.replace("{root}", real_root.to_str().unwrap()),
+        case.success,
+        case.security_calls.clone(),
+        case.locks.clone(),
+        case.skills.clone(),
+        Review {
+            calls: (case.review.calls.iter())
+                .map(|call| call.replace("{root}", root.to_str().unwrap()))
+                .collect(),
+            files: case.review.files.clone(),
+        },
+        case.saved.clone(),
+    );
+    // The original asks ssh twice in a row
+    original.5.calls.dedup();
+    if !cfg!(target_os = "macos") {
+        original.2.clear();
+    }
+    drop_repeated_lookup(&mut original.2);
+    let port = run(case, root, home);
+    (port != original).then(|| {
+        format!(
+            "{}\n  original: {original:?}\n  port:     {port:?}",
+            case.name
+        )
+    })
 }
 
 /// Fills in what scripts/record_parity.rb left for each run.
@@ -355,7 +382,7 @@ fn review(case: &Case, home: &Path) -> Review {
     let deadline = SystemTime::now() + Duration::from_secs(15);
     let mut files = read();
     while !case.files.iter().any(is_held) && has_lock(&files) && SystemTime::now() < deadline {
-        std::thread::sleep(Duration::from_millis(5));
+        thread::sleep(Duration::from_millis(5));
         files = read();
     }
     let calls = fs::read_to_string(home.join("tools.log")).unwrap_or_default();
