@@ -43,6 +43,8 @@ pub struct Editor {
     line: usize,
     pub flash: Option<Flash>,
     pub should_exit: bool,
+    /// Of the terminal as it was last drawn.
+    pub size: import_preview::Size,
     /// Whether Claude Code's status line is ours.
     pub is_installed: bool,
     /// The one that prints the status line, if it was found.
@@ -96,6 +98,7 @@ impl Editor {
             line: 0,
             flash: None,
             should_exit: false,
+            size: (80, 24),
             is_installed: is_installed(system),
             program: find_program(system),
             system,
@@ -198,7 +201,7 @@ impl Editor {
                     path_prompt::Purpose::Import => self.open_import(&path),
                 },
             },
-            Screen::ImportPreview(screen) => match screen.press(code, &self.settings) {
+            Screen::ImportPreview(screen) => match screen.press(code, &self.settings, self.size) {
                 import_preview::Outcome::Stay => {}
                 import_preview::Outcome::Close => self.screen = Screen::Main,
                 import_preview::Outcome::Apply(settings) => {

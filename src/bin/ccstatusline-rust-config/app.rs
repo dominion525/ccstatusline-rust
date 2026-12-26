@@ -65,6 +65,7 @@ pub fn App(props: &AppProps, mut hooks: Hooks) -> impl Into<AnyElement<'static>>
         let shown_at = |editor: &Editor| editor.flash.as_ref().map(|flash| flash.shown_at);
         let before = shown_at(&editor);
         let was_installing = editor.is_installing_fonts();
+        editor.size = (columns.into(), rows.into());
         editor.press(&key);
         let after = shown_at(&editor);
         if after.is_some() && after != before {
@@ -83,6 +84,11 @@ pub fn App(props: &AppProps, mut hooks: Hooks) -> impl Into<AnyElement<'static>>
 }
 
 fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
+    if let Screen::ImportPreview(screen) = &editor.screen
+        && screen.is_confirming()
+    {
+        return screen.view_confirming(&editor.settings, (columns.into(), rows.into()));
+    }
     let mut title =
         vec![MixedTextContent::new("ccstatusline-rust Configuration").weight(Weight::Bold)];
     title.extend(editor.flash.as_ref().map(|flash| {

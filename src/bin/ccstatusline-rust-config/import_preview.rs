@@ -1,14 +1,22 @@
 //! Shows what an import changes before it is applied.
 
+use std::collections::HashMap;
+
 use ccstatusline_rust::settings_file::transfer::{Import, Mode};
+use ccstatusline_rust::width;
 use iocraft::prelude::*;
 use serde_json::{Map, Value};
 
 use crate::menu::{self, Entry, Row};
 
-/// What fits below the preview in a small terminal.
-const MAX_PAGE_CHARACTERS: usize = 240;
-const MAX_PAGE_PIECES: usize = 3;
+/// The columns that the commands are indented by.
+const INDENT: usize = 4;
+
+/// A narrower terminal can't show the commands in a way that can be read.
+const MIN_COLUMNS: usize = 20;
+
+/// The columns and rows of the terminal.
+pub type Size = (usize, usize);
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Choice {
@@ -24,8 +32,10 @@ pub enum Outcome {
 }
 
 /// While it asks whether to add shell commands. It shows all of them first.
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 struct Confirming {
+    /// Of the terminal that the pages are for.
+    size: Size,
     page: usize,
     is_yes: bool,
 }
@@ -53,19 +63,39 @@ impl ImportPreview {
         self.import.applied_to(settings, self.mode)
     }
 
-    pub fn press(&mut self, code: KeyCode, settings: &Value) -> Outcome {
-        if let Some(Confirming { page, is_yes }) = &mut self.confirming {
-            let applied = self.import.applied_to(settings, self.mode);
-            let last = pages(&added_commands(settings, &applied)).len() - 1;
-            match code {
-                KeyCode::Enter if *is_yes && *page < last => {
-                    *page += 1;
-                    *is_yes = *page < last;
+    /// Whether it needs the whole terminal, to show the commands.
+    pub fn is_confirming(&self) -> bool {
+        self.confirming.is_some()
+    }
+
+    pub fn press(&mut self, code: KeyCode, settings: &Value, size: Size) -> Outcome {
+        if let Some(confirming) = self.confirming {
+            let applied = self.applied(settings);
+            let commands = added_commands(settings, &applied);
+            let pages = pages(&commands, size);
+            let Some(last) = pages.as_ref().map(|pages| pages.len() - 1) else {
+                if code == KeyCode::Esc {
+                    self.confirming = None;
                 }
-                KeyCode::Enter if *is_yes => return Outcome::Apply(applied),
-                KeyCode::Enter | KeyCode::Esc => self.confirming = None,
-                _ => *is_yes = menu::moved(&answers(*page == last), *is_yes, code),
+                return Outcome::Stay;
+            };
+            let mut confirming = confirming.at(size, last);
+            match code {
+                KeyCode::Enter if confirming.is_yes && confirming.page < last => {
+                    confirming.page += 1;
+                    confirming.is_yes = confirming.page < last;
+                }
+                KeyCode::Enter if confirming.is_yes => return Outcome::Apply(applied),
+                KeyCode::Enter | KeyCode::Esc => {
+                    self.confirming = None;
+                    return Outcome::Stay;
+                }
+                _ => {
+                    let answers = answers(confirming.page == last);
+                    confirming.is_yes = menu::moved(&answers, confirming.is_yes, code);
+                }
             }
+            self.confirming = Some(confirming);
             return Outcome::Stay;
         }
         match (code, self.selected) {
@@ -76,10 +106,8 @@ impl ImportPreview {
                 if commands.is_empty() {
                     return Outcome::Apply(applied);
                 }
-                self.confirming = Some(Confirming {
-                    page: 0,
-                    is_yes: pages(&commands).len() > 1,
-                });
+                let last = pages(&commands, size).map_or(0, |pages| pages.len() - 1);
+                self.confirming = Some(Confirming::new(size, last));
             }
             _ => {
                 self.selected = menu::moved(&rows(), self.selected, code);
@@ -96,39 +124,8 @@ impl ImportPreview {
         let commands = added_commands(settings, &applied);
         let shown_commands = commands.iter().map(|command| {
             let command = format!("$ {}", escaped(command));
-            element!(View(padding_left: 4) { Text(content: command) })
+            element!(View(padding_left: INDENT as u16) { Text(content: command) })
         });
-        if let Some(Confirming { page, is_yes }) = self.confirming {
-            let pages = pages(&commands);
-            let count = match commands.len() {
-                1 => "a shell command".to_owned(),
-                count => format!("{count} shell commands"),
-            };
-            let part = match pages.len() {
-                1 => "shown above".to_owned(),
-                count => format!("part {} of {count} above", page + 1),
-            };
-            let question = format!(
-                "Apply this import? It adds {count}, {part}, that will run on every status line \
-                 render."
-            );
-            let shown_commands = pages[page]
-                .iter()
-                .map(|piece| element!(View(padding_left: 4) { Text(content: piece.clone()) }));
-            let answers = answers(page + 1 == pages.len());
-            return element! {
-                View(flex_direction: FlexDirection::Column) {
-                    Text(content: "Import Preview", weight: Weight::Bold)
-                    #(shown_commands)
-                    Text(content: question, color: Color::Yellow)
-                    View(margin_top: 1) {
-                        #(menu::view(&answers, is_yes, menu::ANSWER))
-                    }
-                }
-            }
-            .into();
-        }
-
         let changes = changes(settings, &applied);
         let count = match changes.len() {
             0 => "No changes".to_owned(),
@@ -168,6 +165,87 @@ impl ImportPreview {
     }
 }
 
+impl ImportPreview {
+    /// The question whether to add the commands, for the whole terminal.
+    pub fn view_confirming(&self, settings: &Value, size: Size) -> AnyElement<'static> {
+        let commands = added_commands(settings, &self.applied(settings));
+        let (Some(confirming), Some(pages)) = (self.confirming, pages(&commands, size)) else {
+            let text = "The terminal is too small to show the shell commands that this import \
+                        adds. Make it larger, or press ESC to go back.";
+            return element! {
+                View(width: size.0 as u32) {
+                    Text(content: text, color: Color::Yellow)
+                }
+            }
+            .into();
+        };
+        let confirming = confirming.at(size, pages.len() - 1);
+        view_page(
+            &pages,
+            confirming.page,
+            confirming.is_yes,
+            commands.len(),
+            size.0,
+        )
+    }
+}
+
+impl Confirming {
+    fn new(size: Size, last_page: usize) -> Self {
+        Confirming {
+            size,
+            page: 0,
+            is_yes: last_page > 0,
+        }
+    }
+
+    /// In a terminal of another size, the pages are others, and it starts again.
+    fn at(self, size: Size, last_page: usize) -> Self {
+        match self.size == size {
+            true => self,
+            false => Confirming::new(size, last_page),
+        }
+    }
+}
+
+fn view_page(
+    pages: &[Vec<String>],
+    page: usize,
+    is_yes: bool,
+    command_count: usize,
+    columns: usize,
+) -> AnyElement<'static> {
+    let count = match command_count {
+        1 => "a shell command".to_owned(),
+        count => format!("{count} shell commands"),
+    };
+    let part = match pages.len() {
+        1 => "shown above".to_owned(),
+        count => format!("part {} of {count} above", page + 1),
+    };
+    let question = format!(
+        "Apply this import? It adds {count}, {part}, that will run on every status line render."
+    );
+    let rows = pages[page].iter().map(|row| {
+        element! {
+            View(padding_left: INDENT as u16) {
+                Text(content: row.clone())
+            }
+        }
+    });
+    element! {
+        View(flex_direction: FlexDirection::Column, width: columns as u32) {
+            Text(content: "Import Preview", weight: Weight::Bold)
+            #(rows)
+            Text(content: question, color: Color::Yellow)
+            View(margin_top: 1) {
+                #(menu::view(&answers(page + 1 == pages.len()), is_yes, menu::ANSWER))
+            }
+        }
+    }
+    .into()
+}
+
 fn rows() -> Vec<Row<Choice>> {
     vec![
         Some(
@@ -194,26 +272,57 @@ fn answers(are_all_shown: bool) -> Vec<Row<bool>> {
     vec![Some(no), Some(yes)]
 }
 
-/// The commands in pieces that can be seen at once. A long one goes on in the next.
-fn pages(commands: &[String]) -> Vec<Vec<String>> {
-    let mut pages: Vec<Vec<String>> = Vec::new();
-    let mut free = 0;
-    for command in commands {
-        let command: Vec<_> = format!("$ {}", escaped(command)).chars().collect();
-        for piece in command.chunks(MAX_PAGE_CHARACTERS) {
-            match pages.last_mut() {
-                Some(page) if piece.len() <= free && page.len() < MAX_PAGE_PIECES => {
-                    page.push(piece.iter().collect());
-                }
-                _ => {
-                    free = MAX_PAGE_CHARACTERS;
-                    pages.push(vec![piece.iter().collect()]);
-                }
-            }
-            free -= piece.len();
-        }
+/// The rows of the commands, as many at once as fit with the question. `None` if
+/// nothing does.
+fn pages(commands: &[String], (columns, rows): Size) -> Option<Vec<Vec<String>>> {
+    if columns < MIN_COLUMNS {
+        return None;
     }
-    pages
+    let command_rows: Vec<_> = commands
+        .iter()
+        .flat_map(|command| wrapped(command, columns - INDENT))
+        .collect();
+    // As if each row had a page, so that the numbers in the question are the longest
+    let most = vec![vec![]; command_rows.len() + 1];
+    let other_rows = [
+        (0, false),
+        (0, true),
+        (most.len() - 1, false),
+        (most.len() - 1, true),
+    ]
+    .map(|(page, is_yes)| {
+        let mut view = view_page(&most, page, is_yes, commands.len(), columns);
+        view.render(Some(columns)).height()
+    });
+    let free = rows.checked_sub(other_rows.into_iter().max()?)?;
+    (free > 0).then(|| command_rows.chunks(free).map(<[_]>::to_vec).collect())
+}
+
+/// Broken only where a row is full, so that nothing is left out between rows.
+fn wrapped(command: &str, columns: usize) -> Vec<String> {
+    let text = escaped(command);
+    let mut rest = text.as_str();
+    let mut row = "$ ".to_owned();
+    let mut free = columns - row.len();
+    let mut rows = Vec::new();
+    let mut widths = HashMap::new();
+    while !rest.is_empty() {
+        let (cluster, after) = width::split_cluster(rest);
+        let taken = *widths.entry(cluster).or_insert_with(|| {
+            // As the screen draws it, if that is more
+            let (drawn, _) = element!(Text(content: cluster)).measure(None);
+            width::cluster_width(cluster).max(drawn)
+        });
+        if taken > free {
+            rows.push(std::mem::replace(&mut row, "  ".into()));
+            free = columns - row.len();
+        }
+        row.push_str(cluster);
+        free = free.saturating_sub(taken);
+        rest = after;
+    }
+    rows.push(row);
+    rows
 }
 
 /// The shell commands that only the new settings run.
@@ -387,6 +496,8 @@ mod tests {
     use KeyCode::*;
     use serde_json::json;
 
+    const SIZE: Size = (80, 24);
+
     fn open(name: &str, settings: &Value) -> ImportPreview {
         let name = format!("ccstatusline-rust-import-{}-{name}", std::process::id());
         let path = std::env::temp_dir().join(name);
@@ -410,14 +521,17 @@ mod tests {
             view.contains("  defaultPaddingSide: left → both\n"),
             "{view}"
         );
-        screen.press(Down, &settings);
+        screen.press(Down, &settings, SIZE);
         let view = screen.view(&settings).to_string();
         let rows = "Import Preview\n  globalBold: false → true\n  defaultSeparator: none →  |\n2 changes\n";
         assert!(view.starts_with(rows), "{view}");
         // Stays while Cancel is highlighted
-        screen.press(Down, &settings);
+        screen.press(Down, &settings, SIZE);
         assert_eq!(screen.view(&settings).to_string().find("both"), None);
-        assert!(matches!(screen.press(Enter, &settings), Outcome::Close));
+        assert!(matches!(
+            screen.press(Enter, &settings, SIZE),
+            Outcome::Close
+        ));
     }
 
     #[test]
@@ -447,35 +561,92 @@ mod tests {
 
     #[test]
     fn shows_all_commands_before_it_applies_them() {
-        let long = "x".repeat(MAX_PAGE_CHARACTERS);
-        let items = ["a", &long, "b", "c", "d", "e"].map(command);
-        let lines = json!([items]);
-        let mut screen = open("pages", &json!({"version": 4, "lines": lines}));
-        let settings = json!({});
-        let applied = screen.applied(&settings);
-        let pages = pages(&added_commands(&settings, &applied));
-        let expected = [
-            vec!["$ a".to_owned()],
-            vec![format!("$ {}", &long[2..])],
-            vec!["xx".into(), "$ b".into(), "$ c".into()],
-            vec!["$ d".into(), "$ e".into()],
+        let long = [
+            "x".repeat(3000),
+            "全角の文字".repeat(300),
+            format!("a{}; b", " ".repeat(500)),
         ];
-        assert_eq!(pages, expected);
-        screen.press(Enter, &settings);
-        for part in 1..4 {
-            let view = screen.view(&settings).to_string();
-            assert!(view.contains(&format!("part {part} of 4 above")), "{view}");
-            assert!(view.contains("Show the next part"));
-            assert!(matches!(screen.press(Enter, &settings), Outcome::Stay));
+        let items: Vec<_> = (0..30)
+            .map(|index| command(&format!("echo {index}")))
+            .collect();
+        let lines = json!([long.clone().map(|text| command(&text)), items]);
+        let settings = json!({});
+        for size in [(80, 24), (100, 45), (40, 16)] {
+            let mut screen = open("pages", &json!({"version": 4, "lines": lines}));
+            screen.press(Enter, &settings, size);
+            let applied = screen.applied(&settings);
+            let pages = pages(&added_commands(&settings, &applied), size).unwrap();
+            // Nothing is left out
+            let rows: String = pages.concat().iter().map(|row| &row[2..]).collect();
+            for text in &long {
+                assert!(rows.contains(text.as_str()));
+            }
+            assert!(rows.ends_with("echo 29") && pages.len() > 1);
+            for (page, rows) in pages.iter().enumerate() {
+                let drawn = screen.view_confirming(&settings, size).render(Some(size.0));
+                assert!(drawn.height() <= size.1, "{size:?}");
+                let shown = drawn.to_string();
+                for row in rows {
+                    assert!(shown.contains(row.trim_end()), "{size:?} {row}");
+                }
+                assert_eq!(screen.confirming.unwrap().page, page);
+                if page + 1 < pages.len() {
+                    assert!(matches!(
+                        screen.press(Enter, &settings, size),
+                        Outcome::Stay
+                    ));
+                }
+            }
+            // It has to be chosen
+            assert!(!screen.confirming.unwrap().is_yes);
+            // Another size starts again
+            let mut resized = Confirming::new(size, 1).at((90, 30), 1);
+            assert_eq!((resized.page, resized.size), (0, (90, 30)));
+            resized.page = 1;
+            assert_eq!(resized.at((90, 30), 1), resized);
+            screen.press(Down, &settings, size);
+            assert!(matches!(
+                screen.press(Enter, &settings, size),
+                Outcome::Apply(_)
+            ));
         }
-        // It has to be chosen
-        let last = Confirming {
-            page: 3,
-            is_yes: false,
-        };
-        assert_eq!(screen.confirming, Some(last));
-        screen.press(Down, &settings);
-        assert!(matches!(screen.press(Enter, &settings), Outcome::Apply(_)));
+    }
+
+    /// A row can end right at the edge.
+    #[test]
+    fn fits_in_terminals_of_any_width() {
+        let settings = json!({});
+        for columns in 20..=120 {
+            let size = (columns, 24);
+            let text = "x".repeat(columns * 2) + &"全角".repeat(columns / 2);
+            let import = json!({"version": 4, "lines": [[command(&text)]]});
+            let mut screen = open("width", &import);
+            screen.press(Enter, &settings, size);
+            let drawn = screen
+                .view_confirming(&settings, size)
+                .render(Some(columns));
+            assert!(drawn.height() <= size.1, "{columns}");
+            let shown = drawn.to_string();
+            for row in &pages(&[text], size).unwrap()[0] {
+                assert!(shown.contains(row.as_str()), "{columns}: {row}");
+            }
+        }
+    }
+
+    #[test]
+    fn applies_no_commands_that_do_not_fit() {
+        let settings = json!({});
+        let import = json!({"version": 4, "lines": [[command("date")]]});
+        for size in [(80, 7), (19, 40), (0, 0)] {
+            let mut screen = open("small", &import);
+            for code in [Enter, Down, Enter, Down, Enter] {
+                assert!(matches!(screen.press(code, &settings, size), Outcome::Stay));
+            }
+            let view = screen.view_confirming(&settings, size).to_string();
+            assert!(size.0 == 0 || view.starts_with("The terminal"), "{view}");
+            screen.press(Esc, &settings, size);
+            assert!(!screen.is_confirming());
+        }
     }
 
     #[test]
@@ -490,12 +661,12 @@ mod tests {
     fn applies_harmless_settings_at_once() {
         let mut screen = open("harmless", &json!({"version": 4, "globalBold": true}));
         let settings = json!({"colorLevel": 3});
-        screen.press(Down, &settings);
-        let Outcome::Apply(applied) = screen.press(Enter, &settings) else {
+        screen.press(Down, &settings, SIZE);
+        let Outcome::Apply(applied) = screen.press(Enter, &settings, SIZE) else {
             panic!("not applied");
         };
         assert_eq!(applied, json!({"colorLevel": 3, "globalBold": true}));
-        assert!(matches!(screen.press(Esc, &settings), Outcome::Close));
+        assert!(matches!(screen.press(Esc, &settings, SIZE), Outcome::Close));
     }
 
     #[test]
@@ -507,24 +678,33 @@ mod tests {
         ]]);
         let mut screen = open("commands", &json!({"version": 4, "lines": lines}));
         let settings = json!({"lines": [[command("date")]]});
-        screen.press(Down, &settings);
+        screen.press(Down, &settings, SIZE);
         let view = screen.view(&settings).to_string();
         assert!(view.contains("render:\n    $ a\\u001b[2J\n\n"), "{view}");
-        assert!(matches!(screen.press(Enter, &settings), Outcome::Stay));
-        let view = screen.view(&settings).to_string();
+        assert!(matches!(
+            screen.press(Enter, &settings, SIZE),
+            Outcome::Stay
+        ));
+        let view = screen.view_confirming(&settings, SIZE).to_string();
         assert!(view.contains("    $ a\\u001b[2J\nApply this import? It adds a shell command"));
         // Both lead back to the same choice
         for code in [Enter, Esc] {
-            assert!(matches!(screen.press(code, &settings), Outcome::Stay));
+            assert!(matches!(screen.press(code, &settings, SIZE), Outcome::Stay));
             assert_eq!(screen.confirming, None);
             assert_eq!(screen.selected, Choice::Apply(Mode::Merge));
-            screen.press(Enter, &settings);
+            screen.press(Enter, &settings, SIZE);
         }
-        screen.press(Down, &settings);
-        assert!(matches!(screen.press(Enter, &settings), Outcome::Apply(_)));
+        screen.press(Down, &settings, SIZE);
+        assert!(matches!(
+            screen.press(Enter, &settings, SIZE),
+            Outcome::Apply(_)
+        ));
         // One that it has already
         let settings = json!({"lines": lines});
         let mut screen = open("known", &json!({"version": 4, "lines": lines}));
-        assert!(matches!(screen.press(Enter, &settings), Outcome::Apply(_)));
+        assert!(matches!(
+            screen.press(Enter, &settings, SIZE),
+            Outcome::Apply(_)
+        ));
     }
 }
