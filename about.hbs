@@ -1,0 +1,16 @@
+Licenses of the third-party software in ccstatusline-rust
+
+The programs of ccstatusline-rust contain the Rust crates below. Each license
+text is preceded by the crates it applies to.
+{{#each licenses}}
+
+================================================================================
+{{{name}}}
+
+{{#each used_by}}
+- {{{crate.name}}} {{{crate.version}}}{{#if crate.repository}} ({{{crate.repository}}}){{/if}}
+{{/each}}
+--------------------------------------------------------------------------------
+
+{{{text}}}
+{{/each}}
