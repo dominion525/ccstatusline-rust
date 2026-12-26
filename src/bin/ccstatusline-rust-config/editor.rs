@@ -39,7 +39,7 @@ pub struct Editor {
     line: usize,
     pub flash: Option<Flash>,
     pub should_exit: bool,
-    system: &'static dyn System,
+    pub system: &'static dyn System,
 }
 
 pub enum Screen {
@@ -99,6 +99,9 @@ impl Editor {
     }
 
     pub fn press(&mut self, key: &KeyEvent) {
+        if self.is_installing_fonts() {
+            return;
+        }
         let is_character = matches!(key.code, KeyCode::Char(_));
         let has_control = key.modifiers.contains(KeyModifiers::CONTROL);
         // In a text, these are the same
@@ -203,7 +206,7 @@ impl Editor {
             main_menu::Choice::Lines => self.open_lines(Purpose::Items),
             main_menu::Choice::Colors => self.open_lines(Purpose::Colors),
             main_menu::Choice::Powerline => {
-                self.screen = Screen::Powerline(PowerlineSetup::new(&self.settings));
+                self.screen = Screen::Powerline(PowerlineSetup::new(&self.settings, self.system));
             }
             main_menu::Choice::TerminalOptions => {
                 self.screen = Screen::TerminalOptions(TerminalOptions::default());
@@ -221,6 +224,17 @@ impl Editor {
                 format!("Open the ccstatusline GitHub repository in your browser?\n\n{GITHUB_URL}"),
                 Action::OpenGithub,
             ),
+        }
+    }
+
+    /// Whether the fonts have to be installed, which `finish_font_install` ends.
+    pub fn is_installing_fonts(&self) -> bool {
+        matches!(&self.screen, Screen::Powerline(screen) if screen.is_installing_fonts())
+    }
+
+    pub fn finish_font_install(&mut self, result: Result<String, String>) {
+        if let Screen::Powerline(screen) = &mut self.screen {
+            screen.finish_font_install(result);
         }
     }
 
@@ -355,6 +369,9 @@ fn left_out_hooks_notice(status_command: &str, then_exit: bool) -> Notice {
 }
 
 #[cfg(test)]
+pub use tests::FakeSystem;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::main_menu::Choice;
@@ -365,14 +382,14 @@ mod tests {
     use serde_json::json;
 
     /// A machine whose home is a new directory, and whose browser may be missing.
-    struct FakeSystem {
-        home: PathBuf,
+    pub struct FakeSystem {
+        pub home: PathBuf,
         results: Mutex<Vec<Result<Vec<u8>, RunError>>>,
         programs: Mutex<Vec<String>>,
     }
 
     impl FakeSystem {
-        fn new(name: &str) -> &'static Self {
+        pub fn new(name: &str) -> &'static Self {
             let name = format!("ccstatusline-rust-editor-{}-{name}", std::process::id());
             let home = std::env::temp_dir().join(name);
             fs::create_dir_all(&home).unwrap();
@@ -407,7 +424,13 @@ mod tests {
             fs::write(directory.join("settings.json"), settings.to_string()).unwrap();
         }
 
-        fn remove(&self) {
+        /// What the next programs return.
+        pub fn will_return<const N: usize>(&self, results: [Result<&str, RunError>; N]) {
+            let results = results.map(|result| result.map(|output| output.into()));
+            self.results.lock().unwrap().extend(results);
+        }
+
+        pub fn remove(&self) {
             fs::remove_dir_all(&self.home).unwrap();
         }
     }
@@ -524,8 +547,29 @@ mod tests {
     }
 
     #[test]
+    fn installs_fonts() {
+        let system = FakeSystem::new("installed-fonts");
+        system.will_return([Ok("")]);
+        let mut editor = system.editor();
+        editor.choose(Choice::Powerline);
+        editor.press_all(&[KeyCode::Char('i')]);
+        assert!(!editor.is_installing_fonts());
+        editor.press_all(&[ENTER]);
+        // Nothing else until it's done
+        editor.press_ctrl_s();
+        editor.press_all(&[ESC]);
+        assert!(editor.is_installing_fonts() && editor.flash.is_none());
+        editor.finish_font_install(Ok("Done".into()));
+        assert!(!editor.is_installing_fonts());
+        editor.press_all(&[ESC]);
+        assert!(matches!(editor.screen, Screen::Powerline(_)));
+        system.remove();
+    }
+
+    #[test]
     fn sets_up_powerline() {
         let system = FakeSystem::new("powerline");
+        system.will_return([Ok("")]);
         system.write_settings(SETTINGS);
         let mut editor = system.editor();
         editor.choose(Choice::Powerline);

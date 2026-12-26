@@ -1,9 +1,11 @@
 //! The screen for Powerline mode.
 
+use ccstatusline_rust::system::System;
 use iocraft::prelude::*;
 use serde_json::Value;
 
 use crate::dialog;
+use crate::fonts;
 use crate::menu::{self, Entry, Row};
 use crate::separator_list::{Kind, SeparatorList};
 use crate::theme_list::{self, ThemeList};
@@ -21,6 +23,13 @@ enum Mode {
     Enabling {
         is_yes: bool,
     },
+    /// It asks whether to install fonts.
+    AskingForFonts {
+        is_yes: bool,
+    },
+    InstallingFonts,
+    /// With what to tell about it.
+    InstalledFonts(Result<String, String>),
     Glyphs(SeparatorList),
     Themes(ThemeList),
 }
@@ -28,14 +37,27 @@ enum Mode {
 pub struct PowerlineSetup {
     selected: Choice,
     mode: Mode,
+    has_fonts: bool,
+    is_macos: bool,
 }
 
 impl PowerlineSetup {
-    pub fn new(settings: &Value) -> Self {
+    pub fn new(settings: &Value, system: &dyn System) -> Self {
         PowerlineSetup {
             selected: first_choice(settings),
             mode: Mode::Choosing,
+            has_fonts: fonts::are_installed(system),
+            is_macos: system.is_macos(),
         }
+    }
+
+    pub fn is_installing_fonts(&self) -> bool {
+        matches!(self.mode, Mode::InstallingFonts)
+    }
+
+    pub fn finish_font_install(&mut self, result: Result<String, String>) {
+        self.has_fonts |= result.is_ok();
+        self.mode = Mode::InstalledFonts(result);
     }
 
     /// Whether the screen stays open.
@@ -44,6 +66,16 @@ impl PowerlineSetup {
             Mode::Choosing => return self.press_while_choosing(code, settings),
             Mode::Glyphs(list) => list.press(code, settings),
             Mode::Themes(list) => list.press(code, settings),
+            Mode::InstallingFonts => true,
+            Mode::InstalledFonts(_) => false,
+            Mode::AskingForFonts { is_yes } => {
+                let answer = dialog::answer(is_yes, code);
+                if answer == Some(true) {
+                    self.mode = Mode::InstallingFonts;
+                    return true;
+                }
+                answer.is_none()
+            }
             Mode::Enabling { is_yes } => {
                 let answer = dialog::answer(is_yes, code);
                 if answer == Some(true) {
@@ -78,6 +110,7 @@ impl PowerlineSetup {
                 self.mode = Mode::Enabling { is_yes: true };
             }
             _ if key == 't' => self.enable(settings),
+            _ if key == 'i' => self.mode = Mode::AskingForFonts { is_yes: true },
             _ if key == 'a' && is_enabled => toggle(settings, "autoAlign"),
             _ if key == 'c' && is_enabled => toggle(settings, "continueThemeAcrossLines"),
             _ => self.selected = menu::moved(&rows(settings), self.selected, code),
@@ -107,6 +140,14 @@ impl PowerlineSetup {
         let content = match &self.mode {
             Mode::Glyphs(list) => return list.view(settings),
             Mode::Themes(list) => return list.view(settings),
+            Mode::AskingForFonts { is_yes } => {
+                return view_asking_for_fonts(*is_yes, self.is_macos);
+            }
+            Mode::InstallingFonts => {
+                let text = "Installing Powerline fonts... This may take a moment.";
+                return element!(Text(content: text, color: Color::Yellow)).into();
+            }
+            Mode::InstalledFonts(result) => return view_installed_fonts(result),
             Mode::Enabling { is_yes } => view_enabling(*is_yes),
             Mode::Choosing => self.view_settings(settings),
         };
@@ -140,7 +181,28 @@ impl PowerlineSetup {
             ];
             element!(MixedText(contents)).into()
         };
-        let mut view = vec![switch("Powerline Mode", "enabled", 't')];
+        let (state, color, help) = match self.has_fonts {
+            true => (
+                "✓ Installed",
+                Color::Green,
+                " - Ensure fonts are active in your terminal",
+            ),
+            false => (
+                "✗ Not Installed",
+                Color::Yellow,
+                " - Press (i) to install Powerline fonts",
+            ),
+        };
+        let fonts = vec![
+            MixedTextContent::new(format!("{:>15}: ", "Font Status")),
+            MixedTextContent::new(state).color(color),
+            MixedTextContent::new(help).weight(Weight::Light),
+        ];
+        let mut view = vec![
+            element!(MixedText(contents: fonts)).into(),
+            switch("Powerline Mode", "enabled", 't'),
+        ];
+
         let notes = if is_enabled(settings) {
             view.push(switch("Align Widgets", "autoAlign", 'a'));
             view.push(switch("Continue Theme", "continueThemeAcrossLines", 'c'));
@@ -226,6 +288,66 @@ fn rows(settings: &Value) -> Vec<Row<Choice>> {
     ]
 }
 
+fn view_asking_for_fonts(is_yes: bool, is_macos: bool) -> AnyElement<'static> {
+    let mut steps = format!(
+        "• Clone fonts from {}\n• Copy all of them to ~/{}\n",
+        fonts::URL,
+        fonts::directory(is_macos)
+    );
+    if !is_macos {
+        steps += "• Run fc-cache to update the font cache\n";
+    }
+    steps += "• Clean up temporary files";
+    let section = |title: &str, color: Option<Color>, text: &str| -> AnyElement {
+        element! {
+            View(margin_top: 1, flex_direction: FlexDirection::Column) {
+                Text(content: title, weight: Weight::Bold, color)
+                Text(content: text, weight: Weight::Light)
+            }
+        }
+        .into()
+    };
+    element! {
+        View(flex_direction: FlexDirection::Column) {
+            Text(content: "Font Installation", weight: Weight::Bold, color: Color::Cyan)
+            #(section("What will happen:", None, &steps))
+            #(section(
+                "Requirements:",
+                Some(Color::Yellow),
+                "Git installed, Internet connection, Write permissions",
+            ))
+            #(section(
+                "After install:",
+                Some(Color::Green),
+                "• Restart terminal\n• Select a Powerline font\n  (e.g. \"Meslo LG S for Powerline\")",
+            ))
+            View(margin_top: 1) {
+                Text(content: "Proceed?")
+            }
+            View(margin_top: 1) {
+                #(dialog::view_answers(is_yes))
+            }
+        }
+    }
+    .into()
+}
+
+fn view_installed_fonts(result: &Result<String, String>) -> AnyElement<'static> {
+    let (message, color) = match result {
+        Ok(message) => (message, Color::Green),
+        Err(message) => (message, Color::Red),
+    };
+    element! {
+        View(flex_direction: FlexDirection::Column) {
+            Text(content: message, color)
+            View(margin_top: 1) {
+                Text(content: "Press any key to continue...", weight: Weight::Light)
+            }
+        }
+    }
+    .into()
+}
+
 fn view_enabling(is_yes: bool) -> Vec<AnyElement<'static>> {
     let warning = "⚠ Powerline mode uses its own separator system.";
     let note = "Your existing manual separators will stay in this configuration but won't be \
@@ -245,6 +367,39 @@ mod tests {
     use KeyCode::*;
     use serde_json::json;
 
+    fn open(settings: &Value) -> PowerlineSetup {
+        PowerlineSetup {
+            selected: first_choice(settings),
+            mode: Mode::Choosing,
+            has_fonts: false,
+            is_macos: false,
+        }
+    }
+
+    #[test]
+    fn installs_fonts() {
+        let mut settings = json!({});
+        let mut screen = open(&settings);
+        let view = |screen: &PowerlineSetup| screen.view(&json!({})).to_string();
+        assert!(view(&screen).contains("    Font Status: ✗ Not Installed - Press (i)"));
+        press(&mut screen, &mut settings, &[Char('i')]);
+        assert!(
+            view(&screen).contains("• Copy all of them to ~/.local/share/fonts\n• Run fc-cache")
+        );
+        press(&mut screen, &mut settings, &[Esc]);
+        assert!(matches!(screen.mode, Mode::Choosing));
+        press(&mut screen, &mut settings, &[Char('I'), Enter, Esc]);
+        assert!(screen.is_installing_fonts());
+        screen.finish_font_install(Err("No network".into()));
+        assert!(view(&screen).starts_with("No network\n"));
+        press(&mut screen, &mut settings, &[Char('t')]);
+        assert!(view(&screen).contains("✗ Not Installed"));
+        screen.finish_font_install(Ok("Done".into()));
+        press(&mut screen, &mut settings, &[Enter]);
+        assert!(view(&screen).contains("✓ Installed"));
+        assert_eq!(settings, json!({}));
+    }
+
     fn press(screen: &mut PowerlineSetup, settings: &mut Value, codes: &[KeyCode]) {
         for code in codes {
             assert!(screen.press(*code, settings), "{code:?}");
@@ -254,7 +409,7 @@ mod tests {
     #[test]
     fn turns_powerline_on_and_off() {
         let mut settings = json!({"lines": [[{"type": "model"}]], "powerline": {"enabled": false}});
-        let mut screen = PowerlineSetup::new(&settings);
+        let mut screen = open(&settings);
         // Not while it is off
         press(&mut screen, &mut settings, &[Char('a'), Char('c'), Down]);
         assert_eq!(settings["powerline"], json!({"enabled": false}));
@@ -276,7 +431,7 @@ mod tests {
     fn asks_before_it_hides_separators() {
         let mut settings = json!({"lines": [[{"type": "separator"}]]});
         let original = settings.clone();
-        let mut screen = PowerlineSetup::new(&settings);
+        let mut screen = open(&settings);
         press(&mut screen, &mut settings, &[Char('t')]);
         assert!(
             screen
@@ -295,7 +450,7 @@ mod tests {
     fn switches_the_options() {
         let mut settings =
             json!({"powerline": {"enabled": true}, "overrideForegroundColor": "red"});
-        let mut screen = PowerlineSetup::new(&settings);
+        let mut screen = open(&settings);
         press(&mut screen, &mut settings, &[Char('a'), Char('C')]);
         assert_eq!(settings["powerline"]["autoAlign"], true);
         assert_eq!(settings["powerline"]["continueThemeAcrossLines"], true);
@@ -311,7 +466,7 @@ mod tests {
     fn opens_the_lists() {
         let powerline = json!({"enabled": true, "separators": ["\u{e0b0}"], "startCaps": [], "endCaps": [], "theme": "nord"});
         let mut settings = json!({"lines": [[]], "powerline": powerline});
-        let mut screen = PowerlineSetup::new(&settings);
+        let mut screen = open(&settings);
         press(
             &mut screen,
             &mut settings,

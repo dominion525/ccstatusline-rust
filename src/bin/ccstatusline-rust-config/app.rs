@@ -11,7 +11,7 @@ use serde_json::Value;
 
 use crate::editor::{Editor, FLASH_DURATION, Screen};
 use crate::styled_line::StyledLine;
-use crate::{main_menu, menu};
+use crate::{fonts, main_menu, menu};
 
 const INDENT: usize = 2;
 
@@ -44,6 +44,16 @@ pub fn App(props: &AppProps, mut hooks: Hooks) -> impl Into<AnyElement<'static>>
         let _ = receiver.await;
         editor.write().expire_flash();
     });
+    let install_fonts = hooks.use_async_handler(move |()| async move {
+        let system = editor.read().system;
+        let (sender, receiver) = oneshot::channel();
+        thread::spawn(move || {
+            let _ = sender.send(fonts::install(system));
+        });
+        if let Ok(result) = receiver.await {
+            editor.write().finish_font_install(result);
+        }
+    });
     hooks.use_terminal_events(move |event| {
         let TerminalEvent::Key(key) = event else {
             return;
@@ -54,10 +64,14 @@ pub fn App(props: &AppProps, mut hooks: Hooks) -> impl Into<AnyElement<'static>>
         let mut editor = editor.write();
         let shown_at = |editor: &Editor| editor.flash.as_ref().map(|flash| flash.shown_at);
         let before = shown_at(&editor);
+        let was_installing = editor.is_installing_fonts();
         editor.press(&key);
         let after = shown_at(&editor);
         if after.is_some() && after != before {
             expire_flash(());
+        }
+        if editor.is_installing_fonts() && !was_installing {
+            install_fonts(());
         }
     });
 

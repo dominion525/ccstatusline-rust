@@ -29,7 +29,7 @@ pub fn rows(has_changes: bool) -> Vec<Row<Choice>> {
         )),
         Some(
             Entry::new(Choice::Powerline, "⚡ Powerline Setup")
-                .described("Set up Powerline separators, caps, and themes for your status line"),
+                .described("Install Powerline fonts and set up separators, caps, and themes for your status line"),
         ),
         None,
         Some(

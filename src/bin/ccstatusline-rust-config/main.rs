@@ -7,6 +7,7 @@ mod color_menu;
 mod colors;
 mod dialog;
 mod editor;
+mod fonts;
 mod fuzzy;
 mod global_overrides;
 mod glyph_list;
