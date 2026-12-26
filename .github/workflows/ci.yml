@@ -65,3 +65,62 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --locked
+
+  coverage:
+    name: Coverage
+    needs: [fmt, clippy, audit, msrv]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@cargo-llvm-cov
+      - run: cargo llvm-cov --locked --no-report
+      - name: Show the coverage in the summary of the run
+        run: |
+          cargo llvm-cov report --summary-only > coverage.txt
+          {
+            echo '## Coverage'
+            echo
+            echo '```'
+            cat coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep '^TOTAL' coverage.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage.txt
+
+  # Apart from the job that runs the tests and the actions of others, as it can write.
+  # A pull request from a fork gets no token that can, so it has no comment.
+  coverage-comment:
+    name: Coverage comment
+    needs: coverage
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: coverage
+      # One comment, found by its first line and updated on each push
+      - name: Show the coverage on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- ccstatusline-rust coverage -->'
+          fence='```'
+          body="$(printf '%s\n## Coverage\n\nFor %s.\n\n%s\n%s\n%s\n' "$marker" "$SHA" "$fence" "$(cat coverage.txt)" "$fence")"
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR/comments"
+          id="$(gh api --paginate "$comments" --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1)"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api "$comments" -f body="$body" > /dev/null
+          fi
