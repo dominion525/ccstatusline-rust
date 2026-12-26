@@ -157,6 +157,10 @@ impl ItemEditor for LevelColors {
         Outcome::Open
     }
 
+    fn takes_text(&self) -> bool {
+        self.custom.is_some()
+    }
+
     fn apply(&self, item: &mut Value) {
         item.clone_from(&self.item);
     }

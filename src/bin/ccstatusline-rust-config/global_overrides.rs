@@ -106,6 +106,14 @@ impl GlobalOverrides {
         true
     }
 
+    pub fn takes_text(&self) -> bool {
+        match &self.mode {
+            Mode::Padding(_) | Mode::Separator(_) => true,
+            Mode::Gradient(picker) => picker.takes_text(),
+            Mode::Choosing | Mode::ReplacingSeparators { .. } | Mode::Numbers(_) => false,
+        }
+    }
+
     fn press_key(&mut self, key: char, settings: &mut Value) {
         // These have no effect with Powerline
         if has_powerline(settings) && "sibc".contains(key) {

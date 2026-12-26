@@ -53,6 +53,10 @@ impl ItemEditor for HideList {
         Outcome::Open
     }
 
+    fn takes_text(&self) -> bool {
+        false
+    }
+
     /// The item says nothing where the widget's defaults are chosen.
     fn apply(&self, item: &mut Value) {
         metadata::remove(item, &["hide"]);

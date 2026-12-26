@@ -187,6 +187,10 @@ impl StatusLineMenu {
         self.claude.has_refresh_interval && self.claude.is_installed
     }
 
+    pub fn takes_text(&self) -> bool {
+        self.input.is_some()
+    }
+
     pub fn press(&mut self, code: KeyCode, settings: &mut Value) -> Outcome {
         let Some(input) = &mut self.input else {
             match (code, self.selected) {

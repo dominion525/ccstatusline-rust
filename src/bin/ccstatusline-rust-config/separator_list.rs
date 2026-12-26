@@ -136,6 +136,10 @@ impl SeparatorList {
         }
     }
 
+    pub fn takes_text(&self) -> bool {
+        self.code_point.is_some()
+    }
+
     /// Whether the list stays open.
     pub fn press(&mut self, code: KeyCode, settings: &mut Value) -> bool {
         let kind = self.kind;

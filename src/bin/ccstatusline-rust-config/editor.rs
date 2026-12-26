@@ -259,6 +259,40 @@ impl Editor {
         }
     }
 
+    fn takes_text(&self) -> bool {
+        match &self.screen {
+            Screen::Items(screen) => screen.takes_text(),
+            Screen::Colors(screen) => screen.takes_text(),
+            Screen::Powerline(screen) => screen.takes_text(),
+            Screen::GlobalOverrides(screen) => screen.takes_text(),
+            Screen::StatusLine(screen) => screen.takes_text(),
+            Screen::Path(_) => true,
+            Screen::Main
+            | Screen::Lines(_)
+            | Screen::TerminalOptions(_)
+            | Screen::ImportPreview(_)
+            | Screen::Question(..)
+            | Screen::Notice(..) => false,
+        }
+    }
+
+    /// Only into a text, as elsewhere the characters would be commands.
+    pub fn paste(&mut self, text: &str) {
+        if !self.takes_text() {
+            return;
+        }
+        // A copied line often comes with its end
+        let text = text.trim_end_matches(['\r', '\n']);
+        if text.contains(char::is_control) {
+            let message = "✗ Not pasted: only a single line can be";
+            self.flash(message, Color::Yellow);
+            return;
+        }
+        for c in text.chars() {
+            self.press(&KeyEvent::new(KeyEventKind::Press, KeyCode::Char(c)));
+        }
+    }
+
     fn press_in_main_menu(&mut self, code: KeyCode) {
         if code != KeyCode::Enter {
             let rows = main_menu::rows(self.has_changes(), self.is_installed);
@@ -1093,6 +1127,27 @@ mod tests {
             panic!("not the lines");
         };
         assert_eq!(lines.line(), Some(1));
+        system.remove();
+    }
+
+    #[test]
+    fn pastes_only_into_texts() {
+        let system = FakeSystem::new("paste");
+        let lines = json!([[{"id": "1", "type": "custom-command"}]]);
+        system.write_settings(&json!({"version": 4, "lines": lines}).to_string());
+        let mut editor = system.editor();
+        editor.press_all(&[ENTER, ENTER]);
+        editor.paste("d");
+        assert!(!editor.has_changes());
+        editor.press_all(&[KeyCode::Char('e')]);
+        assert!(editor.takes_text());
+        editor.paste("echo a\ncd /x\n");
+        assert!(editor.flash_text().starts_with("✗ Not pasted"));
+        editor.paste("echo 日本\n");
+        assert!(editor.takes_text());
+        editor.press_all(&[ENTER]);
+        let item = &editor.settings["lines"][0][0];
+        assert_eq!(item["commandPath"], "echo 日本");
         system.remove();
     }
 

@@ -20,6 +20,11 @@ pub trait ItemEditor: Send + Sync {
 
     fn view(&self) -> AnyElement<'static>;
 
+    /// Whether text can be pasted. Its characters are pressed one by one.
+    fn takes_text(&self) -> bool {
+        true
+    }
+
     /// Whether the preview shows the item as it would be.
     fn is_previewed(&self) -> bool {
         false

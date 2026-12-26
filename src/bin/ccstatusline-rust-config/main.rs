@@ -63,6 +63,12 @@ fn run() -> Result<(), String> {
     let editable = settings_file::load_to_edit(&path);
     let editor = Mutex::new(Some(Editor::new(path, editable, &RealSystem)));
     let mut screen = element!(App(editor));
-    futures::executor::block_on(screen.render_loop().fullscreen().disable_mouse_capture())
-        .map_err(|error| format!("Failed to draw the screen: {error}"))
+    futures::executor::block_on(
+        screen
+            .render_loop()
+            .fullscreen()
+            .disable_mouse_capture()
+            .enable_bracketed_paste(),
+    )
+    .map_err(|error| format!("Failed to draw the screen: {error}"))
 }

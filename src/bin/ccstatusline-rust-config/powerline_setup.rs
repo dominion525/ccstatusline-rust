@@ -90,6 +90,10 @@ impl PowerlineSetup {
         true
     }
 
+    pub fn takes_text(&self) -> bool {
+        matches!(&self.mode, Mode::Glyphs(list) if list.takes_text())
+    }
+
     fn press_while_choosing(&mut self, code: KeyCode, settings: &mut Value) -> bool {
         let is_enabled = is_enabled(settings);
         let key = match code {

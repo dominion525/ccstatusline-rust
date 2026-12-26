@@ -202,6 +202,14 @@ impl ColorMenu {
         true
     }
 
+    pub fn takes_text(&self) -> bool {
+        match &self.mode {
+            Mode::Hex(_) | Mode::Palette(_) => true,
+            Mode::Gradient(picker) => picker.takes_text(),
+            Mode::Choosing | Mode::Clearing { .. } => false,
+        }
+    }
+
     /// The settings with the color that is highlighted in the grid.
     pub fn previewed(&self, settings: &Value) -> Option<Value> {
         let (Mode::Palette(palette), Some(selected)) = (&self.mode, self.selected) else {

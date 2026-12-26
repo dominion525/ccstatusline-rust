@@ -206,6 +206,14 @@ impl ItemList {
         };
     }
 
+    pub fn takes_text(&self) -> bool {
+        match &self.mode {
+            Mode::Picking { .. } => true,
+            Mode::Editing(editor) => editor.takes_text(),
+            Mode::Choosing | Mode::Moving | Mode::Clearing { .. } => false,
+        }
+    }
+
     /// The settings with what is highlighted in the picker or typed in an editor.
     pub fn previewed(&self, settings: &Value) -> Option<Value> {
         let mut settings = settings.clone();

@@ -55,10 +55,11 @@ pub fn App(props: &AppProps, mut hooks: Hooks) -> impl Into<AnyElement<'static>>
         }
     });
     hooks.use_terminal_events(move |event| {
-        let TerminalEvent::Key(key) = event else {
-            return;
+        let is_input = match &event {
+            TerminalEvent::Key(key) => key.kind != KeyEventKind::Release,
+            event => matches!(event, TerminalEvent::BracketedPaste(_)),
         };
-        if key.kind == KeyEventKind::Release {
+        if !is_input {
             return;
         }
         let mut editor = editor.write();
@@ -66,7 +67,11 @@ pub fn App(props: &AppProps, mut hooks: Hooks) -> impl Into<AnyElement<'static>>
         let before = shown_at(&editor);
         let was_installing = editor.is_installing_fonts();
         editor.size = (columns.into(), rows.into());
-        editor.press(&key);
+        match event {
+            TerminalEvent::Key(key) => editor.press(&key),
+            TerminalEvent::BracketedPaste(text) => editor.paste(&text),
+            _ => {}
+        }
         let after = shown_at(&editor);
         if after.is_some() && after != before {
             expire_flash(());

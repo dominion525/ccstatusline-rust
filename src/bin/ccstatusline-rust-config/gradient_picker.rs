@@ -54,6 +54,10 @@ impl GradientPicker {
         Outcome::Open
     }
 
+    pub fn takes_text(&self) -> bool {
+        self.ends.is_some()
+    }
+
     /// The color to set once it is done.
     pub fn color(&self) -> String {
         let name = gradient::preset_names().nth(self.selected);
