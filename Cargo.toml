@@ -7,6 +7,8 @@ license = "MIT"
 homepage = "https://github.com/dominion525/ccstatusline-rust"
 repository = "https://github.com/dominion525/ccstatusline-rust"
 default-run = "ccstatusline-rust"
+# The tests need recordings that are too large for a package
+include = ["/src", "/LICENSE", "/README.md", "/README.ja.md"]
 
 [dependencies]
 futures = { version = "0.3", default-features = false, features = ["executor"] }
