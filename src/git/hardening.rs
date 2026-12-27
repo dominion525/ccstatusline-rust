@@ -235,6 +235,7 @@ fn may_be_inside(program: &str, work_tree: &Path) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
     use crate::test_support::TempDir;
 
     #[test]

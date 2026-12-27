@@ -185,14 +185,18 @@ mod tests {
         fs::write(&program, "").unwrap();
         fs::write(root.join("other/ccstatusline-rust"), "").unwrap();
         assert_eq!(find(&screen, &["other"]), Some(program.clone()));
-        let link = root.join("bin/ccstatusline-rust");
-        std::os::unix::fs::symlink(&program, &link).unwrap();
-        assert_eq!(find(&screen, &["other", "bin"]), Some(link));
-        // Only the screen is linked
-        let linked_screen = root.join("other/ccstatusline-rust-config");
-        std::os::unix::fs::symlink(&screen, &linked_screen).unwrap();
-        fs::remove_file(root.join("other/ccstatusline-rust")).unwrap();
-        assert_eq!(find(&linked_screen, &[]), Some(program));
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::symlink;
+            let link = root.join("bin/ccstatusline-rust");
+            symlink(&program, &link).unwrap();
+            assert_eq!(find(&screen, &["other", "bin"]), Some(link));
+            // Only the screen is linked
+            let linked_screen = root.join("other/ccstatusline-rust-config");
+            symlink(&screen, &linked_screen).unwrap();
+            fs::remove_file(root.join("other/ccstatusline-rust")).unwrap();
+            assert_eq!(find(&linked_screen, &[]), Some(program));
+        }
     }
 
     #[test]

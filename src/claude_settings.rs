@@ -277,6 +277,7 @@ mod tests {
         }
     }
 
+    #[cfg(unix)]
     #[test]
     fn does_not_read_without_end() {
         let setup = Setup::new(&[(USER, ON)]);

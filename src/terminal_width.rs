@@ -111,7 +111,9 @@ fn columns_of(system: &dyn System, device: &str) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{FakeSystem, TempDir};
+    use crate::test_support::FakeSystem;
+    #[cfg(unix)]
+    use crate::test_support::TempDir;
 
     /// So that ps has to answer.
     const NO_PROC: &str = "/nonexistent";

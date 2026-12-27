@@ -333,6 +333,8 @@ fn write_with_permissions_of(like: &[&Path], path: &Path, content: &[u8]) -> io:
         let mode = modes.reduce(|all, mode| all & mode).unwrap_or(0o666);
         options.mode(mode);
     }
+    #[cfg(not(unix))]
+    let _ = like;
     options.open(path)?.write_all(content)
 }
 
