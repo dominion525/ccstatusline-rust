@@ -764,6 +764,11 @@ mod tests {
         system.remove();
     }
 
+    const PROGRAM: &str = match cfg!(windows) {
+        true => "C:/bin/ccstatusline-rust",
+        false => "/bin/ccstatusline-rust",
+    };
+
     #[test]
     fn installs_and_uninstalls() {
         let system = FakeSystem::new("installation");
@@ -776,7 +781,7 @@ mod tests {
             matches!(&editor.screen, Screen::Notice(notice, _) if notice.title == "Install Failed")
         );
         editor.press_all(&[ENTER]);
-        editor.program = Some("/bin/ccstatusline-rust".into());
+        editor.program = Some(PROGRAM.into());
         editor.choose(Choice::Installation);
         let Screen::Question(question, _) = &editor.screen else {
             panic!("no question");
@@ -795,7 +800,7 @@ mod tests {
         assert!(editor.is_installed);
         assert_eq!(editor.flash_text(), "✓ Installed to Claude Code");
         let line = claude_settings::status_line(system).unwrap();
-        assert_eq!(line.command, "/bin/ccstatusline-rust");
+        assert_eq!(line.command, PROGRAM);
         assert_eq!(line.refresh_interval, Some(10.into()));
         let read = || fs::read_to_string(system.home.join(".claude/settings.json")).unwrap();
         assert!(read().contains("/bin/ccstatusline-rust --hook"));
@@ -814,7 +819,7 @@ mod tests {
         fs::write(system.home.join(".claude/settings.json"), "{").unwrap();
         system.will_return([Err(RunError::Failed)]);
         let mut editor = system.editor();
-        editor.program = Some("/bin/ccstatusline-rust".into());
+        editor.program = Some(PROGRAM.into());
         editor.choose(Choice::Installation);
         editor.press_all(&[ENTER]);
         assert!(

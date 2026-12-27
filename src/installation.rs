@@ -252,6 +252,7 @@ mod tests {
         }
     }
 
+    #[cfg(unix)]
     #[test]
     fn quotes_paths_in_the_command() {
         let command = |program: &str, settings: Option<&str>| {

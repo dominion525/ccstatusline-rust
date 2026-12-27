@@ -98,7 +98,7 @@ fn matches_the_original() {
         std::env::temp_dir().join(format!("ccstatusline-rust-parity-{}", std::process::id()));
     fs::create_dir_all(&directory).unwrap();
     let directory = plain(directory);
-    let root = directory.join("root");
+    let root = inside(&directory, "root");
     fs::create_dir(&root).unwrap();
     let script = concat!(
         env!("CARGO_MANIFEST_DIR"),
@@ -134,7 +134,7 @@ fn matches_the_original() {
                 continue;
             }
             // A home per case, so that none reads what another cached
-            let home = directory.join(format!("home{index}"));
+            let home = inside(&directory, &format!("home{index}"));
             fs::create_dir(&home).unwrap();
             if let Some(mismatch) = compare(case, &root, &real_root, &home) {
                 mismatches.lock().unwrap().insert(index, mismatch);
@@ -178,6 +178,11 @@ fn plain(path: PathBuf) -> PathBuf {
     path.replace('\\', "/").into()
 }
 
+/// `join` would add a backslash on Windows, which needs an escape in JSON.
+fn inside(directory: &Path, name: &str) -> PathBuf {
+    format!("{}/{name}", directory.display()).into()
+}
+
 fn needs_shell(case: &Case) -> bool {
     let runs_commands = case.settings.to_string().contains("custom-command");
     runs_commands || case.jj != false || case.security.is_some() || !case.tools.is_empty()
@@ -214,14 +219,36 @@ fn compare(case: &Case, root: &Path, real_root: &Path, home: &Path) -> Option<St
     })
 }
 
+/// Claude Code's directory in the caches is a path of the system's own form, in a
+/// JSON string or in one within another.
+fn with_native_directories(text: &str, home: &Path) -> String {
+    if !cfg!(windows) {
+        return text.to_owned();
+    }
+    let directory = |separator: &str| {
+        let home = home.to_str().unwrap().replace('/', separator);
+        format!("{home}{separator}.claude")
+    };
+    let (once, twice) = (directory(r"\\"), directory(r"\\\\"));
+    text.replace(r#"\"{home}/.claude\""#, &format!(r#"\"{twice}\""#))
+        .replace(r#""{home}/.claude""#, &format!(r#""{once}""#))
+        .replace(r##""{home}/.claude#"##, &format!(r##""{once}#"##))
+}
+
 /// Fills in what scripts/record_parity.rb left for each run.
 fn at_run_time(text: &str, root: &Path, home: &Path) -> String {
     let exact_now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     let now = exact_now.as_secs() as i64;
+    let text = with_native_directories(text, home);
     let text = text
         .replace("{root}", root.to_str().unwrap())
         .replace("{home}", home.to_str().unwrap());
-    let text = fill(&text, "{sha16:", "}", |text| sha256_hex(text, 8));
+    // Names of Claude Code's directories are made of the system's own paths
+    let native = |text: &str| match text.strip_prefix(home.to_str().unwrap()) {
+        Some(_) if cfg!(windows) => text.replace('/', "\\"),
+        _ => text.to_owned(),
+    };
+    let text = fill(&text, "{sha16:", "}", |text| sha256_hex(&native(text), 8));
     let text = fill(&text, "{sha8:", "}", |text| sha256_hex(text, 4));
     let time = |offset: &str| now + offset.parse::<i64>().unwrap();
     let text = fill(&text, "\"{now", "}\"", |offset| time(offset).to_string());
@@ -352,6 +379,11 @@ fn locks(home: &Path) -> Vec<[String; 2]> {
         })
         .map(|path| {
             let content = fs::read_to_string(&path).unwrap();
+            // Escaped twice on Windows, as JSON within JSON
+            let content = match cfg!(windows) {
+                true => content.replace(r"\\\\", "/"),
+                false => content,
+            };
             let content = content.replace(home.to_str().unwrap(), "{home}");
             let content = match content.split_once("\"blockedUntil\":") {
                 Some((before, after)) => {
