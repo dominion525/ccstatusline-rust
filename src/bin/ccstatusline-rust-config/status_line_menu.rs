@@ -53,7 +53,13 @@ fn version(system: &dyn System) -> Option<[u32; 3]> {
         true => &["claude", "claude.cmd"],
         false => &["claude"],
     };
-    let run = |program: &&str| system.run_bytes(&Invocation::new(program, &["--version"]));
+    let run = |program: &&str| {
+        system.run_bytes(&Invocation {
+            // The script starts Node.js by its name
+            env: &[("NoDefaultCurrentDirectoryInExePath", "1")],
+            ..Invocation::new(program, &["--version"])
+        })
+    };
     let output = programs.iter().find_map(|program| run(program).ok())?;
     let output = String::from_utf8(output).ok()?;
     // Like `2.1.97 (Claude Code)`
