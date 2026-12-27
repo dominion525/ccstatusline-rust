@@ -28,7 +28,11 @@ pub fn resolve(base: &Path, path: impl AsRef<Path>) -> PathBuf {
 /// `stats.mtimeMs`, down to the last bit: the original compares it with the
 /// number it stored.
 pub fn mtime_ms(path: &Path) -> Option<f64> {
-    let modified = fs::metadata(path).ok()?.modified().ok()?;
+    modified_ms(&fs::metadata(path).ok()?)
+}
+
+pub fn modified_ms(metadata: &fs::Metadata) -> Option<f64> {
+    let modified = metadata.modified().ok()?;
     let elapsed = modified.duration_since(UNIX_EPOCH).ok()?;
     Some(elapsed.as_secs() as f64 * 1000.0 + f64::from(elapsed.subsec_nanos()) / 1e6)
 }

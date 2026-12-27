@@ -114,16 +114,18 @@ pub fn update_where<T>(
 /// Lets only one render replace a lock that was left behind. While it has the
 /// file locked, the others can't, and later they find the lock that replaced it.
 fn guard_stale(lock: &Path, is_stale_since: impl Fn(f64) -> bool) -> Option<fs::File> {
-    let is_stale = || node::mtime_ms(lock).is_some_and(&is_stale_since);
-    if !is_stale() {
+    let file = fs::File::open(lock).ok()?;
+    // Not to lock the one that replaced it: on Windows, its owner couldn't read it
+    let modified_ms = node::modified_ms(&file.metadata().ok()?)?;
+    if !is_stale_since(modified_ms) {
         return None;
     }
-    let file = fs::File::open(lock).ok()?;
     // Some file systems have no such locks
     if matches!(file.try_lock(), Err(TryLockError::WouldBlock)) {
         return None;
     }
-    is_stale().then_some(file)
+    let is_still_stale = node::mtime_ms(lock).is_some_and(is_stale_since);
+    is_still_stale.then_some(file)
 }
 
 /// Creates a directory that only the user can use, and those above it, unless it
