@@ -254,6 +254,7 @@ impl Answer {
 
 /// What an earlier lookup found. `None` when it found nothing, or without one.
 /// Starts the next lookup if it is time for that.
+/// Widgets take it from [`Context::review`].
 pub fn find(context: &Context) -> Option<Review> {
     let current = std::env::current_dir();
     let cwd = match context.cwd {
@@ -692,6 +693,19 @@ mod tests {
             assert_eq!(count, usize::from(expected), "{answer:?} {lock:?}");
             assert_eq!(commands.len(), 1 + count);
         }
+    }
+
+    #[test]
+    fn shows_one_answer_in_a_render() {
+        let (system, directory) = machine([Some("refs/heads/main\n")]);
+        let status = json!({ "cwd": directory.str() }).to_string();
+        let status = StatusJson::parse(&status).unwrap();
+        let settings = Settings::parse(r#"{"version":4,"lines":[]}"#).unwrap();
+        let context = Context::new(&status, &settings, &system).unwrap();
+        assert_eq!(context.review(), None);
+        write_aged(&path(&system, &directory), PULL, 0.0);
+        assert!(find(&context).is_some());
+        assert_eq!(context.review(), None);
     }
 
     #[test]

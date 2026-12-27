@@ -7,6 +7,7 @@ use crate::Error;
 use crate::claude_settings;
 use crate::custom_command::{Outcome, Request, Results};
 use crate::git::Git;
+use crate::git_review::{self, Review};
 use crate::jj::Jj;
 use crate::service_status::{self, ServiceStatus};
 use crate::settings::Settings;
@@ -37,6 +38,7 @@ pub struct Context<'a> {
     pub service_status: Option<ServiceStatus>,
     transcript: OnceCell<Option<Transcript>>,
     terminal_columns: OnceCell<Option<usize>>,
+    review: OnceCell<Option<Review>>,
     command_results: RefCell<Results>,
 }
 
@@ -71,6 +73,7 @@ impl<'a> Context<'a> {
             service_status: None,
             transcript: OnceCell::new(),
             terminal_columns: OnceCell::new(),
+            review: OnceCell::new(),
             command_results: RefCell::default(),
         }
     }
@@ -95,6 +98,12 @@ impl<'a> Context<'a> {
     pub fn terminal_columns(&self) -> Option<usize> {
         let detect = || terminal_width::detect(self.system, std::process::id());
         *self.terminal_columns.get_or_init(detect)
+    }
+
+    /// The pull request of the branch, if an earlier lookup found one. Read once, as
+    /// a lookup that ends meanwhile would have the widgets disagree.
+    pub fn review(&self) -> Option<&Review> {
+        self.review.get_or_init(|| git_review::find(self)).as_ref()
     }
 
     /// Runs a command of the user's, or reuses its result as the settings say.
