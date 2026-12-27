@@ -254,7 +254,9 @@ mod tests {
     #[test]
     fn gives_up_on_a_server_or_proxy_that_never_answers() {
         for through_proxy in [false, true] {
-            let (url, server) = serve(None);
+            // On a slow machine the time can be up before the server is reached, so
+            // don't wait for it
+            let (url, _) = serve(None);
             let started = Instant::now();
             let request = Request {
                 timeout: Duration::from_millis(100),
@@ -265,7 +267,6 @@ mod tests {
             };
             assert_eq!(get(&request), None);
             assert!(started.elapsed() < Duration::from_secs(5));
-            server.join().unwrap();
         }
     }
 
