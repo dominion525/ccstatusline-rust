@@ -331,7 +331,8 @@ impl Editor {
 
     fn command(&self) -> Option<String> {
         let settings_path = self.has_custom_path().then_some(&*self.path);
-        installation::command(self.program.as_deref()?, settings_path)
+        let home = self.system.home_dir();
+        installation::command(self.program.as_deref()?, settings_path, home.as_deref())
     }
 
     fn ask_about_installation(&mut self) {
