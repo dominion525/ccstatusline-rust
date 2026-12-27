@@ -48,8 +48,14 @@ impl ClaudeCode {
 }
 
 fn version(system: &dyn System) -> Option<[u32; 3]> {
-    let output = system.run_bytes(&Invocation::new("claude", &["--version"]));
-    let output = String::from_utf8(output.ok()?).ok()?;
+    // npm installs a script on Windows, which is found only by its full name
+    let programs: &[&str] = match cfg!(windows) {
+        true => &["claude", "claude.cmd"],
+        false => &["claude"],
+    };
+    let run = |program: &&str| system.run_bytes(&Invocation::new(program, &["--version"]));
+    let output = programs.iter().find_map(|program| run(program).ok())?;
+    let output = String::from_utf8(output).ok()?;
     // Like `2.1.97 (Claude Code)`
     let mut numbers = output.split_whitespace().next()?.splitn(3, '.');
     let mut number = || {
