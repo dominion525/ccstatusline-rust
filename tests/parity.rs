@@ -1,5 +1,8 @@
 //! Compares this port with what the original printed for the same settings and
 //! input, recorded by scripts/record_parity.rb.
+//! It was recorded on macOS, and the programs that stand in for others are shell
+//! scripts.
+#![cfg(unix)]
 
 use std::collections::BTreeMap;
 use std::fs;

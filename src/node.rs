@@ -120,7 +120,10 @@ mod tests {
             let (nanoseconds, printed) = line.split_once(' ').unwrap();
             let expected: f64 = printed.parse().unwrap();
             set_mtime(&path, Duration::from_nanos(nanoseconds.parse().unwrap()));
-            assert_eq!(mtime_ms(&path), Some(expected), "{line}");
+            // Windows counts in steps of 100 ns
+            if cfg!(unix) {
+                assert_eq!(mtime_ms(&path), Some(expected), "{line}");
+            }
             let parsed: Value = serde_json::from_str(printed).unwrap();
             assert_eq!(parsed.as_f64(), Some(expected), "{line}");
         }

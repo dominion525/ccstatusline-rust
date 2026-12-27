@@ -675,8 +675,8 @@ mod tests {
             if let Some(age) = lock {
                 write_aged(&lock_path(&path), "", f64::from(age) * 1000.0);
             }
-            let status = format!(r#"{{"cwd":"{}"}}"#, directory.str());
-            let status = StatusJson::parse(&status).unwrap();
+            let status = json!({ "cwd": directory.str() });
+            let status = StatusJson::parse(&status.to_string()).unwrap();
             let settings = Settings::parse(r#"{"version":4,"lines":[]}"#).unwrap();
             let context = Context::new(&status, &settings, &system).unwrap();
             for _ in 0..2 {

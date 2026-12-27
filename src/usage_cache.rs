@@ -717,12 +717,10 @@ mod tests {
         let system = FakeSystem::new([]);
         system.set_now(NOW_MS);
         assert_eq!(read(&system, PERCENT), failure(UsageError::NoCredentials));
-        let home = system.home_dir().unwrap();
-        let expected = format!(
-            r#"{{"blockedUntil":{},"source":"[null,\"{}/.claude\"]"}}"#,
-            NOW + 30,
-            home.display()
-        );
+        let source = serde_json::json!([null, system.home_dir().unwrap().join(".claude")]);
+        let expected =
+            serde_json::json!({ "blockedUntil": NOW + 30, "source": source.to_string() });
+        let expected = expected.to_string();
         let path = files(&system).path("credentials.lock");
         assert_eq!(fs::read_to_string(&path).unwrap(), expected);
 

@@ -168,7 +168,7 @@ mod tests {
 
             let mut system = FakeSystem::new([]);
             system.set_env("CLAUDE_CONFIG_DIR", path);
-            let status = format!(r#"{{"session_id":"s","cwd":"{path}"}}"#);
+            let status = serde_json::json!({ "session_id": "s", "cwd": path }).to_string();
             let item = serde_json::from_str(&format!(r#"{{"type":"status"{options}}}"#)).unwrap();
             render_widget(widget, &item, &status, &system).unwrap_or_default()
         })
