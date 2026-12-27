@@ -298,7 +298,7 @@ fn view_asking_for_fonts(is_yes: bool, is_macos: bool) -> AnyElement<'static> {
         fonts::URL,
         fonts::directory(is_macos)
     );
-    if !is_macos {
+    if fonts::has_font_cache(is_macos) {
         steps += "• Run fc-cache to update the font cache\n";
     }
     steps += "• Clean up temporary files";

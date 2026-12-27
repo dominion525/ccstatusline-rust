@@ -503,6 +503,7 @@ impl Editor {
     fn open_github(&mut self) {
         let programs: &[(&str, &[&str])] = match self.system.is_macos() {
             true => &[("open", &[GITHUB_URL])],
+            false if cfg!(windows) => &[("cmd.exe", &["/c", "start", "", GITHUB_URL])],
             false => &[("xdg-open", &[GITHUB_URL]), ("gio", &["open", GITHUB_URL])],
         };
         let is_open = programs.iter().any(|(program, args)| {
@@ -1075,6 +1076,7 @@ mod tests {
         system.remove();
     }
 
+    #[cfg(unix)]
     #[test]
     fn opens_the_repository_only_after_a_yes() {
         let system = FakeSystem::new("github");
