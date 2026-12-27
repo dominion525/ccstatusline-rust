@@ -3,6 +3,8 @@
 use std::fs::{self, TryLockError};
 use std::io::{self, ErrorKind, Write};
 use std::path::{Path, PathBuf};
+use std::thread;
+use std::time::Duration;
 
 use crate::node;
 
@@ -94,7 +96,7 @@ pub fn update_where<T>(
     let lock = with_suffix(path, ".lock");
     // Tells the lock from that of a render that took this one for stale
     let owner = node::random_hex();
-    let create = || fs::File::create_new(&lock)?.write_all(owner.as_bytes());
+    let create = || create_lock(&lock)?.write_all(owner.as_bytes());
     let has_lock = match create() {
         Ok(()) => true,
         Err(error) if error.kind() == ErrorKind::AlreadyExists => {
@@ -109,6 +111,20 @@ pub fn update_where<T>(
         let _ = fs::remove_file(lock);
     }
     Some(result)
+}
+
+/// Windows denies access for a moment to a file that another render removes.
+fn create_lock(lock: &Path) -> io::Result<fs::File> {
+    let mut attempts = if cfg!(windows) { 10 } else { 1 };
+    loop {
+        attempts -= 1;
+        match fs::File::create_new(lock) {
+            Err(error) if attempts > 0 && error.kind() == ErrorKind::PermissionDenied => {
+                thread::sleep(Duration::from_millis(1));
+            }
+            result => return result,
+        }
+    }
 }
 
 /// Lets only one render replace a lock that was left behind. While it has the
@@ -151,8 +167,6 @@ pub fn create_private(path: &Path, content: &str) -> io::Result<()> {
 /// session-usage-history.test.ts.
 #[cfg(test)]
 mod tests {
-    use std::time::Duration;
-
     use super::*;
     use crate::test_support::{TempDir, set_mtime};
 
