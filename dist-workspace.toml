@@ -10,8 +10,10 @@ hosting = "github"
 targets = ["aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
 installers = ["shell", "powershell", "homebrew"]
 tap = "dominion525/homebrew-tap"
+# Signs the binaries for macOS, and has Apple notarize them before anything is published
 macos-sign = true
+global-artifacts-jobs = ["./notarize"]
 publish-jobs = ["homebrew", "./publish-crate"]
-github-custom-job-permissions = { "publish-crate" = { contents = "read", id-token = "write" } }
+github-custom-job-permissions = { "notarize" = { contents = "read" }, "publish-crate" = { contents = "read", id-token = "write" } }
 include = ["THIRD-PARTY-LICENSES.txt"]
 github-build-setup = "../build-setup.yml"

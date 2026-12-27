@@ -1,0 +1,43 @@
+name: Notarize the binaries for macOS
+
+# release.yml calls it, as dist-workspace.toml says. Nothing is published if it fails.
+on:
+  workflow_call:
+    inputs:
+      plan:
+        required: true
+        type: string
+
+jobs:
+  notarize:
+    name: Notarize
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: artifacts-build-local-*
+          path: artifacts
+          merge-multiple: true
+      - name: Check that there is an archive for each kind of Mac
+        env:
+          PLAN: ${{ inputs.plan }}
+        run: |
+          planned="$(jq '[.artifacts[] | select(.kind == "executable-zip") | .target_triples[] | select(endswith("-apple-darwin"))] | length' <<< "$PLAN")"
+          found="$(find artifacts -name '*-apple-darwin.tar.xz' | wc -l | tr -d ' ')"
+          echo "$found of $planned"
+          [ "$planned" -gt 0 ] && [ "$found" = "$planned" ]
+      - name: Notarize
+        env:
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+          NOTARY_KEY_P8_BASE64: ${{ secrets.NOTARY_KEY_P8_BASE64 }}
+        run: |
+          export NOTARY_KEY_P8="$RUNNER_TEMP/notary-key.p8"
+          trap 'rm -f "$NOTARY_KEY_P8"' EXIT
+          (umask 077 && base64 --decode <<< "$NOTARY_KEY_P8_BASE64" > "$NOTARY_KEY_P8")
+          scripts/notarize.sh artifacts/*-apple-darwin.tar.xz
