@@ -13,7 +13,7 @@ include = ["/src", "/LICENSE", "/README.md", "/README.ja.md"]
 [dependencies]
 futures = { version = "0.3", default-features = false, features = ["executor"] }
 iocraft = "0.9"
-jiff = { version = "1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
+jiff = { version = "1", default-features = false, features = ["std", "tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
 memchr = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
