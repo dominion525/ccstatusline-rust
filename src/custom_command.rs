@@ -186,16 +186,26 @@ fn execute(request: &Request) -> Outcome {
 }
 
 fn shell(command: &str) -> Command {
-    let mut shell = Command::new(if cfg!(windows) { "cmd.exe" } else { "/bin/sh" });
-    if cfg!(windows) {
-        shell.args(["/d", "/s", "/c", command]);
-    } else {
-        shell.args(["-c", command]);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // Like Node. `/s` takes just the outer quotes away, so those in the command
+        // must not be escaped.
+        let program = std::env::var_os("ComSpec").unwrap_or_else(|| "cmd.exe".into());
+        let mut shell = Command::new(program);
+        shell.raw_arg(format!("/d /s /c \"{command}\""));
+        system::hide_window(&mut shell);
+        shell
     }
-    // To stop everything it starts along with it
-    #[cfg(unix)]
-    std::os::unix::process::CommandExt::process_group(&mut shell, 0);
-    shell
+    #[cfg(not(windows))]
+    {
+        let mut shell = Command::new("/bin/sh");
+        shell.args(["-c", command]);
+        // To stop everything it starts along with it
+        #[cfg(unix)]
+        std::os::unix::process::CommandExt::process_group(&mut shell, 0);
+        shell
+    }
 }
 
 /// The output and how the command ended, or what to show when it has to be
