@@ -45,10 +45,10 @@ pub fn command(
 ) -> Option<String> {
     let word = |path: &Path| {
         let path = path.to_str()?;
-        Some(match cfg!(windows) {
+        match cfg!(windows) {
             true => windows_word(path, home.and_then(Path::to_str)),
-            false => quoted(path),
-        })
+            false => Some(quoted(path)),
+        }
     };
     let mut command = word(program)?;
     if let Some(path) = settings_path {
@@ -59,18 +59,38 @@ pub fn command(
 
 /// Claude Code runs the command in Git Bash, or in PowerShell without it. Both take
 /// slashes and `~`. Only Git Bash runs a program in quotes, so the home directory,
-/// where a space is likely, is left out of them.
-fn windows_word(path: &str, home: Option<&str>) -> String {
-    let with_slashes = |path: &str| path.trim_start_matches(r"\\?\").replace('\\', "/");
+/// where a space is likely, is left out of them. `None` for a path that they don't
+/// read alike.
+fn windows_word(path: &str, home: Option<&str>) -> Option<String> {
+    let with_slashes = |path: &str| {
+        let path = match path.strip_prefix(r"\\?\UNC\") {
+            Some(share) => format!(r"\\{share}"),
+            None => path.strip_prefix(r"\\?\").unwrap_or(path).to_owned(),
+        };
+        path.replace('\\', "/")
+    };
     let path = with_slashes(path);
+    // PowerShell takes the curly ones for quotes too
+    let ends_quotes = |c: char| c == '\'' || ('\u{2018}'..='\u{201b}').contains(&c);
+    let is_absolute = node::is_drive_path(&path) || path.starts_with("//");
+    if !is_absolute || path.contains(|c: char| ends_quotes(c) || c.is_control()) {
+        return None;
+    }
+    let quoted = |path: &str| {
+        let is_plain = |c: char| c.is_alphanumeric() || "/:._-".contains(c);
+        match path.chars().all(is_plain) {
+            true => path.to_owned(),
+            false => format!("'{path}'"),
+        }
+    };
     let in_home = home.and_then(|home| {
         let rest = path.strip_prefix(with_slashes(home).trim_end_matches('/'))?;
         rest.strip_prefix('/')
     });
-    match in_home {
+    Some(match in_home {
         Some(rest) => format!("~/{}", quoted(rest)),
         None => quoted(&path),
-    }
+    })
 }
 
 /// As a POSIX shell takes it.
@@ -208,7 +228,7 @@ mod tests {
             fs::create_dir(root.join(name)).unwrap();
         }
         let screen = root.join("v1/ccstatusline-rust-config");
-        let program = root.join("v1/ccstatusline-rust");
+        let program = root.join("v1").join(file_name());
         fs::write(&screen, "").unwrap();
         let find = |screen: &Path, directories: &[&str]| {
             let directories = directories.iter().map(|name| root.join(name));
@@ -216,7 +236,7 @@ mod tests {
         };
         assert_eq!(find(&screen, &[]), None);
         fs::write(&program, "").unwrap();
-        fs::write(root.join("other/ccstatusline-rust"), "").unwrap();
+        fs::write(root.join("other").join(file_name()), "").unwrap();
         assert_eq!(find(&screen, &["other"]), Some(program.clone()));
         #[cfg(unix)]
         {
@@ -261,10 +281,24 @@ mod tests {
             (r"C:\Users\A B\c d\x.json", "~/'c d/x.json'"),
             (r"C:\Users\A BC\x.exe", "'C:/Users/A BC/x.exe'"),
             (r"\\?\D:\bin\x.exe", "D:/bin/x.exe"),
+            (r"\\?\UNC\server\share\x.exe", "//server/share/x.exe"),
+            (r"D:\a,b\@$x.exe", "'D:/a,b/@$x.exe'"),
+            (r"D:\日本\x.exe", "D:/日本/x.exe"),
         ] {
-            assert_eq!(windows_word(path, Some(HOME)), expected, "{path}");
+            let word = windows_word(path, Some(HOME));
+            assert_eq!(word.as_deref(), Some(expected), "{path}");
         }
-        assert_eq!(windows_word(r"C:\x.exe", None), "C:/x.exe");
+        assert_eq!(windows_word(r"C:\x.exe", None).unwrap(), "C:/x.exe");
+        for path in [
+            r"C:\it's\x.exe",
+            "C:\\it\u{2019}s\\x.exe",
+            "C:\\a\nb\\x.exe",
+            r"C:\Users\A B\it's\x.exe",
+            r"bin\x.exe",
+            r"\\?\Volume{1}\x.exe",
+        ] {
+            assert_eq!(windows_word(path, Some(HOME)), None, "{path}");
+        }
     }
 
     #[test]

@@ -345,8 +345,16 @@ impl Editor {
             return;
         }
         let Some(command) = self.command() else {
-            let message = "The program ccstatusline-rust has to be in the same directory as \
-                           ccstatusline-rust-config.";
+            let message = match self.program {
+                None => {
+                    "The program ccstatusline-rust has to be in the same directory as \
+                     ccstatusline-rust-config."
+                }
+                Some(_) => {
+                    "The path of ccstatusline-rust or of the settings file has characters that \
+                     can't be written into a command."
+                }
+            };
             self.tell_failure("Install Failed", message.into());
             return;
         };
