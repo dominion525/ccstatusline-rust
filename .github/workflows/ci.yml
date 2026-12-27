@@ -71,7 +71,10 @@ jobs:
     needs: [fmt, clippy, audit, msrv]
     runs-on: ubuntu-latest
     steps:
+      # With the commit before, to know which files changed
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: llvm-tools-preview
@@ -80,19 +83,14 @@ jobs:
       - run: cargo llvm-cov --locked --no-report
       - name: Show the coverage in the summary of the run
         run: |
-          cargo llvm-cov report --summary-only > coverage.txt
-          {
-            echo '## Coverage'
-            echo
-            echo '```'
-            cat coverage.txt
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          grep '^TOTAL' coverage.txt
+          cargo llvm-cov report --json --summary-only > coverage.json
+          git diff --name-only -z HEAD^1 HEAD \
+            | xargs -0 ruby scripts/coverage_summary.rb coverage.json > coverage.md
+          cat coverage.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: coverage
-          path: coverage.txt
+          path: coverage.md
 
   # Apart from the job that runs the tests and the actions of others, as it can write.
   # A pull request from a fork gets no token that can, so it has no comment.
@@ -115,8 +113,7 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           marker='<!-- ccstatusline-rust coverage -->'
-          fence='```'
-          body="$(printf '%s\n## Coverage\n\nFor %s.\n\n%s\n%s\n%s\n' "$marker" "$SHA" "$fence" "$(cat coverage.txt)" "$fence")"
+          body="$(printf '%s\n%s\n\n<sub>For %s</sub>\n' "$marker" "$(cat coverage.md)" "$SHA")"
           comments="repos/$GITHUB_REPOSITORY/issues/$PR/comments"
           id="$(gh api --paginate "$comments" --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1)"
           if [ -n "$id" ]; then
