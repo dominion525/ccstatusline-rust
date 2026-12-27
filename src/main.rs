@@ -5,6 +5,8 @@ use ccstatusline_rust::git_review;
 use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
+#[cfg(windows)]
+use ccstatusline_rust::windows;
 
 /// The release of ccstatusline that this one is equivalent to.
 const VERSION: &str = "2.2.34";
@@ -20,6 +22,8 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
+    #[cfg(windows)]
+    windows::keep_standard_handles();
     // Started by an earlier render
     let mut args = std::env::args_os().map(|arg| arg.to_string_lossy().into_owned());
     if args.any(|arg| arg == git_review::REFRESH_FLAG) {
@@ -43,6 +47,8 @@ fn run() -> Result<(), String> {
         }
         return Err("The configuration TUI is not supported".into());
     }
+    #[cfg(windows)]
+    windows::use_utf8();
     let mut input = Vec::new();
     stdin
         .read_to_end(&mut input)

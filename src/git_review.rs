@@ -254,6 +254,7 @@ impl Answer {
 
 /// What an earlier lookup found. `None` when it found nothing, or without one.
 /// Starts the next lookup if it is time for that.
+/// Widgets take it from [`Context::review`].
 pub fn find(context: &Context) -> Option<Review> {
     let current = std::env::current_dir();
     let cwd = match context.cwd {
@@ -675,8 +676,8 @@ mod tests {
             if let Some(age) = lock {
                 write_aged(&lock_path(&path), "", f64::from(age) * 1000.0);
             }
-            let status = format!(r#"{{"cwd":"{}"}}"#, directory.str());
-            let status = StatusJson::parse(&status).unwrap();
+            let status = json!({ "cwd": directory.str() });
+            let status = StatusJson::parse(&status.to_string()).unwrap();
             let settings = Settings::parse(r#"{"version":4,"lines":[]}"#).unwrap();
             let context = Context::new(&status, &settings, &system).unwrap();
             for _ in 0..2 {
@@ -692,6 +693,19 @@ mod tests {
             assert_eq!(count, usize::from(expected), "{answer:?} {lock:?}");
             assert_eq!(commands.len(), 1 + count);
         }
+    }
+
+    #[test]
+    fn shows_one_answer_in_a_render() {
+        let (system, directory) = machine([Some("refs/heads/main\n")]);
+        let status = json!({ "cwd": directory.str() }).to_string();
+        let status = StatusJson::parse(&status).unwrap();
+        let settings = Settings::parse(r#"{"version":4,"lines":[]}"#).unwrap();
+        let context = Context::new(&status, &settings, &system).unwrap();
+        assert_eq!(context.review(), None);
+        write_aged(&path(&system, &directory), PULL, 0.0);
+        assert!(find(&context).is_some());
+        assert_eq!(context.review(), None);
     }
 
     #[test]

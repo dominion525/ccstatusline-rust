@@ -47,6 +47,8 @@ pub mod usage_api;
 pub mod usage_cache;
 pub mod widgets;
 pub mod width;
+#[cfg(windows)]
+pub mod windows;
 
 use std::fmt;
 use std::io;

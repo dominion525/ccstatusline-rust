@@ -331,7 +331,8 @@ impl Editor {
 
     fn command(&self) -> Option<String> {
         let settings_path = self.has_custom_path().then_some(&*self.path);
-        installation::command(self.program.as_deref()?, settings_path)
+        let home = self.system.home_dir();
+        installation::command(self.program.as_deref()?, settings_path, home.as_deref())
     }
 
     fn ask_about_installation(&mut self) {
@@ -344,8 +345,16 @@ impl Editor {
             return;
         }
         let Some(command) = self.command() else {
-            let message = "The program ccstatusline-rust has to be in the same directory as \
-                           ccstatusline-rust-config.";
+            let message = match self.program {
+                None => {
+                    "The program ccstatusline-rust has to be in the same directory as \
+                     ccstatusline-rust-config."
+                }
+                Some(_) => {
+                    "The path of ccstatusline-rust or of the settings file has characters that \
+                     can't be written into a command."
+                }
+            };
             self.tell_failure("Install Failed", message.into());
             return;
         };
@@ -502,6 +511,7 @@ impl Editor {
     fn open_github(&mut self) {
         let programs: &[(&str, &[&str])] = match self.system.is_macos() {
             true => &[("open", &[GITHUB_URL])],
+            false if cfg!(windows) => &[("cmd.exe", &["/c", "start", "", GITHUB_URL])],
             false => &[("xdg-open", &[GITHUB_URL]), ("gio", &["open", GITHUB_URL])],
         };
         let is_open = programs.iter().any(|(program, args)| {
@@ -754,6 +764,11 @@ mod tests {
         system.remove();
     }
 
+    const PROGRAM: &str = match cfg!(windows) {
+        true => "C:/bin/ccstatusline-rust",
+        false => "/bin/ccstatusline-rust",
+    };
+
     #[test]
     fn installs_and_uninstalls() {
         let system = FakeSystem::new("installation");
@@ -766,7 +781,7 @@ mod tests {
             matches!(&editor.screen, Screen::Notice(notice, _) if notice.title == "Install Failed")
         );
         editor.press_all(&[ENTER]);
-        editor.program = Some("/bin/ccstatusline-rust".into());
+        editor.program = Some(PROGRAM.into());
         editor.choose(Choice::Installation);
         let Screen::Question(question, _) = &editor.screen else {
             panic!("no question");
@@ -785,7 +800,7 @@ mod tests {
         assert!(editor.is_installed);
         assert_eq!(editor.flash_text(), "✓ Installed to Claude Code");
         let line = claude_settings::status_line(system).unwrap();
-        assert_eq!(line.command, "/bin/ccstatusline-rust");
+        assert_eq!(line.command, PROGRAM);
         assert_eq!(line.refresh_interval, Some(10.into()));
         let read = || fs::read_to_string(system.home.join(".claude/settings.json")).unwrap();
         assert!(read().contains("/bin/ccstatusline-rust --hook"));
@@ -802,9 +817,10 @@ mod tests {
         let system = FakeSystem::new("no-installation");
         system.set_status_command("x");
         fs::write(system.home.join(".claude/settings.json"), "{").unwrap();
-        system.will_return([Err(RunError::Failed)]);
+        // Windows has two names to try
+        system.will_return([Err(RunError::Failed), Err(RunError::Failed)]);
         let mut editor = system.editor();
-        editor.program = Some("/bin/ccstatusline-rust".into());
+        editor.program = Some(PROGRAM.into());
         editor.choose(Choice::Installation);
         editor.press_all(&[ENTER]);
         assert!(
@@ -1074,6 +1090,7 @@ mod tests {
         system.remove();
     }
 
+    #[cfg(unix)]
     #[test]
     fn opens_the_repository_only_after_a_yes() {
         let system = FakeSystem::new("github");

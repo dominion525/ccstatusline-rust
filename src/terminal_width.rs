@@ -28,7 +28,8 @@ pub fn detect(system: &dyn System, process_id: u32) -> Option<usize> {
     ["CCSTATUSLINE_WIDTH", "COLUMNS"]
         .iter()
         .find_map(|name| parse_columns(&system.env(name)?))
-        .or_else(|| probe(system, process_id, Path::new(PROC)))
+        // Windows has none of what this asks
+        .or_else(|| (!cfg!(windows)).then(|| probe(system, process_id, Path::new(PROC)))?)
 }
 
 fn parse_columns(text: &str) -> Option<usize> {
@@ -111,7 +112,9 @@ fn columns_of(system: &dyn System, device: &str) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{FakeSystem, TempDir};
+    use crate::test_support::FakeSystem;
+    #[cfg(unix)]
+    use crate::test_support::TempDir;
 
     /// So that ps has to answer.
     const NO_PROC: &str = "/nonexistent";

@@ -15,6 +15,7 @@ use crate::http::{self, Request, Response};
 pub const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
 
 /// How long a program that is told to stop may take to clean up.
+#[cfg(unix)]
 const STOP_TIMEOUT: Duration = Duration::from_secs(1);
 
 /// How long to wait for the rest of a message from a program that has ended.
@@ -146,6 +147,7 @@ impl System for RealSystem {
         // What stops this program must not stop the other
         #[cfg(unix)]
         std::os::unix::process::CommandExt::process_group(&mut command, 0);
+        hide_window(&mut command);
         command.spawn().is_ok()
     }
 
@@ -201,7 +203,19 @@ fn command(invocation: &Invocation) -> Command {
     if let Some(cwd) = invocation.cwd {
         command.current_dir(cwd);
     }
+    hide_window(&mut command);
     command
+}
+
+/// Windows would open a console for a program that has none to share.
+pub fn hide_window(command: &mut Command) {
+    #[cfg(windows)]
+    {
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        std::os::windows::process::CommandExt::creation_flags(command, CREATE_NO_WINDOW);
+    }
+    #[cfg(not(windows))]
+    let _ = command;
 }
 
 fn run_with_timeout(
@@ -266,19 +280,22 @@ pub fn wait_until(child: &mut Child, deadline: Instant) -> io::Result<Option<Exi
 }
 
 /// Ends the program. Killed right away, git would leave its lock files behind, so
-/// it's asked to stop first.
+/// it's asked to stop first. Windows has no way to ask.
 fn stop(child: &mut Child) {
-    // The standard library can only kill
-    let asked = Command::new("kill")
-        .arg(child.id().to_string())
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .status();
-    if asked.is_ok_and(|status| status.success())
-        && let Ok(Some(_)) = wait_until(child, Instant::now() + STOP_TIMEOUT)
+    #[cfg(unix)]
     {
-        return;
+        // The standard library can only kill
+        let asked = Command::new("kill")
+            .arg(child.id().to_string())
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status();
+        if asked.is_ok_and(|status| status.success())
+            && let Ok(Some(_)) = wait_until(child, Instant::now() + STOP_TIMEOUT)
+        {
+            return;
+        }
     }
     let _ = child.kill();
     let _ = child.wait();

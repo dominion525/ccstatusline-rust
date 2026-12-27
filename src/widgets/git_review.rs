@@ -1,7 +1,7 @@
 use super::{Widget, is_hidden};
 use crate::context::Context;
 use crate::git_remote::Remote;
-use crate::git_review::{self, Review};
+use crate::git_review::Review;
 use crate::hyperlink;
 use crate::js;
 use crate::settings::WidgetItem;
@@ -19,12 +19,12 @@ impl Widget for GitReview {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         let (review, missing_state) = if context.git.is_inside_work_tree() {
-            (git_review::find(context), "no-data")
+            (context.review(), "no-data")
         } else {
             (None, "no-git")
         };
         match review {
-            Some(review) => Some(describe(item, &review)),
+            Some(review) => Some(describe(item, review)),
             None if is_hidden(item, missing_state) => None,
             None => {
                 let is_on_gitlab =
@@ -90,7 +90,7 @@ mod tests {
             ..Default::default()
         };
         let link = hyperlink::render("u", "PR #42");
-        let review = git_review::Review::parse(&crate::json::parse(&review).unwrap()).unwrap();
+        let review = Review::parse(&crate::json::parse(&review).unwrap()).unwrap();
         describe(&item, &review).replace(&link, "PR #42")
     }
 

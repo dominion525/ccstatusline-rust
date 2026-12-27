@@ -18,8 +18,14 @@ const MAX_LIST_BYTES: usize = 16 * 1024 * 1024;
 pub fn directory(is_macos: bool) -> &'static str {
     match is_macos {
         true => "Library/Fonts",
+        false if cfg!(windows) => "AppData/Local/Microsoft/Windows/Fonts",
         false => ".local/share/fonts",
     }
+}
+
+/// Whether fc-cache has to know about new fonts.
+pub fn has_font_cache(is_macos: bool) -> bool {
+    !is_macos && !cfg!(windows)
 }
 
 /// Whether the name of a font says that it has the symbols.
@@ -27,6 +33,7 @@ pub fn are_installed(system: &dyn System) -> bool {
     let is_macos = system.is_macos();
     let shared: &[&str] = match is_macos {
         true => &["/Library/Fonts", "/System/Library/Fonts"],
+        false if cfg!(windows) => &[r"C:\Windows\Fonts"],
         false => &["/usr/share/fonts", "/usr/local/share/fonts"],
     };
     let mut directories: Vec<_> = shared.iter().map(PathBuf::from).collect();
@@ -112,7 +119,7 @@ fn try_to_install(system: &dyn System) -> Result<usize, Failure> {
     if count == 0 {
         return Err(Failure::Other("the download has no fonts".into()));
     }
-    if !system.is_macos() {
+    if has_font_cache(system.is_macos()) {
         // Not every machine has it
         let _ = system.run_bytes(&Invocation {
             timeout: Duration::from_secs(60),

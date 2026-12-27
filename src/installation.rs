@@ -15,30 +15,82 @@ use crate::{cache_file, js, json, node, settings_file};
 /// The name of the program that prints the status line.
 const PROGRAM: &str = "ccstatusline-rust";
 
+fn file_name() -> String {
+    format!("{PROGRAM}{}", std::env::consts::EXE_SUFFIX)
+}
+
 /// In seconds. Unless one is set already.
 const REFRESH_INTERVAL: u64 = 10;
 
 /// The program that belongs to the configuration screen at that path. One in the
 /// search path is preferred, as its path stays the same when it's updated.
 pub fn find_program(screen: &Path, search_path: &OsStr) -> Option<PathBuf> {
-    let beside = |screen: &Path| Some(screen.parent()?.join(PROGRAM)).filter(|path| path.is_file());
+    let name = file_name();
+    let beside = |screen: &Path| Some(screen.parent()?.join(&name)).filter(|path| path.is_file());
     let program = beside(screen).or_else(|| beside(&fs::canonicalize(screen).ok()?))?;
     let real = fs::canonicalize(&program).ok()?;
     let mut candidates = std::env::split_paths(search_path)
         .filter(|directory| directory.is_absolute())
-        .map(|directory| directory.join(PROGRAM));
+        .map(|directory| directory.join(&name));
     let found = candidates.find(|path| fs::canonicalize(path).is_ok_and(|path| path == real));
     Some(found.unwrap_or(program))
 }
 
 /// The command for the status line, with the settings file unless it's the default.
 /// `None` for paths that can't be written into JSON.
-pub fn command(program: &Path, settings_path: Option<&Path>) -> Option<String> {
-    let mut command = quoted(program.to_str()?);
+pub fn command(
+    program: &Path,
+    settings_path: Option<&Path>,
+    home: Option<&Path>,
+) -> Option<String> {
+    let word = |path: &Path| {
+        let path = path.to_str()?;
+        match cfg!(windows) {
+            true => windows_word(path, home.and_then(Path::to_str)),
+            false => Some(quoted(path)),
+        }
+    };
+    let mut command = word(program)?;
     if let Some(path) = settings_path {
-        command += &format!(" --config {}", quoted(path.to_str()?));
+        command += &format!(" --config {}", word(path)?);
     }
     Some(command)
+}
+
+/// Claude Code runs the command in Git Bash, or in PowerShell without it. Both take
+/// slashes and `~`. Only Git Bash runs a program in quotes, so the home directory,
+/// where a space is likely, is left out of them. `None` for a path that they don't
+/// read alike.
+fn windows_word(path: &str, home: Option<&str>) -> Option<String> {
+    let with_slashes = |path: &str| {
+        let path = match path.strip_prefix(r"\\?\UNC\") {
+            Some(share) => format!(r"\\{share}"),
+            None => path.strip_prefix(r"\\?\").unwrap_or(path).to_owned(),
+        };
+        path.replace('\\', "/")
+    };
+    let path = with_slashes(path);
+    // PowerShell takes the curly ones for quotes too
+    let ends_quotes = |c: char| c == '\'' || ('\u{2018}'..='\u{201b}').contains(&c);
+    let is_absolute = node::is_drive_path(&path) || path.starts_with("//");
+    if !is_absolute || path.contains(|c: char| ends_quotes(c) || c.is_control()) {
+        return None;
+    }
+    let quoted = |path: &str| {
+        let is_plain = |c: char| c.is_alphanumeric() || "/:._-".contains(c);
+        match path.chars().all(is_plain) {
+            true => path.to_owned(),
+            false => format!("'{path}'"),
+        }
+    };
+    let in_home = home.and_then(|home| {
+        let rest = path.strip_prefix(with_slashes(home).trim_end_matches('/'))?;
+        rest.strip_prefix('/')
+    });
+    Some(match in_home {
+        Some(rest) => format!("~/{}", quoted(rest)),
+        None => quoted(&path),
+    })
 }
 
 /// As a POSIX shell takes it.
@@ -59,7 +111,8 @@ pub fn is_ours(command: &str) -> bool {
     };
     let words = split_words(command, "");
     let program = words.iter().find(|word| !is_variable(word));
-    program.is_some_and(|program| Path::new(program).file_name() == Some(OsStr::new(PROGRAM)))
+    let name = program.and_then(|program| Path::new(program).file_name()?.to_str());
+    name.is_some_and(|name| name == PROGRAM || name == file_name())
 }
 
 /// The command of the status line in Claude Code's settings.
@@ -175,7 +228,7 @@ mod tests {
             fs::create_dir(root.join(name)).unwrap();
         }
         let screen = root.join("v1/ccstatusline-rust-config");
-        let program = root.join("v1/ccstatusline-rust");
+        let program = root.join("v1").join(file_name());
         fs::write(&screen, "").unwrap();
         let find = |screen: &Path, directories: &[&str]| {
             let directories = directories.iter().map(|name| root.join(name));
@@ -183,22 +236,27 @@ mod tests {
         };
         assert_eq!(find(&screen, &[]), None);
         fs::write(&program, "").unwrap();
-        fs::write(root.join("other/ccstatusline-rust"), "").unwrap();
+        fs::write(root.join("other").join(file_name()), "").unwrap();
         assert_eq!(find(&screen, &["other"]), Some(program.clone()));
-        let link = root.join("bin/ccstatusline-rust");
-        std::os::unix::fs::symlink(&program, &link).unwrap();
-        assert_eq!(find(&screen, &["other", "bin"]), Some(link));
-        // Only the screen is linked
-        let linked_screen = root.join("other/ccstatusline-rust-config");
-        std::os::unix::fs::symlink(&screen, &linked_screen).unwrap();
-        fs::remove_file(root.join("other/ccstatusline-rust")).unwrap();
-        assert_eq!(find(&linked_screen, &[]), Some(program));
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::symlink;
+            let link = root.join("bin/ccstatusline-rust");
+            symlink(&program, &link).unwrap();
+            assert_eq!(find(&screen, &["other", "bin"]), Some(link));
+            // Only the screen is linked
+            let linked_screen = root.join("other/ccstatusline-rust-config");
+            symlink(&screen, &linked_screen).unwrap();
+            fs::remove_file(root.join("other/ccstatusline-rust")).unwrap();
+            assert_eq!(find(&linked_screen, &[]), Some(program));
+        }
     }
 
+    #[cfg(unix)]
     #[test]
     fn quotes_paths_in_the_command() {
         let command = |program: &str, settings: Option<&str>| {
-            command(Path::new(program), settings.map(Path::new)).unwrap()
+            command(Path::new(program), settings.map(Path::new), None).unwrap()
         };
         assert_eq!(
             command("/a/ccstatusline-rust", None),
@@ -214,6 +272,34 @@ mod tests {
             split_words(&quoted, "/home"),
             ["/a b/ccstatusline-rust", "--config", "/it's/$x.json"]
         );
+    }
+
+    #[test]
+    fn writes_windows_paths_for_every_shell() {
+        const HOME: &str = r"C:\Users\A B";
+        for (path, expected) in [
+            (r"C:\Users\A B\.cargo\bin\x.exe", "~/.cargo/bin/x.exe"),
+            (r"C:\Users\A B\c d\x.json", "~/'c d/x.json'"),
+            (r"C:\Users\A BC\x.exe", "'C:/Users/A BC/x.exe'"),
+            (r"\\?\D:\bin\x.exe", "D:/bin/x.exe"),
+            (r"\\?\UNC\server\share\x.exe", "//server/share/x.exe"),
+            (r"D:\a,b\@$x.exe", "'D:/a,b/@$x.exe'"),
+            (r"D:\日本\x.exe", "D:/日本/x.exe"),
+        ] {
+            let word = windows_word(path, Some(HOME));
+            assert_eq!(word.as_deref(), Some(expected), "{path}");
+        }
+        assert_eq!(windows_word(r"C:\x.exe", None).unwrap(), "C:/x.exe");
+        for path in [
+            r"C:\it's\x.exe",
+            "C:\\it\u{2019}s\\x.exe",
+            "C:\\a\nb\\x.exe",
+            r"C:\Users\A B\it's\x.exe",
+            r"bin\x.exe",
+            r"\\?\Volume{1}\x.exe",
+        ] {
+            assert_eq!(windows_word(path, Some(HOME)), None, "{path}");
+        }
     }
 
     #[test]

@@ -1,10 +1,12 @@
 //! Compares this port with what the original printed for the same settings and
 //! input, recorded by scripts/record_parity.rb.
+//! It was recorded on macOS. The programs that stand in for others are shell
+//! scripts, so Windows skips the cases that need them.
 
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -94,22 +96,29 @@ fn matches_the_original() {
 
     let directory =
         std::env::temp_dir().join(format!("ccstatusline-rust-parity-{}", std::process::id()));
-    let root = directory.join("root");
-    fs::create_dir_all(&root).unwrap();
+    fs::create_dir_all(&directory).unwrap();
+    let directory = plain(directory);
+    let root = inside(&directory, "root");
+    fs::create_dir(&root).unwrap();
     let script = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/tests/fixtures/repositories.sh"
     );
     let built = isolated(Command::new("sh").arg(script).arg(&root))
+        // Git Bash would change URLs that look like paths
+        .env("MSYS_NO_PATHCONV", "1")
         .status()
         .unwrap();
     assert!(built.success());
     // git prints paths with their links resolved
-    let real_root = root.canonicalize().unwrap();
+    let real_root = plain(root.canonicalize().unwrap());
 
     let count = recording.cases.len();
     let has_jj = Command::new("jj").arg("--version").output().is_ok();
-    let is_skipped = |case: &Case| case.jj == "installed" && !has_jj;
+    let is_skipped = |case: &Case| {
+        (case.jj == "installed" && !has_jj)
+            || (cfg!(windows) && (needs_shell(case) || needs_unix_files(case)))
+    };
     let skipped = recording
         .cases
         .iter()
@@ -129,7 +138,7 @@ fn matches_the_original() {
                 continue;
             }
             // A home per case, so that none reads what another cached
-            let home = directory.join(format!("home{index}"));
+            let home = inside(&directory, &format!("home{index}"));
             fs::create_dir(&home).unwrap();
             if let Some(mismatch) = compare(case, &root, &real_root, &home) {
                 mismatches.lock().unwrap().insert(index, mismatch);
@@ -144,11 +153,15 @@ fn matches_the_original() {
         }
     });
     let mismatches: Vec<_> = mismatches.into_inner().unwrap().into_values().collect();
-    fs::remove_dir_all(&directory).unwrap();
+    let removed = fs::remove_dir_all(&directory);
+    // Windows keeps what a program started by a render still has open
+    if !cfg!(windows) {
+        removed.unwrap();
+    }
 
     println!("{} cases compared", count - skipped);
     if skipped > 0 {
-        println!("{skipped} cases skipped, as they need jj");
+        println!("{skipped} cases skipped, as they need jj, a shell or files of Unix");
     }
     assert!(
         mismatches.is_empty(),
@@ -158,10 +171,51 @@ fn matches_the_original() {
     );
 }
 
+/// Windows takes slashes too, which need no escapes in JSON. Its short names, as of
+/// the temporary directory, are written out.
+fn plain(path: PathBuf) -> PathBuf {
+    if !cfg!(windows) {
+        return path;
+    }
+    let path = path.canonicalize().unwrap();
+    let path = path.to_str().unwrap().trim_start_matches(r"\\?\");
+    path.replace('\\', "/").into()
+}
+
+/// `join` would add a backslash on Windows, which needs an escape in JSON.
+fn inside(directory: &Path, name: &str) -> PathBuf {
+    format!("{}/{name}", directory.display()).into()
+}
+
+fn needs_shell(case: &Case) -> bool {
+    let runs_commands = case.settings.to_string().contains("custom-command");
+    runs_commands || case.jj != false || case.security.is_some() || !case.tools.is_empty()
+}
+
+/// Windows has no such file names, copies the link in `changes`, and tells a missing
+/// file from one below a file differently.
+fn needs_unix_files(case: &Case) -> bool {
+    [
+        "claude-status asked for by a file",
+        "features in {\"cwd\":\"{home}/project/.claude/settings.json\"}",
+        "git diff beside git status in changes",
+        "git diff in changes",
+        "git diff in changes/sub",
+        "git-conflicts in conflict-names",
+        "git-root-dir in root back\\slash",
+    ]
+    .contains(&case.name.as_str())
+}
+
 /// What differs, if anything does.
 fn compare(case: &Case, root: &Path, real_root: &Path, home: &Path) -> Option<String> {
+    let mut stdout = case.stdout.clone();
+    if cfg!(windows) {
+        // Before the drive
+        stdout = stdout.replace("://file{root}", "://file/{root}");
+    }
     let mut original: Outcome = (
-        case.stdout.replace("{root}", real_root.to_str().unwrap()),
+        stdout.replace("{root}", real_root.to_str().unwrap()),
         case.success,
         case.security_calls.clone(),
         case.locks.clone(),
@@ -189,14 +243,36 @@ fn compare(case: &Case, root: &Path, real_root: &Path, home: &Path) -> Option<St
     })
 }
 
+/// Claude Code's directory in the caches is a path of the system's own form, in a
+/// JSON string or in one within another.
+fn with_native_directories(text: &str, home: &Path) -> String {
+    if !cfg!(windows) {
+        return text.to_owned();
+    }
+    let directory = |separator: &str| {
+        let home = home.to_str().unwrap().replace('/', separator);
+        format!("{home}{separator}.claude")
+    };
+    let (once, twice) = (directory(r"\\"), directory(r"\\\\"));
+    text.replace(r#"\"{home}/.claude\""#, &format!(r#"\"{twice}\""#))
+        .replace(r#""{home}/.claude""#, &format!(r#""{once}""#))
+        .replace(r##""{home}/.claude#"##, &format!(r##""{once}#"##))
+}
+
 /// Fills in what scripts/record_parity.rb left for each run.
 fn at_run_time(text: &str, root: &Path, home: &Path) -> String {
     let exact_now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     let now = exact_now.as_secs() as i64;
+    let text = with_native_directories(text, home);
     let text = text
         .replace("{root}", root.to_str().unwrap())
         .replace("{home}", home.to_str().unwrap());
-    let text = fill(&text, "{sha16:", "}", |text| sha256_hex(text, 8));
+    // Names of Claude Code's directories are made of the system's own paths
+    let native = |text: &str| match text.strip_prefix(home.to_str().unwrap()) {
+        Some(_) if cfg!(windows) => text.replace('/', "\\"),
+        _ => text.to_owned(),
+    };
+    let text = fill(&text, "{sha16:", "}", |text| sha256_hex(&native(text), 8));
     let text = fill(&text, "{sha8:", "}", |text| sha256_hex(text, 4));
     let time = |offset: &str| now + offset.parse::<i64>().unwrap();
     let text = fill(&text, "\"{now", "}\"", |offset| time(offset).to_string());
@@ -268,6 +344,9 @@ fn isolated(command: &mut Command) -> &mut Command {
 /// A program that stands in for `security`, so that no test reads the user's
 /// keychain, or for one that would use the network. It logs its arguments.
 fn write_stub(directory: &Path, program: &str, script: &str) {
+    if cfg!(windows) {
+        return;
+    }
     let path = directory.join(program);
     let log = format!(r#"echo "$*" >> "$HOME/{program}.log""#);
     fs::write(&path, format!("#!/bin/sh\n{log}\n{script}\n")).unwrap();
@@ -281,7 +360,9 @@ fn username() -> String {
 }
 
 fn security_calls(home: &Path) -> Vec<String> {
-    let log = fs::read_to_string(home.join("security.log")).unwrap_or_default();
+    let Ok(log) = fs::read_to_string(home.join("security.log")) else {
+        return Vec::new();
+    };
     let account = format!(" -a {} ", username());
     log.lines()
         .map(|line| without_service_hash(&line.replace(&account, " -a {user} ")))
@@ -322,6 +403,11 @@ fn locks(home: &Path) -> Vec<[String; 2]> {
         })
         .map(|path| {
             let content = fs::read_to_string(&path).unwrap();
+            // Escaped twice on Windows, as JSON within JSON
+            let content = match cfg!(windows) {
+                true => content.replace(r"\\\\", "/"),
+                false => content,
+            };
             let content = content.replace(home.to_str().unwrap(), "{home}");
             let content = match content.split_once("\"blockedUntil\":") {
                 Some((before, after)) => {
@@ -476,13 +562,14 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         let log = format!(r#"echo "{program} $* [$GIT_CONFIG_COUNT]" >> "$HOME/tools.log""#);
         write_stub(&stubs, program, &format!("{log}\n{script}"));
     }
-    let mut path = format!("{}:{}", stubs.display(), std::env::var("PATH").unwrap());
     if case.jj != "installed" {
         write_stub(&stubs, "jj", "exit 1");
     }
-    if case.jj == true {
-        path = format!("{}:{path}", root.join("bin").display());
-    }
+    let search_path = std::env::var_os("PATH").unwrap();
+    let directories = (case.jj == true).then(|| root.join("bin")).into_iter();
+    let directories = directories.chain([stubs]);
+    let directories = directories.chain(std::env::split_paths(&search_path));
+    let path = std::env::join_paths(directories).unwrap();
 
     let mut child = isolated(&mut Command::new(env!("CARGO_BIN_EXE_ccstatusline-rust")))
         .arg("--config")
@@ -510,6 +597,8 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
                 .map(|(name, value)| (name, at_run_time(value, root, home))),
         )
         .env("HOME", home)
+        // On Windows
+        .env("USERPROFILE", home)
         .env("PATH", path)
         .env("JJ_CONFIG", root.join("jj.toml"))
         .stdin(Stdio::piped())

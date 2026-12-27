@@ -340,12 +340,12 @@ mod tests {
     fn keeps_what_a_search_found() {
         let system = system();
         let config_dir = system.home_dir().unwrap().join(".claude");
-        let config_dir = config_dir.to_str().unwrap();
+        let config_dir = serde_json::json!(config_dir);
         let read = || fs::read_to_string(cache_path(&system)).unwrap();
 
         assert_eq!(start_of(&system), None);
         let expected =
-            format!(r#"{{"emptyUntil":"2026-10-28T14:21:00.000Z","configDir":"{config_dir}"}}"#);
+            format!(r#"{{"emptyUntil":"2026-10-28T14:21:00.000Z","configDir":{config_dir}}}"#);
         assert_eq!(read(), expected);
 
         // Which stands for a minute, and a block until it ends
@@ -355,7 +355,7 @@ mod tests {
         system.set_now(NOW_MS + EMPTY_MS);
         assert_eq!(start_of(&system), hour(13));
         let expected =
-            format!(r#"{{"startTime":"2026-10-28T13:00:00.000Z","configDir":"{config_dir}"}}"#);
+            format!(r#"{{"startTime":"2026-10-28T13:00:00.000Z","configDir":{config_dir}}}"#);
         assert_eq!(read(), expected);
 
         write(&system, SESSION, &[], 0.0);
@@ -385,8 +385,8 @@ mod tests {
             for (config_dir, is_same) in [(".claude", true), ("other", false)] {
                 let system = system();
                 write(&system, SESSION, &[used(0.5)], 0.0);
-                let config_dir = system.home_dir().unwrap().join(config_dir);
-                let content = format!(r#"{{{fields},"configDir":"{}"}}"#, config_dir.display());
+                let config_dir = serde_json::json!(system.home_dir().unwrap().join(config_dir));
+                let content = format!(r#"{{{fields},"configDir":{config_dir}}}"#);
                 fs::create_dir(system.cache_dir().unwrap()).unwrap();
                 fs::write(cache_path(&system), content).unwrap();
                 let is_searched = start_of(&system) == hour(13);

@@ -1,6 +1,6 @@
 use super::{Widget, is_hidden, render_in_work_tree};
 use crate::context::Context;
-use crate::git_review::{self, Checks, Review};
+use crate::git_review::{Checks, Review};
 use crate::js;
 use crate::settings::WidgetItem;
 
@@ -14,7 +14,7 @@ impl Widget for GitCiStatus {
 
     fn render(&self, item: &WidgetItem, context: &Context) -> Option<String> {
         render_in_work_tree(item, context, || {
-            match git_review::find(context).and_then(|review| review.checks) {
+            match context.review().and_then(|review| review.checks.as_ref()) {
                 Some(checks) => Some(text(item, checks)),
                 None => (!is_hidden(item, "no-data")).then(|| "-".to_owned()),
             }
@@ -22,15 +22,15 @@ impl Widget for GitCiStatus {
     }
 
     fn preview(&self, item: &WidgetItem, _context: &Context) -> Option<String> {
-        Some(text(item, Review::sample().checks?))
+        Some(text(item, Review::sample().checks.as_ref()?))
     }
 }
 
-fn text(item: &WidgetItem, checks: Checks) -> String {
+fn text(item: &WidgetItem, checks: &Checks) -> String {
     if item.raw_value {
-        checks.state
+        checks.state.clone()
     } else {
-        describe(&checks)
+        describe(checks)
     }
 }
 

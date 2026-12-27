@@ -1,7 +1,5 @@
 //! How much of the machine's memory is used.
 
-use std::fs;
-
 use crate::system::{Invocation, System};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -15,8 +13,18 @@ pub fn read(system: &dyn System) -> Option<Memory> {
     if system.is_macos() {
         read_macos(system)
     } else {
-        parse_meminfo(&fs::read_to_string("/proc/meminfo").ok()?)
+        read_others()
     }
+}
+
+#[cfg(windows)]
+fn read_others() -> Option<Memory> {
+    crate::windows::memory()
+}
+
+#[cfg(not(windows))]
+fn read_others() -> Option<Memory> {
+    parse_meminfo(&std::fs::read_to_string("/proc/meminfo").ok()?)
 }
 
 fn read_macos(system: &dyn System) -> Option<Memory> {
@@ -54,6 +62,7 @@ fn parse_vm_stat(output: &str) -> Option<f64> {
 }
 
 /// What Node takes from Linux's /proc/meminfo.
+#[cfg(any(not(windows), test))]
 fn parse_meminfo(text: &str) -> Option<Memory> {
     let bytes = |name: &str| {
         let size = text.lines().find_map(|line| line.strip_prefix(name))?;

@@ -7,8 +7,8 @@ members = ["cargo:."]
 cargo-dist-version = "0.34.0"
 ci = "github"
 hosting = "github"
-targets = ["aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"]
-installers = ["shell", "homebrew"]
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
+installers = ["shell", "powershell", "homebrew"]
 tap = "dominion525/homebrew-tap"
 publish-jobs = ["homebrew", "./publish-crate"]
 github-custom-job-permissions = { "publish-crate" = { contents = "read", id-token = "write" } }
