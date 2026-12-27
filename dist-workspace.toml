@@ -12,6 +12,7 @@ installers = ["shell", "powershell", "homebrew"]
 tap = "dominion525/homebrew-tap"
 # Signs the binaries for macOS, and has Apple notarize them before anything is published
 macos-sign = true
+pr-run-mode = "upload"
 global-artifacts-jobs = ["./notarize"]
 publish-jobs = ["homebrew", "./publish-crate"]
 github-custom-job-permissions = { "notarize" = { contents = "read" }, "publish-crate" = { contents = "read", id-token = "write" } }
