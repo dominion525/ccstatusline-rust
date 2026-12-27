@@ -3,3 +3,6 @@
   run: |
     cargo install --locked cargo-about@0.9.3 --features cli
     cargo about generate --locked --fail -o THIRD-PARTY-LICENSES.txt about.hbs
+- name: Sign with the hardened runtime, which notarization needs
+  if: runner.os == 'macOS'
+  run: echo "CODESIGN_OPTIONS=runtime" >> "$GITHUB_ENV"
