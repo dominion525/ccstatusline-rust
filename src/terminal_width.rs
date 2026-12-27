@@ -28,7 +28,8 @@ pub fn detect(system: &dyn System, process_id: u32) -> Option<usize> {
     ["CCSTATUSLINE_WIDTH", "COLUMNS"]
         .iter()
         .find_map(|name| parse_columns(&system.env(name)?))
-        .or_else(|| probe(system, process_id, Path::new(PROC)))
+        // Windows has none of what this asks
+        .or_else(|| (!cfg!(windows)).then(|| probe(system, process_id, Path::new(PROC)))?)
 }
 
 fn parse_columns(text: &str) -> Option<usize> {
