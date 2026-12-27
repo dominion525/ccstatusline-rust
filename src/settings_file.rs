@@ -98,7 +98,10 @@ pub enum Problem {
 
 /// The file that ccstatusline uses unless it is told another.
 pub fn default_path(home: &Path) -> PathBuf {
-    home.join(".config/ccstatusline/settings.json")
+    // One name at a time, so that Windows shows no `/` among its `\`
+    [".config", "ccstatusline", "settings.json"]
+        .iter()
+        .fold(home.to_owned(), |path, name| path.join(name))
 }
 
 /// `--config <path>`, or the settings file ccstatusline uses by default.
@@ -573,6 +576,16 @@ mod tests {
         let mut names: Vec<_> = names.collect();
         names.sort();
         names
+    }
+
+    #[test]
+    fn separates_names_as_the_system_does() {
+        let path = default_path(Path::new("home"));
+        let expected = ["home", ".config", "ccstatusline", "settings.json"];
+        assert_eq!(
+            path.to_str().unwrap(),
+            expected.join(std::path::MAIN_SEPARATOR_STR)
+        );
     }
 
     #[test]

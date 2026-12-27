@@ -77,11 +77,13 @@ impl PathPrompt {
     }
 }
 
-/// A `~` is the home directory.
+/// A `~` is the home directory. Windows separates names with `\` too.
 fn absolute(path: &str, home: &Path) -> PathBuf {
     let in_home = match path {
         "~" => Some(""),
-        path => path.strip_prefix("~/"),
+        path => path
+            .strip_prefix('~')
+            .and_then(|path| path.strip_prefix(std::path::is_separator)),
     };
     match in_home {
         Some(path) => node::resolve(home, path),
@@ -98,6 +100,9 @@ mod tests {
         let path = |path| absolute(path, Path::new("/home/me"));
         assert_eq!(path("~"), Path::new("/home/me"));
         assert_eq!(path("~/a/../b.json"), Path::new("/home/me/b.json"));
+        if cfg!(windows) {
+            assert_eq!(path(r"~\a\b.json"), Path::new("/home/me/a/b.json"));
+        }
         let current = std::env::current_dir().unwrap();
         let root = current.ancestors().last().unwrap();
         assert_eq!(path("/x/b.json"), root.join("x/b.json"));
