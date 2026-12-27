@@ -105,6 +105,8 @@ fn matches_the_original() {
         "/tests/fixtures/repositories.sh"
     );
     let built = isolated(Command::new("sh").arg(script).arg(&root))
+        // Git Bash would change URLs that look like paths
+        .env("MSYS_NO_PATHCONV", "1")
         .status()
         .unwrap();
     assert!(built.success());
@@ -113,8 +115,10 @@ fn matches_the_original() {
 
     let count = recording.cases.len();
     let has_jj = Command::new("jj").arg("--version").output().is_ok();
-    let is_skipped =
-        |case: &Case| (case.jj == "installed" && !has_jj) || (cfg!(windows) && needs_shell(case));
+    let is_skipped = |case: &Case| {
+        (case.jj == "installed" && !has_jj)
+            || (cfg!(windows) && (needs_shell(case) || needs_unix_files(case)))
+    };
     let skipped = recording
         .cases
         .iter()
@@ -157,7 +161,7 @@ fn matches_the_original() {
 
     println!("{} cases compared", count - skipped);
     if skipped > 0 {
-        println!("{skipped} cases skipped, as they need jj or a shell");
+        println!("{skipped} cases skipped, as they need jj, a shell or files of Unix");
     }
     assert!(
         mismatches.is_empty(),
@@ -188,10 +192,30 @@ fn needs_shell(case: &Case) -> bool {
     runs_commands || case.jj != false || case.security.is_some() || !case.tools.is_empty()
 }
 
+/// Windows has no such file names, copies the link in `changes`, and tells a missing
+/// file from one below a file differently.
+fn needs_unix_files(case: &Case) -> bool {
+    [
+        "claude-status asked for by a file",
+        "features in {\"cwd\":\"{home}/project/.claude/settings.json\"}",
+        "git diff beside git status in changes",
+        "git diff in changes",
+        "git diff in changes/sub",
+        "git-conflicts in conflict-names",
+        "git-root-dir in root back\\slash",
+    ]
+    .contains(&case.name.as_str())
+}
+
 /// What differs, if anything does.
 fn compare(case: &Case, root: &Path, real_root: &Path, home: &Path) -> Option<String> {
+    let mut stdout = case.stdout.clone();
+    if cfg!(windows) {
+        // Before the drive
+        stdout = stdout.replace("://file{root}", "://file/{root}");
+    }
     let mut original: Outcome = (
-        case.stdout.replace("{root}", real_root.to_str().unwrap()),
+        stdout.replace("{root}", real_root.to_str().unwrap()),
         case.success,
         case.security_calls.clone(),
         case.locks.clone(),

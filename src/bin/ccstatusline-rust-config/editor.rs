@@ -817,7 +817,8 @@ mod tests {
         let system = FakeSystem::new("no-installation");
         system.set_status_command("x");
         fs::write(system.home.join(".claude/settings.json"), "{").unwrap();
-        system.will_return([Err(RunError::Failed)]);
+        // Windows has two names to try
+        system.will_return([Err(RunError::Failed), Err(RunError::Failed)]);
         let mut editor = system.editor();
         editor.program = Some(PROGRAM.into());
         editor.choose(Choice::Installation);
