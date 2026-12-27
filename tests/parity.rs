@@ -1,13 +1,12 @@
 //! Compares this port with what the original printed for the same settings and
 //! input, recorded by scripts/record_parity.rb.
-//! It was recorded on macOS, and the programs that stand in for others are shell
-//! scripts.
-#![cfg(unix)]
+//! It was recorded on macOS. The programs that stand in for others are shell
+//! scripts, so Windows skips the cases that need them.
 
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -97,8 +96,10 @@ fn matches_the_original() {
 
     let directory =
         std::env::temp_dir().join(format!("ccstatusline-rust-parity-{}", std::process::id()));
+    fs::create_dir_all(&directory).unwrap();
+    let directory = plain(directory);
     let root = directory.join("root");
-    fs::create_dir_all(&root).unwrap();
+    fs::create_dir(&root).unwrap();
     let script = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/tests/fixtures/repositories.sh"
@@ -108,11 +109,12 @@ fn matches_the_original() {
         .unwrap();
     assert!(built.success());
     // git prints paths with their links resolved
-    let real_root = root.canonicalize().unwrap();
+    let real_root = plain(root.canonicalize().unwrap());
 
     let count = recording.cases.len();
     let has_jj = Command::new("jj").arg("--version").output().is_ok();
-    let is_skipped = |case: &Case| case.jj == "installed" && !has_jj;
+    let is_skipped =
+        |case: &Case| (case.jj == "installed" && !has_jj) || (cfg!(windows) && needs_shell(case));
     let skipped = recording
         .cases
         .iter()
@@ -147,11 +149,15 @@ fn matches_the_original() {
         }
     });
     let mismatches: Vec<_> = mismatches.into_inner().unwrap().into_values().collect();
-    fs::remove_dir_all(&directory).unwrap();
+    let removed = fs::remove_dir_all(&directory);
+    // Windows keeps what a program started by a render still has open
+    if !cfg!(windows) {
+        removed.unwrap();
+    }
 
     println!("{} cases compared", count - skipped);
     if skipped > 0 {
-        println!("{skipped} cases skipped, as they need jj");
+        println!("{skipped} cases skipped, as they need jj or a shell");
     }
     assert!(
         mismatches.is_empty(),
@@ -159,6 +165,22 @@ fn matches_the_original() {
         mismatches.len(),
         mismatches.join("\n")
     );
+}
+
+/// Windows takes slashes too, which need no escapes in JSON. Its short names, as of
+/// the temporary directory, are written out.
+fn plain(path: PathBuf) -> PathBuf {
+    if !cfg!(windows) {
+        return path;
+    }
+    let path = path.canonicalize().unwrap();
+    let path = path.to_str().unwrap().trim_start_matches(r"\\?\");
+    path.replace('\\', "/").into()
+}
+
+fn needs_shell(case: &Case) -> bool {
+    let runs_commands = case.settings.to_string().contains("custom-command");
+    runs_commands || case.jj != false || case.security.is_some() || !case.tools.is_empty()
 }
 
 /// What differs, if anything does.
@@ -271,6 +293,9 @@ fn isolated(command: &mut Command) -> &mut Command {
 /// A program that stands in for `security`, so that no test reads the user's
 /// keychain, or for one that would use the network. It logs its arguments.
 fn write_stub(directory: &Path, program: &str, script: &str) {
+    if cfg!(windows) {
+        return;
+    }
     let path = directory.join(program);
     let log = format!(r#"echo "$*" >> "$HOME/{program}.log""#);
     fs::write(&path, format!("#!/bin/sh\n{log}\n{script}\n")).unwrap();
@@ -284,7 +309,9 @@ fn username() -> String {
 }
 
 fn security_calls(home: &Path) -> Vec<String> {
-    let log = fs::read_to_string(home.join("security.log")).unwrap_or_default();
+    let Ok(log) = fs::read_to_string(home.join("security.log")) else {
+        return Vec::new();
+    };
     let account = format!(" -a {} ", username());
     log.lines()
         .map(|line| without_service_hash(&line.replace(&account, " -a {user} ")))
@@ -479,13 +506,14 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
         let log = format!(r#"echo "{program} $* [$GIT_CONFIG_COUNT]" >> "$HOME/tools.log""#);
         write_stub(&stubs, program, &format!("{log}\n{script}"));
     }
-    let mut path = format!("{}:{}", stubs.display(), std::env::var("PATH").unwrap());
     if case.jj != "installed" {
         write_stub(&stubs, "jj", "exit 1");
     }
-    if case.jj == true {
-        path = format!("{}:{path}", root.join("bin").display());
-    }
+    let search_path = std::env::var_os("PATH").unwrap();
+    let directories = (case.jj == true).then(|| root.join("bin")).into_iter();
+    let directories = directories.chain([stubs]);
+    let directories = directories.chain(std::env::split_paths(&search_path));
+    let path = std::env::join_paths(directories).unwrap();
 
     let mut child = isolated(&mut Command::new(env!("CARGO_BIN_EXE_ccstatusline-rust")))
         .arg("--config")
@@ -513,6 +541,8 @@ fn run(case: &Case, root: &Path, home: &Path) -> Outcome {
                 .map(|(name, value)| (name, at_run_time(value, root, home))),
         )
         .env("HOME", home)
+        // On Windows
+        .env("USERPROFILE", home)
         .env("PATH", path)
         .env("JJ_CONFIG", root.join("jj.toml"))
         .stdin(Stdio::piped())

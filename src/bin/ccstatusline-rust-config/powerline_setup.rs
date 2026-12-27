@@ -387,9 +387,11 @@ mod tests {
         let view = |screen: &PowerlineSetup| screen.view(&json!({})).to_string();
         assert!(view(&screen).contains("    Font Status: ✗ Not Installed - Press (i)"));
         press(&mut screen, &mut settings, &[Char('i')]);
-        assert!(
-            view(&screen).contains("• Copy all of them to ~/.local/share/fonts\n• Run fc-cache")
-        );
+        let steps = match cfg!(windows) {
+            true => "~/AppData/Local/Microsoft/Windows/Fonts\n• Clean up",
+            false => "~/.local/share/fonts\n• Run fc-cache",
+        };
+        assert!(view(&screen).contains(&format!("• Copy all of them to {steps}")));
         press(&mut screen, &mut settings, &[Esc]);
         assert!(matches!(screen.mode, Mode::Choosing));
         press(&mut screen, &mut settings, &[Char('I'), Enter, Esc]);

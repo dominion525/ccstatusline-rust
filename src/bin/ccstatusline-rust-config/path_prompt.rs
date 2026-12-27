@@ -98,8 +98,9 @@ mod tests {
         let path = |path| absolute(path, Path::new("/home/me"));
         assert_eq!(path("~"), Path::new("/home/me"));
         assert_eq!(path("~/a/../b.json"), Path::new("/home/me/b.json"));
-        assert_eq!(path("/x/b.json"), Path::new("/x/b.json"));
         let current = std::env::current_dir().unwrap();
+        let root = current.ancestors().last().unwrap();
+        assert_eq!(path("/x/b.json"), root.join("x/b.json"));
         assert_eq!(path("~b/c.json"), current.join("~b/c.json"));
     }
 
