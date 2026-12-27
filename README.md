@@ -35,17 +35,23 @@ Already using ccstatusline? Your settings work as they are.
 
 ## 🚀 Quick Start
 
-On macOS or Linux, install it with one of these:
+Install it with one of these:
 
 ```sh
-# Homebrew
+# Homebrew (macOS and Linux)
 brew install dominion525/tap/ccstatusline-rust
 
-# Shell script
+# Shell script (macOS and Linux)
 curl -LsSf https://github.com/dominion525/ccstatusline-rust/releases/latest/download/ccstatusline-rust-installer.sh | sh
 
 # Cargo, with Rust 1.93 or later
 cargo install --locked ccstatusline-rust
+```
+
+On Windows, run this in PowerShell, or use Cargo:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/dominion525/ccstatusline-rust/releases/latest/download/ccstatusline-rust-installer.ps1 | iex"
 ```
 
 Then open the configuration screen:
@@ -96,8 +102,6 @@ ccstatusline-rust follows ccstatusline 2.2.34. A few things are different on pur
 - If Git fails, you see `(git error)` rather than a clean working tree
 - Reset times support the 20 locales in the menu
 - npm features, such as update checks, are left out
-
-Windows is untested.
 
 ## 🙏 Acknowledgments
 

@@ -35,17 +35,23 @@ Cost: $1.50 | v2.1.97
 
 ## 🚀 使い始める
 
-macOS と Linux で使えます。次のどれか 1 つでインストールします。
+次のどれか 1 つでインストールします。
 
 ```sh
-# Homebrew
+# Homebrew（macOS と Linux）
 brew install dominion525/tap/ccstatusline-rust
 
-# シェルスクリプト
+# シェルスクリプト（macOS と Linux）
 curl -LsSf https://github.com/dominion525/ccstatusline-rust/releases/latest/download/ccstatusline-rust-installer.sh | sh
 
 # Cargo（Rust 1.93 以降）
 cargo install --locked ccstatusline-rust
+```
+
+Windows では、PowerShell で次を実行します。Cargo も使えます。
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/dominion525/ccstatusline-rust/releases/latest/download/ccstatusline-rust-installer.ps1 | iex"
 ```
 
 設定画面を開きます。
@@ -96,8 +102,6 @@ ccstatusline 2.2.34 に合わせています。次の点は、あえて変えて
 - Git が失敗したときは、「変更なし」ではなく `(git error)` と表示します
 - リセット時刻のロケールは、メニューにある 20 種に対応しています
 - 更新の確認など、npm 向けの機能はありません
-
-Windows での動作は確認していません。
 
 ## 🙏 謝辞
 
