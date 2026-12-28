@@ -1,0 +1,46 @@
+name: Update the Homebrew formula
+
+# release.yml calls it, as dist-workspace.toml says. The formula belongs to the tap,
+# dominion525/homebrew-tap; only what changes with a release is written here.
+on:
+  workflow_call:
+    inputs:
+      plan:
+        required: true
+        type: string
+
+jobs:
+  homebrew:
+    name: Homebrew
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: artifacts-build-local-*
+          path: artifacts
+          merge-multiple: true
+      # The token can write to the tap alone
+      - uses: actions/checkout@v6
+        with:
+          repository: dominion525/homebrew-tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: tap
+      - name: Update the formula
+        env:
+          PLAN: ${{ inputs.plan }}
+        run: |
+          version="$(jq -r '.releases[] | select(.app_name == "ccstatusline-rust") | .app_version' <<< "$PLAN")"
+          ruby scripts/update_formula.rb "$version" artifacts tap/Formula/ccstatusline-rust.rb
+          if git -C tap diff --quiet; then
+            echo "The formula is at $version already"
+            exit 0
+          fi
+          git -C tap -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -am "ccstatusline-rust $version"
+          git -C tap push
