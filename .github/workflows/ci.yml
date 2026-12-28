@@ -70,10 +70,6 @@ jobs:
     name: Coverage
     needs: [fmt, clippy, audit, msrv]
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      # Tells Codecov where the upload comes from, in place of a secret
-      id-token: write
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
@@ -82,7 +78,26 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@cargo-llvm-cov
       - run: cargo llvm-cov --locked --codecov --output-path codecov.json
-      - uses: codecov/codecov-action@v7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: codecov.json
+
+  # Apart from the job that runs the tests, as it can prove to be this repository
+  coverage-upload:
+    name: Coverage upload
+    needs: coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # In place of a secret of Codecov
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: coverage
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           files: codecov.json
