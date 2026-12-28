@@ -63,6 +63,12 @@ use settings_file::{Loaded, Update};
 use status::StatusJson;
 use system::RealSystem;
 
+/// The version of this port, and the release of ccstatusline that it follows.
+pub const VERSION: &str = concat!(
+    env!("CARGO_PKG_VERSION"),
+    " (compatible with ccstatusline 2.2.34)"
+);
+
 #[derive(Debug, PartialEq, Eq)]
 pub enum Error {
     NoInput,

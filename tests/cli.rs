@@ -72,6 +72,54 @@ fn shows_the_status_line_though_it_cannot_save() {
 }
 
 #[test]
+fn shows_help_without_touching_the_settings() {
+    let missing = Path::new("/nonexistent");
+    for program in [
+        env!("CARGO_BIN_EXE_ccstatusline-rust"),
+        env!("CARGO_BIN_EXE_ccstatusline-rust-config"),
+    ] {
+        for args in [&["--help"][..], &["-h"], &["--config", "x", "--help"]] {
+            let output = Command::new(program)
+                .args(args)
+                .env("HOME", missing)
+                .env("USERPROFILE", missing)
+                .stdin(Stdio::null())
+                .output()
+                .unwrap();
+            assert!(output.status.success(), "{program} {args:?}");
+            assert!(output.stderr.is_empty(), "{program} {args:?}");
+            let help = String::from_utf8(output.stdout).unwrap();
+            assert!(help.contains("Usage: ccstatusline-rust"), "{help}");
+        }
+    }
+}
+
+#[test]
+fn shows_its_own_version_and_the_one_it_follows() {
+    for (name, program) in [
+        ("ccstatusline-rust", env!("CARGO_BIN_EXE_ccstatusline-rust")),
+        (
+            "ccstatusline-rust-config",
+            env!("CARGO_BIN_EXE_ccstatusline-rust-config"),
+        ),
+    ] {
+        for option in ["--version", "-V"] {
+            let output = Command::new(program)
+                .arg(option)
+                .stdin(Stdio::null())
+                .output()
+                .unwrap();
+            assert!(output.status.success(), "{name} {option}");
+            let expected = format!(
+                "{name} {} (compatible with ccstatusline 2.2.34)\n",
+                env!("CARGO_PKG_VERSION")
+            );
+            assert_eq!(String::from_utf8(output.stdout).unwrap(), expected);
+        }
+    }
+}
+
+#[test]
 fn reports_errors_on_stderr_only() {
     let missing = Path::new("/nonexistent");
     for (args, message) in [

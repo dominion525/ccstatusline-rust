@@ -6,19 +6,24 @@
 
 *[ccstatusline](https://github.com/sirmalloc/ccstatusline) の Rust 移植版*
 
+[![CI](https://github.com/dominion525/ccstatusline-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dominion525/ccstatusline-rust/actions/workflows/ci.yml?query=branch%3Amain)
+[![crates.io](https://img.shields.io/crates/v/ccstatusline-rust.svg)](https://crates.io/crates/ccstatusline-rust)
+[![codecov](https://codecov.io/gh/dominion525/ccstatusline-rust/branch/main/graph/badge.svg)](https://codecov.io/gh/dominion525/ccstatusline-rust)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | 日本語
 
 </div>
 
-```
-Model: Opus | Ctx Used: 20.0%
-Cost: $1.50 | v2.1.97
-```
+<p align="center">
+  <img src="docs/images/status.png" width="880" alt="Claude Code の入力欄の下に、モデル、Git のブランチ、料金、コンテキスト、使用量の上限が並んだステータスライン">
+</p>
+
+ccstatusline-rust は、[ccstatusline](https://github.com/sirmalloc/ccstatusline) を Rust に移植したものです。ccstatusline は、Claude Code のステータスラインを自由に組み立てられる TypeScript 製のツールです。
 
 モデル名、Git のブランチ、トークン数、料金、使用量の上限などを、Claude Code の入力欄の下に表示できます。
-ステータスラインのコマンドは何度も起動されるので、軽さが大事です。本家が 1 回に約 90 ms かかるところを、ccstatusline-rust は約 4 ms で表示します。
+
+ステータスラインのコマンドは何度も起動されるので、軽さが大事です。ccstatusline が 1 回に約 90 ms かかるところを、ccstatusline-rust は約 4 ms で表示します。
 
 すでに ccstatusline を使っているなら、設定はそのまま使えます。
 
@@ -32,6 +37,10 @@ Cost: $1.50 | v2.1.97
 - **📐 複数行** - 何行でも表示できます
 - **📦 書き出しと取り込み** - 別のマシンに移したり、人と共有したりできます
 - **🔄 設定ファイルは共通** - ccstatusline といつでも行き来できます
+
+<p align="center">
+  <img src="docs/images/powerline.png" width="763" alt="同じステータスラインを、Tokyo Night、Catppuccin、Nord Aurora の 3 つの Powerline テーマで表示したところ">
+</p>
 
 ## 🚀 使い始める
 
@@ -62,6 +71,10 @@ ccstatusline-rust-config
 
 ウィジェットと色を選び、`Ctrl+S` で保存して、**📦 Install to Claude Code** を選べば完了です。
 
+<p align="center">
+  <img src="docs/images/config.png" width="720" alt="設定画面。メインメニューの上にプレビューが出る">
+</p>
+
 使うのをやめるときは、同じ画面で **🔌 Uninstall from Claude Code** を選びます。
 
 <details>
@@ -91,9 +104,52 @@ Claude Code の設定が `~/.claude` 以外にあるときは、環境変数 `CL
 
 </details>
 
+<details>
+<summary><b>更新する</b></summary>
+
+```sh
+# Homebrew
+brew upgrade ccstatusline-rust
+
+# Cargo
+cargo install --locked ccstatusline-rust
+```
+
+シェルスクリプトか PowerShell で入れたときは、インストールのコマンドをもう一度実行します。
+
+</details>
+
+<details>
+<summary><b>アンインストールする</b></summary>
+
+先に、設定画面で **🔌 Uninstall from Claude Code** を選びます。そのあと、プログラムを消します。
+
+```sh
+# Homebrew
+brew uninstall ccstatusline-rust
+
+# Cargo
+cargo uninstall ccstatusline-rust
+
+# シェルスクリプト
+rm ~/.cargo/bin/ccstatusline-rust ~/.cargo/bin/ccstatusline-rust-config
+rm -r ~/.config/ccstatusline-rust
+```
+
+PowerShell で入れたときは、次を実行します。
+
+```powershell
+Remove-Item "$HOME\.cargo\bin\ccstatusline-rust.exe", "$HOME\.cargo\bin\ccstatusline-rust-config.exe"
+Remove-Item -Recurse "$env:LOCALAPPDATA\ccstatusline-rust"
+```
+
+設定は `~/.config/ccstatusline` に、キャッシュは `~/.cache/ccstatusline` に残ります。どちらも ccstatusline と共通なので、両方とも使わないときだけ消してください。
+
+</details>
+
 ## 📖 ドキュメント
 
-ウィジェットと設定の使い方は ccstatusline と同じです。詳しくは本家の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
+ウィジェットと設定の使い方は ccstatusline と同じです。詳しくは ccstatusline の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
 
 ## 🤝 互換性
 
@@ -105,7 +161,11 @@ ccstatusline 2.2.34 に合わせています。次の点は、あえて変えて
 
 ## 🙏 謝辞
 
-設計とウィジェットは、Matthew Breedlove とコントリビューターによる [ccstatusline](https://github.com/sirmalloc/ccstatusline) のものです。気に入ったら、本家にもぜひ ⭐ を付けてください。
+ccstatusline-rust は、[ccstatusline](https://github.com/sirmalloc/ccstatusline) があって初めて作れたものです。ウィジェットも、Powerline のテーマも、設定画面も、ccstatusline で設計されたものに沿っています。
+
+ccstatusline を作った Matthew Breedlove さんと、開発に参加しているすべての人に感謝します。細部まで丁寧に作り、いまも前に進め続けていることを、心から尊敬しています。
+
+気に入ったら、[ccstatusline](https://github.com/sirmalloc/ccstatusline) にもぜひ ⭐ を付けてください。
 
 このプロジェクトは独立した移植版で、ccstatusline の公式版ではありません。
 

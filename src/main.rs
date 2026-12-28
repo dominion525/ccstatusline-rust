@@ -1,6 +1,7 @@
 use std::io::{IsTerminal, Read, Write};
 use std::process::ExitCode;
 
+use ccstatusline_rust::VERSION;
 use ccstatusline_rust::git_review;
 use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
@@ -8,8 +9,18 @@ use ccstatusline_rust::system::RealSystem;
 #[cfg(windows)]
 use ccstatusline_rust::windows;
 
-/// The release of ccstatusline that this one is equivalent to.
-const VERSION: &str = "2.2.34";
+const HELP: &str = "\
+Customizable status line for Claude Code
+
+Claude Code runs this command and passes it the session as JSON.
+To set up your status line, run ccstatusline-rust-config.
+
+Usage: ccstatusline-rust [OPTIONS]
+
+Options:
+      --config <PATH>  Use another settings file
+  -h, --help           Show this help
+  -V, --version        Show the version";
 
 fn main() -> ExitCode {
     match run() {
@@ -32,9 +43,15 @@ fn run() -> Result<(), String> {
     }
 
     let has_option = |option| std::env::args_os().skip(1).any(|arg| arg == option);
-    if has_option("--version") {
-        return writeln!(std::io::stdout(), "{VERSION}")
-            .map_err(|error| format!("Failed to write output: {error}"));
+    let print = |text: &str| {
+        writeln!(std::io::stdout(), "{text}")
+            .map_err(|error| format!("Failed to write output: {error}"))
+    };
+    if has_option("--help") || has_option("-h") {
+        return print(HELP);
+    }
+    if has_option("--version") || has_option("-V") {
+        return print(&format!("ccstatusline-rust {VERSION}"));
     }
 
     let settings_path = settings_file::path_from_args()?;
@@ -45,7 +62,7 @@ fn run() -> Result<(), String> {
         if is_hook {
             return Ok(());
         }
-        return Err("The configuration TUI is not supported".into());
+        return Err(HELP.into());
     }
     #[cfg(windows)]
     windows::use_utf8();

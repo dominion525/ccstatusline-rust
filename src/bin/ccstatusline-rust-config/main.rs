@@ -34,16 +34,27 @@ mod text_input;
 mod theme_list;
 mod widget_options;
 
-use std::io::IsTerminal;
+use std::io::{IsTerminal, Write};
 use std::process::ExitCode;
 use std::sync::Mutex;
 
+use ccstatusline_rust::VERSION;
 use ccstatusline_rust::settings_file;
 use ccstatusline_rust::system::RealSystem;
 use iocraft::prelude::*;
 
 use app::App;
 use editor::Editor;
+
+const HELP: &str = "\
+Configuration screen for ccstatusline-rust
+
+Usage: ccstatusline-rust-config [OPTIONS]
+
+Options:
+      --config <PATH>  Edit another settings file
+  -h, --help           Show this help
+  -V, --version        Show the version";
 
 fn main() -> ExitCode {
     match run() {
@@ -56,6 +67,17 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
+    let has_option = |option| std::env::args_os().skip(1).any(|arg| arg == option);
+    let print = |text: &str| {
+        writeln!(std::io::stdout(), "{text}")
+            .map_err(|error| format!("Failed to write output: {error}"))
+    };
+    if has_option("--help") || has_option("-h") {
+        return print(HELP);
+    }
+    if has_option("--version") || has_option("-V") {
+        return print(&format!("ccstatusline-rust-config {VERSION}"));
+    }
     let path = settings_file::path_from_args()?;
     if !std::io::stdin().is_terminal() || !std::io::stdout().is_terminal() {
         return Err("The configuration screen needs a terminal".into());

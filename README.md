@@ -6,19 +6,24 @@
 
 *A Rust port of [ccstatusline](https://github.com/sirmalloc/ccstatusline)*
 
+[![CI](https://github.com/dominion525/ccstatusline-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dominion525/ccstatusline-rust/actions/workflows/ci.yml?query=branch%3Amain)
+[![crates.io](https://img.shields.io/crates/v/ccstatusline-rust.svg)](https://crates.io/crates/ccstatusline-rust)
+[![codecov](https://codecov.io/gh/dominion525/ccstatusline-rust/branch/main/graph/badge.svg)](https://codecov.io/gh/dominion525/ccstatusline-rust)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 English | [日本語](README.ja.md)
 
 </div>
 
-```
-Model: Opus | Ctx Used: 20.0%
-Cost: $1.50 | v2.1.97
-```
+<p align="center">
+  <img src="docs/images/status.png" width="880" alt="The status line below the Claude Code prompt, showing the model, Git branch, cost, context and usage limits">
+</p>
 
-Show the model, Git branch, token usage, cost, usage limits and much more below your Claude Code prompt.
-Claude Code runs the status line command over and over, so ccstatusline-rust keeps it light: about 4 ms per run, where the original takes about 90 ms.
+ccstatusline-rust is a Rust port of [ccstatusline](https://github.com/sirmalloc/ccstatusline), a TypeScript tool for building your own Claude Code status line.
+
+It shows the model, Git branch, token usage, cost, usage limits and much more below your Claude Code prompt.
+
+Claude Code runs the status line command over and over, so ccstatusline-rust keeps it light: about 4 ms per run, where ccstatusline takes about 90 ms.
 
 Already using ccstatusline? Your settings work as they are.
 
@@ -32,6 +37,10 @@ Already using ccstatusline? Your settings work as they are.
 - **📐 Multiple lines** - As many status lines as you like
 - **📦 Import and export** - Take your setup to another machine, or share it
 - **🔄 Same settings file** - Switch between ccstatusline and ccstatusline-rust freely
+
+<p align="center">
+  <img src="docs/images/powerline.png" width="763" alt="The same status line in three Powerline themes: Tokyo Night, Catppuccin and Nord Aurora">
+</p>
 
 ## 🚀 Quick Start
 
@@ -62,6 +71,10 @@ ccstatusline-rust-config
 
 Pick your widgets and colors, press `Ctrl+S` to save, and choose **📦 Install to Claude Code**. That's it!
 
+<p align="center">
+  <img src="docs/images/config.png" width="720" alt="The configuration screen, with a live preview above the main menu">
+</p>
+
 To stop using it, choose **🔌 Uninstall from Claude Code** on the same screen.
 
 <details>
@@ -91,6 +104,49 @@ If your Claude Code configuration isn't in `~/.claude`, set `CLAUDE_CONFIG_DIR`.
 
 </details>
 
+<details>
+<summary><b>Update</b></summary>
+
+```sh
+# Homebrew
+brew upgrade ccstatusline-rust
+
+# Cargo
+cargo install --locked ccstatusline-rust
+```
+
+If you used the shell or PowerShell script, run the install command again.
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+
+First, choose **🔌 Uninstall from Claude Code** on the configuration screen. Then remove the programs:
+
+```sh
+# Homebrew
+brew uninstall ccstatusline-rust
+
+# Cargo
+cargo uninstall ccstatusline-rust
+
+# Shell script
+rm ~/.cargo/bin/ccstatusline-rust ~/.cargo/bin/ccstatusline-rust-config
+rm -r ~/.config/ccstatusline-rust
+```
+
+If you used the PowerShell script:
+
+```powershell
+Remove-Item "$HOME\.cargo\bin\ccstatusline-rust.exe", "$HOME\.cargo\bin\ccstatusline-rust-config.exe"
+Remove-Item -Recurse "$env:LOCALAPPDATA\ccstatusline-rust"
+```
+
+Your settings stay in `~/.config/ccstatusline`, and cached data in `~/.cache/ccstatusline`. ccstatusline uses both too, so delete them only if you use neither.
+
+</details>
+
 ## 📖 Documentation
 
 Widgets and options work as in ccstatusline, so its [usage guide](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md) covers them all.
@@ -105,7 +161,11 @@ ccstatusline-rust follows ccstatusline 2.2.34. A few things are different on pur
 
 ## 🙏 Acknowledgments
 
-All credit for the design and the widgets goes to [ccstatusline](https://github.com/sirmalloc/ccstatusline) by Matthew Breedlove and its contributors. If you like this tool, give the original a ⭐ too!
+ccstatusline-rust exists because of [ccstatusline](https://github.com/sirmalloc/ccstatusline). The widgets, the Powerline themes and the configuration screen were all designed there, and this port follows that work.
+
+Thank you to Matthew Breedlove, who created ccstatusline, and to everyone who contributes to it. We have great respect for the care they put into it and for how they keep moving it forward.
+
+If you like this tool, please give [ccstatusline](https://github.com/sirmalloc/ccstatusline) a ⭐ too!
 
 This is an independent port, not an official ccstatusline release.
 
