@@ -115,10 +115,12 @@ fn try_to_install(system: &dyn System) -> Result<usize, Failure> {
     let fonts = home.join(directory(system.is_macos()));
     let result = download_to(&download, system).and_then(|()| Ok(copy_fonts(&download, &fonts)?));
     let _ = remove(&download);
-    let count = result?;
-    if count == 0 {
+    let copied = result?;
+    if copied.is_empty() {
         return Err(Failure::Other("the download has no fonts".into()));
     }
+    #[cfg(windows)]
+    ccstatusline_rust::windows::register_fonts(&copied)?;
     if has_font_cache(system.is_macos()) {
         // Not every machine has it
         let _ = system.run_bytes(&Invocation {
@@ -126,7 +128,7 @@ fn try_to_install(system: &dyn System) -> Result<usize, Failure> {
             ..Invocation::new("fc-cache", &["-f", &fonts.to_string_lossy()])
         });
     }
-    Ok(count)
+    Ok(copied.len())
 }
 
 fn remove(directory: &Path) -> io::Result<()> {
@@ -151,11 +153,15 @@ fn download_to(directory: &Path, system: &dyn System) -> Result<(), Failure> {
     }
 }
 
-/// How many. The original runs the install script of the download, which does
+/// The copies. The original runs the install script of the download, which does
 /// the same.
-fn copy_fonts(from: &Path, to: &Path) -> io::Result<usize> {
+fn copy_fonts(from: &Path, to: &Path) -> io::Result<Vec<PathBuf>> {
+    let kinds: &[&str] = match cfg!(windows) {
+        true => &[".ttf", ".otf"],
+        false => &[".ttf", ".otf", ".pcf.gz"],
+    };
     fs::create_dir_all(to)?;
-    let mut count = 0;
+    let mut copies = Vec::new();
     let mut directories = vec![from.to_owned()];
     while let Some(directory) = directories.pop() {
         for entry in fs::read_dir(directory)? {
@@ -165,17 +171,17 @@ fn copy_fonts(from: &Path, to: &Path) -> io::Result<usize> {
             let text = name.to_string_lossy();
             if kind.is_dir() && text != ".git" {
                 directories.push(entry.path());
-            } else if kind.is_file()
-                && [".ttf", ".otf", ".pcf.gz"]
-                    .iter()
-                    .any(|end| text.ends_with(end))
-            {
-                fs::copy(entry.path(), to.join(&name))?;
-                count += 1;
+            } else if kind.is_file() && kinds.iter().any(|end| text.ends_with(end)) {
+                let copy = to.join(&name);
+                // Windows doesn't let a font in use be replaced
+                if !(cfg!(windows) && copy.exists()) {
+                    fs::copy(entry.path(), &copy)?;
+                }
+                copies.push(copy);
             }
         }
     }
-    Ok(count)
+    Ok(copies)
 }
 
 #[cfg(test)]
@@ -235,11 +241,23 @@ mod tests {
             fs::write(path, "").unwrap();
         }
         let to = system.home.join("new/fonts");
-        assert_eq!(copy_fonts(&from, &to).unwrap(), 3);
-        let files = fs::read_dir(to).unwrap();
-        let mut names: Vec<_> = files.map(|file| file.unwrap().file_name()).collect();
-        names.sort();
-        assert_eq!(names, ["a.ttf", "b.otf", "c.pcf.gz"]);
+        let expected: &[&str] = match cfg!(windows) {
+            true => &["a.ttf", "b.otf"],
+            false => &["a.ttf", "b.otf", "c.pcf.gz"],
+        };
+        // The second time they are there already
+        for _ in 0..2 {
+            let mut copies = copy_fonts(&from, &to).unwrap();
+            copies.sort();
+            assert_eq!(
+                copies,
+                expected
+                    .iter()
+                    .map(|name| to.join(name))
+                    .collect::<Vec<_>>()
+            );
+            assert_eq!(fs::read_dir(&to).unwrap().count(), expected.len());
+        }
         system.remove();
     }
 
