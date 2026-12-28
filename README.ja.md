@@ -12,10 +12,9 @@
 
 </div>
 
-```
-Model: Opus | Ctx Used: 20.0%
-Cost: $1.50 | v2.1.97
-```
+<p align="center">
+  <img src="docs/images/status.png" width="880" alt="Claude Code の入力欄の下に、モデル、Git のブランチ、料金、コンテキスト、使用量の上限が並んだステータスライン">
+</p>
 
 モデル名、Git のブランチ、トークン数、料金、使用量の上限などを、Claude Code の入力欄の下に表示できます。
 ステータスラインのコマンドは何度も起動されるので、軽さが大事です。本家が 1 回に約 90 ms かかるところを、ccstatusline-rust は約 4 ms で表示します。
@@ -32,6 +31,10 @@ Cost: $1.50 | v2.1.97
 - **📐 複数行** - 何行でも表示できます
 - **📦 書き出しと取り込み** - 別のマシンに移したり、人と共有したりできます
 - **🔄 設定ファイルは共通** - ccstatusline といつでも行き来できます
+
+<p align="center">
+  <img src="docs/images/powerline.png" width="763" alt="同じステータスラインを、Tokyo Night、Catppuccin、Nord Aurora の 3 つの Powerline テーマで表示したところ">
+</p>
 
 ## 🚀 使い始める
 
@@ -61,6 +64,10 @@ ccstatusline-rust-config
 ```
 
 ウィジェットと色を選び、`Ctrl+S` で保存して、**📦 Install to Claude Code** を選べば完了です。
+
+<p align="center">
+  <img src="docs/images/config.png" width="720" alt="設定画面。メインメニューの上にプレビューが出る">
+</p>
 
 使うのをやめるときは、同じ画面で **🔌 Uninstall from Claude Code** を選びます。
 

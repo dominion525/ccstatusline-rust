@@ -12,10 +12,9 @@ English | [日本語](README.ja.md)
 
 </div>
 
-```
-Model: Opus | Ctx Used: 20.0%
-Cost: $1.50 | v2.1.97
-```
+<p align="center">
+  <img src="docs/images/status.png" width="880" alt="The status line below the Claude Code prompt, showing the model, Git branch, cost, context and usage limits">
+</p>
 
 Show the model, Git branch, token usage, cost, usage limits and much more below your Claude Code prompt.
 Claude Code runs the status line command over and over, so ccstatusline-rust keeps it light: about 4 ms per run, where the original takes about 90 ms.
@@ -32,6 +31,10 @@ Already using ccstatusline? Your settings work as they are.
 - **📐 Multiple lines** - As many status lines as you like
 - **📦 Import and export** - Take your setup to another machine, or share it
 - **🔄 Same settings file** - Switch between ccstatusline and ccstatusline-rust freely
+
+<p align="center">
+  <img src="docs/images/powerline.png" width="763" alt="The same status line in three Powerline themes: Tokyo Night, Catppuccin and Nord Aurora">
+</p>
 
 ## 🚀 Quick Start
 
@@ -61,6 +64,10 @@ ccstatusline-rust-config
 ```
 
 Pick your widgets and colors, press `Ctrl+S` to save, and choose **📦 Install to Claude Code**. That's it!
+
+<p align="center">
+  <img src="docs/images/config.png" width="720" alt="The configuration screen, with a live preview above the main menu">
+</p>
 
 To stop using it, choose **🔌 Uninstall from Claude Code** on the same screen.
 
