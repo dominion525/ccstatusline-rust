@@ -38,6 +38,7 @@ use std::io::{IsTerminal, Write};
 use std::process::ExitCode;
 use std::sync::Mutex;
 
+use ccstatusline_rust::VERSION;
 use ccstatusline_rust::settings_file;
 use ccstatusline_rust::system::RealSystem;
 use iocraft::prelude::*;
@@ -52,7 +53,8 @@ Usage: ccstatusline-rust-config [OPTIONS]
 
 Options:
       --config <PATH>  Edit another settings file
-  -h, --help           Show this help";
+  -h, --help           Show this help
+  -V, --version        Show the version";
 
 fn main() -> ExitCode {
     match run() {
@@ -65,12 +67,16 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
-    if std::env::args_os()
-        .skip(1)
-        .any(|arg| arg == "--help" || arg == "-h")
-    {
-        return writeln!(std::io::stdout(), "{HELP}")
-            .map_err(|error| format!("Failed to write output: {error}"));
+    let has_option = |option| std::env::args_os().skip(1).any(|arg| arg == option);
+    let print = |text: &str| {
+        writeln!(std::io::stdout(), "{text}")
+            .map_err(|error| format!("Failed to write output: {error}"))
+    };
+    if has_option("--help") || has_option("-h") {
+        return print(HELP);
+    }
+    if has_option("--version") || has_option("-V") {
+        return print(&format!("ccstatusline-rust-config {VERSION}"));
     }
     let path = settings_file::path_from_args()?;
     if !std::io::stdin().is_terminal() || !std::io::stdout().is_terminal() {
