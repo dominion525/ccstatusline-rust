@@ -65,7 +65,7 @@ pub fn format_duration(ms: f64, is_compact: bool, has_days: bool) -> String {
     parts.join(separator)
 }
 
-/// The option of `format_date` on the item that this port can't follow yet.
+/// The option of `format_date` on the item that this port doesn't support.
 pub fn unsupported_date_option(item: &WidgetItem) -> Option<&'static str> {
     locale(item).is_none().then_some("locale")
 }

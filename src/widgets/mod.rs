@@ -82,7 +82,7 @@ pub trait Widget {
     fn is_decorative(&self) -> bool {
         false
     }
-    /// An option set on the item that this port doesn't implement yet.
+    /// An option set on the item that this port doesn't support.
     fn unsupported_option(&self, _item: &WidgetItem) -> Option<&'static str> {
         None
     }
