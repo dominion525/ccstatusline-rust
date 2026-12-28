@@ -88,6 +88,9 @@ pub fn App(props: &AppProps, mut hooks: Hooks) -> impl Into<AnyElement<'static>>
     view(&editor, columns, rows)
 }
 
+/// Shown beside the title, which it fills to exactly 80 columns.
+const CREDIT: &str = "by dominion525, based on sirmalloc/ccstatusline";
+
 fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
     if let Screen::ImportPreview(screen) = &editor.screen
         && screen.is_confirming()
@@ -96,11 +99,12 @@ fn view(editor: &Editor, columns: u16, rows: u16) -> AnyElement<'static> {
     }
     let mut title =
         vec![MixedTextContent::new("ccstatusline-rust Configuration").weight(Weight::Bold)];
-    title.extend(editor.flash.as_ref().map(|flash| {
-        MixedTextContent::new(format!("  {}", flash.text))
+    title.push(match &editor.flash {
+        Some(flash) => MixedTextContent::new(format!("  {}", flash.text))
             .weight(Weight::Bold)
-            .color(flash.color)
-    }));
+            .color(flash.color),
+        None => MixedTextContent::new(format!("  {CREDIT}")).weight(Weight::Light),
+    });
     let warning = editor.warning();
     let path = (editor.has_custom_path()).then(|| format!("Config: {}", editor.path.display()));
     let previewed = editor.previewed();
