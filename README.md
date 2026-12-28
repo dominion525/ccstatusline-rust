@@ -6,6 +6,9 @@
 
 *A Rust port of [ccstatusline](https://github.com/sirmalloc/ccstatusline)*
 
+[![CI](https://github.com/dominion525/ccstatusline-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dominion525/ccstatusline-rust/actions/workflows/ci.yml?query=branch%3Amain)
+[![crates.io](https://img.shields.io/crates/v/ccstatusline-rust.svg)](https://crates.io/crates/ccstatusline-rust)
+[![codecov](https://codecov.io/gh/dominion525/ccstatusline-rust/branch/main/graph/badge.svg)](https://codecov.io/gh/dominion525/ccstatusline-rust)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 English | [日本語](README.ja.md)
