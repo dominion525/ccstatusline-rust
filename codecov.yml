@@ -1,0 +1,29 @@
+comment:
+  layout: "condensed_header, diff, components, condensed_files, condensed_footer"
+
+# Tells about the coverage, and fails no pull request
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+component_management:
+  individual_components:
+    - component_id: status_line
+      name: Status line
+      paths:
+        - "src/**"
+        - "!src/widgets/**"
+        - "!src/bin/**"
+    - component_id: widgets
+      name: Widgets
+      paths:
+        - "src/widgets/**"
+    - component_id: configuration_screen
+      name: Configuration screen
+      paths:
+        - "src/bin/**"
