@@ -101,6 +101,49 @@ If your Claude Code configuration isn't in `~/.claude`, set `CLAUDE_CONFIG_DIR`.
 
 </details>
 
+<details>
+<summary><b>Update</b></summary>
+
+```sh
+# Homebrew
+brew upgrade ccstatusline-rust
+
+# Cargo
+cargo install --locked ccstatusline-rust
+```
+
+If you used the shell or PowerShell script, run the install command again.
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+
+First, choose **🔌 Uninstall from Claude Code** on the configuration screen. Then remove the programs:
+
+```sh
+# Homebrew
+brew uninstall ccstatusline-rust
+
+# Cargo
+cargo uninstall ccstatusline-rust
+
+# Shell script
+rm ~/.cargo/bin/ccstatusline-rust ~/.cargo/bin/ccstatusline-rust-config
+rm -r ~/.config/ccstatusline-rust
+```
+
+If you used the PowerShell script:
+
+```powershell
+Remove-Item "$HOME\.cargo\bin\ccstatusline-rust.exe", "$HOME\.cargo\bin\ccstatusline-rust-config.exe"
+Remove-Item -Recurse "$env:LOCALAPPDATA\ccstatusline-rust"
+```
+
+Your settings stay in `~/.config/ccstatusline`, and cached data in `~/.cache/ccstatusline`. ccstatusline uses both too, so delete them only if you use neither.
+
+</details>
+
 ## 📖 Documentation
 
 Widgets and options work as in ccstatusline, so its [usage guide](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md) covers them all.

@@ -101,6 +101,49 @@ Claude Code の設定が `~/.claude` 以外にあるときは、環境変数 `CL
 
 </details>
 
+<details>
+<summary><b>更新する</b></summary>
+
+```sh
+# Homebrew
+brew upgrade ccstatusline-rust
+
+# Cargo
+cargo install --locked ccstatusline-rust
+```
+
+シェルスクリプトか PowerShell で入れたときは、インストールのコマンドをもう一度実行します。
+
+</details>
+
+<details>
+<summary><b>アンインストールする</b></summary>
+
+先に、設定画面で **🔌 Uninstall from Claude Code** を選びます。そのあと、プログラムを消します。
+
+```sh
+# Homebrew
+brew uninstall ccstatusline-rust
+
+# Cargo
+cargo uninstall ccstatusline-rust
+
+# シェルスクリプト
+rm ~/.cargo/bin/ccstatusline-rust ~/.cargo/bin/ccstatusline-rust-config
+rm -r ~/.config/ccstatusline-rust
+```
+
+PowerShell で入れたときは、次を実行します。
+
+```powershell
+Remove-Item "$HOME\.cargo\bin\ccstatusline-rust.exe", "$HOME\.cargo\bin\ccstatusline-rust-config.exe"
+Remove-Item -Recurse "$env:LOCALAPPDATA\ccstatusline-rust"
+```
+
+設定は `~/.config/ccstatusline` に、キャッシュは `~/.cache/ccstatusline` に残ります。どちらも ccstatusline と共通なので、両方とも使わないときだけ消してください。
+
+</details>
+
 ## 📖 ドキュメント
 
 ウィジェットと設定の使い方は ccstatusline と同じです。詳しくは本家の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
