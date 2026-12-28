@@ -72,6 +72,29 @@ fn shows_the_status_line_though_it_cannot_save() {
 }
 
 #[test]
+fn shows_help_without_touching_the_settings() {
+    let missing = Path::new("/nonexistent");
+    for program in [
+        env!("CARGO_BIN_EXE_ccstatusline-rust"),
+        env!("CARGO_BIN_EXE_ccstatusline-rust-config"),
+    ] {
+        for args in [&["--help"][..], &["-h"], &["--config", "x", "--help"]] {
+            let output = Command::new(program)
+                .args(args)
+                .env("HOME", missing)
+                .env("USERPROFILE", missing)
+                .stdin(Stdio::null())
+                .output()
+                .unwrap();
+            assert!(output.status.success(), "{program} {args:?}");
+            assert!(output.stderr.is_empty(), "{program} {args:?}");
+            let help = String::from_utf8(output.stdout).unwrap();
+            assert!(help.contains("Usage: ccstatusline-rust"), "{help}");
+        }
+    }
+}
+
+#[test]
 fn reports_errors_on_stderr_only() {
     let missing = Path::new("/nonexistent");
     for (args, message) in [
