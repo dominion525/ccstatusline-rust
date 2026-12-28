@@ -13,6 +13,7 @@ installers = ["shell", "powershell"]
 macos-sign = true
 global-artifacts-jobs = ["./notarize"]
 publish-jobs = ["./publish-homebrew", "./publish-crate"]
-github-custom-job-permissions = { "notarize" = { contents = "read" }, "publish-homebrew" = { contents = "read" }, "publish-crate" = { contents = "read", id-token = "write" } }
+post-announce-jobs = ["./release-notes"]
+github-custom-job-permissions = { "notarize" = { contents = "read" }, "publish-homebrew" = { contents = "read" }, "publish-crate" = { contents = "read", id-token = "write" }, "release-notes" = { contents = "write" } }
 include = ["THIRD-PARTY-LICENSES.txt"]
 github-build-setup = "../build-setup.yml"
