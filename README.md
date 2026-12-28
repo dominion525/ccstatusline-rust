@@ -19,8 +19,11 @@ English | [日本語](README.ja.md)
   <img src="docs/images/status.png" width="880" alt="The status line below the Claude Code prompt, showing the model, Git branch, cost, context and usage limits">
 </p>
 
-Show the model, Git branch, token usage, cost, usage limits and much more below your Claude Code prompt.
-Claude Code runs the status line command over and over, so ccstatusline-rust keeps it light: about 4 ms per run, where the original takes about 90 ms.
+ccstatusline-rust is a Rust port of [ccstatusline](https://github.com/sirmalloc/ccstatusline), a TypeScript tool for building your own Claude Code status line.
+
+It shows the model, Git branch, token usage, cost, usage limits and much more below your Claude Code prompt.
+
+Claude Code runs the status line command over and over, so ccstatusline-rust keeps it light: about 4 ms per run, where ccstatusline takes about 90 ms.
 
 Already using ccstatusline? Your settings work as they are.
 
@@ -158,7 +161,11 @@ ccstatusline-rust follows ccstatusline 2.2.34. A few things are different on pur
 
 ## 🙏 Acknowledgments
 
-All credit for the design and the widgets goes to [ccstatusline](https://github.com/sirmalloc/ccstatusline) by Matthew Breedlove and its contributors. If you like this tool, give the original a ⭐ too!
+ccstatusline-rust exists because of [ccstatusline](https://github.com/sirmalloc/ccstatusline). The widgets, the Powerline themes and the configuration screen were all designed there, and this port follows that work.
+
+Thank you to Matthew Breedlove, who created ccstatusline, and to everyone who contributes to it. We have great respect for the care they put into it and for how they keep moving it forward.
+
+If you like this tool, please give [ccstatusline](https://github.com/sirmalloc/ccstatusline) a ⭐ too!
 
 This is an independent port, not an official ccstatusline release.
 

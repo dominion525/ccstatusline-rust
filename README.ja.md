@@ -19,8 +19,11 @@
   <img src="docs/images/status.png" width="880" alt="Claude Code の入力欄の下に、モデル、Git のブランチ、料金、コンテキスト、使用量の上限が並んだステータスライン">
 </p>
 
+ccstatusline-rust は、[ccstatusline](https://github.com/sirmalloc/ccstatusline) を Rust に移植したものです。ccstatusline は、Claude Code のステータスラインを自由に組み立てられる TypeScript 製のツールです。
+
 モデル名、Git のブランチ、トークン数、料金、使用量の上限などを、Claude Code の入力欄の下に表示できます。
-ステータスラインのコマンドは何度も起動されるので、軽さが大事です。本家が 1 回に約 90 ms かかるところを、ccstatusline-rust は約 4 ms で表示します。
+
+ステータスラインのコマンドは何度も起動されるので、軽さが大事です。ccstatusline が 1 回に約 90 ms かかるところを、ccstatusline-rust は約 4 ms で表示します。
 
 すでに ccstatusline を使っているなら、設定はそのまま使えます。
 
@@ -146,7 +149,7 @@ Remove-Item -Recurse "$env:LOCALAPPDATA\ccstatusline-rust"
 
 ## 📖 ドキュメント
 
-ウィジェットと設定の使い方は ccstatusline と同じです。詳しくは本家の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
+ウィジェットと設定の使い方は ccstatusline と同じです。詳しくは ccstatusline の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
 
 ## 🤝 互換性
 
@@ -158,7 +161,11 @@ ccstatusline 2.2.34 に合わせています。次の点は、あえて変えて
 
 ## 🙏 謝辞
 
-設計とウィジェットは、Matthew Breedlove とコントリビューターによる [ccstatusline](https://github.com/sirmalloc/ccstatusline) のものです。気に入ったら、本家にもぜひ ⭐ を付けてください。
+ccstatusline-rust は、[ccstatusline](https://github.com/sirmalloc/ccstatusline) があって初めて作れたものです。ウィジェットも、Powerline のテーマも、設定画面も、ccstatusline で設計されたものに沿っています。
+
+ccstatusline を作った Matthew Breedlove さんと、開発に参加しているすべての人に感謝します。細部まで丁寧に作り、いまも前に進め続けていることを、心から尊敬しています。
+
+気に入ったら、[ccstatusline](https://github.com/sirmalloc/ccstatusline) にもぜひ ⭐ を付けてください。
 
 このプロジェクトは独立した移植版で、ccstatusline の公式版ではありません。
 
