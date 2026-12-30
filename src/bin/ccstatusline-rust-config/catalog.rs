@@ -6,9 +6,14 @@ use serde::Deserialize;
 
 use crate::fuzzy::{self, Record};
 
-/// Recorded from the original by scripts/record_catalog.ts, in its order.
-static ENTRIES: LazyLock<Vec<Entry>> =
-    LazyLock::new(|| serde_json::from_str(include_str!("catalog.json")).expect("a valid catalog"));
+/// Those recorded from the original by scripts/record_catalog.ts, in its order, and
+/// then those that only this port has.
+static ENTRIES: LazyLock<Vec<Entry>> = LazyLock::new(|| {
+    let parse = |json| serde_json::from_str::<Vec<_>>(json).expect("a valid catalog");
+    let mut entries = parse(include_str!("catalog.json"));
+    entries.extend(parse(include_str!("own-catalog.json")));
+    entries
+});
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -83,7 +88,8 @@ mod tests {
         let searches = include_str!("../../../tests/fixtures/searches.json");
         let searches: Vec<Search> = serde_json::from_str(searches).unwrap();
         assert!(searches.len() > 1000);
-        let all: Vec<_> = entries().iter().collect();
+        // The original's come first
+        let all: Vec<_> = entries()[..105].iter().collect();
         for Search {
             query,
             found,
@@ -116,6 +122,6 @@ mod tests {
             }
         }
         assert_eq!(layout, ["separator", "flex-separator"]);
-        assert_eq!(entries().len(), 105);
+        assert_eq!(entries().len(), 106);
     }
 }

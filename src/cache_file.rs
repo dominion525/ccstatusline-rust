@@ -144,6 +144,21 @@ fn guard_stale(lock: &Path, is_stale_since: impl Fn(f64) -> bool) -> Option<fs::
     is_still_stale.then_some(file)
 }
 
+/// Creates a lock that the program started next removes. Whether there was none, or
+/// only one so old that it was left behind.
+pub fn take_lock(lock: &Path, now_ms: f64, stale_ms: f64) -> bool {
+    let directory = lock.parent().map_or(Ok(()), fs::create_dir_all);
+    let create = || fs::File::create_new(lock);
+    match directory.and_then(|()| create()) {
+        Ok(_) => true,
+        Err(error) if error.kind() == ErrorKind::AlreadyExists => {
+            node::mtime_ms(lock).is_some_and(|ms| now_ms - ms > stale_ms)
+                && fs::remove_file(lock).and_then(|()| create()).is_ok()
+        }
+        Err(_) => false,
+    }
+}
+
 /// Creates a directory that only the user can use, and those above it, unless it
 /// exists.
 fn create_private_directory(path: &Path) -> io::Result<()> {

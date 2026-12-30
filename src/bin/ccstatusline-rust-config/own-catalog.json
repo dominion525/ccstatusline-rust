@@ -1,0 +1,3 @@
+[
+{"type":"ccstatusline-rust-version","name":"ccstatusline-rust Version","category":"Core","description":"Shows the version of ccstatusline-rust and whether there is a newer one, asking crates.io once a day","rank":105,"supportsRawValue":true,"supportsNumberFormat":false,"label":"ccsl-rs ","glyphs":[],"hideable":[]}
+]

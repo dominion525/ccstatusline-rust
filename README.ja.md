@@ -30,7 +30,7 @@ ccstatusline-rust は、[ccstatusline](https://github.com/sirmalloc/ccstatusline
 ## ✨ 特長
 
 - **⚡ 速い** - ネイティブバイナリなので、Node.js も Bun も要りません
-- **📊 103 種のウィジェット** - モデル、コンテキスト、トークン、料金、使用量の上限、Git、Jujutsu、プルリクエスト、CI など
+- **📊 104 種のウィジェット** - モデル、コンテキスト、トークン、料金、使用量の上限、Git、Jujutsu、プルリクエスト、CI など、ccstatusline の 103 種すべてと、ccstatusline-rust の新しい版を知らせる独自の 1 種
 - **🎨 自由な配色** - 16 色、256 色、Truecolor、グラデーションをウィジェットごとに選べます
 - **➤ Powerline** - テーマ、区切り、両端の形を選べます。フォントの導入もできます
 - **🖥️ 設定画面** - ターミナルの中で、プレビューを見ながら組み立てられます
