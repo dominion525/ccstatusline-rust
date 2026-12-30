@@ -117,6 +117,8 @@ cargo install --locked ccstatusline-rust
 
 シェルスクリプトか PowerShell で入れたときは、インストールのコマンドをもう一度実行します。
 
+新しい版が出たことを知りたいときは、**ccstatusline-rust Version** ウィジェットを足します。1 日 1 回、crates.io に問い合わせます。`r` を押すと、版の番号だけの表示になります。
+
 </details>
 
 <details>
@@ -149,7 +151,7 @@ Remove-Item -Recurse "$env:LOCALAPPDATA\ccstatusline-rust"
 
 ## 📖 ドキュメント
 
-ウィジェットと設定の使い方は ccstatusline と同じです。詳しくは ccstatusline の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
+ccstatusline の 103 種のウィジェットと設定は、使い方も同じです。詳しくは ccstatusline の[使い方ガイド（英語）](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md)を見てください。
 
 ## 🤝 互換性
 
@@ -157,7 +159,8 @@ ccstatusline 2.2.34 に合わせています。次の点は、あえて変えて
 
 - Git が失敗したときは、「変更なし」ではなく `(git error)` と表示します
 - リセット時刻のロケールは、メニューにある 20 種に対応しています
-- 更新の確認など、npm 向けの機能はありません
+- npm 向けの機能はありません
+- **ccstatusline-rust Version** は独自のウィジェットです。ccstatusline では表示されません
 
 ## 🙏 謝辞
 

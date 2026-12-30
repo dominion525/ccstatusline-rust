@@ -1,6 +1,6 @@
 # Releases
 
-## Unreleased
+## Version 1.0.0
 
 The first release of ccstatusline-rust, a Rust port of [ccstatusline](https://github.com/sirmalloc/ccstatusline), the customizable status line for Claude Code.
 

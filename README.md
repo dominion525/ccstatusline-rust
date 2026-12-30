@@ -117,6 +117,8 @@ cargo install --locked ccstatusline-rust
 
 If you used the shell or PowerShell script, run the install command again.
 
+To see when there is a new version, add the **ccstatusline-rust Version** widget. It asks crates.io once a day. Press `r` on it to show the version alone.
+
 </details>
 
 <details>
@@ -149,7 +151,7 @@ Your settings stay in `~/.config/ccstatusline`, and cached data in `~/.cache/ccs
 
 ## 📖 Documentation
 
-Widgets and options work as in ccstatusline, so its [usage guide](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md) covers them all.
+The 103 widgets of ccstatusline and their options work the same here, so its [usage guide](https://github.com/sirmalloc/ccstatusline/blob/main/docs/USAGE.md) covers them.
 
 ## 🤝 Compatibility
 
@@ -157,7 +159,8 @@ ccstatusline-rust follows ccstatusline 2.2.34. A few things are different on pur
 
 - If Git fails, you see `(git error)` rather than a clean working tree
 - Reset times support the 20 locales in the menu
-- npm features, such as update checks, are left out
+- npm features are left out
+- The **ccstatusline-rust Version** widget is an addition. ccstatusline skips it
 
 ## 🙏 Acknowledgments
 
