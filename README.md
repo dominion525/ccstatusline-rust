@@ -30,7 +30,7 @@ Already using ccstatusline? Your settings work as they are.
 ## ✨ Features
 
 - **⚡ Fast** - A native binary. No Node.js or Bun needed
-- **📊 103 widgets** - Model, context, tokens, cost, usage limits, Git, Jujutsu, pull requests, CI and more
+- **📊 104 widgets** - All 103 of ccstatusline, for the model, context, tokens, cost, usage limits, Git, Jujutsu, pull requests, CI and more, and one that tells you when there is a new version of ccstatusline-rust
 - **🎨 Your colors** - 16 colors, 256 colors, truecolor and gradients, for each widget
 - **➤ Powerline** - Themes, separators and caps, with font installation built in
 - **🖥️ Configuration screen** - Build your status line in the terminal with a live preview

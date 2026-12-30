@@ -6,7 +6,6 @@
 //! original uses too, and starts this program again to bring that up to date.
 
 use std::fs;
-use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -351,26 +350,13 @@ fn write(path: &Path, review: Option<&Review>, has_checks: bool, now_ms: f64) {
 /// Starts this program to look the review up, unless it already does.
 fn start_refresh(system: &dyn System, cwd: &str, needs_checks: bool, cache_path: &Path) {
     let lock = lock_path(cache_path);
-    if !take_lock(&lock, system.now_ms()) {
+    if !cache_file::take_lock(&lock, system.now_ms(), STALE_LOCK_MS) {
         return;
     }
     let wanted = if needs_checks { "checks" } else { "metadata" };
     let args = [REFRESH_FLAG, cwd, wanted, &lock.to_string_lossy()];
     if !system.start_self(&args) {
         let _ = fs::remove_file(lock);
-    }
-}
-
-fn take_lock(lock: &Path, now_ms: f64) -> bool {
-    let directory = lock.parent().map_or(Ok(()), fs::create_dir_all);
-    let create = || fs::File::create_new(lock);
-    match directory.and_then(|()| create()) {
-        Ok(_) => true,
-        Err(error) if error.kind() == ErrorKind::AlreadyExists => {
-            node::mtime_ms(lock).is_some_and(|ms| now_ms - ms > STALE_LOCK_MS)
-                && fs::remove_file(lock).and_then(|()| create()).is_ok()
-        }
-        Err(_) => false,
     }
 }
 

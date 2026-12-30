@@ -30,6 +30,7 @@ mod jj;
 mod jj_changes;
 mod limit_timer;
 mod model;
+mod own_version;
 mod reset_timer;
 mod session_clock;
 mod session_cost;
@@ -88,7 +89,7 @@ pub trait Widget {
     }
 }
 
-/// `None` for what isn't a widget of the original either. That renders nothing.
+/// `None` for what isn't a widget. That renders nothing.
 pub fn get(kind: &str) -> Option<&'static dyn Widget> {
     match kind {
         "block-forecast" => Some(&block_forecast::BlockForecast),
@@ -181,6 +182,8 @@ pub fn get(kind: &str) -> Option<&'static dyn Widget> {
         "tokens-total" => Some(&token_count::TOTAL),
         "total-speed" => Some(&speed::TOTAL),
         "version" => Some(&version::Version),
+        // Only this port has it
+        "ccstatusline-rust-version" => Some(&own_version::OwnVersion),
         "weekly-limit-timer" => Some(&limit_timer::WEEKLY),
         "weekly-opus-usage" => Some(&usage_percent::WEEKLY_OPUS),
         "weekly-reset-timer" => Some(&reset_timer::WEEKLY),

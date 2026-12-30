@@ -3,6 +3,7 @@ use std::process::ExitCode;
 
 use ccstatusline_rust::VERSION;
 use ccstatusline_rust::git_review;
+use ccstatusline_rust::latest_version;
 use ccstatusline_rust::settings_file;
 use ccstatusline_rust::skills;
 use ccstatusline_rust::system::RealSystem;
@@ -43,6 +44,10 @@ fn run() -> Result<(), String> {
     }
 
     let has_option = |option| std::env::args_os().skip(1).any(|arg| arg == option);
+    if has_option(latest_version::REFRESH_FLAG) {
+        latest_version::refresh(&RealSystem);
+        return Ok(());
+    }
     let print = |text: &str| {
         writeln!(std::io::stdout(), "{text}")
             .map_err(|error| format!("Failed to write output: {error}"))

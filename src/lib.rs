@@ -20,6 +20,7 @@ pub mod installation;
 pub mod jj;
 pub mod js;
 pub mod json;
+pub mod latest_version;
 mod memory;
 mod migrations;
 pub mod node;
